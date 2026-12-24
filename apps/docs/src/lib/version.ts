@@ -396,7 +396,7 @@ export function getVersionedNavPathname(targetPathname: string, currentPathname:
     getCliVersionFromPathname(currentPathname) === "v7" ||
     getGuidesVersionFromPathname(currentPathname) === "v7";
 
-  // Latest keeps the docs home ("Get started with Prisma") as its Getting
+  // Latest keeps the docs home ("Get started with Kumo") as its Getting
   // Started landing; v7 has no page at the docs root, so it routes to the
   // reachable v7 getting-started page instead.
   if (targetDocsPathname === "/") {

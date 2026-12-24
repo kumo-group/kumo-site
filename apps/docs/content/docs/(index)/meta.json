@@ -11,10 +11,7 @@
     "---Policies---",
     "versioning-and-support",
     "---Prisma ORM---",
-    "...prisma-orm",
     "---Prisma Postgres---",
-    "...prisma-postgres",
-    "---Prisma ORM 7---",
-    "v7"
+    "---Prisma ORM 7---"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "title": "Melon",
+  "root": true,
+  "pages": [
+    "index",
+    "getting-started",
+    "modules",
+    "routing",
+    "middleware",
+    "lifecycle",
+    "api"
+  ]
+}

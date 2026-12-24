@@ -21,35 +21,11 @@ export interface SidebarSectionGroup {
 
 export const sidebarSectionGroups: SidebarSectionGroup[] = [
   {
-    heading: "Start",
+    heading: "Kumo",
     sections: [
-      { url: "/" },
-      { url: "/prisma-compute/deploy", title: "Deploy your first app" },
-      // Sidebar labels fit on one line; the page title (and llms.txt) keep
-      // the full "Start a TypeScript app with Postgres on Prisma for free".
-      { url: "/full-stack-tutorial", title: "Full-stack tutorial" },
-    ],
-  },
-  {
-    heading: "Build",
-    sections: [{ url: "/orm" }, { url: "/composer" }, { url: "/local-development" }],
-  },
-  {
-    heading: "Deploy",
-    sections: [{ url: "/compute" }, { url: "/postgres" }, { url: "/storage" }],
-  },
-  {
-    heading: "Manage",
-    sections: [{ url: "/console" }, { url: "/studio" }, { url: "/query-insights" }],
-  },
-  {
-    heading: "Reference",
-    sections: [
-      { url: "/guides" },
-      { url: "/cli" },
-      { url: "/rest-api" },
-      { url: "/ai" },
-      { url: "/accelerate" },
+      { url: "/shark" },
+      { url: "/turalyon" },
+      { url: "/melon" },
     ],
   },
 ];

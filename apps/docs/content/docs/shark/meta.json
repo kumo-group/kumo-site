@@ -1,0 +1,11 @@
+{
+  "title": "Shark",
+  "root": true,
+  "pages": [
+    "index",
+    "getting-started",
+    "guides",
+    "configuration",
+    "api"
+  ]
+}
