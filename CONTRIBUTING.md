@@ -1,127 +1,120 @@
-# Contributing to Studio Admin
+# Contributing
 
-Thanks for showing interest in improving **Studio Admin** (repo: `next-shadcn-admin-dashboard`).  
-This guide will help you set up your environment and understand how to contribute.
+## Workflow
 
----
-
-## Overview
-
-This project is built with **Next.js 16**, **TypeScript**, **Tailwind CSS v4**, and **Shadcn UI**.  
-The goal is to keep the codebase modular, scalable, and easy to extend.
+1. Create a branch from the default branch.
+2. Make focused changes (prefer smaller PRs).
+3. Ensure lint/build pass for impacted workspaces.
+4. Commit using the required commit format (below).
+5. Open a PR with a clear description and validation notes.
 
 ---
 
-## Project Layout
+## Hard Requirements
 
-We use a **colocation-based file system**. Each feature keeps its own pages, components, and logic.
+### 1) Commit messages MUST include a type
+
+Every commit **must** start with a valid change type:
+
+- `feat` — new functionality
+- `fix` — bug fix
+- `docs` — documentation only
+- `chore` — maintenance, tooling, housekeeping
+- `refactor` — code change that neither fixes a bug nor adds a feature
+- `perf` — performance improvement
+- `build` — build system / dependencies
+- `ci` — CI configuration/scripts
+- `revert` — revert a prior commit
+
+### 2) Commit scope MUST be the app being worked on (or empty if crossing boundaries)
+
+We use Conventional-Commit-inspired scopes to clarify *where* changes land.
+
+- If your change is scoped to **one app**, the scope **must** be that app/workspace.
+  - Example: `feat(docs): update page layout`
+- If your change intentionally spans **multiple apps/packages**, you **must** use an **empty scope** (no parentheses).
+  - Example: `chore: align eslint rules across apps`
+
+---
+
+## Commit Message Format
+
+### Required shape
 
 ```
-src
-├── app               # Next.js routes (App Router)
-│   ├── (auth)        # Auth layouts & screens
-│   ├── (main)        # Main dashboard routes
-│   │   └── (dashboard)
-│   │       ├── crm
-│   │       ├── finance
-│   │       ├── default
-│   │       └── ...
-│   └── layout.tsx
-├── components        # Shared UI components
-├── hooks             # Reusable hooks
-├── lib               # Config & utilities
-├── styles            # Tailwind / theme setup
-└── types             # TypeScript definitions
+<type>(<scope>): <subject>
 ```
 
-If you’d like a more detailed example of this setup, check out the [Next Colocation Template](https://github.com/arhamkhnz/next-colocation-template), where the full structure is explained with examples.
+- **`type`**: required (see list above)
+- **`scope`**: required for single-app changes; **must be empty** for cross-boundary changes
+- **`subject`**: short, imperative, no trailing period
+- **`body`**: optional; explain why the change is needed
+
+### Examples
+
+Single app change (scoped):
+```
+feat(docs): update getting started
+```
+
+Single app bug fix (scoped):
+```
+fix(docs): ensure UTMs are persisted
+```
+
+Cross-boundary change (empty scope):
+```
+chore: update shared lint rules and apply fixes
+```
 
 ---
 
-## Getting Started
+## Dependencies
 
-### Fork and Clone the Repository
-
-1. Fork the Repository
-   
-   Click [here](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/fork) to fork the repository.
-
-2. Clone the Repository  
-   ```bash
-   git clone https://github.com/YOUR_USERNAME/next-shadcn-admin-dashboard.git
-   ```
-   
-3. Navigate into the Project  
-   ```bash
-   cd next-shadcn-admin-dashboard
-   ```
-
-4. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-5. **Run the dev server**
-   ```bash
-   npm run dev
-   ```
-   App will be available at [http://localhost:3000](http://localhost:3000).
+Use the **same version** for a given dependency across all apps and packages (e.g. the same `react`, `typescript`, or `next` range everywhere). When adding or upgrading a dependency used in multiple workspaces, update every `package.json` that lists it so versions stay aligned.
 
 ---
 
-## Contribution Flow
+## Keep changes workspace-focused
+- Prefer changes that only touch the necessary app/package.
+- If you need shared updates, ensure they’re intentional and explained in the PR.
 
-- Always create a new branch before working on changes:
-  ```bash
-  git checkout -b feature/my-update
-  ```
+### Validate before pushing
+Run checks for affected workspaces where possible:
 
-- Use clear commit messages:
-  ```bash
-  git commit -m "feat: add finance dashboard screen"
-  ```
-
-- Open a Pull Request once ready.
-- If your change adds a new UI screen or component, include a screenshot in your PR description.
+- `pnpm run lint`
+- `pnpm run build`
 
 ---
 
-## Where to Contribute
+## Pull Requests
 
-- **External Pages**: Landing pages or other non-dashboard routes → `src/app/(external)/`  
-- **Auth Screens**: Login, register, and authentication layouts → `src/app/(main)/auth/`  
-- **Dashboard Screens**: Feature dashboards like CRM, Finance, Analytics → `src/app/(main)/dashboard/`
-- **Components**: Reusable UI goes in `src/components/`  
-- **Hooks**: Custom logic goes in `src/hooks/`  
-- **Themes**: New presets under `src/styles/presets/`  
+### PR title
+PR titles should follow the same convention as commits:
+- `feat(app): …`
+- `fix(app): …`
+- `chore: …` (for cross-boundary)
 
----
-
-## Guidelines
-
-- Prefer **TypeScript types** over `any`
-- Husky pre-commit hooks are enabled - linting and formatting run automatically when you commit, and if there are errors the commit will be blocked until they are fixed. 
-- Follow **Shadcn UI** style & Tailwind v4 conventions
-- Keep accessibility in mind (ARIA, keyboard nav)
-- Use clear commit messages with conventional prefixes (`feat:`, `fix:`, `chore:`, etc.)
-- Avoid unnecessary dependencies — prefer existing utilities where possible
+### PR description should include
+- What changed and why
+- How it was tested (commands + notes)
+- Screenshots for UI changes (when applicable)
+- Follow-ups / known limitations
 
 ---
 
-## Submitting PRs
-
-- Open a Pull Request once your changes are ready.  
-- Ensure your branch is up to date with `main` before submitting.  
-- Reference any related issue in your PR for context.
-
----
-
-## Questions & Support
-
-- Report bugs, suggestions, or issues via [GitHub Issues](https://github.com/arhamkhnz/next-shadcn-admin-dashboard/issues)
+## Code Style & Quality
+- Prefer clarity over cleverness.
+- Avoid drive-by refactors inside feature/bugfix PRs.
+- Follow existing patterns within each app.
 
 ---
 
-Your contributions keep this project growing. 🚀
+## Writing documentation
 
-**Happy Vibe Coding!**
+Writing or editing a page in `apps/docs` or `apps/blog`? Start with the [`docs-writer` guide](.claude/skills/docs-writer/README.md). The "Writing style in one minute" section at the top is all you need to make a solid first contribution; the rest is there when you want it.
+
+It covers how we write docs for Prisma Postgres, Prisma Compute, and Prisma 8: page shape, how to write a step, what to cut, and a final-pass checklist, with a worked example for each kind of page.
+
+- **Using Claude Code?** The guide loads as a skill automatically. Ask it to write or improve a page.
+- **Not using Claude Code?** Read [`SKILL.md`](.claude/skills/docs-writer/SKILL.md) as a checklist and [`how-to-use.md`](.claude/skills/docs-writer/references/how-to-use.md) for examples.

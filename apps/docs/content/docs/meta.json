@@ -1,0 +1,21 @@
+{
+  "title": "Documentation",
+  "root": true,
+  "pages": [
+    "(index)",
+    "orm",
+    "composer",
+    "local-development",
+    "ai",
+    "compute",
+    "postgres",
+    "storage",
+    "studio",
+    "query-insights",
+    "console",
+    "guides",
+    "cli",
+    "rest-api",
+    "accelerate"
+  ]
+}

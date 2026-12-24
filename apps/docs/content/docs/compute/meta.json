@@ -1,0 +1,29 @@
+{
+  "title": "Compute",
+  "root": true,
+  "icon": "Cpu",
+  "pages": [
+    "---Introduction---",
+    "index",
+    "getting-started",
+    "---Features---",
+    "branching",
+    "deployments",
+    "environment-variables",
+    "keeping-instances-awake",
+    "request-timeout",
+    "image-transformations",
+    "object-storage",
+    "domains",
+    "---Integrations---",
+    "github",
+    "setup-agent",
+    "deploy-on-push",
+    "deploy-button",
+    "alchemy",
+    "---More---",
+    "pricing",
+    "faq",
+    "limitations"
+  ]
+}

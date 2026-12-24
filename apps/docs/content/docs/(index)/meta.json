@@ -1,0 +1,20 @@
+{
+  "title": "Getting Started",
+  "root": true,
+  "pages": [
+    "---Start---",
+    "index",
+    "getting-started",
+    "full-stack-tutorial",
+    "prisma-compute/deploy",
+    "prisma-compute/agent-enrollment",
+    "---Policies---",
+    "versioning-and-support",
+    "---Prisma ORM---",
+    "...prisma-orm",
+    "---Prisma Postgres---",
+    "...prisma-postgres",
+    "---Prisma ORM 7---",
+    "v7"
+  ]
+}

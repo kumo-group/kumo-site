@@ -1,0 +1,89 @@
+[
+  {
+    "slug": "typed-json",
+    "name": "typed-json",
+    "package": "prisma-orm-extension-typed-json",
+    "source": "community",
+    "level": null,
+    "tldr": "Typed JSON and text columns with no validator dependency.",
+    "description": "Gives JSON and text columns a TypeScript type without pulling in a schema library. The prisma-json-types-generator idea, rebuilt as a Prisma 8 extension.",
+    "databases": ["postgresql"],
+    "tags": ["json", "typescript"],
+    "repo": "https://github.com/omar-dulaimi/prisma-orm-extension-typed-json",
+    "author": {
+      "name": "Omar Dulaimi",
+      "url": "https://github.com/omar-dulaimi"
+    },
+    "addedAt": "2026-09-09"
+  },
+  {
+    "slug": "zod-json",
+    "name": "zod-json",
+    "package": "prisma-orm-extension-zod-json",
+    "source": "community",
+    "level": null,
+    "tldr": "Typed JSON columns described and enforced by a zod schema.",
+    "description": "Declare a JSON column from a zod schema. The column's TypeScript type follows the schema and values are validated against it at runtime. Implements the `zod/json@1` codec.",
+    "databases": ["postgresql"],
+    "tags": ["json", "validation", "zod"],
+    "repo": "https://github.com/omar-dulaimi/prisma-orm-extension-zod-json",
+    "author": {
+      "name": "Omar Dulaimi",
+      "url": "https://github.com/omar-dulaimi"
+    },
+    "addedAt": "2026-09-09"
+  },
+  {
+    "slug": "indexeddb",
+    "name": "IndexedDB",
+    "package": "@prisma-idb/client-idb",
+    "source": "community",
+    "level": null,
+    "tldr": "Prisma 8 for IndexedDB: a browser database from your PSL schema, with typed accessors and explicit migrations.",
+    "description": "Adds IndexedDB as a Prisma 8 database family for browser code. Write a `.prisma` schema, emit the contract, and `createAutoMigratingIdbClient` opens the database and applies pending migrations before it resolves. Ships typed `db.orm` model accessors, transactions, an optional bidirectional sync extension, and `@idb.exclude` attributes that keep server-only fields out of the client contract.",
+    "databases": ["indexeddb"],
+    "tags": ["database", "browser", "offline", "sync"],
+    "repo": "https://github.com/prisma-idb/prisma-idb",
+    "docs": "https://prisma-idb.dev/docs/prisma-8",
+    "author": {
+      "name": "Yash Kolekar",
+      "url": "https://whyash5114.com"
+    },
+    "addedAt": "2026-09-14"
+  },
+  {
+    "slug": "citext",
+    "name": "citext",
+    "package": "prisma-orm-extension-citext",
+    "source": "community",
+    "level": null,
+    "tldr": "Case-insensitive text columns backed by PostgreSQL citext, with the CREATE EXTENSION migration included.",
+    "description": "Adds a `citext.Citext()` column type for PSL and a `citext()` helper for the TypeScript builder. Values are plain strings that read back exactly as written, while equality, `in`, `like`, `@unique`, foreign keys, ordering, `include` and `distinctOn` all ignore case. Ships a migration that runs `CREATE EXTENSION IF NOT EXISTS citext` before your tables, so there is no manual setup. Built against 8.0.0-rc.14. `citext[]` arrays are not supported yet.",
+    "databases": ["postgresql"],
+    "tags": ["citext", "text", "case-insensitive"],
+    "repo": "https://github.com/mylescarrick/prisma-orm-extension-citext",
+    "author": {
+      "name": "Myles Carrick",
+      "url": "https://github.com/mylescarrick"
+    },
+    "addedAt": "2026-10-01"
+  },
+  {
+    "slug": "multitenancy",
+    "name": "multitenancy",
+    "package": "@modelhub-solutions/prisma-orm-multitenancy",
+    "source": "community",
+    "level": null,
+    "tldr": "Claim-based multi-tenancy middleware: scopes reads and writes on the models you list to the signed-in user's tenant.",
+    "description": "Middleware that rewrites each statement in `beforeCompile`. Only the models you list are scoped: reads, updates and deletes on them get a tenant filter, including rows loaded with `.include(...)`, and creates are stamped with the current tenant. Writes that name another tenant, upserts on tenant-owned models and raw SQL from non-admins throw. Platform admins see every tenant unless impersonating one. Supports sub-tenants (such as branches). The tenant comes from the user's token via `@modelhub-solutions/multitenancy`. Built against 8.0.0-rc.28.",
+    "databases": ["postgresql"],
+    "tags": ["middleware", "multi-tenancy", "saas", "security"],
+    "repo": "https://github.com/modelhub-solutions/multitenancy-js",
+    "docs": "https://www.npmjs.com/package/@modelhub-solutions/prisma-orm-multitenancy",
+    "author": {
+      "name": "ModelHub Solutions",
+      "url": "https://github.com/modelhub-solutions"
+    },
+    "addedAt": "2026-12-15"
+  }
+]

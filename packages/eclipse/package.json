@@ -1,0 +1,87 @@
+{
+  "name": "@prisma/eclipse",
+  "version": "0.0.7",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prisma/web",
+    "directory": "packages/eclipse"
+  },
+  "files": [
+    "dist",
+    "postcss.config.mjs",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs",
+      "default": "./dist/index.mjs"
+    },
+    "./components": {
+      "types": "./dist/components/index.d.mts",
+      "import": "./dist/components/index.mjs",
+      "default": "./dist/components/index.mjs"
+    },
+    "./components/*": {
+      "types": "./dist/components/*.d.mts",
+      "import": "./dist/components/*.mjs",
+      "default": "./dist/components/*.mjs"
+    },
+    "./styles/*": "./dist/styles/*",
+    "./fonts/*": "./dist/static/fonts/*",
+    "./postcss.config": "./postcss.config.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rimraf dist && pnpm run build:ts && pnpm run build:styles",
+    "build:ts": "tsdown --config tsdown.config.ts",
+    "build:styles": "mkdir -p dist/styles dist/static/fonts && cp ./src/styles/globals.css ./dist/styles/globals.css && cp ./src/styles/fonts.css ./src/styles/inter-subsets.css ./dist/styles/ && cp ./src/styles/steps.css ./dist/styles/steps.css && cp -r ./src/static/fonts/. ./dist/static/fonts/",
+    "check": "oxfmt . --write && oxlint . --fix && pnpm run test",
+    "test": "node --import tsx --test \"test/**/*.test.ts\" \"test/**/*.test.tsx\"",
+    "types:check": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build && pnpm run types:check"
+  },
+  "dependencies": {
+    "@base-ui/react": "catalog:",
+    "@radix-ui/react-accordion": "catalog:",
+    "@radix-ui/react-checkbox": "catalog:",
+    "@radix-ui/react-collapsible": "catalog:",
+    "@radix-ui/react-dialog": "catalog:",
+    "@radix-ui/react-dropdown-menu": "catalog:",
+    "@radix-ui/react-label": "catalog:",
+    "@radix-ui/react-radio-group": "catalog:",
+    "@radix-ui/react-separator": "catalog:",
+    "@radix-ui/react-slider": "catalog:",
+    "@radix-ui/react-slot": "catalog:",
+    "@radix-ui/react-tabs": "catalog:",
+    "@radix-ui/react-tooltip": "catalog:",
+    "@tailwindcss/postcss": "catalog:",
+    "class-variance-authority": "catalog:",
+    "lucide-react": "catalog:",
+    "recharts": "catalog:",
+    "tailwind-merge": "catalog:",
+    "tw-animate-css": "catalog:"
+  },
+  "devDependencies": {
+    "@tsdown/css": "^0.23.0",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "rimraf": "catalog:",
+    "tailwindcss": "catalog:",
+    "tsdown": "^0.23.0",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  },
+  "peerDependencies": {
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwindcss": "^4.3.3"
+  }
+}

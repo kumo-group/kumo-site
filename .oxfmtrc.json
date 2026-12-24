@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.next/**",
+    "**/.source/**",
+    "**/public/**",
+    "**/*.md",
+    "**/*.mdx",
+    "**/src/styles/shiki-tokens.css",
+    "**/src/agent-front.ts"
+  ]
+}

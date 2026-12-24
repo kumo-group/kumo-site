@@ -1,0 +1,455 @@
+---
+title: "The Ultimate Guide to Testing with Prisma: Unit Testing"
+slug: "testing-series-2-xPhjjmIEsM"
+date: "2023-01-31"
+updatedAt: "2026-07-09"
+authors:
+  - "Sabin Adams"
+metaTitle: "Unit Testing Prisma Code with Vitest (Prisma 7)"
+metaDescription: "How to unit test functions that use Prisma ORM with Vitest: what to test, what to skip, and how to use a mocked client. Verified on Prisma 7.8 and Vitest 4."
+metaImagePath: "/testing-series-2-xPhjjmIEsM/imgs/meta-5b092626852ebeccdc7962534c6e45d87869900d-1266x712.png"
+heroImagePath: "/testing-series-2-xPhjjmIEsM/imgs/hero-c9711528e68bdd2e62b432a8fad0f7e6f4859ede-844x474.svg"
+heroImageAlt: "The Ultimate Guide to Testing with Prisma: Unit Testing"
+series: testing-with-prisma
+seriesIndex: 2
+tags:
+  - "education"
+---
+
+To unit test code that uses Prisma ORM, you identify functions with custom logic, mock Prisma Client so no database is touched, and assert on the function's behavior. This article shows how to decide which files need tests, then writes a full suite for a service that uses Prisma Client with Vitest. This is part 2 of a five-part series on testing with Prisma ORM.
+
+> **Updated (July 2026):** This article was rewritten for Prisma ORM 7 and Vitest 4. All code was executed against Prisma ORM 7.8.0, `@prisma/client` 7.8.0, `@prisma/adapter-pg` 7.8.0, Vitest 4.1.10, `vitest-mock-extended` 4.0.0, and `randomcolor` 0.6.2 on Node.js 22. Two Vitest matcher and reset behaviors changed since the original 2023 article: `vi.restoreAllMocks()` no longer clears call counts (use `vi.clearAllMocks()`), and `toHaveReturnedWith` on an async function does not unwrap the promise (use `toHaveResolvedWith`). Both are covered below.
+
+## Introduction
+
+Unit testing is one of the primary ways to ensure the individual units of code (a _function_) in your application work as expected.
+
+It can be hard for someone new to testing to know what unit testing is. Not only do you have to understand how the application works and how to write tests, you also have to understand what to test for.
+
+In this article you will zoom into specific functions and write unit tests against them to ensure the building blocks work properly.
+
+### What is unit testing?
+
+_Unit testing_ writes tests against small, isolated pieces of code to confirm they work in various situations. A unit test usually targets an individual `function`, the smallest singular unit of code in a JavaScript application.
+
+Take this function:
+
+```ts
+function reverseString(str) {
+  return str.split('').reverse().join('')
+}
+```
+
+To confirm it works, you might pass `'abcde'` and expect `'edcba'`. The suite could look like:
+
+```ts
+import { expect, it } from 'vitest'
+import { reverseString } from './utils'
+
+it('reverses a string', () => {
+  expect(reverseString('abcde')).toBe('edcba')
+})
+
+it('throws an error if given an invalid input', () => {
+  expect(() => reverseString(1)).toThrow()
+})
+```
+
+The goal is to confirm the smallest building blocks work. If every unit test passes, you can be confident the pieces work; if one fails, you know exactly what is wrong.
+
+### What isn't unit testing?
+
+In a unit test, the goal is to confirm your _custom code_ works. As a JavaScript developer, you rely on a rich ecosystem of packages from [npm](https://www.npmjs.com/). There is nothing wrong with using external modules, but keep this in mind:
+
+> If you don't trust an external package enough to skip testing it, you probably should not be using that package.
+
+Take this function:
+
+```ts
+import randomColor from 'randomcolor'
+
+function getSquare(side: number) {
+  if (side <= 0) return null
+  return {
+    height: side,
+    width: side,
+    area: side * side,
+    color: randomColor()
+  }
+}
+```
+
+You might verify that it returns `null` for a side smaller than one, calculates the area correctly, returns an object of the right shape, and that `randomColor` was called once. You would not test that each square gets a unique color, because `randomColor` is an external module assumed to work.
+
+This applies to Prisma Client too. Prisma Client is an _external module_, so your tests should assume the queries it provides work as expected. You test _your_ logic around them.
+
+### Technologies you will use
+
+- [Vitest](https://vitest.dev/) 4
+- Prisma ORM 7 with the `prisma-client` generator and the `@prisma/adapter-pg` driver adapter
+- [Node.js](https://nodejs.org/en/) 20 or later
+- [Express](https://expressjs.com/)
+
+### Assumed knowledge
+
+- Basic knowledge of JavaScript or TypeScript
+- Basic knowledge of Prisma Client and its queries
+- Some experience with Express is helpful
+- The setup from [part 1](/testing-series-1-8eRB5p0Y8o), including the `prisma-client` generator, the driver adapter, `prisma.config.ts`, and a local [Prisma Postgres](https://www.prisma.io/docs/postgres) database
+
+## The application
+
+This series works with a small Express API that lets a user log in and store their favorite quotes. Files are organized by feature under `src`:
+
+- `src/auth`: authentication of the API
+- `src/quotes`: the quotes feature, including a tags service
+- `src/lib`: general helpers, including the Prisma Client singleton
+
+The API offers these endpoints:
+
+| endpoint | description |
+| -------- | ----------- |
+| `POST /auth/signup`| Creates a new user with a username and password. |
+| `POST /auth/signin`| Logs a user in with a username and a password. |
+| `GET /quotes`| Returns all quotes for the logged in user. |
+| `POST /quotes`| Stores a new quote for the logged in user. |
+| `DELETE /quotes/:id`| Deletes a quote belonging to the logged in user by id. |
+
+You will unit test one file, `src/quotes/tags.service.ts`, because it covers the important unit-testing concepts. The same approach applies to the rest of the app.
+
+## Set up Vitest for unit tests
+
+You installed Vitest and `vitest-mock-extended` in [part 1](/testing-series-1-8eRB5p0Y8o#mock-prisma-client). If you are starting fresh:
+
+```sh
+npm i -D vitest vitest-mock-extended
+```
+
+Configure Vitest so it knows where your unit tests live. Create `vitest.config.unit.ts` at the project root:
+
+```ts
+// vitest.config.unit.ts
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: {
+    include: ['src/**/*.test.ts']
+  }
+})
+```
+
+The `test.include` option tells Vitest to look for `*.test.ts` files under `src`.
+
+Add scripts to `package.json` to run these tests:
+
+```json
+{
+  "scripts": {
+    "test:unit": "vitest -c ./vitest.config.unit.ts",
+    "test:unit:ui": "vitest -c ./vitest.config.unit.ts --ui"
+  }
+}
+```
+
+- `test:unit` runs Vitest with the unit config.
+- `test:unit:ui` runs it in _UI mode_, opening a browser view of your results.
+
+## Files that don't need to be tested
+
+Before writing tests, look at the files that do _not_ need them. Two patterns come up.
+
+**The file has no custom behavior.** A router file only wires framework functions together:
+
+```ts
+// src/quotes/quotes.router.ts
+import * as QuoteController from './quotes.controller'
+import { CreateQuoteSchema, DeleteQuoteSchema } from './quotes.schemas'
+import { Router } from 'express'
+import { validate } from '../lib/middlewares'
+
+const router = Router()
+
+router.get('/', QuoteController.getAllQuotes)
+router.post('/', validate(CreateQuoteSchema), QuoteController.createQuote)
+router.delete('/:id', validate(DeleteQuoteSchema), QuoteController.deleteQuote)
+
+export default router
+```
+
+The custom functions (`validate`, `QuoteController.*`) are tested in their own context.
+
+**The function only wraps an external module.** A service that forwards to Prisma Client has nothing custom to test:
+
+```ts
+// src/quotes/quotes.service.ts
+import prisma from '../lib/prisma'
+
+export const deleteQuote = async (id: number) => {
+  return await prisma.quote.delete({ where: { id } })
+}
+```
+
+There is no need to test external code, so this file can be skipped.
+
+## Test the tags service
+
+The tags service exports two functions, `upsertTags` and `deleteOrphanedTags`.
+
+<Accordions type="single">
+  <Accordion title="Expand to see the entire src/quotes/tags.service.ts">
+```ts
+import prisma from '../lib/prisma'
+import randomColor from 'randomcolor'
+
+export const upsertTags = async (tags: string[]) => {
+  return await prisma.$transaction(async (tx) => {
+    const existingTags = await tx.tag.findMany({
+      select: { id: true, name: true },
+      where: { name: { in: tags } }
+    })
+
+    const existingNames = existingTags.map((tag) => tag.name)
+    const existingIDs = existingTags.map((tag) => tag.id)
+
+    const createdCount = await tx.tag.createMany({
+      data: tags
+        .filter((tag) => !existingNames.includes(tag))
+        .map((tag) => ({
+          name: tag,
+          color: randomColor({ luminosity: 'light' })
+        }))
+    })
+
+    const tagIds = existingTags.map((tag) => tag.id)
+
+    if (createdCount.count) {
+      const createdTags = await tx.tag.findMany({
+        select: { id: true },
+        where: {
+          name: { in: tags },
+          id: { notIn: existingIDs }
+        }
+      })
+
+      const createdIds = createdTags.map((tag) => tag.id)
+      tagIds.push(...createdIds)
+    }
+
+    return tagIds
+  })
+}
+
+export const deleteOrphanedTags = async (ids: number[]) => {
+  return await prisma.tag.deleteMany({
+    where: {
+      quotes: { none: {} },
+      id: { in: ids }
+    }
+  })
+}
+```
+  </Accordion>
+</Accordions>
+
+The service uses `randomcolor` to give new tags a color. Install it:
+
+```sh
+npm i randomcolor && npm i -D @types/randomcolor
+```
+
+Create the test file next to the service at `src/quotes/tags.service.test.ts`.
+
+### Import required modules and mock dependencies
+
+```ts
+// src/quotes/tags.service.test.ts
+import * as TagService from './tags.service'
+import prismaMock from '../lib/__mocks__/prisma'
+import randomColor from 'randomcolor'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.mock('../lib/prisma')
+vi.mock('randomcolor', () => ({
+  default: vi.fn(() => '#ffffff')
+}))
+
+describe('tags.service', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+})
+```
+
+A few things to note:
+
+- `prismaMock` is the mocked Prisma Client from `src/lib/__mocks__/prisma.ts`, the deep mock you built in [part 1](/testing-series-1-8eRB5p0Y8o).
+- `vi.mock('randomcolor', ...)` mocks the module. Its second argument returns the object the module exports; here `default` is a spy that always returns `'#ffffff'`.
+- `beforeEach(() => vi.clearAllMocks())` resets call counts and results between tests.
+
+> **Updated (July 2026):** The original article used `vi.restoreAllMocks()` here. On Vitest 4, `restoreAllMocks` only restores implementations created with `vi.spyOn`; it does not clear the call count of a `vi.fn()` mock. Verified: with `restoreAllMocks`, the `randomColor` call count leaked across tests (5 instead of 3). `vi.clearAllMocks()` clears `mock.calls` on every mock, which is what these tests need.
+
+### Validate the function returns a list of tag IDs
+
+```ts
+// src/quotes/tags.service.test.ts
+describe('upsertTags', () => {
+  it('should return a list of tagIds', async () => {
+    // 1
+    prismaMock.$transaction.mockResolvedValueOnce([1, 2, 3])
+    // 2
+    const tagIds = await TagService.upsertTags(['tag1', 'tag2', 'tag3'])
+    // 3
+    expect(tagIds).toStrictEqual([1, 2, 3])
+  })
+})
+```
+
+This test mocks the response of `$transaction`, invokes `upsertTags`, and confirms the return value matches. If the function changes later, this test ensures the result stays what you expect.
+
+### Validate it only creates tags that do not already exist
+
+```ts
+// src/quotes/tags.service.test.ts
+it('should only create tags that do not already exist', async () => {
+  // Configure `$transaction` to run the callback with the mocked client
+  prismaMock.$transaction.mockImplementationOnce((callback) =>
+    callback(prismaMock)
+  )
+
+  // Mock the first `findMany` to return one existing tag
+  prismaMock.tag.findMany.mockResolvedValueOnce([
+    { id: 1, name: 'tag1', color: '#ffffff' }
+  ])
+
+  // Mock `createMany` so the real query isn't run
+  prismaMock.tag.createMany.mockResolvedValueOnce({ count: 0 })
+
+  await TagService.upsertTags(['tag1', 'tag2', 'tag3'])
+
+  // Only `tag2` and `tag3` should reach `createMany`
+  expect(prismaMock.tag.createMany).toHaveBeenCalledWith({
+    data: [
+      { name: 'tag2', color: '#ffffff' },
+      { name: 'tag3', color: '#ffffff' }
+    ]
+  })
+})
+```
+
+### Validate new tags get a random color
+
+```ts
+// src/quotes/tags.service.test.ts
+it('should give new tags random colors', async () => {
+  prismaMock.$transaction.mockImplementationOnce((callback) =>
+    callback(prismaMock)
+  )
+
+  prismaMock.tag.findMany.mockResolvedValue([])
+  prismaMock.tag.createMany.mockResolvedValueOnce({ count: 3 })
+  await TagService.upsertTags(['tag1', 'tag2', 'tag3'])
+  expect(randomColor).toHaveBeenCalledTimes(3)
+})
+```
+
+Because `randomColor` is mocked with `vi.fn`, it registers as a spy, so you can assert how many times it was called. This is why clearing mocks between tests matters: without it, the count would carry over from earlier tests.
+
+### Validate it returns newly created tag IDs
+
+```ts
+// src/quotes/tags.service.test.ts
+it('should find and return new tagIds when creating tags', async () => {
+  prismaMock.$transaction.mockImplementationOnce((callback) =>
+    callback(prismaMock)
+  )
+  // Simulate finding an existing tag
+  prismaMock.tag.findMany.mockResolvedValueOnce([
+    { id: 1, name: 'tag1', color: '#ffffff' }
+  ])
+  prismaMock.tag.createMany.mockResolvedValueOnce({ count: 3 })
+  // Simulate finding two newly created tags
+  prismaMock.tag.findMany.mockResolvedValueOnce([
+    { id: 2, name: 'tag2', color: '#ffffff' },
+    { id: 3, name: 'tag3', color: '#ffffff' }
+  ])
+  await TagService.upsertTags(['tag1', 'tag2', 'tag3'])
+  expect(prismaMock.$transaction).toHaveResolvedWith([1, 2, 3])
+})
+```
+
+> **Updated (July 2026):** The original used `toHaveReturnedWith([1, 2, 3])`. Because `upsertTags` passes an `async` callback to `$transaction`, the mocked `$transaction` returns a `Promise`, and `toHaveReturnedWith` compares against that unresolved promise, so it fails. Vitest's [`toHaveResolvedWith`](https://vitest.dev/api/expect.html#tohaveresolvedwith) waits for the promise to settle and compares the resolved value. Verified: swapping to `toHaveResolvedWith` makes this assertion pass.
+
+### Validate it returns an empty array when given no tags
+
+```ts
+// src/quotes/tags.service.test.ts
+it('should return an empty array if no tags passed', async () => {
+  prismaMock.$transaction.mockImplementationOnce((callback) =>
+    callback(prismaMock)
+  )
+
+  prismaMock.tag.findMany.mockResolvedValueOnce([])
+  prismaMock.tag.createMany.mockResolvedValueOnce({ count: 0 })
+  prismaMock.tag.findMany.mockResolvedValueOnce([])
+  await TagService.upsertTags([])
+  expect(prismaMock.$transaction).toHaveResolvedWith([])
+})
+```
+
+Running `npm run test:unit` on this file, all five tests pass:
+
+```text
+ ✓ src/quotes/tags.service.test.ts > tags.service > upsertTags > should return a list of tagIds
+ ✓ src/quotes/tags.service.test.ts > tags.service > upsertTags > should only create tags that do not already exist
+ ✓ src/quotes/tags.service.test.ts > tags.service > upsertTags > should give new tags random colors
+ ✓ src/quotes/tags.service.test.ts > tags.service > upsertTags > should find and return new tagIds when creating tags
+ ✓ src/quotes/tags.service.test.ts > tags.service > upsertTags > should return an empty array if no tags passed
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+```
+
+### The deleteOrphanedTags function
+
+```ts
+// src/quotes/tags.service.ts
+export const deleteOrphanedTags = async (ids: number[]) => {
+  return await prisma.tag.deleteMany({
+    where: {
+      quotes: { none: {} },
+      id: { in: ids }
+    }
+  })
+}
+```
+
+This function only wraps a Prisma Client call, so it does not require a unit test.
+
+## Frequently asked questions
+
+<Accordions type="single">
+  <Accordion title="Which Vitest reset function clears mock call counts?">
+Use `vi.clearAllMocks()`. It clears `mock.calls` and `mock.results` on every mock. `vi.resetAllMocks()` does that and also resets implementations. `vi.restoreAllMocks()` only restores implementations created with `vi.spyOn` and does not clear call counts. This was verified on Vitest 4.1.10: a `vi.fn()` call count leaked across tests under `restoreAllMocks` but was reset correctly under `clearAllMocks`.
+  </Accordion>
+  <Accordion title="Why does toHaveReturnedWith fail on a Prisma $transaction mock?">
+When the function under test passes an `async` callback to `$transaction`, the mocked `$transaction` returns a `Promise`, not the resolved array. `toHaveReturnedWith` compares against the return value synchronously, so it sees the unresolved promise and fails. Use `toHaveResolvedWith` instead, which waits for the promise to settle and compares the resolved value. Verified on Vitest 4.1.10.
+  </Accordion>
+  <Accordion title="Which functions in a Prisma app do not need unit tests?">
+Files with no custom logic: routers that only wire up framework calls, schema definitions, and services that only forward a single call to Prisma Client. You do not test external modules, and Prisma Client is an external module. Focus unit tests on functions that contain your own branching, transformation, or validation logic.
+  </Accordion>
+</Accordions>
+
+## Summary & what's next
+
+During this article you:
+
+- Learned what unit testing is and why it matters
+- Saw examples where unit testing is not necessary
+- Configured Vitest for unit tests
+- Wrote a full suite of unit tests for a service that uses Prisma Client
+
+While only one file was covered here, the same concepts apply to the rest of the application. In [part 3: Integration Testing](/testing-series-3-aBUyF8nxAn), you will drop the mocked client and write tests against a real database.
+
+You can also revisit [part 1: Mocking Prisma Client](/testing-series-1-8eRB5p0Y8o) for the mock setup used here.
+
+Looking ahead: [Prisma 8](https://www.prisma.io/docs/orm) is a TypeScript-native rewrite of Prisma ORM, built for AI coding agents, and it is now a [release candidate](https://www.prisma.io/docs/orm/release-status). Prisma 7 remains fully supported; its docs live at [prisma.io/docs/orm/v7](https://www.prisma.io/docs/orm/v7). To start with Prisma 8, run `npm create prisma@latest` or read the [Prisma 8 docs](https://www.prisma.io/docs/getting-started).

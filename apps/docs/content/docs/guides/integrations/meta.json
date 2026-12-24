@@ -1,0 +1,16 @@
+{
+  "title": "Integrations",
+  "pages": [
+    "ai-sdk",
+    "embed-studio",
+    "github-actions",
+    "vercel-deployment",
+    "deno",
+    "datadog",
+    "pgfence",
+    "permit-io",
+    "plasmic",
+    "shopify",
+    "codeless-sync"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "title": "Studio",
+  "root": true,
+  "icon": "Table",
+  "pages": [
+    "---Introduction---",
+    "index",
+    "getting-started",
+    "prisma-next",
+    "---Integrations---",
+    "...integrations"
+  ]
+}

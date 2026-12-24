@@ -1,0 +1,21 @@
+{
+  "title": "Guides",
+  "root": true,
+  "icon": "NotebookTabs",
+  "pages": [
+    "index",
+    "v7",
+    "frameworks",
+    "runtimes",
+    "deployment",
+    "compute",
+    "authentication",
+    "integrations",
+    "postgres",
+    "database",
+    "switch-to-prisma-orm",
+    "switch-to-prisma-postgres",
+    "upgrade-prisma-orm",
+    "making-guides"
+  ]
+}

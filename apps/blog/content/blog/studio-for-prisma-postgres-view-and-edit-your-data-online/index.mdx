@@ -1,0 +1,62 @@
+---
+title: "Studio for Prisma Postgres (Preview): View & Edit Your Data Online"
+slug: "studio-for-prisma-postgres-view-and-edit-your-data-online"
+date: "2024-12-04"
+authors:
+  - "Nikolas Burk"
+metaTitle: "Studio for Prisma Postgres: View and Edit Your Data Online"
+metaDescription: "Prisma Studio is now available in the Platform Console for Prisma Postgres databases. It’s the easiest way to explore and manipulate the data in your Prisma Postgres instance."
+metaImagePath: "/studio-for-prisma-postgres-view-and-edit-your-data-online/imgs/meta-ad1ac68a3b55942c10ba0e35763322f77a8173cd-1266x711.png"
+heroImagePath: "/studio-for-prisma-postgres-view-and-edit-your-data-online/imgs/hero-b9eb48224460d3dd63221a55e6322efd9f81e833-844x474.svg"
+tags:
+  - "announcement"
+  - "platform"
+---
+
+Prisma Studio is now available in the [Platform Console](http://console.prisma.io) for [Prisma Postgres](/announcing-prisma-postgres-early-access) databases. It’s the easiest way to explore and manipulate the data in your Prisma Postgres instance. Try it out now and let us know your feedback!
+
+## Prisma Studio: The easiest way to view and edit your data
+
+If staff need a business workflow rather than raw table editing, the [internal tool database guide](https://www.prisma.io/postgres/internal-tool-database) explains application permissions, audit records and direct reporting access.
+
+[Prisma Studio](https://www.prisma.io/studio) is a _database GUI_ that makes it easy to view and edit the data in your database. When using Prisma ORM, you can open it using the following command:
+```
+npx prisma studio
+```
+Traditional database GUIs can feel clunky and make the workflows for viewing and editing data more difficult than needed.
+
+Prisma Studio provides a _modern_ user interface that makes data accessible to a technical and non-technical audience alike.
+
+![](/studio-for-prisma-postgres-view-and-edit-your-data-online/imgs/785ef0347e31f513204bbc42d5af3a46984834ba-1080x266.png)
+
+Some key features of Prisma Studio are:
+
+- Perform **CRUD** operations on your data
+- View and modify **relations** between records
+- Add **filter** criteria to narrow down the list of records
+- **Sort and paginate** the list of records
+- **Hide columns** that are not relevant to your current goal
+
+## Studio is coming to Platform Console for Prisma Postgres 🎉
+
+Previously, Prisma Studio had only been available _locally_ when using Prisma ORM by running the `npx prisma studio` command. Now, Studio is available _online_ for your Prisma Postgres instances directly in [Console](https://console.prisma.io).
+
+> In case you’ve missed it: [Prisma Postgres](/announcing-prisma-postgres-early-access) is our new database offering! It is based on a unikernel architecture and has unique benefits like zero cold starts, a generous free tier, out-of-the-box connection pooling, caching, real-time events and more. It’s completely free while it’s running in Early Access — [try it out now!](https://www.prisma.io/docs/prisma-postgres/quickstart/prisma-orm)
+
+> **Update (December 2026):** Prisma Postgres has no query cache of its own. The caching mentioned here came from Prisma Accelerate: with Prisma Postgres, the `cacheStrategy` option caches results only over a hosted Accelerate connection, and Prisma will give at least 30 days' notice before those connections stop working. To cache reads, keep results in your application's memory, and to move off Accelerate, see [Connect to Prisma Postgres without Accelerate](https://www.prisma.io/docs/postgres/database/switch-from-accelerate).
+
+Simply navigate to the new **Studio** tab in the sidebar of your project environment and start exploring your data:
+
+![](/studio-for-prisma-postgres-view-and-edit-your-data-online/imgs/fe39b81e4a2a8ae7a983960b62edde68bdd82569-1965x1327.gif)
+
+## Studio will soon be available for more databases
+
+If you’re not using Prisma Postgres, don’t sweat — Prisma Studio is coming to Console for other databases soon!
+
+If you want to keep exploring, visit [Prisma Studio](https://www.prisma.io/studio), learn how to get started in the [Studio docs](https://www.prisma.io/docs/studio/getting-started), create a new [Prisma Postgres](https://www.prisma.io/postgres) database to try the online workflow yourself, or review [pricing](https://www.prisma.io/pricing) before rolling it out more broadly.
+
+For a business workflow built on saved submissions, the [quote-calculator hosting guide](https://www.prisma.io/compute/quote-calculator-hosting) explains which inputs and price version to preserve so staff can follow up on the quote the customer saw.
+
+In the meantime, let us know  on [X](https://pris.ly/x) and [Discord](https://pris.ly/discord)  what you think of Studio for Prisma Postgres and if there is anything else that you’d like to be able to do with it? 
+
+We look forward to hearing from you!

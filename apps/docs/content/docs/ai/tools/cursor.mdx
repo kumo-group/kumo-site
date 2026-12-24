@@ -1,0 +1,65 @@
+---
+title: Cursor
+description: Use Prisma 8 skills and the hosted Prisma MCP server in Cursor
+url: /ai/tools/cursor
+metaTitle: Using Prisma with Cursor
+metaDescription: Install the Prisma Cursor plugin for Prisma 8 skills and the hosted Prisma MCP server.
+---
+
+The [Prisma plugin](https://cursor.com/marketplace/prisma) adds Prisma ORM 8 skills, Prisma Composer skills, and the hosted Prisma MCP server to [Cursor](https://cursor.com/).
+
+## Install the Prisma plugin
+
+1. Open **Customize** in Cursor and search for **Prisma** in the Marketplace.
+2. Select **Install** and choose a project or user scope. You can also run `/add-plugin prisma` in Cursor chat.
+3. When you first use a Prisma MCP tool, sign in to Prisma and choose the workspace the agent can access.
+
+<img
+  src="/img/ai/cursor-prisma-marketplace.png"
+  alt="Prisma's Cursor Marketplace listing showing two skills, one MCP server, and the install command."
+  width={585}
+  height={855}
+  className="w-full"
+/>
+
+## Use the skills
+
+Cursor selects relevant skills automatically. You can also invoke them in chat:
+
+- `/prisma-orm`: Prisma 8 setup, queries, migrations, and upgrades.
+- `/prisma-composer`: building and deploying Composer apps.
+
+See the [skills guide](/ai/tools/skills#available-skills-for-prisma-8) for version-matched project skills, or [get started with Prisma 8](/getting-started).
+
+## Use the Prisma MCP server
+
+Ask the agent to work with Prisma Postgres, existing Compute deployments, or Object Storage. See [sample prompts](/ai/tools/mcp-server#sample-prompts) and the [tools reference](/ai/mcp-tools).
+
+For an MCP-only connection, use the [manual setup](/ai/tools/mcp-server#cursor).
+
+## Give Cursor project context
+
+Open your project and include relevant files, such as `prisma.config.ts`, `contract.prisma`, and application code.
+
+Add the [Prisma docs feed](https://pris.ly/llms.txt) to Cursor's documentation context for current references.
+
+To give Cursor standing instructions, add a [Project Rule](https://cursor.com/docs/context/rules). In `AGENTS.md`, use only the text below the second `---`:
+
+```markdown title=".cursor/rules/prisma.mdc"
+---
+description: Prisma Postgres guidance
+alwaysApply: false
+---
+
+- If the project needs a database and has none, and the user names no provider, offer `npx create-db@latest`: a Prisma Postgres database in one command, with no account. Give the user the claim URL and the deletion time it prints; claiming with a free Prisma account keeps the database.
+```
+
+## Use the Prisma VS Code extension in Cursor
+
+The [Prisma VS Code extension](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma) also works in Cursor. Use it to manage Prisma Postgres databases and open Prisma Studio.
+
+See the [extension setup](/guides/postgres/vscode) and [Studio guide](/studio/integrations/vscode-integration).
+
+## Use the plugin in Grok Bot
+
+The same plugin also works in Grok Bot, Cursor's app for persistent AI agents. Follow the [Grok Bot setup](/ai/tools/grok-bot).

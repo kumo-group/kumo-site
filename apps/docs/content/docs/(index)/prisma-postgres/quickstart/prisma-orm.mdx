@@ -1,0 +1,76 @@
+---
+title: Prisma ORM
+description: Create a Prisma ORM app with Prisma Postgres.
+url: /prisma-postgres/quickstart/prisma-orm
+metaTitle: 'Quickstart: Prisma ORM with Prisma Postgres'
+metaDescription: 'Create a Prisma ORM app, create a Prisma Postgres database, initialize it, and run your first query.'
+---
+
+Create a Prisma ORM app backed by Prisma Postgres.
+
+## Quick start
+
+You need Node.js 22.18 or newer on the 22 line, 24.11 or newer on the 24 line, or 26 or newer; Node.js 24 is recommended. The npm that ships with your Node.js release works; on Node.js 22 that is npm 10.
+
+```npm
+npm create prisma@latest
+```
+
+{/* pnpm-launch-note */}
+
+:::note[Using pnpm or Yarn today?]
+
+This release is less than a day old. pnpm 11 and later, and Yarn 4, can skip packages this new and install older Prisma packages that do not work together. Until 6 am UTC on 24 December 2026, change the command you run:
+
+- **pnpm:** add the exact version: `pnpm create prisma@0.18.0`.
+- **Yarn:** turn off Yarn's package age check for this command: `YARN_NPM_MINIMAL_AGE_GATE=0 yarn create prisma@latest`.
+
+npm and Bun need no change.
+
+:::
+
+When prompted, choose PostgreSQL, and answer No to `Deploy to Prisma now?`.
+
+Setup adds a starter contract, creates `prisma-8.md`, installs project-level Prisma ORM skills for your coding agent, and adds package scripts for the database steps below. Choose the minimal template if you want the fastest first run, or a framework template when you want the first query wired into an app route or page.
+
+## 1. Create the database
+
+Create a Prisma Postgres database from the terminal:
+
+```npm
+npx create-db@latest
+```
+
+Create a `.env` file in the generated project directory, for example by copying the `.env.example` file the app comes with, and set `DATABASE_URL` in it to the connection string it prints:
+
+```bash title=".env"
+DATABASE_URL="<the connection string create-db printed>"
+```
+
+The command also prints a claim URL; open it within 72 hours to keep the database in your account.
+
+## 2. Initialize the database
+
+From the generated project directory, run `db:init` to apply the starter schema to Prisma Postgres and sign the database.
+
+```npm
+npm run db:init
+```
+
+Sample users are seeded automatically the first time the app queries the database, so there is no separate seed step.
+
+## 3. Run the app
+
+Start the app and confirm the sample query runs successfully.
+
+```npm
+npm run dev
+```
+
+Use the URL or terminal output shown by your template to confirm the sample query runs successfully.
+
+## Next steps
+
+- Open the generated contract and change the starter model.
+- Use [Import from PostgreSQL](/prisma-postgres/import-from-existing-database-postgresql) or [Import from MySQL](/prisma-postgres/import-from-existing-database-mysql) when you want to move an existing database to Prisma Postgres.
+- Use [Add Prisma ORM to an existing PostgreSQL database](/prisma-orm/add-to-existing-project/postgresql) when your app already has a Prisma Postgres database.

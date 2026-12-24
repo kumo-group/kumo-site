@@ -1,0 +1,17 @@
+{
+  "title": "Console",
+  "root": true,
+  "icon": "Table2",
+  "pages": [
+    "---Introduction---",
+    "index",
+    "getting-started",
+    "concepts",
+    "workspace-access",
+    "delete-protection",
+    "---Features---",
+    "...features",
+    "---More---",
+    "...more"
+  ]
+}

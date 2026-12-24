@@ -1,0 +1,163 @@
+---
+title: Getting started
+description: Learn how to get up and running with Prisma Accelerate
+url: /accelerate/getting-started
+metaTitle: Getting started with Prisma Accelerate
+metaDescription: Learn how to get up and running with Prisma Accelerate.
+---
+
+:::warning[Accelerate retirement]
+
+If your app connects to Prisma Postgres through a hosted Accelerate connection, follow this page: those connections keep working for now, and we'll give at least 30 days' notice before any new cutoff. Accelerate in front of your own database was retired on December 8, 2026. If you used it that way, or want to stop using Accelerate, choose one of these:
+
+- [Migrate a PostgreSQL database to Prisma Postgres](/prisma-postgres/import-from-existing-database-postgresql)
+- [Keep your existing database and remove Accelerate](/accelerate/keep-your-database)
+- [Connect to Prisma Postgres without Accelerate](/postgres/database/switch-from-accelerate)
+
+:::
+
+## Prerequisites
+
+To get started with Accelerate, you will need the following:
+
+- A [Prisma Data Platform account](https://console.prisma.io)
+- A project that uses [Prisma Client](/orm/v7/prisma-client/setup-and-configuration/introduction)
+- A Prisma Postgres database and the hosted Accelerate connection string your app already uses, which starts with `prisma+postgres://accelerate.prisma-data.net`
+
+## Set up Accelerate in your application
+
+### 1. Set your connection string
+
+Put the Accelerate connection string in `DATABASE_URL`, the variable the code in step 4 reads:
+
+```bash title=".env"
+DATABASE_URL="prisma+postgres://accelerate.prisma-data.net/?api_key=__API_KEY__"
+```
+
+Prisma Client reads this URL from `DATABASE_URL` at runtime. Prisma CLI commands use the connection string in `prisma.config.ts`, and Prisma Migrate and introspection work with this `prisma+postgres://` URL too, so `prisma.config.ts` can read the same `DATABASE_URL`.
+
+### 2. Install the Accelerate Prisma Client extension
+
+:::info
+
+The Accelerate extension, [`@prisma/extension-accelerate`](https://www.npmjs.com/package/@prisma/extension-accelerate), requires Node.js 18 or higher.
+
+:::
+
+Install the latest version of Prisma Client and Accelerate Prisma Client extension
+
+```npm
+npm install @prisma/client@latest @prisma/extension-accelerate
+```
+
+### 3. Generate Prisma Client for Accelerate
+
+Generate Prisma Client:
+
+```npm
+npx prisma generate
+```
+
+Use this command for long-running servers, serverless functions and edge runtimes alike. Do not add `--no-engine`: Prisma ORM 7's `prisma generate` rejects it.
+
+### 4. Extend your Prisma Client instance with the Accelerate extension
+
+Add the following to extend your existing Prisma Client instance with the Accelerate extension:
+
+```ts
+import { PrismaClient } from "@prisma/client";
+import { withAccelerate } from "@prisma/extension-accelerate";
+
+const prisma = new PrismaClient({
+  accelerateUrl: process.env.DATABASE_URL,
+}).$extends(withAccelerate());
+```
+
+If you are going to deploy to an edge runtime (like Cloudflare Workers, Vercel Edge Functions, Deno Deploy, or Supabase Edge Functions), use our edge client instead:
+
+```ts
+import { PrismaClient } from "@prisma/client/edge";
+import { withAccelerate } from "@prisma/extension-accelerate";
+
+const prisma = new PrismaClient({
+  accelerateUrl: process.env.DATABASE_URL,
+}).$extends(withAccelerate());
+```
+
+If VS Code does not recognize the `$extends` method, refer to [this section](/accelerate/more/faq#vs-code-does-not-recognize-the-extends-method) on how to resolve the issue.
+
+#### Using the Accelerate extension with other extensions
+
+Since [extensions are applied one after another](/orm/v7/prisma-client/client-extensions#conflicts-in-combined-extensions), make sure you apply them in the correct order. Extensions cannot share behavior and the last extension applied takes precedence.
+
+[Query Insights](/query-insights) does not use a client extension, so you do not need to add it to this chain. It is built into Prisma Postgres, and you open it from the [Prisma Console](https://console.prisma.io).
+
+### 5. Use Accelerate in your database queries
+
+The `withAccelerate` extension primarily does two things:
+
+- Gives you access to the `cacheStrategy` field within each applicable model method that allows you to define a cache strategy per-query.
+- Routes all of your queries through a connection pooler.
+
+#### No cache strategy to only use connection pool
+
+To use Accelerate's connection pooling without applying a cache strategy, run your query the same way you would without Accelerate.
+
+By enabling Accelerate and supplying the Accelerate connection string, your queries now use the connection pooler by default.
+
+
+:::info
+
+Prisma Studio does not open Accelerate connection strings (`prisma://` or `prisma+postgres://`). To browse your data in Studio, pass it a direct connection string to your database.
+
+:::
+
+#### Invalidate the cache and keep your cached query results up-to-date
+
+If your application requires real-time or near-real-time data, cache invalidation ensures that users see the most current data, even when using a large `ttl` (Time-To-Live) or `swr` (Stale-While-Revalidate) [cache strategy](/accelerate/caching). By invalidating your cache, you can bypass extended caching periods to show live data whenever it's needed.
+
+For example, if a dashboard displays customer information and a customer's contact details change, cache invalidation allows you to refresh only that data instantly, ensuring support staff always see the latest information without waiting for the cache to expire.
+
+To invalidate a cached query result, you can add tags and then use the `$accelerate.invalidate` API.
+
+:::note
+
+On-demand cache invalidation is available with our paid plans. For more details, please see our [pricing](https://www.prisma.io/pricing#accelerate).
+
+:::
+
+To invalidate the query below:
+
+```ts
+await prisma.user.findMany({
+  where: {
+    email: {
+      contains: "alice@prisma.io",
+    },
+  },
+  cacheStrategy: {
+    swr: 60,
+    ttl: 60,
+    tags: ["emails_with_alice"], // [!code highlight]
+  },
+});
+```
+
+You need to provide the cache tag in the `$accelerate.invalidate` API:
+
+```ts
+try {
+  await prisma.$accelerate.invalidate({
+    // [!code highlight]
+    tags: ["emails_with_alice"], // [!code highlight]
+  }); // [!code highlight]
+} catch (e) {
+  if (e instanceof Prisma.PrismaClientKnownRequestError) {
+    // The .code property can be accessed in a type-safe manner
+    if (e.code === "P6003") {
+      console.log("You've reached the cache invalidation rate limit. Please try again shortly.");
+    }
+  }
+  throw e;
+}
+```

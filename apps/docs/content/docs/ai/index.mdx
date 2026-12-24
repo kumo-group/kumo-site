@@ -1,0 +1,65 @@
+---
+title: Prisma with AI coding tools
+description: Use Prisma with AI tools like Cursor, Grok Bot, Codex, and ChatGPT
+url: /ai
+metaTitle: AI
+metaDescription: "Use Prisma ORM and Prisma Postgres with AI coding agents: install Prisma Skills, connect the MCP server, and follow setup guides for Cursor, Codex and more."
+---
+
+Prisma ORM and Prisma Postgres work with AI coding agents through installable skills, an MCP server, and editor integrations. This page collects the setup guides, prompts, and tutorials for using them together.
+
+## AI Coding Tools
+
+Each guide covers setup and prompts for using Prisma in a specific AI editor or agent.
+
+- [Cursor](/ai/tools/cursor) - Install the Prisma plugin for Prisma 8 skills and the hosted MCP server.
+- [Grok Bot](/ai/tools/grok-bot) - Add the Prisma plugin in Grok Bot to work with Prisma resources and code.
+- [Codex](/ai/tools/codex) - Install the Prisma Codex plugin with Prisma ORM skills and the remote Prisma MCP server.
+- [Windsurf](/ai/tools/windsurf) - Automate your database workflows by generating schemas, queries, and seed data in this AI-powered editor.
+- [Github Copilot](/ai/tools/github-copilot) - Get Prisma-aware code suggestions, run CLI commands from chat, and query the Prisma docs.
+- [ChatGPT](/ai/tools/chatgpt) - Learn how to connect the Prisma MCP server to ChatGPT to manage your databases with natural language.
+
+## Agent Skills
+
+Prisma ORM 8 packages include a version-matched skill for your coding agent. In a project with Prisma ORM 8 installed, sync that skill after installing or updating the package:
+
+```npm
+npx prisma skills sync
+```
+
+- [Available skills and setup](/ai/tools/skills#available-skills-for-prisma-8) - Learn how Prisma ORM 8 skills are installed and updated.
+
+## MCP server
+
+With Prisma's MCP server, your AI tool can create Prisma Postgres databases, run SQL queries, restore automated backups, and manage Object Storage. It can also manage Prisma Compute deployments, read app logs, set environment variables, and inspect how your [Composer](/composer) services connect.
+
+```json title="Integrate in AI tool"
+{
+  "mcpServers": {
+    "Prisma": {
+      "url": "https://mcp.prisma.io/mcp"
+    }
+  }
+}
+```
+
+- [Available tools](/ai/mcp-tools) - The full list of tools the Prisma MCP server exposes.
+- [Integrating in AI tools](/ai/tools/mcp-server#integrating-in-ai-tools) - Configuration for Cursor, Claude, Warp, and other AI tools.
+- [How we built it](https://www.prisma.io/blog/about-mcp-servers-and-how-we-built-one-for-prisma) - How the MCP protocol works and how the Prisma MCP server was built.
+
+## Vibe Coding Tutorials
+
+Tutorials that build a full application from scratch with an AI coding assistant.
+
+- [Build a Linktree Clone SaaS](/ai/tutorials/linktree-clone) - Build a Linktree clone SaaS with Next.js, Prisma Postgres, and Clerk auth using AI assistance.
+
+## Resources
+
+- [Vibe Coding with Limits](https://www.prisma.io/blog/vibe-coding-with-limits-how-to-build-apps-in-the-age-of-ai) - How to Build Apps in the Age of AI
+- [Vibe Coding an E-commerce App](https://www.prisma.io/blog/vibe-coding-with-prisma-mcp-and-nextjs) - with Prisma MCP and Next.js
+- [Integrating the Vercel AI SDK](/guides/integrations/ai-sdk) - in a Next.js application
+
+## Integrations
+
+- [Automate with Pipedream](https://pipedream.com/apps/prisma-management-api) - Connect Prisma Postgres to 2,800+ apps in automated workflows
+- [Firebase Studio](/guides/postgres/idx) - Prompt your application with Firebase Studio & Prisma Postgres
