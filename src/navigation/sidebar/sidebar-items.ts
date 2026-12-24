@@ -1,6 +1,7 @@
 import {
   Banknote,
   Bitcoin,
+  BookOpen,
   Calendar,
   ChartBar,
   CheckSquare,
@@ -289,6 +290,18 @@ export const sidebarItems: NavGroup[] = [
         icon: SquareArrowUpRight,
         badge: "soon",
         disabled: true,
+      },
+    ],
+  },
+  {
+    id: 5,
+    label: "Documentation",
+    items: [
+      {
+        id: "docs-dashboard",
+        title: "Dashboard",
+        url: "/docs/dashboard",
+        icon: BookOpen,
       },
     ],
   },
