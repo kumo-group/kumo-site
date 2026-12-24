@@ -1,0 +1,9 @@
+Started: 2026-12-24T16:55:06
+Changed meta files: 1
+  MODIFY apps/docs/content/docs/(index)/prisma-orm/quickstart/meta.json
+
+Removed invalid hiddenPages entries: 4
+  REMOVE apps/docs/content/docs/(index)/prisma-orm/quickstart/meta.json: mongodb
+  REMOVE apps/docs/content/docs/(index)/prisma-orm/quickstart/meta.json: ../from-scratch
+  REMOVE apps/docs/content/docs/(index)/prisma-orm/quickstart/meta.json: existing-app/mongodb
+  REMOVE apps/docs/content/docs/(index)/prisma-orm/quickstart/meta.json: ../add-to-existing-project/mongodb

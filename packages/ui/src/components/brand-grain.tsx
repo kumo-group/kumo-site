@@ -11,7 +11,6 @@ export function BrandGrain({ eager = false }: { eager?: boolean }) {
   if (eager) preload(avif.src, { as: "image", type: "image/avif", fetchPriority: "high" });
   return (
     <picture>
-      <source type="image/avif" srcSet={avif.src} />
       <img
         src={jpeg.src}
         alt=""
