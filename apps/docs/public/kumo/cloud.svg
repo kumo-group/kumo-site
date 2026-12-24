@@ -1,0 +1,15 @@
+<svg width="264" height="264" viewBox="0 0 264 264" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g clip-path="url(#kumo_cloud_clip)">
+        <!-- 左上斜切块：浅青蓝 #11CAFB -->
+        <path d="M0 0H216L0 216V0Z" fill="#11CAFB"/>
+        <!-- 中间主斜切带：深海蓝 #1168FB -->
+        <path d="M236 0H264V52L52 264H0V236L236 0Z" fill="#1168FB"/>
+        <!-- 右下斜切块：浅青蓝 #11CAFB -->
+        <path d="M264 72V264H72L264 72Z" fill="#11CAFB"/>
+    </g>
+    <defs>
+        <clipPath id="kumo_cloud_clip">
+            <path d="M60 204C35.6995 204 16 184.301 16 160C16 136.578 34.3012 117.434 57.386 116.077C64.264 80.7037 95.4426 54 133 54C172.078 54 204.477 82.8781 209.342 120.619C231.266 123.226 248 141.884 248 164.5C248 186.315 230.315 204 208.5 204H60Z" fill="white"/>
+        </clipPath>
+    </defs>
+</svg>
