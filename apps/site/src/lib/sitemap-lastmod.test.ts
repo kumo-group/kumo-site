@@ -284,7 +284,6 @@ test("every route in ROUTE_CONTENT_FILES has a page and every content file exist
     const segments = pathname === "/" ? [] : pathname.slice(1).split("/");
     const pages = [
       path.join(appDirectory, ...segments, "page.tsx"),
-      path.join(appDirectory, "(prisma-with)", ...segments, "page.tsx"),
     ];
     assert.ok(
       pages.some((page) => existsSync(page)),

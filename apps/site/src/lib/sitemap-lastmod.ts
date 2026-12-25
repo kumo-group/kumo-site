@@ -429,7 +429,6 @@ export const ROUTE_CONTENT_FILES: Readonly<Record<string, readonly string[]>> = 
   "/mcp": ["app/mcp/mcp-content.ts"],
   "/enterprise": ["app/enterprise/enterprise-content.ts"],
   "/events": ["app/events/events-data.ts"],
-  "/ecosystem": ["data/ecosystem.json"],
   "/brand-kit": ["components/brand-kit/content.ts"],
   "/compare": ["app/compare/comparisons.ts"],
   ...Object.fromEntries(
@@ -456,22 +455,6 @@ export const ROUTE_CONTENT_FILES: Readonly<Record<string, readonly string[]>> = 
   "/legal/dpa": ["app/legal/dpa/_dpa-text.ts"],
   "/support-policy": ["data/support-policy.ts"],
   "/event-code-of-conduct": ["data/event-code-of-conduct.tsx"],
-  ...Object.fromEntries(
-    [
-      "apollo",
-      "cockroachdb",
-      "express",
-      "fastify",
-      "graphql",
-      "hapi",
-      "mongodb",
-      "nestjs",
-      "nextjs",
-      "planetscale",
-      "react",
-      "typescript",
-    ].map((name) => [`/${name}`, [`data/prisma-with/${name}.json`]]),
-  ),
 };
 
 /**
