@@ -1,4 +1,4 @@
-# Prisma website
+# Kumo website
 
 <!-- impeccable:product-schema 1 -->
 
@@ -16,11 +16,11 @@ TypeScript developers and teams choosing app hosting, managed Postgres and data 
 
 ## Product purpose
 
-Help readers understand Prisma ORM, Prisma Postgres and Prisma Compute, choose the pieces that fit their apps and reach the appropriate setup documentation.
+Help readers understand Kumo ORM, Kumo Postgres and Kumo Compute, choose the pieces that fit their apps and reach the appropriate setup documentation.
 
 ## Brand personality
 
-Direct, practical and precise. Preserve the existing Prisma identity and explain concrete product behavior.
+Direct, practical and precise. Preserve the existing Kumo identity and explain concrete product behavior.
 
 ## Anti-references
 

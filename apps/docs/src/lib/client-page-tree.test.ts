@@ -25,7 +25,7 @@ function buildTree(): PageTree.Root {
     collapsible: undefined,
     description: undefined,
     children: [
-      page(`Prisma ORM ${version}`, `/orm/${version}`, `orm/${version}/index.mdx`),
+      page(`Kumo ORM ${version}`, `/orm/${version}`, `orm/${version}/index.mdx`),
       page("Reference", `/orm/${version}/reference`, `orm/${version}/reference.mdx`),
     ],
     $id: `orm/${version}`,
@@ -44,7 +44,7 @@ function buildTree(): PageTree.Root {
         type: "folder",
         name: "ORM",
         root: true,
-        children: [page("Prisma ORM", "/orm", "orm/index.mdx")],
+        children: [page("Kumo ORM", "/orm", "orm/index.mdx")],
         $id: "orm",
         $ref: { folder: "orm", meta: "orm/meta.json" } as never,
       },

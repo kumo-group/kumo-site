@@ -29,7 +29,7 @@ function Cursor({ className }: { className?: string }) {
 
 const IN_VIEW = { margin: "0px 0px -20% 0px" } as const;
 
-// Prisma ORM — the type-safe query surface: an editor with the client's typed
+// Kumo ORM — the type-safe query surface: an editor with the client's typed
 // autocomplete. On scroll-in it loops: the dropdown drops down, a cursor glides
 // in and hovers an option (the highlight follows), then the cursor retreats and
 // the dropdown closes. The schema stack (3D) floats gently throughout.

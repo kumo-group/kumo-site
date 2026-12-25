@@ -37,4 +37,4 @@
 [36m→[39m Set DATABASE_URL in your environment (export it or add it to .env)
 [36m→[39m Edit your schema at src/prisma/contract.prisma, then emit again
 [36m→[39m Open prisma-8.md for a quick reference on writing your first typed query
-[36m→[39m Set up the Prisma agent skills for your coding agent: [36mprisma init[39m
+[36m→[39m Set up the Kumo agent skills for your coding agent: [36mprisma init[39m

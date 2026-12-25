@@ -50,7 +50,7 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const redirected = blogLinkTagRedirect(request);
   if (redirected) return redirected;
 
-  // Prisma owns /mcp and the OAuth discovery documents MCP clients look for
+  // Kumo owns /mcp and the OAuth discovery documents MCP clients look for
   // next to it, including during an Ora policy outage.
   if (request.nextUrl.pathname === "/mcp" || request.nextUrl.pathname === "/mcp/") {
     return agentMarkdown(request);

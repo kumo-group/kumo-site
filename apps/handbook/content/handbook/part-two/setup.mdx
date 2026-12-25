@@ -10,15 +10,15 @@ The aim of setup is modest: a project you can open, a way to ask the AI to chang
 
 We'll use the browser versions of these tools. The AI runs the development tools on a cloud computer, so you can give instructions and review the result without installing Node.js or Bun, or opening a terminal on your own computer.
 
-## Create your Prisma account
+## Create your Kumo account
 
-We'll use Prisma to create and host the application, with Prisma Postgres for its database and Prisma Compute to run it. Its [Free plan](https://www.prisma.io/pricing) includes both, with usage limits and no credit card required.
+We'll use Kumo to create and host the application, with Kumo Postgres for its database and Kumo Compute to run it. Its [Free plan](https://www.prisma.io/pricing) includes both, with usage limits and no credit card required.
 
-1. Open [Prisma Console](https://console.prisma.io/login). Create an account if you don't have one.
+1. Open [Kumo Console](https://console.prisma.io/login). Create an account if you don't have one.
 2. Sign in with your email and password, Google, or GitHub. Choose whichever you prefer.
-3. Prisma creates a default workspace for you. A workspace groups your projects and their billing. Use this personal workspace for the handbook and keep it on the Free plan.
+3. Kumo creates a default workspace for you. A workspace groups your projects and their billing. Use this personal workspace for the handbook and keep it on the Free plan.
 
-You should now be able to open your workspace in the Console. You can leave it empty for now; we'll connect the AI before creating the product's database. The [Prisma account setup guide](https://www.prisma.io/docs/console/getting-started) has more detail if you get stuck.
+You should now be able to open your workspace in the Console. You can leave it empty for now; we'll connect the AI before creating the product's database. The [Kumo account setup guide](https://www.prisma.io/docs/console/getting-started) has more detail if you get stuck.
 
 ## Set up your AI account
 
@@ -27,8 +27,8 @@ Choose the tool above and follow its steps. You only need one AI subscription. I
 <ToolInstructions>
   <ToolContent tool="chatgpt">
     1. Open [ChatGPT](https://chatgpt.com) in your browser. Sign in, or create an account and complete the signup prompts.
-    2. Select **Work** when starting a chat. Work is the mode that can act on your instructions and create things. We'll ask it to create the application files and run Prisma's build and deployment tools in its cloud session.
-    3. Check that your account can use Work and the Prisma plugin. If those features are already available, use the access you have.
+    2. Select **Work** when starting a chat. Work is the mode that can act on your instructions and create things. We'll ask it to create the application files and run Kumo's build and deployment tools in its cloud session.
+    3. Check that your account can use Work and the Kumo plugin. If those features are already available, use the access you have.
 
     If you need a paid plan, check [ChatGPT's current plans](https://learn.chatgpt.com/docs/pricing). Plus currently lists web and cloud access at US$20 a month. Free access has different limits and availability, so confirm the features above before subscribing. A separate API account or API credits aren't part of this setup.
 
@@ -74,29 +74,29 @@ and team management for this version.
 
 Change the brief to match your own product. The excluded features help the AI understand where to stop. Keep a copy with the project so you can refer to the same decisions later.
 
-## Connect Prisma
+## Connect Kumo
 
-The plugin or connector lets your AI tool work with your Prisma account. Connect the workspace you just set up.
+The plugin or connector lets your AI tool work with your Kumo account. Connect the workspace you just set up.
 
 <ToolInstructions>
   <ToolContent tool="chatgpt">
-    Open [ChatGPT's plugin directory](https://chatgpt.com/plugins) and find Prisma. Add it, connect your Prisma account, and select your workspace. The [Prisma setup guide for ChatGPT](https://www.prisma.io/docs/ai/tools/chatgpt) also describes a manual connection through the browser settings if the directory entry isn't available.
+    Open [ChatGPT's plugin directory](https://chatgpt.com/plugins) and find Kumo. Add it, connect your Kumo account, and select your workspace. The [Kumo setup guide for ChatGPT](https://www.prisma.io/docs/ai/tools/chatgpt) also describes a manual connection through the browser settings if the directory entry isn't available.
 
-    Start a Work chat for the product and select Prisma with an `@` mention. Keep your brief and the building work in that chat so you can return to them together.
+    Start a Work chat for the product and select Kumo with an `@` mention. Keep your brief and the building work in that chat so you can return to them together.
 
   </ToolContent>
   <ToolContent tool="claude">
-    Open [Claude's connectors](https://claude.ai/customize/connectors), find Prisma, and connect your Prisma account. Select your workspace and complete the authorization.
+    Open [Claude's connectors](https://claude.ai/customize/connectors), find Kumo, and connect your Kumo account. Select your workspace and complete the authorization.
 
-    Claude makes these [connected services available to Claude Code](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claudeai), including cloud sessions. Return to your Claude Code tab and use the connection check below as your first message. If Prisma asks you to sign in again, return to the connectors page to reconnect it.
+    Claude makes these [connected services available to Claude Code](https://code.claude.com/docs/en/mcp#use-mcp-servers-from-claudeai), including cloud sessions. Return to your Claude Code tab and use the connection check below as your first message. If Kumo asks you to sign in again, return to the connectors page to reconnect it.
 
   </ToolContent>
 </ToolInstructions>
 
 From the session you'll use to build, ask:
 
-```text title="Check the Prisma connection"
-Use the Prisma connection to tell me which workspace I'm connected
+```text title="Check the Kumo connection"
+Use the Kumo connection to tell me which workspace I'm connected
 to and list its databases. Don't create or change anything yet.
 ```
 
@@ -106,34 +106,34 @@ An empty list is fine for a new workspace. If the connection fails, resolve it b
 
 Your AI tool helps turn instructions into changes to the application. The application is the software the user interacts with. Its code describes the screens and the behaviour behind them.
 
-A database keeps information the application needs to retrieve later. [Prisma Postgres](https://www.prisma.io/docs/postgres) is a managed PostgreSQL database. Prisma ORM is a way for application code to work with that data; the [Prisma ORM quickstart](https://www.prisma.io/docs/prisma-postgres/quickstart/prisma-orm) shows the connection between the two.
+A database keeps information the application needs to retrieve later. [Kumo Postgres](https://www.prisma.io/docs/postgres) is a managed PostgreSQL database. Kumo ORM is a way for application code to work with that data; the [Kumo ORM quickstart](https://www.prisma.io/docs/prisma-postgres/quickstart/prisma-orm) shows the connection between the two.
 
-Hosting runs the application somewhere your friend can reach it. We'll use [Prisma Compute](https://www.prisma.io/docs/compute) for this, including the early preview. [Prisma Composer](https://www.prisma.io/docs/composer) describes the application's services and database connections so Prisma can deploy them together.
+Hosting runs the application somewhere your friend can reach it. We'll use [Kumo Compute](https://www.prisma.io/docs/compute) for this, including the early preview. [Kumo Composer](https://www.prisma.io/docs/composer) describes the application's services and database connections so Kumo can deploy them together.
 
 These roles help you understand what you're looking at when something goes wrong. A page can load while its database connection is broken. A working preview can also be available only inside your development environment.
 
 ## Get a starter you can run
 
-Give the AI your brief and the prompt below. It should follow [Prisma's application setup guide](https://www.prisma.io/docs/full-stack-tutorial), run the build in its cloud session, and deploy the starter to your Prisma workspace.
+Give the AI your brief and the prompt below. It should follow [Kumo's application setup guide](https://www.prisma.io/docs/full-stack-tutorial), run the build in its cloud session, and deploy the starter to your Kumo workspace.
 
 <ToolInstructions>
   <ToolContent tool="chatgpt">
-    Return to the Work chat where you connected Prisma. Ask ChatGPT to create
+    Return to the Work chat where you connected Kumo. Ask ChatGPT to create
     the project files there and tell you where they're saved. Keep building in
-    that chat so it can update and redeploy the same Prisma application.
+    that chat so it can update and redeploy the same Kumo application.
   </ToolContent>
   <ToolContent tool="claude">
-    Use the Claude Code session where you checked Prisma. Ask it to create the
+    Use the Claude Code session where you checked Kumo. Ask it to create the
     project in your selected GitHub repository, save the changes there, and
-    deploy that version to Prisma Compute.
+    deploy that version to Kumo Compute.
   </ToolContent>
 </ToolInstructions>
 
-```text title="Create the starter with Prisma"
+```text title="Create the starter with Kumo"
 Read https://www.prisma.io/docs/full-stack-tutorial and use the
-current Prisma setup instructions to create a web application
+current Kumo setup instructions to create a web application
 for my brief. Choose a supported template with a user interface.
-Use Prisma Composer, Prisma Postgres, and Prisma Compute.
+Use Kumo Composer, Kumo Postgres, and Kumo Compute.
 
 Start with the request page and clearly labelled sample content.
 Keep the database setup from the starter; we'll connect the
@@ -142,17 +142,17 @@ product's complete flow to saved data later.
 Run the setup, build, and checks in your cloud environment.
 Keep my steps in the browser, with no local software installs
 or terminal commands. Explain any browser authorization steps
-needed to deploy to my Prisma workspace. Keep credentials out
+needed to deploy to my Kumo workspace. Keep credentials out
 of chat and source files, and ask before adding a paid service.
 
-Deploy the starter to Prisma Compute. Give me the application URL
-and its project in Prisma Console, and verify that the page loads.
+Deploy the starter to Kumo Compute. Give me the application URL
+and its project in Kumo Console, and verify that the page loads.
 Tell me where the code is saved and how we'll update this same app.
 ```
 
-The Prisma connection lets the AI manage resources in your account. The build tools may also need authorization to upload the application. Have the AI explain the supported browser or cloud-secret setup if that step is missing.
+The Kumo connection lets the AI manage resources in your account. The build tools may also need authorization to upload the application. Have the AI explain the supported browser or cloud-secret setup if that step is missing.
 
-Open the Prisma-hosted URL yourself. Ask for one small change, such as changing the heading to “Review the latest draft,” and have the AI redeploy it. Check that the change appears. This early deployment gives you a preview to work with; [Get a live URL](./live-url.mdx) covers checking the finished flow before sharing it with a friend.
+Open the Kumo-hosted URL yourself. Ask for one small change, such as changing the heading to “Review the latest draft,” and have the AI redeploy it. Check that the change appears. This early deployment gives you a preview to work with; [Get a live URL](./live-url.mdx) covers checking the finished flow before sharing it with a friend.
 
 If you're working in a project with code files, ask the AI to orient you:
 
@@ -182,7 +182,7 @@ Give the checkpoint a useful description, such as “starter runs before feedbac
   <Check>
     You know where changes are saved and how to return to a working version.
   </Check>
-  <Check>Your building session can access the intended Prisma workspace.</Check>
+  <Check>Your building session can access the intended Kumo workspace.</Check>
   <Check>
     Your accounts have the features you need, and you know their costs and usage
     limits.

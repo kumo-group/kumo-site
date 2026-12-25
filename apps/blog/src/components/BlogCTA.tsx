@@ -11,7 +11,7 @@ const CTA_LOCATION = "blog_post_footer";
 
 // The blog's own CTA copy (client, 2026-11-25), used when a post sets no
 // `cta:` of its own. The panel is the site's; the words stay the blog's.
-const DEFAULT_TITLE = "Build your next app with Prisma";
+const DEFAULT_TITLE = "Build your next app with Kumo";
 const DEFAULT_DESCRIPTION = "Start free. Scale when you’re ready.";
 const DEFAULT_TEXT = "Get started free";
 const DEFAULT_HREF = "https://console.prisma.io/sign-up";

@@ -125,12 +125,12 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma ORM and Prisma Postgres",
+    product: "Kumo ORM and Kumo Postgres",
     links: [
-      { label: "Prisma ORM docs", href: "/docs/orm" },
+      { label: "Kumo ORM docs", href: "/docs/orm" },
       { label: "Supported databases", href: "/docs/orm/supported-databases" },
       {
-        label: "Prisma ORM 7 supported databases",
+        label: "Kumo ORM 7 supported databases",
         href: "/docs/orm/v7/reference/supported-databases",
       },
       { label: "contract emit", href: "/docs/cli/contract-emit" },
@@ -142,7 +142,7 @@ const SOURCES = [
       { label: "How migrations work", href: "/docs/orm/migrations/how-migrations-work" },
       { label: "SQL query builder", href: "/docs/orm/reference/sql-query-builder" },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
-      { label: "Prisma Postgres pricing", href: "/pricing" },
+      { label: "Kumo Postgres pricing", href: "/pricing" },
     ],
   },
 ] as const;
@@ -173,7 +173,7 @@ function buildKyselyPage(minutes: number) {
       <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-foreground">
         Both give you type-safe database access in TypeScript, from opposite ends.{" "}
         <Link href="/docs/orm" className={INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>{" "}
         starts from a contract file: you describe your models once, and typed queries and migrations
         follow from it.{" "}
@@ -190,11 +190,11 @@ function buildKyselyPage(minutes: number) {
     <div key="body" className={BODY}>
       <section className={SECTION}>
         <AnchorHeading level={2} id="choose">
-          When should I choose Kysely or Prisma ORM?
+          When should I choose Kysely or Kumo ORM?
         </AnchorHeading>
         {comparisonChooseTable({
           competitor: "Kysely",
-          prisma: "Prisma ORM",
+          prisma: "Kumo ORM",
           competitorItems: CHOOSE_KYSELY,
           prismaItems: CHOOSE_PRISMA,
         })}
@@ -206,7 +206,7 @@ function buildKyselyPage(minutes: number) {
         </AnchorHeading>
         <p className="max-w-[68ch]">
           Each snippet reads one user by email with their posts: Kysely nests the posts with its{" "}
-          <code>jsonArrayFrom</code> helper, and Prisma ORM loads them with <code>include</code>.
+          <code>jsonArrayFrom</code> helper, and Kumo ORM loads them with <code>include</code>.
           The SQL tab is representative of the statements both send, not captured from a live run.
         </p>
         <SameQueryHighlight>
@@ -217,7 +217,7 @@ function buildKyselyPage(minutes: number) {
                   Kysely
                 </CodeBlockTabsTrigger>
                 <CodeBlockTabsTrigger value="prisma" className={CODE_TAB}>
-                  Prisma ORM
+                  Kumo ORM
                 </CodeBlockTabsTrigger>
                 <CodeBlockTabsTrigger value="sql" className={CODE_TAB}>
                   SQL sent
@@ -263,16 +263,16 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="feature-table">
-          How do Prisma ORM and Kysely compare feature by feature?
+          How do Kumo ORM and Kysely compare feature by feature?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Kysely is a SQL query builder. Prisma ORM is a contract-based ORM that also includes a SQL
+          Kysely is a SQL query builder. Kumo ORM is a contract-based ORM that also includes a SQL
           query builder on PostgreSQL, SQLite, MySQL and MariaDB. Columns are in alphabetical order.
         </p>
         <CompareTable
           labelledBy="feature-table"
           corner="Feature"
-          columns={["Kysely", "Prisma ORM"]}
+          columns={["Kysely", "Kumo ORM"]}
           minWidth="40rem"
           rows={COMPARE_ROWS.map((row) => ({
             label: row.feature,
@@ -283,16 +283,16 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="databases">
-          Which databases do Prisma ORM and Kysely support?
+          Which databases do Kumo ORM and Kysely support?
         </AnchorHeading>
         <p>
-          Kysely&apos;s dialects next to the two Prisma ORM lines. Prisma ORM 7 is still supported,
+          Kysely&apos;s dialects next to the two Kumo ORM lines. Kumo ORM 7 is still supported,
           and it works with every database here except MongoDB and PGlite. No means no support.
         </p>
         <CompareTable
           labelledBy="databases"
           corner="Database"
-          columns={["Kysely", "Prisma ORM 8", "Prisma ORM 7"]}
+          columns={["Kysely", "Kumo ORM 8", "Kumo ORM 7"]}
           minWidth="34rem"
           rows={DATABASE_MATRIX.map((row) => ({
             label: row.database,
@@ -310,11 +310,11 @@ function buildKyselyPage(minutes: number) {
           </a>
           ,{" "}
           <Link href="/docs/orm/supported-databases" className={QUIET_LINK}>
-            Prisma ORM 8 supported databases
+            Kumo ORM 8 supported databases
           </Link>
           , and{" "}
           <Link href="/docs/orm/v7/reference/supported-databases" className={QUIET_LINK}>
-            Prisma ORM 7 supported databases
+            Kumo ORM 7 supported databases
           </Link>
           , {CHECKED}.
         </p>
@@ -322,7 +322,7 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="apart">
-          {"What does Prisma ORM do that Kysely doesn't?"}
+          {"What does Kumo ORM do that Kysely doesn't?"}
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {APART.map((item) => (
@@ -342,14 +342,14 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do Prisma ORM and Kysely cost?
+          How much do Kumo ORM and Kysely cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
           corner="Cost"
           columns={[
             { label: "Kysely", id: "pricing-kysely" },
-            { label: "Prisma ORM", id: "pricing-prisma" },
+            { label: "Kumo ORM", id: "pricing-prisma" },
           ]}
           rows={PRICING.map((row) => ({
             label: row.label,
@@ -357,7 +357,7 @@ function buildKyselyPage(minutes: number) {
           }))}
           note={
             <>
-              Prisma Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
+              Kumo Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
               and 50 databases. The{" "}
               <Link href="/pricing" className={QUIET_LINK}>
                 pricing page
@@ -370,7 +370,7 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma ORM the wrong choice?
+          When is Kumo ORM the wrong choice?
         </AnchorHeading>
         <ul className={LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -381,7 +381,7 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="same-job">
-          How does each task look in Kysely and Prisma ORM?
+          How does each task look in Kysely and Kumo ORM?
         </AnchorHeading>
         <p>
           What each step of the usual workflow looks like on each side, for a team moving in either
@@ -390,7 +390,7 @@ function buildKyselyPage(minutes: number) {
         <CompareTable
           labelledBy="same-job"
           corner="Task"
-          columns={["Kysely", "Prisma ORM"]}
+          columns={["Kysely", "Kumo ORM"]}
           minWidth="40rem"
           rows={SAME_JOB.map((row) => ({
             label: row.task,
@@ -401,14 +401,14 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate">
-          How do I switch from Kysely to Prisma ORM?
+          How do I switch from Kysely to Kumo ORM?
         </AnchorHeading>
         <p>
           For PostgreSQL, these four commands from the{" "}
           <Link href="/docs/prisma-orm/add-to-existing-project/postgresql" className={INLINE}>
             existing-database guide
           </Link>{" "}
-          add Prisma ORM beside the tables you already have. The Node.js versions that guide expects
+          add Kumo ORM beside the tables you already have. The Node.js versions that guide expects
           still apply. Signing records that the database already matches the contract, so the first{" "}
           <code>migration plan</code> starts from your tables instead of an empty database. The rows
           stay where they are.
@@ -454,35 +454,35 @@ function buildKyselyPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Prisma ORM to Kysely?
+          How do I switch from Kumo ORM to Kysely?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>Keep the database and the connection string.</li>
           <li>
             Add a TypeScript <code>Database</code> interface that matches the tables. A community
-            generator can emit those types from a Prisma schema. Prisma documents it on the{" "}
+            generator can emit those types from a Kumo schema. Kumo documents it on the{" "}
             <Link href="/docs/orm/v7/prisma-schema/overview/generators" className={INLINE}>
-              Prisma ORM 7 generators
+              Kumo ORM 7 generators
             </Link>{" "}
-            page. It is not part of Prisma ORM.
+            page. It is not part of Kumo ORM.
           </li>
           <li>
             Create one Kysely instance with the dialect that matches the database, plus that
             dialect&apos;s driver. On PostgreSQL that is <code>PostgresDialect</code> and{" "}
-            <code>pg</code>. On Prisma Postgres, follow the{" "}
+            <code>pg</code>. On Kumo Postgres, follow the{" "}
             <Link href="/docs/prisma-postgres/quickstart/kysely" className={INLINE}>
               Kysely quickstart
             </Link>
-            . Prisma ORM is optional there.
+            . Kumo ORM is optional there.
           </li>
         </ol>
       </section>
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma ORM?
+          What do teams say about Kumo ORM?
         </AnchorHeading>
-        <p className="max-w-[68ch]">Two teams on what type safety in Prisma ORM does for them.</p>
+        <p className="max-w-[68ch]">Two teams on what type safety in Kumo ORM does for them.</p>
         {comparisonProofCards(
           PROOF.map((item) => ({
             name: item.name,

@@ -49,7 +49,7 @@ const KICKER_DOT = 10;
    apps/blog/public/logo/full-color.svg, minus the clip-path satori
    cannot render. The mark carries at thumbnail scale where small type
    disappears, so this is the sign-off rather than a URL. */
-export function PrismaLockup() {
+export function KumoLockup() {
   return (
     <svg width={LOCKUP_WIDTH} height={LOCKUP_HEIGHT} viewBox="0 0 264 67" fill="none">
       <path
@@ -131,8 +131,8 @@ function SpectralWash() {
   );
 }
 
-export type PrismaOgImageProps = {
-  /** Sentence-case eyebrow, e.g. "Prisma ORM" or "Blog". */
+export type KumoOgImageProps = {
+  /** Sentence-case eyebrow, e.g. "Kumo ORM" or "Blog". */
   kicker: string;
   /** A muted qualifier after the kicker, e.g. "Docs". */
   kickerContext?: string;
@@ -143,14 +143,14 @@ export type PrismaOgImageProps = {
   detail?: ReactNode;
 };
 
-export function PrismaOgImage({
+export function KumoOgImage({
   kicker,
   kickerContext,
   accent = "cyan",
   title,
   description,
   detail,
-}: PrismaOgImageProps) {
+}: KumoOgImageProps) {
   const palette = OG_ACCENTS[accent];
 
   return (
@@ -253,7 +253,7 @@ export function PrismaOgImage({
           display: "flex",
         }}
       >
-        <PrismaLockup />
+        <KumoLockup />
       </div>
     </div>
   );

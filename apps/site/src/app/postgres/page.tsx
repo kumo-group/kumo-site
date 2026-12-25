@@ -9,11 +9,11 @@ import {
 } from "@/lib/structured-data";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Postgres | Serverless PostgreSQL database for TypeScript apps",
+  title: "Kumo Postgres | Serverless PostgreSQL database for TypeScript apps",
   description:
-    "Managed PostgreSQL hosting from Prisma: a cloud PostgreSQL database with instant setup, connection pooling, automated backups, and usage-based pricing.",
+    "Managed PostgreSQL hosting from Kumo: a cloud PostgreSQL database with instant setup, connection pooling, automated backups, and usage-based pricing.",
   path: "/postgres",
-  ogKicker: "Prisma Postgres",
+  ogKicker: "Kumo Postgres",
   ogAccent: "yellow",
 });
 
@@ -27,7 +27,7 @@ const postgresFaqStructuredData = postgresContent.faq
   ? createFaqStructuredData(
       "/postgres",
       postgresContent.faq.map(({ question, answer }) => ({ question, answer })),
-      "Prisma Postgres FAQ",
+      "Kumo Postgres FAQ",
     )
   : null;
 
@@ -43,7 +43,7 @@ const postgresProductStructuredData = [
     offers: null,
   }),
   createBreadcrumbStructuredData([
-    { name: "Prisma", path: "/" },
+    { name: "Kumo", path: "/" },
     { name: postgresContent.name, path: "/postgres" },
   ]),
 ];

@@ -33,7 +33,7 @@ export function CareersHero() {
               Careers
             </RoleKicker>
             <h1 className="isolate mt-4 max-w-[18ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
-              Join Prisma
+              Join Kumo
             </h1>
             <p className="mt-6 max-w-[46ch] text-pretty text-lg leading-relaxed text-muted-foreground">
               Help us empower developers to build data-driven applications.
@@ -64,7 +64,7 @@ export function CareersCulture() {
     <section className="bg-background px-4 py-20 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-site">
         <h2 className="mx-auto max-w-[24ch] text-balance text-center text-[clamp(1.75rem,2.75vw,2.375rem)] leading-[1.1]">
-          Why Prisma?
+          Why Kumo?
         </h2>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {CAREERS_WHY.map((item) => (

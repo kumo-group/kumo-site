@@ -23,19 +23,19 @@ const GREYSCALE =
 const DARK_MARK =
   "dark:invert dark:group-hover/card:invert-0 dark:group-focus-within/card:invert-0 dark:group-hover/featured:invert-0 dark:group-focus-within/featured:invert-0 dark:group-hover/card:brightness-150 dark:group-focus-within/card:brightness-150 dark:group-hover/featured:brightness-150 dark:group-focus-within/featured:brightness-150";
 
-/** Prisma's current logomark, from the brand kit, as the apps directory uses it. */
+/** Kumo's current logomark, from the brand kit, as the apps directory uses it. */
 const PRISMA_MARK = "/brand/logo/mark.svg";
 
 /**
  * Where an entry's tile image comes from, in order: the logo of what it is
- * built on (EXTENSION_LOGOS); the Prisma mark for Prisma's own packages; the
+ * built on (EXTENSION_LOGOS); the Kumo mark for Kumo's own packages; the
  * author's GitHub avatar, else the repository owner's. Null means none,
  * and the tile shows the kind's glass shape.
  */
 function tileImage(entry: ExtensionEntry): { src: string; kind: "logo" | "avatar" } | null {
   const logo = EXTENSION_LOGOS[entry.slug];
   if (logo) return { src: logo, kind: "logo" };
-  if (entry.author.name === "Prisma" && githubLogin(entry.author.url)?.toLowerCase() === "prisma") {
+  if (entry.author.name === "Kumo" && githubLogin(entry.author.url)?.toLowerCase() === "prisma") {
     return { src: PRISMA_MARK, kind: "logo" };
   }
   // The author's GitHub avatar, or, when their link is not a GitHub profile,

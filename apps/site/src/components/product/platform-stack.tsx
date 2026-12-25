@@ -24,7 +24,7 @@ import { cn } from "@/lib/utils";
 // its place, on a shared-layout tween. The motion IS the affordance: things
 // move where you clicked, so the thing looks clickable.
 //
-// The message rides on the mechanic. Each slot holding its Prisma option glows
+// The message rides on the mechanic. Each slot holding its Kumo option glows
 // in that product's brand hue and the pipeline between them flows; swap one out
 // and that stretch of the pipeline goes grey and still. The path dims, it never
 // breaks — which is exactly "best together, swappable when needed".
@@ -34,7 +34,7 @@ import { cn } from "@/lib/utils";
 
 type Option = {
   name: string;
-  /** The Prisma option. Exactly one per layer, and always listed first. */
+  /** The Kumo option. Exactly one per layer, and always listed first. */
   prisma?: boolean;
   /** What this choice buys you, or costs you. Shown under the pipeline. */
   note: string;
@@ -44,15 +44,15 @@ type Layer = {
   key: string;
   label: string;
   Icon: typeof Database;
-  /** Brand hue for this layer, applied while its Prisma option is in the slot. */
+  /** Brand hue for this layer, applied while its Kumo option is in the slot. */
   lit: { text: string; bg: string; border: string; glow: string };
   /** Gradient for the pipe leaving this layer. Absent on the last one. */
   pipe?: string;
   /**
-   * Where this layer's Prisma product lives. The section this replaced carried
+   * Where this layer's Kumo product lives. The section this replaced carried
    * a "Learn more" per product, and losing it left the whole section — and
    * therefore /orm and /compute entirely — with no in-body link to a sibling
-   * product page. The slot links out when it's holding the Prisma option.
+   * product page. The slot links out when it's holding the Kumo option.
    */
   href: string;
   options: Option[];
@@ -73,13 +73,13 @@ const LAYERS: Layer[] = [
     pipe: "from-prism-cyan-400 to-prism-yellow-400",
     options: [
       {
-        name: "Prisma ORM",
+        name: "Kumo ORM",
         prisma: true,
         note: "One schema generates your client, your migrations and your types — and every other layer reads that same file.",
       },
       {
         name: "Drizzle",
-        note: "Still works. Prisma Postgres is standard Postgres, so any client connects — you just give up the generated client and the migration guardrails.",
+        note: "Still works. Kumo Postgres is standard Postgres, so any client connects — you just give up the generated client and the migration guardrails.",
       },
       {
         name: "Kysely",
@@ -105,13 +105,13 @@ const LAYERS: Layer[] = [
     pipe: "from-prism-yellow-400 to-prism-red-500",
     options: [
       {
-        name: "Prisma Postgres",
+        name: "Kumo Postgres",
         prisma: true,
         note: "A preview database for each feature branch, one config declares both halves, and it's standard Postgres underneath.",
       },
       {
         name: "Supabase",
-        note: "Still works — Prisma ORM targets any Postgres. You wire the connection yourself, and previews stop getting their own database from the deploy.",
+        note: "Still works — Kumo ORM targets any Postgres. You wire the connection yourself, and previews stop getting their own database from the deploy.",
       },
       {
         name: "Neon",
@@ -136,13 +136,13 @@ const LAYERS: Layer[] = [
     },
     options: [
       {
-        name: "Prisma Compute",
+        name: "Kumo Compute",
         prisma: true,
         note: "App and database deploy as one unit, co-located, with a preview for each feature branch.",
       },
       {
         name: "Vercel",
-        note: "Still works — Prisma Postgres is reachable over a standard connection string. Your queries now cross a network boundary Compute doesn't have.",
+        note: "Still works — Kumo Postgres is reachable over a standard connection string. Your queries now cross a network boundary Compute doesn't have.",
       },
       {
         name: "Railway",
@@ -201,7 +201,7 @@ function KumoMark({ className }: { className?: string }) {
 
 /**
  * The stretch of pipeline between two slots. Flows only while the layers on
- * both sides are still Prisma — so breaking the path dims exactly the reach it
+ * both sides are still Kumo — so breaking the path dims exactly the reach it
  * affects, rather than the whole diagram.
  */
 function Pipe({
@@ -247,10 +247,10 @@ function Pipe({
 
 export function PlatformStack() {
   const reduce = useReducedMotion();
-  // index into each layer's options; 0 is always the Prisma one
+  // index into each layer's options; 0 is always the Kumo one
   const [picked, setPicked] = useState<number[]>(() => LAYERS.map(() => 0));
   const [note, setNote] = useState<string | null>(null);
-  // layers swapped away from Prisma, oldest first — the queue the floor rule
+  // layers swapped away from Kumo, oldest first — the queue the floor rule
   // below draws from
   const [swapOrder, setSwapOrder] = useState<number[]>([]);
   const [agent, setAgent] = useState(0);
@@ -284,11 +284,11 @@ export function PlatformStack() {
 
   const choose = (layer: number, option: number) => {
     const next = picked.map((v, i) => (i === layer ? option : v));
-    // queue the layer if it just left Prisma, drop it if it just came back
+    // queue the layer if it just left Kumo, drop it if it just came back
     let order = swapOrder.filter((i) => i !== layer);
     if (option !== 0) order = [...order, layer];
 
-    // The floor: never let the stack reach zero Prisma layers. Swapping the
+    // The floor: never let the stack reach zero Kumo layers. Swapping the
     // last one out quietly pulls the longest-ago swap back instead — never the
     // layer just clicked, which would read as the control refusing the input.
     //
@@ -299,10 +299,10 @@ export function PlatformStack() {
     // reads as the stack rebalancing rather than as a correction.
     if (next.every((v) => v !== 0)) {
       // swapOrder holds exactly the indices where picked[i] !== 0, so once
-      // every layer is non-Prisma it holds them all and this always resolves.
+      // every layer is non-Kumo it holds them all and this always resolves.
       // No `??` fallback: the only candidate was next.findIndex(...), which
       // returns -1 for a single-layer stack and would assign next[-1] — a stray
-      // property, leaving zero Prisma layers, the one thing this guards.
+      // property, leaving zero Kumo layers, the one thing this guards.
       const pulledBack = order.find((i) => i !== layer);
       if (pulledBack !== undefined) {
         next[pulledBack] = 0;
@@ -423,7 +423,7 @@ export function PlatformStack() {
                 </AnimatePresence>
 
                 {/* The section's only way out. Shown while the slot holds its
-                    Prisma option, since that's the only state where there's a
+                    Kumo option, since that's the only state where there's a
                     product page to go to. */}
                 {current.prisma ? (
                   <Link
@@ -556,7 +556,7 @@ export function PlatformStack() {
         </motion.p>
       </div>
 
-      {/* The agent row sits outside the pipeline on purpose: there is no Prisma
+      {/* The agent row sits outside the pipeline on purpose: there is no Kumo
           option to pick here, every agent is equally supported, and a highlight
           that cycles on its own says that faster than four more controls. */}
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-contrast/[0.06] px-6 py-4 sm:px-8">

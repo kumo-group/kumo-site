@@ -7,7 +7,7 @@ import { CtaBurst } from "@/components/sections/cta-burst";
 
 export const metadata = createPageMetadata({
   title: "Programs",
-  description: "Prisma programs for startups, affiliates, and the open-source community.",
+  description: "Kumo programs for startups, affiliates, and the open-source community.",
   path: "/programs",
   ogKicker: "Programs",
 });
@@ -18,16 +18,16 @@ const PROGRAMS = [
   {
     kicker: "Startups",
     accent: "bg-prism-cyan-400",
-    title: "Prisma for Startups",
+    title: "Kumo for Startups",
     description:
-      "Up to $10k in database credits, 1:1 guidance from Prisma experts, and direct Slack support, so early-stage teams scale their business, not their database.",
+      "Up to $10k in database credits, 1:1 guidance from Kumo experts, and direct Slack support, so early-stage teams scale their business, not their database.",
     href: "/programs/startups",
     cta: "Explore the startup program",
   },
   {
     kicker: "Affiliates",
     accent: "bg-prism-yellow-300",
-    title: "Prisma Affiliate Program",
+    title: "Kumo Affiliate Program",
     description:
       "Earn 15% of what every workspace you refer pays, with no time limit, in cash every month for as long as you're an affiliate.",
     href: "/affiliates",
@@ -38,7 +38,7 @@ const PROGRAMS = [
     accent: "bg-prism-red-400",
     title: "OSS Friends & FOSS Fund",
     description:
-      "Prisma grew out of open source. We support the ecosystem with our monthly FOSS Fund donations and by championing the projects we love.",
+      "Kumo grew out of open source. We support the ecosystem with our monthly FOSS Fund donations and by championing the projects we love.",
     href: "/programs/oss-friends",
     cta: "Meet our OSS friends",
   },
@@ -60,7 +60,7 @@ export default function ProgramsPage() {
               </h1>
               <p className="mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground">
                 Whether you&apos;re bootstrapping a startup, building a platform, or maintaining
-                open source, there&apos;s a Prisma program for you.
+                open source, there&apos;s a Kumo program for you.
               </p>
             </div>
           </div>

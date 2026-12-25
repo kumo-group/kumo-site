@@ -2,9 +2,9 @@ import { SITE_FOOTER_LINKS, SITE_SOCIAL_LINKS } from "@prisma-docs/ui/data/site-
 import { SITE_NAV, SITE_PLATFORM, SITE_STACK_LINK } from "@prisma-docs/ui/data/site-nav";
 
 export const siteConfig = {
-  name: "Prisma",
+  name: "Kumo",
   description:
-    "Prisma makes Prisma ORM, Prisma Postgres and Prisma Compute: a type-safe ORM for TypeScript, managed Postgres, and hosting for TypeScript apps next to their database in one project.",
+    "Kumo makes Kumo ORM, Kumo Postgres and Kumo Compute: a type-safe ORM for TypeScript, managed Postgres, and hosting for TypeScript apps next to their database in one project.",
   url: "https://www.prisma.io",
   ogImage: "/og.png",
   // The hero proof line, shared by the homepage and /contact so the numbers

@@ -1,5 +1,5 @@
 import { BLOG_HOME_DESCRIPTION } from "@/lib/blog-metadata";
-import { OG_HEIGHT, OG_WIDTH, PrismaOgImage } from "@prisma-docs/ui/components/og-image";
+import { OG_HEIGHT, OG_WIDTH, KumoOgImage } from "@prisma-docs/ui/components/og-image";
 import { loadOgFonts } from "@prisma-docs/ui/lib/og-fonts";
 import { ImageResponse } from "next/og";
 
@@ -9,9 +9,9 @@ export async function GET() {
   const fonts = await loadOgFonts();
 
   return new ImageResponse(
-    <PrismaOgImage
+    <KumoOgImage
       kicker="Blog"
-      title="Guides, announcements, and articles from Prisma"
+      title="Guides, announcements, and articles from Kumo"
       description={BLOG_HOME_DESCRIPTION}
     />,
     {

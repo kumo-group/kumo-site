@@ -83,7 +83,7 @@ export function VariantReceipt() {
         <div className="relative mx-auto w-full max-w-[400px] rotate-[0.4deg] [--receipt:var(--primary-foreground)] dark:[--receipt:var(--card)]">
           <div className="bg-(--receipt) px-7 pb-8 pt-7 shadow-[0_1px_2px_rgba(21,21,21,0.06),0_32px_64px_-32px_rgba(21,21,21,0.35)]">
             <p className="text-center font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
-              Prisma · Estimate
+              Kumo · Estimate
             </p>
 
             <div className="mt-6 border-t border-dashed border-contrast/20 pt-5">

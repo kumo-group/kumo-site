@@ -34,7 +34,7 @@ export default function CustomSearchDialog(props: SharedProps) {
               className="prisma-unified-search fixed left-1/2 top-4 md:top-[calc(50%-250px)] z-50 w-[calc(100%-1rem)] max-w-screen-sm -translate-x-1/2 rounded-xl border bg-fd-popover text-fd-popover-foreground shadow-2xl overflow-hidden"
             >
               <div className="flex items-center gap-2 border-b p-3">
-                <Dialog.Title className="flex-1">Search Prisma</Dialog.Title>
+                <Dialog.Title className="flex-1">Search Kumo</Dialog.Title>
                 <Dialog.Close
                   aria-label="Close search"
                   className="rounded border px-2 py-1 text-xs"

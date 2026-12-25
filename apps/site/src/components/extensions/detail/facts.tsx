@@ -45,7 +45,7 @@ export function getFacts(entry: ExtensionEntry, downloads: number | null): Fact[
           className={cn("text-foreground underline", LINK_UNDERLINE)}
           rel="noopener noreferrer"
         >
-          {entry.source === "official" ? "Prisma" : entry.author.name}
+          {entry.source === "official" ? "Kumo" : entry.author.name}
         </a>
       ),
     },

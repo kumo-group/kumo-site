@@ -17,10 +17,10 @@
  * gamma.app/favicon.ico; Gamma publishes only 32 px). Fluidwave's icon was
  * supplied by the client (2048 px), saved at 144 px: 4x the 36 px tile.
  *
- * Solin's quote about Accelerate caching was retired 2026-09-30: Prisma
+ * Solin's quote about Accelerate caching was retired 2026-09-30: Kumo
  * Postgres has no query cache and Accelerate is being retired (December 1,
- * 2026 for other databases, later moved to December 8; hosted Prisma Postgres connections later, with at
- * least 30 days' notice), so the page must not sell caching. Fluidwave's Prisma Postgres quote took its
+ * 2026 for other databases, later moved to December 8; hosted Kumo Postgres connections later, with at
+ * least 30 days' notice), so the page must not sell caching. Fluidwave's Kumo Postgres quote took its
  * slot so testimonials-reveal.tsx keeps six unique quotes per row.
  */
 
@@ -35,7 +35,7 @@ export type Testimonial = {
 export const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "Prisma makes database management incredibly easy. Prisma's built-in type safety helps us avoid mistakes that happen with manual setups.",
+      "Kumo makes database management incredibly easy. Kumo's built-in type safety helps us avoid mistakes that happen with manual setups.",
     name: "Ron Cohen",
     role: "Co-founder & CTO",
     company: "Bucket",
@@ -43,7 +43,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Prisma Postgres has really good DX. It's easy, simple, straightforward. I don't spend time on deployment. It just works.",
+      "Kumo Postgres has really good DX. It's easy, simple, straightforward. I don't spend time on deployment. It just works.",
     name: "Martin Adams",
     role: "Founder",
     company: "Fluidwave",
@@ -51,7 +51,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Prisma has a low learning curve. Productivity becomes higher because it gets combined with end-to-end type-safety using TypeScript.",
+      "Kumo has a low learning curve. Productivity becomes higher because it gets combined with end-to-end type-safety using TypeScript.",
     name: "Ricardo Almeida",
     role: "Software Engineer",
     company: "Grover",
@@ -59,7 +59,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Prisma's approach to type-safe ORM is next-level. It provides full type-safety without any codegen or messy types and interfaces to write and maintain.",
+      "Kumo's approach to type-safe ORM is next-level. It provides full type-safety without any codegen or messy types and interfaces to write and maintain.",
     name: "Pieter Venter",
     role: "Sr. Software Engineer",
     company: "Invisible",
@@ -67,7 +67,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "The combination of Prisma, TypeScript and our pretty thorough coverage with integration tests gives us the confidence to refactor critical parts of our code.",
+      "The combination of Kumo, TypeScript and our pretty thorough coverage with integration tests gives us the confidence to refactor critical parts of our code.",
     name: "Thibaut Nguyen",
     role: "CTO",
     company: "Poppy",
@@ -83,7 +83,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "We chose Prisma because it provides us with type safety directly from the database. It has helped us tremendously to catch possible errors early on.",
+      "We chose Kumo because it provides us with type safety directly from the database. It has helped us tremendously to catch possible errors early on.",
     name: "Omar López",
     role: "Sr. Software Engineer",
     company: "Cal.com",
@@ -91,7 +91,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "We've proudly built the core of our APIs on top of Prisma, and we are very happy that we did. It doesn't make us jump through unnecessary hoops to get normal work done and generally just works.",
+      "We've proudly built the core of our APIs on top of Kumo, and we are very happy that we did. It doesn't make us jump through unnecessary hoops to get normal work done and generally just works.",
     name: "James Fox",
     role: "Co-Founder",
     company: "Gamma",
@@ -99,7 +99,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Prisma is the best ORM I have ever used, I never want to use anything else again. The excellent developer experience with its incredible TypeScript support sold me at first.",
+      "Kumo is the best ORM I have ever used, I never want to use anything else again. The excellent developer experience with its incredible TypeScript support sold me at first.",
     name: "Max Stoiber",
     role: "Founder",
     company: "Stellate",
@@ -107,7 +107,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Prisma is a professional enterprise-ready tool that is easy to start using, ramp up and scale. It is the type of tool developed for the software engineers of today.",
+      "Kumo is a professional enterprise-ready tool that is easy to start using, ramp up and scale. It is the type of tool developed for the software engineers of today.",
     name: "Matt Matheson",
     role: "Co-Founder",
     company: "Trunk",
@@ -115,7 +115,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Prisma has been an absolute game changer for Memberstack. It has helped us move faster while also improving product stability.",
+      "Kumo has been an absolute game changer for Memberstack. It has helped us move faster while also improving product stability.",
     name: "Tyler Bell",
     role: "Co-founder",
     company: "Memberstack",
@@ -123,7 +123,7 @@ export const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "I chose Prisma because of its clean API, nice developer experience and type safety. It helped me ship v1 of Instatus really fast.",
+      "I chose Kumo because of its clean API, nice developer experience and type safety. It helped me ship v1 of Instatus really fast.",
     name: "Ali Salah",
     role: "Founder",
     company: "Instatus",

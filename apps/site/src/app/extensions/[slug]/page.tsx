@@ -52,12 +52,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const entry = getExtensionBySlug(slug);
   if (!entry) return {};
   const maintainer =
-    entry.source === "official" ? "maintained by Prisma" : `maintained by ${entry.author.name}`;
+    entry.source === "official" ? "maintained by Kumo" : `maintained by ${entry.author.name}`;
   return createPageMetadata({
-    title: `${entry.name} | Prisma 8 extension`,
-    description: `${entry.tldr} ${entry.package} for Prisma ORM 8, ${maintainer}.`,
+    title: `${entry.name} | Kumo 8 extension`,
+    description: `${entry.tldr} ${entry.package} for Kumo ORM 8, ${maintainer}.`,
     path: `/extensions/${entry.slug}`,
-    ogKicker: "Prisma 8 extension",
+    ogKicker: "Kumo 8 extension",
   });
 }
 
@@ -101,7 +101,7 @@ export default async function ExtensionPage({ params }: { params: Promise<Params
 
   const structuredData = createSoftwareApplicationStructuredData({
     path: `/extensions/${entry.slug}`,
-    name: `${entry.name} for Prisma 8`,
+    name: `${entry.name} for Kumo 8`,
     description: entry.tldr,
   });
 

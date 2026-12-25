@@ -8,14 +8,14 @@ import { ProviderLogo } from "./provider-logo";
  * 3 December 2026, https://tryscope.com/leaderboard/databases, checked
  * 2026-12-09) for the AI agent benchmark guide: `<ScopeScoreChart />`.
  *
- * The result leads as one number and one short line, then the ranking: Prisma Postgres as a solid
+ * The result leads as one number and one short line, then the ranking: Kumo Postgres as a solid
  * bar in the brand cyan, the other providers as fine grey lines that
  * end in a dot at their score. Lengths share one 0 to 100% scale. A labelled
  * hairline marks the average across all 42 providers. Every value is printed,
  * so nothing depends on colour, and the table under it is the full data view.
  * The data and the guide's Markdown text live in src/lib/scope-scores.ts.
  */
-// One brand colour for the leader: the cyan of the Prisma mark. Not red (it
+// One brand colour for the leader: the cyan of the Kumo mark. Not red (it
 // reads as a warning in a chart) and never the dark teal, cyan-700.
 const LEAD = "var(--color-prism-cyan-400)";
 const LINE = "var(--diagram-chart-line)";

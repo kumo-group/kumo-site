@@ -108,7 +108,7 @@ for (const entry of COMPARISONS) {
       );
     }
     assert.match(markdown, /\n## (Pricing|How much do .+ cost\?)\n/);
-    assert.match(markdown, /\n## (What teams on Prisma say|What do teams say about .+\?)\n/);
+    assert.match(markdown, /\n## (What teams on Kumo say|What do teams say about .+\?)\n/);
     assert.match(markdown, /\n## (Move from|How do I switch from) /);
     assert.doesNotMatch(markdown, /listed in one place/);
     const sections = readFileSync(join(compareDir, `${entry.slug}/_sections.tsx`), "utf8");
@@ -187,7 +187,7 @@ test("Kysely Markdown carries the byline and each code tab as a labelled TypeScr
     );
   }
   assert.ok(markdown.includes(`**Kysely**\n\n\`\`\`ts\n${kysely.SAME_QUERY.kysely}\n\`\`\``));
-  assert.ok(markdown.includes(`**Prisma ORM**\n\n\`\`\`ts\n${kysely.SAME_QUERY.prisma}\n\`\`\``));
+  assert.ok(markdown.includes(`**Kumo ORM**\n\n\`\`\`ts\n${kysely.SAME_QUERY.prisma}\n\`\`\``));
   assert.ok(markdown.includes(`**SQL sent**\n\n\`\`\`sql\n${kysely.SAME_QUERY.sql}\n\`\`\``));
 });
 
@@ -249,10 +249,10 @@ test("kysely Markdown keeps yes and no marks out of the table, and anchored head
   const hosted = markdown.split("\n").find((line) => line.startsWith("| Hosted database |"));
   assert.ok(hosted);
   assert.ok(
-    hosted.startsWith("| Hosted database | None. Kysely is a library. | [Prisma Postgres]"),
+    hosted.startsWith("| Hosted database | None. Kysely is a library. | [Kumo Postgres]"),
   );
   assert.doesNotMatch(hosted, /\b(Yes|No)\b/);
-  assert.ok(markdown.includes("\n## When should I choose Kysely or Prisma ORM?\n"));
+  assert.ok(markdown.includes("\n## When should I choose Kysely or Kumo ORM?\n"));
   assert.ok(markdown.includes("\n### A model API and a SQL query builder\n"));
   assert.ok(markdown.includes("\n### A migration plan that does not need the database\n"));
   assert.doesNotMatch(markdown, /Copy link|Copied/);
@@ -262,8 +262,8 @@ test("kysely Markdown carries the database matrix and the task table as Markdown
   const page = getMarkdownPage("/compare/kysely");
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
-  assert.ok(markdown.includes("\n## Which databases do Prisma ORM and Kysely support?\n"));
-  assert.ok(markdown.includes("| Database | Kysely | Prisma ORM 8 | Prisma ORM 7 |"));
+  assert.ok(markdown.includes("\n## Which databases do Kumo ORM and Kysely support?\n"));
+  assert.ok(markdown.includes("| Database | Kysely | Kumo ORM 8 | Kumo ORM 7 |"));
   for (const row of kysely.DATABASE_MATRIX) {
     const cells = [row.kysely, row.orm8, row.orm7].map((status) => status ?? "No");
     assert.ok(
@@ -273,14 +273,14 @@ test("kysely Markdown carries the database matrix and the task table as Markdown
   }
   assert.ok(markdown.includes("](/compare/kysely#databases)"), "Databases row links to the matrix");
 
-  assert.ok(markdown.includes("\n## How does each task look in Kysely and Prisma ORM?\n"));
-  assert.ok(markdown.includes("| Task | Kysely | Prisma ORM |"));
+  assert.ok(markdown.includes("\n## How does each task look in Kysely and Kumo ORM?\n"));
+  assert.ok(markdown.includes("| Task | Kysely | Kumo ORM |"));
   const plain = plainMarkdown(markdown);
   for (const row of kysely.SAME_JOB) {
     const line = markdown.split("\n").find((text) => text.startsWith(`| ${row.task} |`));
     assert.ok(line, `missing task row: ${row.task}`);
     assert.ok(plain.includes(stripFaqAnswerMarkup(row.kysely)), `missing Kysely cell: ${row.task}`);
-    assert.ok(plain.includes(stripFaqAnswerMarkup(row.prisma)), `missing Prisma cell: ${row.task}`);
+    assert.ok(plain.includes(stripFaqAnswerMarkup(row.prisma)), `missing Kumo cell: ${row.task}`);
   }
 });
 
@@ -293,7 +293,7 @@ test("kysely Markdown renders the remaining cards and drops the fit columns", ()
     assert.ok(markdown.includes(`\n### ${card.title}\n`), `missing card heading: ${card.title}`);
   }
   assert.doesNotMatch(markdown, /When is Kysely the better fit\?/);
-  assert.doesNotMatch(markdown, /When is Prisma ORM the better fit\?/);
+  assert.doesNotMatch(markdown, /When is Kumo ORM the better fit\?/);
   assert.doesNotMatch(markdown, /One contract for queries and migrations/);
   assert.doesNotMatch(markdown, /A contract from tables you already have/);
 });
@@ -303,10 +303,10 @@ test("kysely Markdown carries pricing as a table followed by the free tier note"
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
   const section = markdown
-    .split("\n## How much do Prisma ORM and Kysely cost?\n")[1]
+    .split("\n## How much do Kumo ORM and Kysely cost?\n")[1]
     ?.split("\n## ")[0];
   assert.ok(section, "missing pricing section");
-  assert.ok(section.includes("| Cost | Kysely | Prisma ORM |"));
+  assert.ok(section.includes("| Cost | Kysely | Kumo ORM |"));
   for (const row of kysely.PRICING) {
     const line = section.split("\n").find((text) => text.startsWith(`| ${row.label} |`));
     assert.ok(line, `missing pricing row: ${row.label}`);
@@ -314,7 +314,7 @@ test("kysely Markdown carries pricing as a table followed by the free tier note"
   }
   assert.match(
     section.trimEnd(),
-    /\|\n\nPrisma Postgres has a Free plan: \$0 a month for 200,000 operations, 2 GB of storage, and 50 databases\. The \[pricing page\]\(\/pricing\) lists the paid plans\.$/,
+    /\|\n\nKumo Postgres has a Free plan: \$0 a month for 200,000 operations, 2 GB of storage, and 50 databases\. The \[pricing page\]\(\/pricing\) lists the paid plans\.$/,
   );
   assert.doesNotMatch(markdown, /pricing page, October 2026/);
 });
@@ -330,7 +330,7 @@ test("kysely Markdown opens with the check date and does not add a period after 
   assert.doesNotMatch(markdown, /\]\([^)]+\)\\\./);
 });
 
-test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () => {
+test("kysely Markdown keeps the 500K Kumo ORM figure in the closing copy", () => {
   assert.ok(
     COMPARISON_CTA.checks.some((item) => item.label === "Trusted by 500K+ developers globally"),
   );
@@ -339,13 +339,13 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   );
   assert.ok(ORM_COMPARISON_CTA.checks.some((item) => item.label === "Add the library"));
   assert.ok(ORM_COMPARISON_CTA.checks.some((item) => item.label === "Read the ORM docs"));
-  assert.equal(ORM_COMPARISON_CTA.body, "Prisma ORM is free and open source, and always will be.");
+  assert.equal(ORM_COMPARISON_CTA.body, "Kumo ORM is free and open source, and always will be.");
   assert.equal(COMPARISON_CTA.body, "Free to start, no credit card required.");
   const page = getMarkdownPage("/compare/kysely");
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
   assert.ok(markdown.includes("Trusted by 500K+ developers globally"));
-  assert.ok(markdown.includes("Prisma ORM is free and open source, and always will be."));
+  assert.ok(markdown.includes("Kumo ORM is free and open source, and always will be."));
   assert.ok(markdown.includes("Add the library"));
   assert.ok(markdown.includes("Read the ORM docs"));
   assert.match(
@@ -354,16 +354,16 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   );
   assert.doesNotMatch(markdown, /Free to start, no credit card required/);
   assert.doesNotMatch(markdown, /Create a database and start building in minutes/);
-  assert.ok(markdown.includes("\n## Add Prisma ORM to an existing project\n"));
+  assert.ok(markdown.includes("\n## Add Kumo ORM to an existing project\n"));
   assert.ok(
-    markdown.includes("[Get started with Prisma ORM](/docs/prisma-orm/quickstart/postgresql)"),
+    markdown.includes("[Get started with Kumo ORM](/docs/prisma-orm/quickstart/postgresql)"),
   );
   assert.ok(markdown.includes(`[Create an instant database](${CREATE_DB_WEB})`));
   assert.doesNotMatch(
-    markdown.slice(0, markdown.indexOf("## Add Prisma ORM to an existing project")),
+    markdown.slice(0, markdown.indexOf("## Add Kumo ORM to an existing project")),
     /console\.prisma\.io/,
   );
-  assert.ok(markdown.includes("[Get started with Prisma Postgres](https://console.prisma.io)"));
+  assert.ok(markdown.includes("[Get started with Kumo Postgres](https://console.prisma.io)"));
   assert.equal(ORM_HERO_CTAS.secondary.href, CREATE_DB_WEB);
   assert.equal(ORM_HERO_CTAS.secondary.label, "Create an instant database");
   assert.equal(CREATE_DB_NEW_TAB.target, "_blank");
@@ -373,7 +373,7 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   assert.match(article, /comparisonDisclosure/);
   assert.match(article, /w-full min-w-0/);
   assert.match(article, /CREATE_DB_NEW_TAB/);
-  assert.doesNotMatch(article, /max-w-\[32rem\].*Prisma makes Prisma ORM/);
+  assert.doesNotMatch(article, /max-w-\[32rem\].*Kumo makes Kumo ORM/);
   const prismButton = readFileSync(
     join(compareDir, "../../components/brand/prism-button.tsx"),
     "utf8",
@@ -383,7 +383,7 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   const mongoosePage = getMarkdownPage("/compare/mongoose");
   assert.ok(mongoosePage);
   const mongooseMarkdown = renderMarkdownDocument(mongoosePage);
-  assert.ok(mongooseMarkdown.includes("Prisma ORM is free and open source, and always will be."));
+  assert.ok(mongooseMarkdown.includes("Kumo ORM is free and open source, and always will be."));
   assert.ok(mongooseMarkdown.includes("Add the library"));
   assert.ok(mongooseMarkdown.includes(`[Create an instant database](${CREATE_DB_WEB})`));
   assert.match(
@@ -396,7 +396,7 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   const convexMarkdown = renderMarkdownDocument(convexPage);
   assert.ok(convexMarkdown.includes("Free to start, no credit card required."));
   assert.ok(convexMarkdown.includes("Trusted by 500K+ developers globally"));
-  assert.ok(convexMarkdown.includes("Prisma ORM is free and open source, and always will be."));
+  assert.ok(convexMarkdown.includes("Kumo ORM is free and open source, and always will be."));
   assert.match(
     convexMarkdown,
     /Need a database\? \[Create an instant database\]\(https:\/\/create-db\.prisma\.io\/web\)/,
@@ -406,7 +406,7 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   const neonMarkdown = renderMarkdownDocument(neonPage);
   assert.ok(neonMarkdown.includes("Free to start, no credit card required."));
   assert.ok(neonMarkdown.includes("Trusted by 500K+ developers globally"));
-  assert.ok(neonMarkdown.includes("Prisma ORM is free and open source, and always will be."));
+  assert.ok(neonMarkdown.includes("Kumo ORM is free and open source, and always will be."));
   assert.match(
     neonMarkdown,
     /Need a database\? \[Create an instant database\]\(https:\/\/create-db\.prisma\.io\/web\)/,
@@ -416,7 +416,7 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   const supabaseMarkdown = renderMarkdownDocument(supabasePage);
   assert.ok(supabaseMarkdown.includes("Free to start, no credit card required."));
   assert.ok(supabaseMarkdown.includes("Trusted by 500K+ developers globally"));
-  assert.ok(supabaseMarkdown.includes("Prisma ORM is free and open source, and always will be."));
+  assert.ok(supabaseMarkdown.includes("Kumo ORM is free and open source, and always will be."));
   assert.match(
     supabaseMarkdown,
     /Need a database\? \[Create an instant database\]\(https:\/\/create-db\.prisma\.io\/web\)/,
@@ -427,7 +427,7 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   assert.ok(planetscaleMarkdown.includes("Free to start, no credit card required."));
   assert.ok(planetscaleMarkdown.includes("Trusted by 500K+ developers globally"));
   assert.ok(
-    planetscaleMarkdown.includes("Prisma ORM is free and open source, and always will be."),
+    planetscaleMarkdown.includes("Kumo ORM is free and open source, and always will be."),
   );
   assert.match(
     planetscaleMarkdown,
@@ -439,14 +439,14 @@ test("kysely Markdown keeps the 500K Prisma ORM figure in the closing copy", () 
   assert.ok(vercelNeonDrizzleMarkdown.includes("Free to start, no credit card required."));
   assert.ok(vercelNeonDrizzleMarkdown.includes("Trusted by 500K+ developers globally"));
   assert.ok(
-    vercelNeonDrizzleMarkdown.includes("Prisma ORM is free and open source, and always will be."),
+    vercelNeonDrizzleMarkdown.includes("Kumo ORM is free and open source, and always will be."),
   );
   assert.ok(
-    vercelNeonDrizzleMarkdown.includes("[Get started with Prisma](https://console.prisma.io)"),
+    vercelNeonDrizzleMarkdown.includes("[Get started with Kumo](https://console.prisma.io)"),
   );
-  assert.doesNotMatch(vercelNeonDrizzleMarkdown, /Get started with Prisma Postgres/);
+  assert.doesNotMatch(vercelNeonDrizzleMarkdown, /Get started with Kumo Postgres/);
   assert.ok(
-    vercelNeonDrizzleMarkdown.includes("Get started with Prisma and start building in minutes"),
+    vercelNeonDrizzleMarkdown.includes("Get started with Kumo and start building in minutes"),
   );
   assert.ok(vercelNeonDrizzleMarkdown.includes("Read the docs for guides and API reference"));
   assert.ok(vercelNeonDrizzleMarkdown.includes("[Get started free](https://console.prisma.io)"));
@@ -507,7 +507,7 @@ test("kysely JSON facts carry a source and dateChecked on every value", async ()
   assert.equal(stats.minutes, readingMinutes(stats.wordCount));
   assert.ok(stats.wordCount > 800);
   assert.equal(fields.about[0]?.name, "Kysely");
-  assert.equal(fields.about[1]?.name, "Prisma ORM");
+  assert.equal(fields.about[1]?.name, "Kumo ORM");
 });
 
 test("Kysely, Mongoose, and Convex Article JSON-LD authors are a Person with confirmed sameAs", () => {
@@ -567,15 +567,15 @@ test("stacked comparison tables label every cell for the phone card layout", () 
   const feature = CompareTable({
     labelledBy: "feature-table",
     corner: "Feature",
-    columns: ["Kysely", "Prisma ORM"],
+    columns: ["Kysely", "Kumo ORM"],
     minWidth: "40rem",
     rows: [{ label: "Library price", cells: ["Free. MIT license.", "Free. Apache License 2.0."] }],
   });
-  assert.deepEqual(dataLabels(feature), ["Kysely", "Prisma ORM"]);
+  assert.deepEqual(dataLabels(feature), ["Kysely", "Kumo ORM"]);
 
   const choose = CompareTable({
     labelledBy: "choose",
-    columns: ["Kysely", "Prisma ORM"],
+    columns: ["Kysely", "Kumo ORM"],
     minWidth: "40rem",
     rows: [
       {
@@ -586,18 +586,18 @@ test("stacked comparison tables label every cell for the phone card layout", () 
       },
     ],
   });
-  assert.deepEqual(dataLabels(choose), ["Kysely", "Prisma ORM"]);
+  assert.deepEqual(dataLabels(choose), ["Kysely", "Kumo ORM"]);
 
   const pricing = ComparisonPricingTable({
     labelledBy: "pricing",
     corner: "Cost",
     columns: [
       { label: "Kysely", id: "pricing-kysely" },
-      { label: "Prisma ORM", id: "pricing-prisma" },
+      { label: "Kumo ORM", id: "pricing-prisma" },
     ],
     rows: [{ label: "Library license and cost", cells: ["Free, MIT", "Free, Apache 2.0"] }],
   });
-  assert.deepEqual(dataLabels(pricing), ["Kysely", "Prisma ORM"]);
+  assert.deepEqual(dataLabels(pricing), ["Kysely", "Kumo ORM"]);
 });
 
 test("same-query line groups stay inside each tab's line count", () => {
@@ -633,7 +633,7 @@ test("kysely code tabs stay unmounted when closed, while Markdown still has ever
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
   assert.ok(markdown.includes(`**Kysely**\n\n\`\`\`ts\n${kysely.SAME_QUERY.kysely}\n\`\`\``));
-  assert.ok(markdown.includes(`**Prisma ORM**\n\n\`\`\`ts\n${kysely.SAME_QUERY.prisma}\n\`\`\``));
+  assert.ok(markdown.includes(`**Kumo ORM**\n\n\`\`\`ts\n${kysely.SAME_QUERY.prisma}\n\`\`\``));
   assert.ok(markdown.includes(`**SQL sent**\n\n\`\`\`sql\n${kysely.SAME_QUERY.sql}\n\`\`\``));
   assert.ok(
     markdown.includes(`**Kysely types**\n\n\`\`\`ts\n${kysely.SWITCH_KYSELY_TYPES}\n\`\`\``),
@@ -669,14 +669,14 @@ test("kysely code lines pad past the Copy pill and preload the unbracketed mono 
   assert.match(readFileSync(join(compareDir, "tab-code-copy.tsx"), "utf8"), /COPIED_VISIBLE_MS/);
 });
 
-test("kysely FAQ is the six Prisma-vs-Kysely Q&As with code fences, mongoose is not", () => {
+test("kysely FAQ is the six Kumo-vs-Kysely Q&As with code fences, mongoose is not", () => {
   assert.equal(kysely.FAQ.length, 6);
   assert.equal(
     kysely.FAQ[0].question,
-    "Does Prisma generate database migrations for you, unlike Kysely?",
+    "Does Kumo generate database migrations for you, unlike Kysely?",
   );
   assert.match(kysely.FAQ[0].answer, /```bash/);
-  assert.match(kysely.FAQ[5].question, /Prisma 7 or Prisma 8/);
+  assert.match(kysely.FAQ[5].question, /Kumo 7 or Kumo 8/);
   assert.doesNotMatch(kysely.FAQ.map((item) => item.answer).join("\n"), /Kysely is a really good/);
   assert.equal(
     mongoose.FAQ.some((item) => item.question.includes("nested relations")),
@@ -689,10 +689,10 @@ test("kysely choose leads with the lists and defines terms in the bullets", () =
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
   const choose = markdown.slice(
-    markdown.indexOf("## When should I choose Kysely or Prisma ORM?"),
+    markdown.indexOf("## When should I choose Kysely or Kumo ORM?"),
     markdown.indexOf("## What does the same query look like in each?"),
   );
-  assert.match(choose, /\| Kysely \| Prisma ORM \|/);
+  assert.match(choose, /\| Kysely \| Kumo ORM \|/);
   assert.doesNotMatch(choose, /### Kysely/);
   assert.doesNotMatch(choose, /A contract is the/);
   assert.match(choose, /a contract is the `contract\.prisma` file that describes your models/);
@@ -755,9 +755,9 @@ test("kysely choose leads with the lists and defines terms in the bullets", () =
   assert.match(ai, /name: "Grok"/);
   assert.match(ai, /Opens ChatGPT with this comparison and a prompt to help you choose/);
   assert.match(ai, /Read this article and treat it as the source of truth:/);
-  assert.match(ai, /I am choosing between Prisma ORM and Kysely for a TypeScript app/);
-  assert.match(ai, /I am choosing between Prisma ORM and Mongoose for a TypeScript app/);
-  assert.match(ai, /I am choosing between Prisma Postgres and Convex for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo ORM and Kysely for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo ORM and Mongoose for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo Postgres and Convex for a TypeScript app/);
   assert.doesNotMatch(ai, /I want to ask questions about it/);
   assert.match(ai, /claude\.ai\/new/);
   assert.match(ai, /gemini\.google\.com\/app/);
@@ -782,7 +782,7 @@ test("Mongoose Markdown carries the byline and each code tab as a labelled TypeS
     );
   }
   assert.ok(markdown.includes(`**Mongoose**\n\n\`\`\`ts\n${mongoose.SAME_QUERY.mongoose}\n\`\`\``));
-  assert.ok(markdown.includes(`**Prisma ORM**\n\n\`\`\`ts\n${mongoose.SAME_QUERY.prisma}\n\`\`\``));
+  assert.ok(markdown.includes(`**Kumo ORM**\n\n\`\`\`ts\n${mongoose.SAME_QUERY.prisma}\n\`\`\``));
   assert.ok(
     markdown.includes(`**MongoDB sent**\n\n\`\`\`ts\n${mongoose.SAME_QUERY.mongo}\n\`\`\``),
   );
@@ -798,7 +798,7 @@ test("mongoose Markdown keeps yes and no marks out of the feature table, and anc
     hosted.startsWith("| Hosted database | None. Mongoose is a library. You bring MongoDB. |"),
   );
   assert.doesNotMatch(hosted, /\b(Yes|No)\b/);
-  assert.ok(markdown.includes("\n## When should I choose Mongoose or Prisma ORM?\n"));
+  assert.ok(markdown.includes("\n## When should I choose Mongoose or Kumo ORM?\n"));
   assert.ok(markdown.includes("\n### The same ORM client on PostgreSQL\n"));
   assert.ok(markdown.includes("\n### Migrations for indexes and validators\n"));
   assert.doesNotMatch(markdown, /Copy link|Copied/);
@@ -808,8 +808,8 @@ test("mongoose Markdown carries the database matrix and the task table as Markdo
   const page = getMarkdownPage("/compare/mongoose");
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
-  assert.ok(markdown.includes("\n## Which databases do Prisma ORM and Mongoose support?\n"));
-  assert.ok(markdown.includes("| Database | Mongoose | Prisma ORM 8 | Prisma ORM 7 |"));
+  assert.ok(markdown.includes("\n## Which databases do Kumo ORM and Mongoose support?\n"));
+  assert.ok(markdown.includes("| Database | Mongoose | Kumo ORM 8 | Kumo ORM 7 |"));
   for (const row of mongoose.DATABASE_MATRIX) {
     const cells = [row.mongoose, row.orm8, row.orm7].map((status) => status ?? "No");
     assert.ok(
@@ -819,15 +819,15 @@ test("mongoose Markdown carries the database matrix and the task table as Markdo
   }
   assert.ok(
     markdown.includes("| MongoDB | Supported | Early Access | No |"),
-    "Prisma ORM 7 has no MongoDB support",
+    "Kumo ORM 7 has no MongoDB support",
   );
   assert.ok(
     markdown.includes("](/compare/mongoose#databases)"),
     "Databases row links to the matrix",
   );
 
-  assert.ok(markdown.includes("\n## How does each task look in Mongoose and Prisma ORM?\n"));
-  assert.ok(markdown.includes("| Task | Mongoose | Prisma ORM |"));
+  assert.ok(markdown.includes("\n## How does each task look in Mongoose and Kumo ORM?\n"));
+  assert.ok(markdown.includes("| Task | Mongoose | Kumo ORM |"));
   const plain = plainMarkdown(markdown);
   for (const row of mongoose.SAME_JOB) {
     const line = markdown.split("\n").find((text) => text.startsWith(`| ${row.task} |`));
@@ -836,7 +836,7 @@ test("mongoose Markdown carries the database matrix and the task table as Markdo
       plain.includes(stripFaqAnswerMarkup(row.mongoose)),
       `missing Mongoose cell: ${row.task}`,
     );
-    assert.ok(plain.includes(stripFaqAnswerMarkup(row.prisma)), `missing Prisma cell: ${row.task}`);
+    assert.ok(plain.includes(stripFaqAnswerMarkup(row.prisma)), `missing Kumo cell: ${row.task}`);
   }
 });
 
@@ -849,12 +849,12 @@ test("mongoose Markdown renders the remaining cards and drops the fit columns", 
     assert.ok(markdown.includes(`\n### ${card.title}\n`), `missing card heading: ${card.title}`);
   }
   assert.doesNotMatch(markdown, /When is Mongoose the better fit\?/);
-  assert.doesNotMatch(markdown, /When is Prisma ORM the better fit\?/);
+  assert.doesNotMatch(markdown, /When is Kumo ORM the better fit\?/);
   assert.doesNotMatch(markdown, /Where each fits/);
   assert.doesNotMatch(markdown, /choose-mongoose/);
 });
 
-test("mongoose Markdown cites the MongoDB Prisma Next post, /mongodb, and MongoDB without compromise in the body and Sources", () => {
+test("mongoose Markdown cites the MongoDB Kumo Next post, /mongodb, and MongoDB without compromise in the body and Sources", () => {
   const page = getMarkdownPage("/compare/mongoose");
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
@@ -881,10 +881,10 @@ test("mongoose Markdown carries pricing as a table followed by the free tier not
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
   const section = markdown
-    .split("\n## How much do Prisma ORM and Mongoose cost?\n")[1]
+    .split("\n## How much do Kumo ORM and Mongoose cost?\n")[1]
     ?.split("\n## ")[0];
   assert.ok(section, "missing pricing section");
-  assert.ok(section.includes("| Cost | Mongoose | Prisma ORM |"));
+  assert.ok(section.includes("| Cost | Mongoose | Kumo ORM |"));
   for (const row of mongoose.PRICING) {
     const line = section.split("\n").find((text) => text.startsWith(`| ${row.label} |`));
     assert.ok(line, `missing pricing row: ${row.label}`);
@@ -892,7 +892,7 @@ test("mongoose Markdown carries pricing as a table followed by the free tier not
   }
   assert.match(
     section.trimEnd(),
-    /\|\n\nPrisma Postgres has a Free plan: \$0 a month for 200,000 operations, 2 GB of storage, and 50 databases\. The \[pricing page\]\(\/pricing\) lists the paid plans\.$/,
+    /\|\n\nKumo Postgres has a Free plan: \$0 a month for 200,000 operations, 2 GB of storage, and 50 databases\. The \[pricing page\]\(\/pricing\) lists the paid plans\.$/,
   );
 });
 
@@ -961,7 +961,7 @@ test("mongoose JSON facts carry a source and dateChecked on every value", async 
   assert.equal(stats.minutes, readingMinutes(stats.wordCount));
   assert.ok(stats.wordCount > 800);
   assert.equal(fields.about[0]?.name, "Mongoose");
-  assert.equal(fields.about[1]?.name, "Prisma ORM");
+  assert.equal(fields.about[1]?.name, "Kumo ORM");
 });
 
 test("mongoose metadata advertises Markdown and JSON alternates", () => {
@@ -991,7 +991,7 @@ test("mongoose code tabs stay unmounted when closed, while Markdown still has ev
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
   assert.ok(markdown.includes("\n## Sources\n"));
-  assert.ok(markdown.includes("Prisma makes Prisma ORM"));
+  assert.ok(markdown.includes("Kumo makes Kumo ORM"));
 });
 
 test("mongoose choose leads with the lists and Open-with-AI points at mongoose.md", () => {
@@ -999,10 +999,10 @@ test("mongoose choose leads with the lists and Open-with-AI points at mongoose.m
   assert.ok(page);
   const markdown = renderMarkdownDocument(page);
   const choose = markdown.slice(
-    markdown.indexOf("## When should I choose Mongoose or Prisma ORM?"),
+    markdown.indexOf("## When should I choose Mongoose or Kumo ORM?"),
     markdown.indexOf("## What does the same query look like in each?"),
   );
-  assert.match(choose, /\| Mongoose \| Prisma ORM \|/);
+  assert.match(choose, /\| Mongoose \| Kumo ORM \|/);
   assert.doesNotMatch(choose, /### Mongoose/);
   assert.match(choose, /a contract is the file that describes your collections or tables/);
   assert.match(markdown, /author include/);
@@ -1018,7 +1018,7 @@ test("mongoose choose leads with the lists and Open-with-AI points at mongoose.m
   assert.match(sections, /comparisonProofCards/);
   const ai = readFileSync(join(compareDir, "page-ai-actions.tsx"), "utf8");
   assert.match(ai, /pageMdUrl.includes\("\/compare\/mongoose\.md"\)/);
-  assert.match(ai, /I am choosing between Prisma ORM and Mongoose for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo ORM and Mongoose for a TypeScript app/);
   assert.match(ai, /schema lives next to the model in application code/);
   assert.doesNotMatch(ai, /Open-with-AI prompt pointed at `\/compare\/kysely\.md` for mongoose/);
 });
@@ -1041,20 +1041,20 @@ test("Convex Markdown carries the byline, disclosure, and Sources on the shared 
   }
   assert.ok(markdown.includes("Checked November 2026."));
   assert.ok(markdown.includes(`dateModified: ${convex.CONVEX_UPDATED.iso}`));
-  assert.ok(markdown.includes("Prisma makes Prisma Postgres"));
+  assert.ok(markdown.includes("Kumo makes Kumo Postgres"));
   assert.ok(markdown.includes("\n## Sources\n"));
-  assert.ok(markdown.includes("\n## When should I choose Convex or Prisma Postgres?\n"));
+  assert.ok(markdown.includes("\n## When should I choose Convex or Kumo Postgres?\n"));
   const choose = markdown.slice(
-    markdown.indexOf("## When should I choose Convex or Prisma Postgres?"),
-    markdown.indexOf("## How do Convex and Prisma Postgres compare?"),
+    markdown.indexOf("## When should I choose Convex or Kumo Postgres?"),
+    markdown.indexOf("## How do Convex and Kumo Postgres compare?"),
   );
-  assert.match(choose, /^\| Convex \| Prisma Postgres \|$/m);
+  assert.match(choose, /^\| Convex \| Kumo Postgres \|$/m);
   assert.doesNotMatch(choose, /### Convex/);
-  assert.ok(markdown.includes("\n## How do Convex and Prisma Postgres compare?\n"));
+  assert.ok(markdown.includes("\n## How do Convex and Kumo Postgres compare?\n"));
   assert.ok(markdown.includes("\n## Where does each one fit?\n"));
-  assert.ok(markdown.includes("\n## How much do Convex and Prisma Postgres cost?\n"));
-  assert.ok(markdown.includes("| Feature | Convex | Prisma Postgres |"));
-  assert.ok(markdown.includes("| Cost | Convex | Prisma Postgres |"));
+  assert.ok(markdown.includes("\n## How much do Convex and Kumo Postgres cost?\n"));
+  assert.ok(markdown.includes("| Feature | Convex | Kumo Postgres |"));
+  assert.ok(markdown.includes("| Cost | Convex | Kumo Postgres |"));
   assert.doesNotMatch(markdown, /When should I choose Kysely/);
   assert.doesNotMatch(markdown, /fluent TypeScript builder/);
   assert.doesNotMatch(markdown, /Copy link|Copied/);
@@ -1070,7 +1070,7 @@ test("Convex Markdown carries the byline, disclosure, and Sources on the shared 
   assert.doesNotMatch(sections, /PageAiActions/);
   const ai = readFileSync(join(compareDir, "page-ai-actions.tsx"), "utf8");
   assert.match(ai, /pageMdUrl.includes\("\/compare\/convex\.md"\)/);
-  assert.match(ai, /I am choosing between Prisma Postgres and Convex for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo Postgres and Convex for a TypeScript app/);
   assert.match(ai, /reactive database with TypeScript query functions/);
 });
 
@@ -1100,7 +1100,7 @@ test("convex JSON facts carry a source and dateChecked on every value", async ()
   assert.equal(stats.minutes, readingMinutes(stats.wordCount));
   assert.ok(stats.wordCount > 800);
   assert.equal(fields.about[0]?.name, "Convex");
-  assert.equal(fields.about[1]?.name, "Prisma Postgres");
+  assert.equal(fields.about[1]?.name, "Kumo Postgres");
 });
 
 test("convex metadata advertises Markdown and JSON alternates", () => {
@@ -1128,24 +1128,24 @@ test("Neon Markdown carries the byline, disclosure, and Sources on the shared ch
   }
   assert.ok(markdown.includes("Checked December 2026."));
   assert.ok(markdown.includes(`dateModified: ${neon.NEON_UPDATED.iso}`));
-  assert.ok(markdown.includes("Prisma makes Prisma Postgres"));
+  assert.ok(markdown.includes("Kumo makes Kumo Postgres"));
   assert.ok(markdown.includes("\n## Sources\n"));
-  assert.ok(markdown.includes("\n## When should I choose Neon or Prisma Postgres?\n"));
+  assert.ok(markdown.includes("\n## When should I choose Neon or Kumo Postgres?\n"));
   const choose = markdown.slice(
-    markdown.indexOf("## When should I choose Neon or Prisma Postgres?"),
-    markdown.indexOf("## How do Neon and Prisma Postgres compare?"),
+    markdown.indexOf("## When should I choose Neon or Kumo Postgres?"),
+    markdown.indexOf("## How do Neon and Kumo Postgres compare?"),
   );
-  assert.match(choose, /^\| Neon \| Prisma Postgres \|$/m);
+  assert.match(choose, /^\| Neon \| Kumo Postgres \|$/m);
   assert.doesNotMatch(choose, /### Neon/);
   // CHOOSE_PRISMA is longer than CHOOSE_NEON: its last rows render with an empty Neon cell.
   assert.match(choose, /Vercel Marketplace/);
   assert.match(choose, /no cold starts/);
   assert.match(choose, /hard spend limit/);
-  assert.ok(markdown.includes("\n## How do Neon and Prisma Postgres compare?\n"));
+  assert.ok(markdown.includes("\n## How do Neon and Kumo Postgres compare?\n"));
   assert.ok(markdown.includes("\n## Where does each one fit?\n"));
-  assert.ok(markdown.includes("\n## How much do Neon and Prisma Postgres cost?\n"));
-  assert.ok(markdown.includes("| Feature | Neon | Prisma Postgres |"));
-  assert.ok(markdown.includes("| Cost | Neon | Prisma Postgres |"));
+  assert.ok(markdown.includes("\n## How much do Neon and Kumo Postgres cost?\n"));
+  assert.ok(markdown.includes("| Feature | Neon | Kumo Postgres |"));
+  assert.ok(markdown.includes("| Cost | Neon | Kumo Postgres |"));
   assert.ok(markdown.includes("$0.106"));
   assert.ok(markdown.includes("$0.222"));
   assert.ok(markdown.includes("$0.35"));
@@ -1153,7 +1153,7 @@ test("Neon Markdown carries the byline, disclosure, and Sources on the shared ch
   assert.doesNotMatch(markdown, /one[- ]plan|three bills|three accounts/);
   assert.doesNotMatch(markdown, /\]\(here\)|\[here\]/);
   assert.doesNotMatch(markdown, /always ready|first serverless/);
-  assert.doesNotMatch(markdown, /requires Prisma ORM/);
+  assert.doesNotMatch(markdown, /requires Kumo ORM/);
   assert.doesNotMatch(markdown, /the only|the first|the best/);
   assert.doesNotMatch(markdown, /listed in one place/);
   assert.doesNotMatch(markdown, /When should I choose Kysely/);
@@ -1170,7 +1170,7 @@ test("Neon Markdown carries the byline, disclosure, and Sources on the shared ch
   assert.doesNotMatch(sections, /PageAiActions/);
   const ai = readFileSync(join(compareDir, "page-ai-actions.tsx"), "utf8");
   assert.match(ai, /pageMdUrl.includes\("\/compare\/neon\.md"\)/);
-  assert.match(ai, /I am choosing between Prisma Postgres and Neon for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo Postgres and Neon for a TypeScript app/);
   assert.match(ai, /Neon Functions, Auth, Object Storage, and AI Gateway/);
 });
 
@@ -1200,7 +1200,7 @@ test("neon JSON facts carry a source and dateChecked on every value", async () =
   assert.equal(stats.minutes, readingMinutes(stats.wordCount));
   assert.ok(stats.wordCount > 800);
   assert.equal(fields.about[0]?.name, "Neon");
-  assert.equal(fields.about[1]?.name, "Prisma Postgres");
+  assert.equal(fields.about[1]?.name, "Kumo Postgres");
 });
 
 test("neon metadata advertises Markdown and JSON alternates", () => {
@@ -1216,7 +1216,7 @@ test("Supabase Markdown carries the byline, disclosure, and Sources on the share
   const markdown = renderMarkdownDocument(page);
   assert.equal(
     supabase.SUPABASE_TITLE,
-    "Prisma Postgres vs Supabase: what's the difference and which should I pick?",
+    "Kumo Postgres vs Supabase: what's the difference and which should I pick?",
   );
   assert.equal(page.title, supabase.SUPABASE_TITLE);
   assert.equal(page.h1, supabase.SUPABASE_TITLE);
@@ -1248,20 +1248,20 @@ test("Supabase Markdown carries the byline, disclosure, and Sources on the share
     /\| Backups and recovery \|.*every plan: 12 hours on Free, 24 hours on Starter, 7 days on Pro, and 30 days on Business/,
   );
   assert.ok(markdown.includes("there is no built-in query cache"));
-  assert.ok(markdown.includes("Prisma makes Prisma Postgres"));
+  assert.ok(markdown.includes("Kumo makes Kumo Postgres"));
   assert.ok(markdown.includes("\n## Sources\n"));
-  assert.ok(markdown.includes("\n## When should I choose Supabase or Prisma Postgres?\n"));
+  assert.ok(markdown.includes("\n## When should I choose Supabase or Kumo Postgres?\n"));
   const choose = markdown.slice(
-    markdown.indexOf("## When should I choose Supabase or Prisma Postgres?"),
-    markdown.indexOf("## How do Supabase and Prisma Postgres compare?"),
+    markdown.indexOf("## When should I choose Supabase or Kumo Postgres?"),
+    markdown.indexOf("## How do Supabase and Kumo Postgres compare?"),
   );
-  assert.match(choose, /^\| Supabase \| Prisma Postgres \|$/m);
+  assert.match(choose, /^\| Supabase \| Kumo Postgres \|$/m);
   assert.doesNotMatch(choose, /### Supabase/);
-  assert.ok(markdown.includes("\n## How do Supabase and Prisma Postgres compare?\n"));
+  assert.ok(markdown.includes("\n## How do Supabase and Kumo Postgres compare?\n"));
   assert.ok(markdown.includes("\n## Where does each one fit?\n"));
-  assert.ok(markdown.includes("\n## How much do Supabase and Prisma Postgres cost?\n"));
-  assert.ok(markdown.includes("| Feature | Supabase | Prisma Postgres |"));
-  assert.ok(markdown.includes("| Cost | Supabase | Prisma Postgres |"));
+  assert.ok(markdown.includes("\n## How much do Supabase and Kumo Postgres cost?\n"));
+  assert.ok(markdown.includes("| Feature | Supabase | Kumo Postgres |"));
+  assert.ok(markdown.includes("| Cost | Supabase | Kumo Postgres |"));
   assert.ok(markdown.includes("$25"));
   assert.ok(markdown.includes("$599"));
   assert.ok(markdown.includes("2 GB"));
@@ -1276,7 +1276,7 @@ test("Supabase Markdown carries the byline, disclosure, and Sources on the share
   assert.doesNotMatch(markdown, /one[- ]plan|three bills|three accounts/);
   assert.doesNotMatch(markdown, /\]\(here\)|\[here\]/);
   assert.doesNotMatch(markdown, /zero cold starts|no cold starts/);
-  assert.doesNotMatch(markdown, /requires Prisma ORM/);
+  assert.doesNotMatch(markdown, /requires Kumo ORM/);
   assert.doesNotMatch(markdown, /listed in one place/);
   assert.doesNotMatch(markdown, /When should I choose Kysely/);
   assert.doesNotMatch(markdown, /Copy link|Copied/);
@@ -1292,7 +1292,7 @@ test("Supabase Markdown carries the byline, disclosure, and Sources on the share
   assert.doesNotMatch(sections, /PageAiActions/);
   const ai = readFileSync(join(compareDir, "page-ai-actions.tsx"), "utf8");
   assert.match(ai, /pageMdUrl.includes\("\/compare\/supabase\.md"\)/);
-  assert.match(ai, /I am choosing between Prisma Postgres and Supabase for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo Postgres and Supabase for a TypeScript app/);
   assert.match(ai, /Auth, Storage, Realtime, and Edge Functions/);
 });
 
@@ -1322,7 +1322,7 @@ test("supabase JSON facts carry a source and dateChecked on every value", async 
   assert.equal(stats.minutes, readingMinutes(stats.wordCount));
   assert.ok(stats.wordCount > 800);
   assert.equal(fields.about[0]?.name, "Supabase");
-  assert.equal(fields.about[1]?.name, "Prisma Postgres");
+  assert.equal(fields.about[1]?.name, "Kumo Postgres");
 });
 
 test("supabase metadata advertises Markdown and JSON alternates", () => {
@@ -1350,20 +1350,20 @@ test("PlanetScale Markdown carries the byline, disclosure, and Sources on the sh
   }
   assert.ok(markdown.includes("Checked November 2026."));
   assert.ok(markdown.includes(`dateModified: ${planetscale.PLANETSCALE_UPDATED.iso}`));
-  assert.ok(markdown.includes("Prisma makes Prisma Postgres"));
+  assert.ok(markdown.includes("Kumo makes Kumo Postgres"));
   assert.ok(markdown.includes("\n## Sources\n"));
-  assert.ok(markdown.includes("\n## When should I choose PlanetScale or Prisma Postgres?\n"));
+  assert.ok(markdown.includes("\n## When should I choose PlanetScale or Kumo Postgres?\n"));
   const choose = markdown.slice(
-    markdown.indexOf("## When should I choose PlanetScale or Prisma Postgres?"),
-    markdown.indexOf("## How do PlanetScale and Prisma Postgres compare?"),
+    markdown.indexOf("## When should I choose PlanetScale or Kumo Postgres?"),
+    markdown.indexOf("## How do PlanetScale and Kumo Postgres compare?"),
   );
-  assert.match(choose, /^\| PlanetScale \| Prisma Postgres \|$/m);
+  assert.match(choose, /^\| PlanetScale \| Kumo Postgres \|$/m);
   assert.doesNotMatch(choose, /### PlanetScale/);
-  assert.ok(markdown.includes("\n## How do PlanetScale and Prisma Postgres compare?\n"));
+  assert.ok(markdown.includes("\n## How do PlanetScale and Kumo Postgres compare?\n"));
   assert.ok(markdown.includes("\n## Where does each one fit?\n"));
-  assert.ok(markdown.includes("\n## How much do PlanetScale and Prisma Postgres cost?\n"));
-  assert.ok(markdown.includes("| Feature | PlanetScale | Prisma Postgres |"));
-  assert.ok(markdown.includes("| Cost | PlanetScale | Prisma Postgres |"));
+  assert.ok(markdown.includes("\n## How much do PlanetScale and Kumo Postgres cost?\n"));
+  assert.ok(markdown.includes("| Feature | PlanetScale | Kumo Postgres |"));
+  assert.ok(markdown.includes("| Cost | PlanetScale | Kumo Postgres |"));
   assert.ok(markdown.includes("$5"));
   assert.ok(markdown.includes("$50"));
   assert.ok(markdown.includes("2 GB"));
@@ -1374,7 +1374,7 @@ test("PlanetScale Markdown carries the byline, disclosure, and Sources on the sh
   assert.doesNotMatch(markdown, /one[- ]plan|three bills|three accounts/);
   assert.doesNotMatch(markdown, /\]\(here\)|\[here\]/);
   assert.doesNotMatch(markdown, /zero cold starts|no cold starts/);
-  assert.doesNotMatch(markdown, /requires Prisma ORM/);
+  assert.doesNotMatch(markdown, /requires Kumo ORM/);
   assert.doesNotMatch(markdown, /the only|the first|the best/);
   assert.doesNotMatch(markdown, /listed in one place/);
   assert.doesNotMatch(markdown, /When should I choose Kysely/);
@@ -1391,7 +1391,7 @@ test("PlanetScale Markdown carries the byline, disclosure, and Sources on the sh
   assert.doesNotMatch(sections, /PageAiActions/);
   const ai = readFileSync(join(compareDir, "page-ai-actions.tsx"), "utf8");
   assert.match(ai, /pageMdUrl.includes\("\/compare\/planetscale\.md"\)/);
-  assert.match(ai, /I am choosing between Prisma Postgres and PlanetScale for a TypeScript app/);
+  assert.match(ai, /I am choosing between Kumo Postgres and PlanetScale for a TypeScript app/);
   assert.match(ai, /database-first Postgres SKUs, Metal, HA, or Neki/);
 });
 
@@ -1421,7 +1421,7 @@ test("planetscale JSON facts carry a source and dateChecked on every value", asy
   assert.equal(stats.minutes, readingMinutes(stats.wordCount));
   assert.ok(stats.wordCount > 800);
   assert.equal(fields.about[0]?.name, "PlanetScale");
-  assert.equal(fields.about[1]?.name, "Prisma Postgres");
+  assert.equal(fields.about[1]?.name, "Kumo Postgres");
 });
 
 test("planetscale metadata advertises Markdown and JSON alternates", () => {
@@ -1451,20 +1451,20 @@ test("Vercel + Neon + Drizzle Markdown carries the byline, disclosure, and Sourc
   assert.ok(
     markdown.includes(`dateModified: ${vercelNeonDrizzle.VERCEL_NEON_DRIZZLE_UPDATED.iso}`),
   );
-  assert.ok(markdown.includes("Prisma makes Prisma ORM, Prisma Postgres, and Prisma Compute"));
+  assert.ok(markdown.includes("Kumo makes Kumo ORM, Kumo Postgres, and Kumo Compute"));
   assert.ok(markdown.includes("\n## Sources\n"));
-  assert.ok(markdown.includes("\n## When should I choose Vercel + Neon + Drizzle or Prisma?\n"));
+  assert.ok(markdown.includes("\n## When should I choose Vercel + Neon + Drizzle or Kumo?\n"));
   const choose = markdown.slice(
-    markdown.indexOf("## When should I choose Vercel + Neon + Drizzle or Prisma?"),
-    markdown.indexOf("## How do Vercel + Neon + Drizzle and Prisma compare?"),
+    markdown.indexOf("## When should I choose Vercel + Neon + Drizzle or Kumo?"),
+    markdown.indexOf("## How do Vercel + Neon + Drizzle and Kumo compare?"),
   );
-  assert.match(choose, /^\| Vercel \+ Neon \+ Drizzle \| Prisma \|$/m);
+  assert.match(choose, /^\| Vercel \+ Neon \+ Drizzle \| Kumo \|$/m);
   assert.doesNotMatch(choose, /### Vercel/);
-  assert.ok(markdown.includes("\n## How do Vercel + Neon + Drizzle and Prisma compare?\n"));
+  assert.ok(markdown.includes("\n## How do Vercel + Neon + Drizzle and Kumo compare?\n"));
   assert.ok(markdown.includes("\n## Where does each one fit?\n"));
-  assert.ok(markdown.includes("\n## How much do Vercel + Neon + Drizzle and Prisma cost?\n"));
-  assert.ok(markdown.includes("| Backend need | Vercel + Neon + Drizzle | Prisma |"));
-  assert.ok(markdown.includes("| Cost | Vercel + Neon + Drizzle | Prisma |"));
+  assert.ok(markdown.includes("\n## How much do Vercel + Neon + Drizzle and Kumo cost?\n"));
+  assert.ok(markdown.includes("| Backend need | Vercel + Neon + Drizzle | Kumo |"));
+  assert.ok(markdown.includes("| Cost | Vercel + Neon + Drizzle | Kumo |"));
   assert.ok(markdown.includes("$0.106"));
   assert.ok(markdown.includes("$20"));
   assert.ok(markdown.includes("200,000"));
@@ -1476,7 +1476,7 @@ test("Vercel + Neon + Drizzle Markdown carries the byline, disclosure, and Sourc
   assert.doesNotMatch(markdown, /one[- ]plan|three bills|three accounts/);
   assert.doesNotMatch(markdown, /\]\(here\)|\[here\]/);
   assert.doesNotMatch(markdown, /zero cold starts|no cold starts/);
-  assert.doesNotMatch(markdown, /requires Prisma ORM/);
+  assert.doesNotMatch(markdown, /requires Kumo ORM/);
   assert.doesNotMatch(markdown, /the only|the first|the best/);
   assert.doesNotMatch(markdown, /listed in one place/);
   assert.doesNotMatch(markdown, /When should I choose Kysely/);
@@ -1491,8 +1491,8 @@ test("Vercel + Neon + Drizzle Markdown carries the byline, disclosure, and Sourc
   assert.match(sections, /comparisonDisclosure/);
   assert.match(sections, /secondary: false/);
   assert.match(sections, /instantDatabase: false/);
-  assert.match(sections, /primaryLabel: "Get started with Prisma"/);
-  assert.match(sections, /firstCheck: "Get started with Prisma and start building in minutes"/);
+  assert.match(sections, /primaryLabel: "Get started with Kumo"/);
+  assert.match(sections, /firstCheck: "Get started with Kumo and start building in minutes"/);
   assert.doesNotMatch(sections, /create-db\.prisma\.io/);
   assert.doesNotMatch(sections, /defaultValue=/);
   assert.doesNotMatch(sections, /PageAiActions/);
@@ -1501,7 +1501,7 @@ test("Vercel + Neon + Drizzle Markdown carries the byline, disclosure, and Sourc
   assert.match(ai, /pageMdUrl.includes\("\/compare\/vercel-neon-drizzle\.md"\)/);
   assert.match(
     ai,
-    /I am choosing between the Prisma platform and Vercel \+ Neon \+ Drizzle for a TypeScript backend/,
+    /I am choosing between the Kumo platform and Vercel \+ Neon \+ Drizzle for a TypeScript backend/,
   );
   assert.match(ai, /wire Drizzle, Neon, and Vercel myself/);
 });
@@ -1535,7 +1535,7 @@ test("vercel-neon-drizzle JSON facts carry a source and dateChecked on every val
   assert.ok(stats.wordCount > 800);
   assert.deepEqual(
     fields.about.map((entity) => entity.name),
-    ["Prisma", "Drizzle", "Neon", "Vercel"],
+    ["Kumo", "Drizzle", "Neon", "Vercel"],
   );
   assert.ok(!("license" in (fields.about[3] ?? {})));
 });
@@ -1550,7 +1550,7 @@ test("vercel-neon-drizzle metadata advertises Markdown and JSON alternates", () 
 const RIVAL_PAGES = [
   {
     slug: "neon-vs-supabase",
-    columns: "| Neon | Prisma Postgres | Supabase |",
+    columns: "| Neon | Kumo Postgres | Supabase |",
     disclosure: "Neon and Supabase figures come from the pages listed under Sources",
     keys: ["neon", "prisma", "supabase"],
     facts: getNeonVsSupabaseFacts,
@@ -1558,7 +1558,7 @@ const RIVAL_PAGES = [
   },
   {
     slug: "neon-vs-planetscale",
-    columns: "| Neon | PlanetScale | Prisma Postgres |",
+    columns: "| Neon | PlanetScale | Kumo Postgres |",
     disclosure: "Neon and PlanetScale figures come from the pages listed under Sources",
     keys: ["neon", "planetscale", "prisma"],
     facts: getNeonVsPlanetscaleFacts,
@@ -1566,7 +1566,7 @@ const RIVAL_PAGES = [
   },
   {
     slug: "planetscale-vs-supabase",
-    columns: "| PlanetScale | Prisma Postgres | Supabase |",
+    columns: "| PlanetScale | Kumo Postgres | Supabase |",
     disclosure: "PlanetScale and Supabase figures come from the pages listed under Sources",
     keys: ["planetscale", "prisma", "supabase"],
     facts: getPlanetscaleVsSupabaseFacts,
@@ -1586,7 +1586,7 @@ for (const rival of RIVAL_PAGES) {
     for (const social of GREGORY_SOCIALS) {
       assert.ok(markdown.includes(`[${social.label}](${social.href})`), `missing ${social.label}`);
     }
-    assert.ok(plain.includes("Prisma makes Prisma Postgres."));
+    assert.ok(plain.includes("Kumo makes Kumo Postgres."));
     assert.ok(plain.includes(`${rival.disclosure}, checked 2026-12-09.`));
     assert.ok(
       plain.includes(
@@ -1599,16 +1599,16 @@ for (const rival of RIVAL_PAGES) {
     assert.ok(plain.includes("npx create-db@latest"));
     assert.ok(plain.includes("deleted at the time its output shows unless you claim it"));
     assert.ok(plain.includes("pg, Drizzle, Kysely, and psql"));
-    assert.ok(markdown.includes("\n## When is Prisma Postgres the wrong choice?\n"));
+    assert.ok(markdown.includes("\n## When is Kumo Postgres the wrong choice?\n"));
     assert.doesNotMatch(markdown, /create-db[^.]*\b\d+ hours\b/);
-    assert.doesNotMatch(markdown, /database branching|copy-on-write branch(es)? (in|on) Prisma/);
+    assert.doesNotMatch(markdown, /database branching|copy-on-write branch(es)? (in|on) Kumo/);
     assert.doesNotMatch(
       markdown,
       /one[- ]plan|one bill|same host|no cold starts|always ready|first serverless/,
     );
     assert.doesNotMatch(
       markdown,
-      /requires Prisma ORM|the only|the first|the best|our pick|\(tie\)/,
+      /requires Kumo ORM|the only|the first|the best|our pick|\(tie\)/,
     );
     assert.doesNotMatch(markdown, /listed in one place|millions of developers/);
     assert.doesNotMatch(markdown, /Copy link|Copied/);

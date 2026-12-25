@@ -5,7 +5,7 @@
 // side is the CLI path an agent takes without Neon's Vercel integration:
 // neonctl creates the branch and prints its connection string, then
 // `vercel env add <name> <environment> <git-branch>` stores it for that
-// branch's previews before `vercel deploy`. The Prisma side is
+// branch's previews before `vercel deploy`. The Kumo side is
 // `prisma deploy --environment` (docs: cli/deploy) and the resource tree it
 // prints (docs: compute/deploy-on-push); the ids and URL are illustrative.
 
@@ -46,7 +46,7 @@ export const VENDOR_TRANSCRIPT: Transcript = {
 };
 
 export const PRISMA_TRANSCRIPT: Transcript = {
-  name: "Prisma",
+  name: "Kumo",
   meta: "1 command",
   lines: [
     { kind: "command", head: "npx prisma deploy", tail: "--environment feature/checkout" },

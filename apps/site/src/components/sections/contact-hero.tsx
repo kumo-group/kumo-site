@@ -68,7 +68,7 @@ export async function ContactHero() {
                 Talk to <GlassGlide>the team</GlassGlide>
               </h1>
               <p className="mt-6 max-w-[46ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-                Evaluating Prisma, planning a migration, or exploring a partnership? Tell us what
+                Evaluating Kumo, planning a migration, or exploring a partnership? Tell us what
                 you&apos;re working on and we&apos;ll route your message to the right person.
                 Already building and need help? We&apos;ll point you to the fastest support channel.
               </p>

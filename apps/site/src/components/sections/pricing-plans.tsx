@@ -5,7 +5,7 @@ import { renderFaqAnswer } from "@/lib/faq-answer";
 import { cn } from "@/lib/utils";
 import { PricingCalculatorLink } from "./pricing-calculator-link";
 
-// The plans as two sections, Prisma Compute and Prisma Postgres, each stating
+// The plans as two sections, Kumo Compute and Kumo Postgres, each stating
 // its rule once (client and CEO review, 2026-11-24, mock-up 4C). The four
 // cards it replaces made it "too hard to figure out what compute costs": the
 // shared Compute rates sat in a band below, away from Compute. Here the table
@@ -16,8 +16,8 @@ import { PricingCalculatorLink } from "./pricing-calculator-link";
 //    rows change in every column.
 //
 // Numbers are LOCKED IN, hand-entered by Shane (Compute GA, 2026-08-24, and
-// the V2 corrections: Gregory 2026-07-24, Shane 2026-07-29). Keep the Prisma
-// Compute and Prisma Postgres groups in pricing-spec-table.tsx, calc.ts,
+// the V2 corrections: Gregory 2026-07-24, Shane 2026-07-29). Keep the Kumo
+// Compute and Kumo Postgres groups in pricing-spec-table.tsx, calc.ts,
 // pricing-data.ts and markdown/pricing.ts in sync with these.
 //
 // Free has no usage billing: it includes fixed amounts of every meter. Its
@@ -157,11 +157,11 @@ export const FREE_COMPUTE_ALLOWANCES = ["360 GB-hours", "4 vCPU-hours", "10 GB"]
 
 export const PLAN_SECTIONS = {
   compute: {
-    title: "Prisma Compute",
+    title: "Kumo Compute",
     rule: "Usage costs the same on every paid plan.",
   },
   postgres: {
-    title: "Prisma Postgres",
+    title: "Kumo Postgres",
     rule: "Extra usage costs less on higher plans.",
   },
   platform: {
@@ -183,7 +183,7 @@ export const NO_DAILY_BACKUPS = "None (12-hour point-in-time recovery)";
 const JUMP_LINKS = [
   { href: "/pricing/calculator", label: "Estimate your bill" },
   { href: "#compare-plans", label: "Compare all features" },
-  { href: "#compare", label: "Prisma vs Netlify, Supabase and Railway" },
+  { href: "#compare", label: "Kumo vs Netlify, Supabase and Railway" },
 ];
 
 const LINE = "border-contrast/[0.06]";
@@ -368,7 +368,7 @@ function PlansTable() {
     <div className="hidden lg:block">
       <table className="w-full table-fixed border-separate border-spacing-0">
         <caption className="sr-only">
-          Plans, with Prisma Compute and Prisma Postgres pricing
+          Plans, with Kumo Compute and Kumo Postgres pricing
         </caption>
         <colgroup>
           <col className="w-[176px] xl:w-[200px]" />
@@ -625,7 +625,7 @@ function PlansStacked() {
           <SectionHead section="compute" />
         </p>
         <table className="mt-5 w-full">
-          <caption className="sr-only">Prisma Compute requests included per plan</caption>
+          <caption className="sr-only">Kumo Compute requests included per plan</caption>
           <thead>
             <tr>
               <th scope="col" className={MINI_TH}>
@@ -676,7 +676,7 @@ function PlansStacked() {
           <SectionHead section="postgres" />
         </p>
         <table className="mt-5 w-full table-fixed">
-          <caption className="sr-only">Prisma Postgres operations and storage per plan</caption>
+          <caption className="sr-only">Kumo Postgres operations and storage per plan</caption>
           <colgroup>
             <col className="w-[30%]" />
             <col />
@@ -721,12 +721,12 @@ function PlansStacked() {
           </tbody>
         </table>
         <MiniTable
-          caption="Prisma Postgres databases and daily backups per plan"
+          caption="Kumo Postgres databases and daily backups per plan"
           columns={["Databases", "Daily backups"]}
           cells={(plan) => [plan.databases, plan.backups ?? NO_DAILY_BACKUPS]}
         />
         <MiniTable
-          caption="Prisma Postgres point-in-time recovery per plan"
+          caption="Kumo Postgres point-in-time recovery per plan"
           columns={["Point-in-time recovery"]}
           cells={(plan) => [plan.pitr ?? "—"]}
         />

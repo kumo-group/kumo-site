@@ -1,10 +1,10 @@
-# Prisma With Layout
+# Kumo With Layout
 
-Reusable components and layout for "Prisma with X" technology pages.
+Reusable components and layout for "Kumo with X" technology pages.
 
 ## Overview
 
-This layout provides a consistent structure for pages showcasing Prisma integration with different technologies (Next.js, Remix, Nuxt, etc.). All components are framework-agnostic and data-driven.
+This layout provides a consistent structure for pages showcasing Kumo integration with different technologies (Next.js, Remix, Nuxt, etc.). All components are framework-agnostic and data-driven.
 
 ## File Structure
 
@@ -12,7 +12,7 @@ This layout provides a consistent structure for pages showcasing Prisma integrat
 prisma-with/
 ├── layout.tsx              # Main layout component
 ├── hero.tsx                # Hero section with tech logos
-├── why-section.tsx         # "Why Prisma + Tech?" card grid
+├── why-section.tsx         # "Why Kumo + Tech?" card grid
 ├── how-section.tsx         # "How they fit together" with tabs & code
 ├── resources-section.tsx   # Blog posts/resources cards
 ├── quote-section.tsx       # Customer testimonial
@@ -31,11 +31,11 @@ Create a JSON file in `src/data/prisma-with/[tech-name].json` following the stru
 {
   "hero": {
     "tech": "Next.js",
-    "eyebrow": "Prisma in your stack",
+    "eyebrow": "Kumo in your stack",
     "icon": "fa-solid fa-layer-group",
     "imageUrl": "/icons/technologies/nextjs.svg",
     "imageUrlLight": "/icons/technologies/nextjs-light.svg",
-    "title": "The easiest way to use Prisma in Next.js",
+    "title": "The easiest way to use Kumo in Next.js",
     "description": "...",
     "btns": [
       { "label": "Try it", "icon": "fa-regular fa-arrow-right", "url": "#" },
@@ -43,7 +43,7 @@ Create a JSON file in `src/data/prisma-with/[tech-name].json` following the stru
     ]
   },
   "why": {
-    "title": "Why Prisma and Next.js?",
+    "title": "Why Kumo and Next.js?",
     "cards": [
       { "icon": "fa-regular fa-bolt", "title": "Fast", "description": "..." }
     ]
@@ -115,7 +115,7 @@ export default function Page() {
 ```tsx
 import type { Metadata } from "next";
 import * as data from "../../../data/prisma-with/nextjs.json";
-import { PrismaWithLayout } from "../../../components/prisma-with/layout";
+import { KumoWithLayout } from "../../../components/prisma-with/layout";
 
 const codeExamples: Record<string, string> = {
   // Your code examples
@@ -130,18 +130,18 @@ export const metadata: Metadata = {
 };
 
 export default async function NextJsPage() {
-  return <PrismaWithLayout data={data} codeExamples={codeExamples} />;
+  return <KumoWithLayout data={data} codeExamples={codeExamples} />;
 }
 ```
 
 ## Component Details
 
-### `PrismaWithLayout`
+### `KumoWithLayout`
 
 Main layout component that orchestrates all sections.
 
 **Props:**
-- `data: PrismaWithData` - Complete page data from JSON
+- `data: KumoWithData` - Complete page data from JSON
 - `codeExamples: Record<string, string>` - Code snippets keyed by tab value
 
 ### Individual Components
@@ -175,4 +175,4 @@ All components use:
 
 ## Type Safety
 
-The layout is fully typed with `PrismaWithData` exported from `layout.tsx`. TypeScript will validate your JSON data structure.
+The layout is fully typed with `KumoWithData` exported from `layout.tsx`. TypeScript will validate your JSON data structure.

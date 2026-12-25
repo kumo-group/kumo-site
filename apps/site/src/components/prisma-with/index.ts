@@ -4,4 +4,4 @@ export { HowSection } from "./how-section";
 export { ResourcesSection } from "./resources-section";
 export { QuoteSection } from "./quote-section";
 export { CommunitySection } from "./community-section";
-export { PrismaWithLayout, type PrismaWithData } from "./layout";
+export { KumoWithLayout, type KumoWithData } from "./layout";

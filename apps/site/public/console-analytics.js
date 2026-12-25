@@ -56,7 +56,7 @@
     if (analytics) {
       const parameters = {
         send_to: measurementId, page_location: `${consoleOrigin}/`,
-        page_referrer: "", page_title: "Prisma Console",
+        page_referrer: "", page_title: "Kumo Console",
       };
       const campaignFields = {
         utm_source: "campaign_source", utm_medium: "campaign_medium",

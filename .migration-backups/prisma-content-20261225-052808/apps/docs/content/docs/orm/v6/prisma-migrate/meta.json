@@ -1,5 +1,5 @@
 {
-  "title": "Prisma Migrate",
+  "title": "Kumo Migrate",
   "defaultOpen": true,
   "pages": ["index", "getting-started", "...understanding-prisma-migrate", "workflows"]
 }

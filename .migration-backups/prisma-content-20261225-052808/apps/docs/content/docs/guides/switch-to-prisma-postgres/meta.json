@@ -1,5 +1,5 @@
 {
-  "title": "Switch to Prisma Postgres",
+  "title": "Switch to Kumo Postgres",
   "pages": [
     "from-supabase",
     "from-neon",

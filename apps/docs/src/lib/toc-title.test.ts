@@ -16,12 +16,12 @@ test("unwraps a link element to its children", () => {
   const title = createElement(
     "a",
     { href: "/orm/v7/reference/error-reference" },
-    "Prisma ORM error reference",
+    "Kumo ORM error reference",
   );
 
   // No anchor and no href survive: the href is what 404'd on www.prisma.io
   // (no /docs basePath) and the <a> is what nested inside the TOC's own link.
-  assert.equal(render(title), "<span>Prisma ORM error reference</span>");
+  assert.equal(render(title), "<span>Kumo ORM error reference</span>");
 });
 
 test("keeps inline code and other elements intact", () => {
@@ -67,7 +67,7 @@ test("renders nothing for nullish, boolean and childless input", () => {
 });
 
 test("keeps numeric title segments", () => {
-  assert.equal(render(["Prisma ", 7, " CLI"]), "<span>Prisma 7 CLI</span>");
+  assert.equal(render(["Kumo ", 7, " CLI"]), "<span>Kumo 7 CLI</span>");
 });
 
 test("passes a React Flight lazy node through so React can resolve it", () => {

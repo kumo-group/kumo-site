@@ -7,7 +7,7 @@ import { PrismButton } from "@/components/brand/prism-button";
 export const metadata = createPageMetadata({
   title: "Security & Compliance",
   description:
-    "Prisma's certifications and standards: SOC 2, ISO 27001, GDPR, and HIPAA, with full details and reports in the Prisma Trust Center.",
+    "Kumo's certifications and standards: SOC 2, ISO 27001, GDPR, and HIPAA, with full details and reports in the Kumo Trust Center.",
   path: "/legal/security-and-compliance",
   ogKicker: "Legal",
 });
@@ -62,8 +62,8 @@ export default function SecurityCompliancePage() {
             Security &amp; Compliance
           </h1>
           <p className="mt-5 max-w-[58ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
-            Prisma runs production infrastructure for teams in regulated environments. Audit
-            reports, control details, and live subprocessor lists live in the Prisma Trust Center.
+            Kumo runs production infrastructure for teams in regulated environments. Audit
+            reports, control details, and live subprocessor lists live in the Kumo Trust Center.
           </p>
           <div className="mt-6">
             <PrismButton href="https://trust.prisma.io/">Open the Trust Center</PrismButton>

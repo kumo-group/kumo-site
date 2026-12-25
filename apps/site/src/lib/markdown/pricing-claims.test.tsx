@@ -82,7 +82,7 @@ test("/pricing compares Netlify, Supabase and Railway at the checked figures", (
       ["railway", "$70–125"],
     ],
   );
-  // "Less than half as much as Netlify Pro": Prisma's midpoint must stay
+  // "Less than half as much as Netlify Pro": Kumo's midpoint must stay
   // under half of Netlify's.
   const mid = (cost: string) => {
     const [lo, hi] = cost.match(/\d+/g)!.map(Number);
@@ -91,7 +91,7 @@ test("/pricing compares Netlify, Supabase and Railway at the checked figures", (
   assert.ok(mid(PRISMA.cost) < mid(PRICING_ALTERNATIVES[0].cost) / 2);
 });
 
-test("the home scenario cards and their Markdown agree, with Prisma Pro at /pricing's figure", () => {
+test("the home scenario cards and their Markdown agree, with Kumo Pro at /pricing's figure", () => {
   const typical = [...pricingScaleSource.matchAll(/typicalCost: "([^"]+)"/g)].map((m) => m[1]);
   const prisma = [...pricingScaleSource.matchAll(/prismaCost: "([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(typical, ["$20-35", "$110-270"]);
@@ -104,7 +104,7 @@ test("the home scenario cards and their Markdown agree, with Prisma Pro at /pric
   for (const cost of typical) {
     assert.ok(markdown.includes(`Typical stack (Neon + Vercel): ${cost} per month`), cost);
   }
-  for (const cost of prisma) assert.ok(markdown.includes(`Prisma: ${cost} per month`), cost);
+  for (const cost of prisma) assert.ok(markdown.includes(`Kumo: ${cost} per month`), cost);
   assert.doesNotMatch(markdown, /At scale \(~500K MAU\)/);
   for (const pattern of RETIRED) assert.doesNotMatch(markdown, pattern);
 });
@@ -131,7 +131,7 @@ test("the plan table shows the pool mode, pooled query limit and Free spend limi
     Array(4).fill("10 min pooled, unlimited direct"),
   );
   assert.equal(
-    specRow("Prisma Postgres", "Spend limits")?.values[0],
+    specRow("Kumo Postgres", "Spend limits")?.values[0],
     "Fixed at $0, no card required",
   );
 
@@ -225,7 +225,7 @@ test("the Free cell for daily backups names its point-in-time recovery window", 
   );
 });
 
-test("the Accelerate cache rows say Prisma Postgres has no query cache of its own", () => {
+test("the Accelerate cache rows say Kumo Postgres has no query cache of its own", () => {
   const group = GROUPS.find((item) => item.label.startsWith("Accelerate cache"));
   assert.ok(group);
   assert.equal(group.rows[0].note, NO_QUERY_CACHE_NOTE);
@@ -234,7 +234,7 @@ test("the Accelerate cache rows say Prisma Postgres has no query cache of its ow
   assert.ok(markdown.includes(NO_QUERY_CACHE_NOTE));
 });
 
-test("Prisma's spend limit is one you set, never described as on by default", () => {
+test("Kumo's spend limit is one you set, never described as on by default", () => {
   // A paid workspace has no spend limit until someone sets one in the Console
   // (docs: /console/more/billing), so no pricing surface may say it is on by
   // default. Supabase's Spend Cap is on by default and keeps its wording: the

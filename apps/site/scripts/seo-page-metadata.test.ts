@@ -1,7 +1,7 @@
 /**
  * Pins the approved SEO copy for the priority platform pages (the 2026
  * post-launch audit, work package 2). The rebrand had replaced descriptive
- * titles with bare product names ("Prisma ORM") and cut the descriptions to
+ * titles with bare product names ("Kumo ORM") and cut the descriptions to
  * one-line taglines; these assertions keep the restored copy in place and keep
  * `createPageMetadata` from silently re-stripping or double-appending the
  * brand suffix.
@@ -44,9 +44,9 @@ type PageCopy = {
 const PAGES: PageCopy[] = [
   {
     path: "/orm",
-    title: "Prisma ORM | Type-Safe ORM for TypeScript and Node.js",
+    title: "Kumo ORM | Type-Safe ORM for TypeScript and Node.js",
     description:
-      "Prisma ORM is a type-safe ORM for TypeScript and Node.js. Model your data, run migrations, and query your database, with access your agent can't get wrong.",
+      "Kumo ORM is a type-safe ORM for TypeScript and Node.js. Model your data, run migrations, and query your database, with access your agent can't get wrong.",
     llmsBlock: true,
   },
   {
@@ -58,12 +58,12 @@ const PAGES: PageCopy[] = [
     // 2026-12-22 to also lead with "Managed PostgreSQL hosting" for the
     // "postgres hosting" / "postgresql hosting" queries while keeping
     // "cloud PostgreSQL" and staying under 155 characters; positions this
-    // page as Prisma's managed hosting product, not free hosting, so it
+    // page as Kumo's managed hosting product, not free hosting, so it
     // does not cannibalize /postgres/free-postgresql-hosting.
     path: "/postgres",
-    title: "Prisma Postgres | Serverless PostgreSQL database for TypeScript apps",
+    title: "Kumo Postgres | Serverless PostgreSQL database for TypeScript apps",
     description:
-      "Managed PostgreSQL hosting from Prisma: a cloud PostgreSQL database with instant setup, connection pooling, automated backups, and usage-based pricing.",
+      "Managed PostgreSQL hosting from Kumo: a cloud PostgreSQL database with instant setup, connection pooling, automated backups, and usage-based pricing.",
     llmsBlock: true,
   },
   {
@@ -71,7 +71,7 @@ const PAGES: PageCopy[] = [
     // Changed on purpose on 2026-10-08: the title names the app types the
     // Compute docs list (Node.js, Bun or Next.js) instead of "on Bun", which
     // is only the runtime deployed apps run on.
-    title: "Prisma Compute | Host TypeScript apps (Node.js, Bun or Next.js) next to Postgres",
+    title: "Kumo Compute | Host TypeScript apps (Node.js, Bun or Next.js) next to Postgres",
     // Changed on purpose in the 2026-09-30 claims pass: the audit copy said
     // "long-lived" and "long-running", which the Compute docs do not back. The
     // description is the positioning wording shared with the homepage,
@@ -80,38 +80,38 @@ const PAGES: PageCopy[] = [
     // no plan or project wording (the shared wording said "on one plan" then
     // and says "in one project" since 2026-10-08).
     description:
-      "Prisma Compute is a platform-as-a-service (PaaS) for TypeScript apps (Node.js, Bun or Next.js) that runs them next to Prisma Postgres. Generally available since August 2026. Free plan, no credit card. Any Postgres client works; Prisma ORM is optional.",
+      "Kumo Compute is a platform-as-a-service (PaaS) for TypeScript apps (Node.js, Bun or Next.js) that runs them next to Kumo Postgres. Generally available since August 2026. Free plan, no credit card. Any Postgres client works; Kumo ORM is optional.",
   },
   {
     path: "/pricing",
-    title: "Prisma Pricing | Usage-Based Plans for Postgres and Compute",
+    title: "Kumo Pricing | Usage-Based Plans for Postgres and Compute",
     description:
-      "Usage-based pricing for your whole stack — Prisma Compute app hosting and Prisma Postgres databases. Pay for the work your app does, not seats or deploys. Free tier with no time limit, hard spend limits on every paid plan.",
+      "Usage-based pricing for your whole stack — Kumo Compute app hosting and Kumo Postgres databases. Pay for the work your app does, not seats or deploys. Free tier with no time limit, hard spend limits on every paid plan.",
     llmsBlock: true,
   },
   {
     path: "/enterprise",
-    title: "Prisma Enterprise | ORM Support and Database Workflows for Teams",
+    title: "Kumo Enterprise | ORM Support and Database Workflows for Teams",
     description:
-      "Enterprise-level support, security, and guidance for teams running Prisma in production.",
+      "Enterprise-level support, security, and guidance for teams running Kumo in production.",
     llmsBlock: true,
   },
   {
     path: "/support",
-    title: "Prisma Support | Get Help, Report Bugs, and Request Features",
+    title: "Kumo Support | Get Help, Report Bugs, and Request Features",
     description:
-      "Get help with Prisma. Search for answers, report bugs, request features, or contact the Prisma support team.",
+      "Get help with Kumo. Search for answers, report bugs, request features, or contact the Kumo support team.",
   },
   {
     path: "/studio",
-    title: "Prisma Studio | Free Postgres GUI to View and Edit Data",
+    title: "Kumo Studio | Free Postgres GUI to View and Edit Data",
     description:
-      "Prisma Studio is a PostgreSQL GUI that opens in your browser. Browse and edit rows, run SQL, map your schema and find slow queries, locally or in Prisma Console.",
+      "Kumo Studio is a PostgreSQL GUI that opens in your browser. Browse and edit rows, run SQL, map your schema and find slow queries, locally or in Kumo Console.",
     llmsBlock: true,
   },
   {
     path: "/stack",
-    title: "The Prisma Stack | ORM, Postgres, and Compute for TypeScript",
+    title: "The Kumo Stack | ORM, Postgres, and Compute for TypeScript",
     description:
       "ORM, Postgres, and Compute, one platform for your app and its database, with one shared context across your stack.",
   },

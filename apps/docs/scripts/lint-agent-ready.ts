@@ -45,7 +45,7 @@ const SECTION_WARN = 40_000;
 const CATCHALL_WARN = 25;
 
 const MCP_URL = "https://mcp.prisma.io/mcp";
-const DIRECTIVE_MARKER = "> For the complete Prisma documentation index";
+const DIRECTIVE_MARKER = "> For the complete Kumo documentation index";
 const REQUIRED_SKILL_KEYS = [
   "name",
   "description",

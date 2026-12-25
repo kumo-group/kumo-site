@@ -80,13 +80,13 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma ORM, Prisma Postgres, and Prisma Compute",
+    product: "Kumo ORM, Kumo Postgres, and Kumo Compute",
     links: [
-      { label: "Prisma ORM docs", href: "/docs/orm" },
-      { label: "Prisma ORM vs Drizzle", href: DRIZZLE_ORM_COMPARE_PATH },
-      { label: "Prisma Postgres", href: "/docs/postgres" },
-      { label: "Prisma Compute", href: "/docs/compute" },
-      { label: "Prisma REST API", href: "/docs/rest-api" },
+      { label: "Kumo ORM docs", href: "/docs/orm" },
+      { label: "Kumo ORM vs Drizzle", href: DRIZZLE_ORM_COMPARE_PATH },
+      { label: "Kumo Postgres", href: "/docs/postgres" },
+      { label: "Kumo Compute", href: "/docs/compute" },
+      { label: "Kumo REST API", href: "/docs/rest-api" },
       { label: "Compute limitations", href: "/docs/compute/limitations" },
       { label: "Compute branching", href: "/docs/compute/branching" },
       { label: "Switch from Drizzle", href: "/docs/guides/switch-to-prisma-orm/from-drizzle" },
@@ -95,7 +95,7 @@ const SOURCES = [
         href: "/docs/postgres/import-from-existing-database",
       },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
-      { label: "Prisma pricing", href: "/pricing" },
+      { label: "Kumo pricing", href: "/pricing" },
     ],
   },
 ] as const;
@@ -122,25 +122,25 @@ function buildVercelNeonDrizzlePage(minutes: number) {
       <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-foreground">
         Compare{" "}
         <Link href="/docs/orm" className={INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>
         ,{" "}
         <Link href="/docs/postgres" className={INLINE}>
-          Prisma Postgres
+          Kumo Postgres
         </Link>
         , and{" "}
         <Link href="/docs/compute" className={INLINE}>
-          Prisma Compute
+          Kumo Compute
         </Link>{" "}
         with the Vercel, Neon, and Drizzle setup, where you combine a host, a database, and an ORM
-        from three separate providers. Pick Prisma when you want the ORM, managed Postgres, and app
+        from three separate providers. Pick Kumo when you want the ORM, managed Postgres, and app
         hosting from one platform, with one schema and one CLI across deploys and previews. Pick
         Vercel + Neon + Drizzle when you would rather choose and connect those three products
         yourself.
       </p>
       {comparisonHeroCtas("postgres", {
         secondary: false,
-        primaryLabel: "Get started with Prisma",
+        primaryLabel: "Get started with Kumo",
       })}
       {comparisonByline({
         author: VERCEL_NEON_DRIZZLE_AUTHOR,
@@ -150,17 +150,17 @@ function buildVercelNeonDrizzlePage(minutes: number) {
       {comparisonDisclosure({
         competitor: "Vercel, Neon, and Drizzle",
         checked: CHECKED,
-        prismaProduct: "Prisma ORM, Prisma Postgres, and Prisma Compute",
+        prismaProduct: "Kumo ORM, Kumo Postgres, and Kumo Compute",
       })}
     </div>,
     <div key="body" className={BODY}>
       <section className={SECTION}>
         <AnchorHeading level={2} id="choose">
-          When should I choose Vercel + Neon + Drizzle or Prisma?
+          When should I choose Vercel + Neon + Drizzle or Kumo?
         </AnchorHeading>
         {comparisonChooseTable({
           competitor: "Vercel + Neon + Drizzle",
-          prisma: "Prisma",
+          prisma: "Kumo",
           competitorItems: CHOOSE_COMBO,
           prismaItems: CHOOSE_PRISMA,
         })}
@@ -168,17 +168,17 @@ function buildVercelNeonDrizzlePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="feature-table">
-          How do Vercel + Neon + Drizzle and Prisma compare?
+          How do Vercel + Neon + Drizzle and Kumo compare?
         </AnchorHeading>
         <p className="max-w-[68ch]">
           Both cover a TypeScript backend: an ORM, managed Postgres, and a place to run the app.
-          Vercel, Neon, and Drizzle are three products you wire together. Prisma ORM, Prisma
-          Postgres, and Prisma Compute sit in one platform.
+          Vercel, Neon, and Drizzle are three products you wire together. Kumo ORM, Kumo
+          Postgres, and Kumo Compute sit in one platform.
         </p>
         <CompareTable
           labelledBy="feature-table"
           corner="Backend need"
-          columns={["Vercel + Neon + Drizzle", "Prisma"]}
+          columns={["Vercel + Neon + Drizzle", "Kumo"]}
           minWidth="40rem"
           rows={COMPARE_ROWS.map((row) => ({
             label: row.feature,
@@ -204,7 +204,7 @@ function buildVercelNeonDrizzlePage(minutes: number) {
               is the data layer: a free, open-source, type-safe TypeScript ORM and query builder. It
               connects to a database you host somewhere else. See{" "}
               <Link href={DRIZZLE_ORM_COMPARE_PATH} className={INLINE}>
-                how Prisma ORM compares to Drizzle
+                how Kumo ORM compares to Drizzle
               </Link>
               .
             </p>
@@ -232,25 +232,25 @@ function buildVercelNeonDrizzlePage(minutes: number) {
             </ul>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className={CHOOSE_LABEL}>Prisma</h3>
-            <p>Prisma brings the same workflow into one platform.</p>
+            <h3 className={CHOOSE_LABEL}>Kumo</h3>
+            <p>Kumo brings the same workflow into one platform.</p>
             <p>
               <Link href="/docs/orm" className={INLINE}>
-                Prisma ORM
+                Kumo ORM
               </Link>{" "}
-              is a type-safe data layer built around a declarative Prisma schema.
+              is a type-safe data layer built around a declarative Kumo schema.
             </p>
             <p>
               <Link href="/docs/postgres" className={INLINE}>
-                Prisma Postgres
+                Kumo Postgres
               </Link>{" "}
               is managed Postgres in the same project as your services.
             </p>
             <p>
               <Link href="/docs/compute" className={INLINE}>
-                Prisma Compute
+                Kumo Compute
               </Link>{" "}
-              hosts TypeScript apps next to Prisma Postgres, with a preview environment per branch.
+              hosts TypeScript apps next to Kumo Postgres, with a preview environment per branch.
             </p>
             <p>
               One CLI and one{" "}
@@ -270,7 +270,7 @@ function buildVercelNeonDrizzlePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="apart">
-          Where Prisma differs from Vercel + Neon + Drizzle
+          Where Kumo differs from Vercel + Neon + Drizzle
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {APART.map((item) => (
@@ -290,14 +290,14 @@ function buildVercelNeonDrizzlePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do Vercel + Neon + Drizzle and Prisma cost?
+          How much do Vercel + Neon + Drizzle and Kumo cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
           corner="Cost"
           columns={[
             { label: "Vercel + Neon + Drizzle", id: "pricing-combo" },
-            { label: "Prisma", id: "pricing-prisma" },
+            { label: "Kumo", id: "pricing-prisma" },
           ]}
           rows={PRICING.map((row) => ({
             label: row.label,
@@ -305,8 +305,8 @@ function buildVercelNeonDrizzlePage(minutes: number) {
           }))}
           note={
             <>
-              Prisma Postgres and Prisma Compute are on one bill. Neon and Vercel price separately.
-              Prisma ORM is free and open source, and always will be. Prisma Postgres Free is $0 a
+              Kumo Postgres and Kumo Compute are on one bill. Neon and Vercel price separately.
+              Kumo ORM is free and open source, and always will be. Kumo Postgres Free is $0 a
               month for 200,000 operations, 2 GB of storage, and 50 databases. No credit card
               required. The{" "}
               <Link href="/pricing" className={QUIET_LINK}>
@@ -328,7 +328,7 @@ function buildVercelNeonDrizzlePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma the wrong choice?
+          When is Kumo the wrong choice?
         </AnchorHeading>
         <ul className={LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -339,11 +339,11 @@ function buildVercelNeonDrizzlePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate">
-          How do I switch from Vercel + Neon + Drizzle to Prisma?
+          How do I switch from Vercel + Neon + Drizzle to Kumo?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create a Prisma Postgres database. The{" "}
+            Create a Kumo Postgres database. The{" "}
             <Link href="/docs/postgres/import-from-existing-database" className={INLINE}>
               import from an existing database
             </Link>{" "}
@@ -354,11 +354,11 @@ function buildVercelNeonDrizzlePage(minutes: number) {
             <Link href="/docs/guides/switch-to-prisma-orm/from-drizzle" className={INLINE}>
               switch from Drizzle
             </Link>{" "}
-            guide if you want Prisma ORM. Prisma ORM is optional; Prisma Postgres works with any
+            guide if you want Kumo ORM. Kumo ORM is optional; Kumo Postgres works with any
             Postgres client.
           </li>
           <li>
-            Point the app at the Prisma Postgres connection string. Host the HTTP app on Prisma
+            Point the app at the Kumo Postgres connection string. Host the HTTP app on Kumo
             Compute, or keep Vercel if that host still fits.
           </li>
         </ol>
@@ -366,11 +366,11 @@ function buildVercelNeonDrizzlePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Prisma to Vercel + Neon + Drizzle?
+          How do I switch from Kumo to Vercel + Neon + Drizzle?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create a Neon database and dump Prisma Postgres with <code>pg_dump</code> over the
+            Create a Neon database and dump Kumo Postgres with <code>pg_dump</code> over the
             direct connection, then restore into Neon. Both sides are PostgreSQL.
           </li>
           <li>
@@ -381,15 +381,15 @@ function buildVercelNeonDrizzlePage(minutes: number) {
             </a>
             .
           </li>
-          <li>Deploy the app on Vercel. Prisma Postgres stays in place until you stop using it.</li>
+          <li>Deploy the app on Vercel. Kumo Postgres stays in place until you stop using it.</li>
         </ol>
       </section>
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma?
+          What do teams say about Kumo?
         </AnchorHeading>
-        <p className="max-w-[68ch]">Two teams on what Prisma does for them.</p>
+        <p className="max-w-[68ch]">Two teams on what Kumo does for them.</p>
         {comparisonProofCards(
           PROOF.map((item) => ({
             name: item.name,
@@ -422,7 +422,7 @@ function buildVercelNeonDrizzlePage(minutes: number) {
     comparisonClosingCta("postgres", {
       instantDatabase: false,
       secondary: false,
-      firstCheck: "Get started with Prisma and start building in minutes",
+      firstCheck: "Get started with Kumo and start building in minutes",
     }),
     <section
       key="sources"

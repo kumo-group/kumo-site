@@ -6,9 +6,9 @@
  * A literal source is checked as written, and a source that lists its pages,
  * such as `/cli/:page(debug|format)`, with each page in the list. A wildcard such as `/orm/:path+`
  * stands for many addresses, so it is checked with every docs page it can
- * carry: the current pages, and the unversioned address each Prisma ORM 7 page
+ * carry: the current pages, and the unversioned address each Kumo ORM 7 page
  * had before it moved under /v7. `/orm/:path+` is also checked with the
- * Prisma ORM 6 pages. A wildcard combined with any other page retired before
+ * Kumo ORM 6 pages. A wildcard combined with any other page retired before
  * that move is not covered.
  */
 import assert from "node:assert/strict";
@@ -77,22 +77,22 @@ const walk = (dir: string, url: string) => {
 };
 walk(path.join(repoRoot, "apps/docs/content/docs"), "/docs");
 
-/** The address each Prisma ORM 7 page had before it moved under /v7. */
+/** The address each Kumo ORM 7 page had before it moved under /v7. */
 const movedAddresses = new Set(
   [...pages]
     .filter((page) => /\/v7(\/|$)/.test(page))
     .map((page) => page.replace("/v7", ""))
     .filter((address) => !pages.has(address) && resolve(address)),
 );
-// Old addresses in the "Prisma 7 URL cutover" block that have no /v7 page of
+// Old addresses in the "Kumo 7 URL cutover" block that have no /v7 page of
 // the same name, such as /orm/prisma-schema.
 const docsConfig = read("apps/docs/next.config.mjs");
-const cutoverStart = docsConfig.indexOf("── Prisma 7 URL cutover");
+const cutoverStart = docsConfig.indexOf("── Kumo 7 URL cutover");
 const cutover = docsConfig.slice(cutoverStart, docsConfig.indexOf("// ────", cutoverStart));
 for (const { source } of parseNextRedirects(`async redirects()${cutover}`))
   if (!isPattern(source) && !/\/v7(\/|$)/.test(source)) movedAddresses.add(`/docs${source}`);
 
-/** The address each Prisma ORM 6 page had before it moved under /v6. */
+/** The address each Kumo ORM 6 page had before it moved under /v6. */
 const olderAddresses = [...pages]
   .filter((page) => page.startsWith("/docs/orm/v6/"))
   .map((page) => page.replace("/v6", ""));

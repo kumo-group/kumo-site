@@ -53,7 +53,7 @@
 
 :root {
   --radius: 0.5rem;
-  /* Prisma Light Theme Colors */
+  /* Kumo Light Theme Colors */
   --background: #ffffff;
   --foreground: #1d242f;
   --card: #ffffff;
@@ -88,7 +88,7 @@
 }
 
 .dark {
-  /* Prisma Dark Theme Colors */
+  /* Kumo Dark Theme Colors */
   --background: #131420;
   --foreground: #f7fafc;
   --card: #1a202c;

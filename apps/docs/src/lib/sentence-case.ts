@@ -1,17 +1,17 @@
 /**
- * Multi-word names that keep every capital ("Prisma Postgres", not
- * "Prisma postgres"). Matched word by word, ignoring surrounding punctuation.
+ * Multi-word names that keep every capital ("Kumo Postgres", not
+ * "Kumo postgres"). Matched word by word, ignoring surrounding punctuation.
  */
 const PRODUCT_PHRASES = [
-  "Prisma Accelerate",
-  "Prisma Client",
-  "Prisma Composer",
-  "Prisma Compute",
-  "Prisma Migrate",
-  "Prisma Optimize",
-  "Prisma Postgres",
-  "Prisma Schema",
-  "Prisma Studio",
+  "Kumo Accelerate",
+  "Kumo Client",
+  "Kumo Composer",
+  "Kumo Compute",
+  "Kumo Migrate",
+  "Kumo Optimize",
+  "Kumo Postgres",
+  "Kumo Schema",
+  "Kumo Studio",
   "Query Insights",
   "AWS Lambda",
   "Azure Functions",
@@ -32,7 +32,7 @@ const PRODUCT_PHRASES = [
  * rule below can't tell from an ordinary word ("Postgres" vs "Started").
  */
 const PROPER_NOUNS = new Set([
-  "Prisma",
+  "Kumo",
   "Postgres",
   "Accelerate",
   "Astro",
@@ -85,7 +85,7 @@ function hasInnerCapital(word: string) {
 /**
  * "Getting Started" → "Getting started": the brand's sentence case for
  * navigation labels. Acronyms, mixed-case names ("PostgreSQL", "MongoDB"),
- * known products ("Prisma Postgres") and proper nouns ("Vercel") keep their
+ * known products ("Kumo Postgres") and proper nouns ("Vercel") keep their
  * capitals. Used by the header and in-page breadcrumbs, so the page tree's
  * own titles (and the sidebar) are unchanged.
  */

@@ -157,7 +157,7 @@ body {
   --sidebar-ring: var(--color-prism-cyan-400);
 }
 
-/* The sidebar sits flat on the shell ground, like the Prisma Console: no
+/* The sidebar sits flat on the shell ground, like the Kumo Console: no
    panel, tint or texture. The page is the one card (`.docs-card-frame`
    below). The collapsed (hover-to-peek) sidebar keeps its own card styling. */
 #nd-sidebar {
@@ -187,7 +187,7 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   Prisma 8 banner — the one loud brand moment in an otherwise quiet shell.
+   Kumo 8 banner — the one loud brand moment in an otherwise quiet shell.
 
    Two surfaces, one structure. Light mode is paper with a cyan-to-yellow
    wash and an ink CTA; dark mode is ink with the same prism tints and a
@@ -556,7 +556,7 @@ body {
 --------------------------------------------------------------------------- */
 
 /* ---------------------------------------------------------------------------
-   Shell v3 — the Prisma Console layout. The header and sidebar sit on a
+   Shell v3 — the Kumo Console layout. The header and sidebar sit on a
    faint grey ground; the page (article and "On this page") sits on one card
    with rounded corners and a hairline edge. Its top edge stays under the
    header; its sides and bottom are as long as the content, so the bottom
@@ -564,7 +564,7 @@ body {
    ground everywhere outside it.
 --------------------------------------------------------------------------- */
 :root {
-  /* Eclipse surface tokens, as in the Prisma Console: `--canvas` is the
+  /* Eclipse surface tokens, as in the Kumo Console: `--canvas` is the
      surface behind pages and sidebars, `--background` the page surface and
      `--border` borders and dividers. */
   --shell-ground: lab(96.508% -0.079751 -1.09795); /* Eclipse --canvas */
@@ -582,7 +582,7 @@ body {
 }
 
 .dark {
-  /* Measured from the Prisma Console in dark mode: a charcoal ground, the
+  /* Measured from the Kumo Console in dark mode: a charcoal ground, the
      page on Eclipse's --card surface one step lighter, and the --border edge. */
   --shell-ground: #141414;
   --shell-card: #171717; /* Eclipse --card */
@@ -705,7 +705,7 @@ body {
    The eclipse class also sets `background-clip: text` for its gradient,
    which would clip the tint to the glyphs and hide it, so both go. */
 /* ---------------------------------------------------------------------------
-   Sidebar — Eclipse navigation, spaced as in the Prisma Console. DM Sans rows
+   Sidebar — Eclipse navigation, spaced as in the Kumo Console. DM Sans rows
    at 14px on a 20px line, 30px tall, 3px apart; the current row on the
    --secondary fill in --foreground at medium weight, the others in
    --muted-foreground; hover on the --accent fill. Group labels are in

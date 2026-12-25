@@ -117,7 +117,7 @@ if (!write) {
     if (!(error instanceof Mixedbread.APIError) || error.status !== 404) throw error;
     await client.stores.create({
       name: storeName,
-      description: "Published Prisma website pages. Managed by sitemap sync.",
+      description: "Published Kumo website pages. Managed by sitemap sync.",
       is_public: false,
     });
   }
@@ -178,7 +178,7 @@ if (!write) {
     }
   }
   const result = await client.stores.search({
-    query: "Prisma Postgres",
+    query: "Kumo Postgres",
     store_identifiers: [storeName],
     top_k: 10,
     search_options: { rerank: true, return_metadata: true },

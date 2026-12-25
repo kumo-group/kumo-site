@@ -93,7 +93,7 @@ export async function generateMetadata({
     description: BLOG_HOME_DESCRIPTION,
     alternates: { canonical },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       type: "website",
       title,
       description: BLOG_HOME_DESCRIPTION,

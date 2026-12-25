@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 // table (pricing-spec-table.tsx) — the haloed panel, the lit column with a
 // spectrum cap, the mobile pivot — but the shape is different: these tables are
 // a three-column prose comparison (the comparison point, an assembled/
-// fragmented stack, and Prisma) rather than a four-plan grid, so the cells hold
-// sentences and the Prisma column is the one that's lifted. Copy is verbatim.
+// fragmented stack, and Kumo) rather than a four-plan grid, so the cells hold
+// sentences and the Kumo column is the one that's lifted. Copy is verbatim.
 
 const SPECTRUM =
   "linear-gradient(85deg, #01d7e4 0%, #f3c306 25%, #f37a03 50%, #f43531 74%, #f00e5c 100%)";
@@ -25,9 +25,9 @@ export type ComparisonContent = {
   pointHeader: string;
   /** Header for the assembled/fragmented column, e.g. "Assembled SaaS stack". */
   assembledHeader: string;
-  /** Header for the Prisma column. Defaults to "Prisma". */
+  /** Header for the Kumo column. Defaults to "Kumo". */
   prismaHeader?: string;
-  /** The "Recommended" marker beside the Prisma header. Defaults to shown. */
+  /** The "Recommended" marker beside the Kumo header. Defaults to shown. */
   recommended?: boolean;
   rows: ComparisonRow[];
 };
@@ -38,7 +38,7 @@ export function ComparisonTable({ comparison }: { comparison: ComparisonContent 
     intro,
     pointHeader,
     assembledHeader,
-    prismaHeader = "Prisma",
+    prismaHeader = "Kumo",
     recommended = true,
     rows,
   } = comparison;
@@ -70,7 +70,7 @@ export function ComparisonTable({ comparison }: { comparison: ComparisonContent 
           />
 
           {/* mobile / tablet: pivot each row to a label with the two values
-              stacked, the Prisma value lifted */}
+              stacked, the Kumo value lifted */}
           <div className="relative overflow-hidden rounded-2xl border border-contrast/[0.06] bg-card lg:hidden">
             {rows.map((row, i) => (
               <div key={i} className="border-t border-contrast/[0.06] p-5 first:border-t-0">

@@ -73,7 +73,7 @@ export function MyComponent() {
   return (
     <div>
       <Button variant="ppg" size="lg">
-        Get Started with Prisma Pulse
+        Get Started with Kumo Pulse
       </Button>
     </div>
   );
@@ -178,8 +178,8 @@ export function App() {
 import { Button } from "@prisma/eclipse";
 
 <Button variant="default">Default</Button>
-<Button variant="ppg">Prisma Pulse & Accelerate</Button>
-<Button variant="orm">Prisma ORM</Button>
+<Button variant="ppg">Kumo Pulse & Accelerate</Button>
+<Button variant="orm">Kumo ORM</Button>
 <Button variant="destructive">Delete</Button>
 <Button variant="outline">Outline</Button>
 <Button variant="secondary">Secondary</Button>

@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
     default: SITE_HOME_TITLE,
-    template: `%s | Prisma`,
+    template: `%s | Kumo`,
   },
   description: SITE_HOME_DESCRIPTION,
   openGraph: {

@@ -489,7 +489,7 @@ function createProtector(input: string, label: string) {
  * `prisma-output` marks `prisma` CLI output for the site's colouring; to an agent the
  * block is plain text, so it says `text`.
  */
-function withPlainPrismaOutputLanguage(fence: string) {
+function withPlainKumoOutputLanguage(fence: string) {
   return fence.replace(/^([ \t]*[`~]{3,})prisma-output(?=[ \t\r\n])/, "$1text");
 }
 
@@ -510,7 +510,7 @@ export function protectFencedCodeBlocks(markdown: string) {
     /^([ \t]*)([`~]{3,})[^\n]*\n[\s\S]*?^\1\2\s*$/gm,
     (match, indent: string) => {
       const token = protector.token(blocks.length);
-      blocks.push({ text: withPlainPrismaOutputLanguage(match), indent });
+      blocks.push({ text: withPlainKumoOutputLanguage(match), indent });
       return indent + token;
     },
   );

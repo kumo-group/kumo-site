@@ -20,14 +20,14 @@ import {
 
 export const COMPARISON_INDEX = {
   path: "/compare",
-  title: "Prisma comparisons",
+  title: "Kumo comparisons",
   description:
-    "Prisma ORM and Prisma Postgres set beside the tools people weigh them against, with every figure sourced and dated.",
+    "Kumo ORM and Kumo Postgres set beside the tools people weigh them against, with every figure sourced and dated.",
 } as const;
 
 /**
  * Head-to-head pages linked from /compare/<slug>. Pages named `<a>-vs-<b>`
- * compare two other providers and add Prisma Postgres as a third option.
+ * compare two other providers and add Kumo Postgres as a third option.
  *
  * Every entry here must have a page at src/app/compare/<slug>/page.tsx, because
  * the list links to /compare/<slug> and nothing else resolves that path. Titles

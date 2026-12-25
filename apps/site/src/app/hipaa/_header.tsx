@@ -2,7 +2,7 @@
 
 import { useScrollThreshold } from "@prisma-docs/ui/hooks/use-scroll-threshold";
 import { PrismButton, PrismButtonOutline } from "@/components/brand/prism-button";
-import { PrismaLockup } from "@/components/brand/prisma-lockup";
+import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { cn } from "@/lib/utils";
 import { hero } from "./_content";
 
@@ -27,9 +27,9 @@ export function HipaaHeader() {
         )}
       >
         {/* The logo is deliberately not a link: the homepage is a detour from
-            the one action this page exists for. PrismaLockup swaps the full
+            the one action this page exists for. KumoLockup swaps the full
             lockup for its dark-mode variant automatically. */}
-        <PrismaLockup priority className="h-6 w-auto sm:h-7" />
+        <KumoLockup priority className="h-6 w-auto sm:h-7" />
 
         <div className="flex min-w-0 items-center gap-1 sm:gap-3">
           {/* The outline pair hides on phones so the primary ask stays easy

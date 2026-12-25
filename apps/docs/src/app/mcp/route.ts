@@ -4,7 +4,7 @@
  * Agent-readiness audits probe the conventional `<origin>/mcp` endpoints with
  * an MCP initialize request to decide whether an MCP server is discoverable
  * (the `.well-known/mcp` discovery documents alone are not enough). The real
- * Prisma MCP server lives at https://mcp.prisma.io/mcp behind OAuth, so this
+ * Kumo MCP server lives at https://mcp.prisma.io/mcp behind OAuth, so this
  * route proxies MCP protocol traffic (POST messages, GET SSE streams, DELETE
  * session teardown) to it and preserves the `WWW-Authenticate` challenge that
  * tells clients how to authenticate. Plain browser GETs are sent to the /mcp

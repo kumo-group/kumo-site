@@ -10,8 +10,8 @@ import { ClaudeLogo, GeminiLogo, GrokLogo, OpenAILogo } from "./agent-logos";
 
 // The /prisma-stack hero abstraction, after the client's mock-up (2026-09-29):
 // the stack shown being driven by an agent. One prompt at the top, then the
-// agent's run down a spectrum rail — it edits the schema (Prisma ORM), one
-// deploy ships the migration (Prisma Postgres) and the app (Prisma Compute).
+// agent's run down a spectrum rail — it edits the schema (Kumo ORM), one
+// deploy ships the migration (Kumo Postgres) and the app (Kumo Compute).
 //
 // The in-visual wording is the client's, from the mock-up. Brand changes from
 // it: the dark terminal kept, in the site's ink with the brand's syntax hues,
@@ -182,7 +182,7 @@ export function StackHeroVisual() {
   return (
     <figure
       role="img"
-      aria-label="Illustration of your own coding agent — ChatGPT, Claude, Gemini or Grok — driving the Prisma Stack: asked to add a paid plan to users and ship it, the agent edits schema.prisma in Prisma ORM, then one deploy ships the add_plan migration to Prisma Postgres and the app to production on Prisma Compute"
+      aria-label="Illustration of your own coding agent — ChatGPT, Claude, Gemini or Grok — driving the Kumo Stack: asked to add a paid plan to users and ship it, the agent edits schema.prisma in Kumo ORM, then one deploy ships the add_plan migration to Kumo Postgres and the app to production on Kumo Compute"
       className="pointer-events-none flex h-full w-full select-none flex-col justify-center text-left"
     >
       <div className="relative">
@@ -246,7 +246,7 @@ export function StackHeroVisual() {
           agent · edits schema.prisma
         </RailCaption>
 
-        {/* 1 · Prisma ORM — the schema change */}
+        {/* 1 · Kumo ORM — the schema change */}
         {/* fixed-colour-begin: the terminal is dark in both themes */}
         <Panel on={at >= 1} terminal>
           <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
@@ -254,7 +254,7 @@ export function StackHeroVisual() {
             <span className="size-2 rounded-full bg-white/20" />
             <span className="ml-1.5 font-mono text-xs text-white/80">schema.prisma</span>
             <Marker color="bg-prism-cyan-400" className="ml-auto">
-              1 · Prisma ORM
+              1 · Kumo ORM
             </Marker>
           </div>
           <div
@@ -299,10 +299,10 @@ export function StackHeroVisual() {
         </RailCaption>
 
         <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
-          {/* 2 · Prisma Postgres — the migration landed */}
+          {/* 2 · Kumo Postgres — the migration landed */}
           <Panel on={at >= 3} className="flex h-full flex-col p-5">
             <Marker color="bg-prism-yellow-400" className="self-start">
-              2 · Prisma Postgres
+              2 · Kumo Postgres
             </Marker>
             <p className="mt-4 text-pretty text-[0.875rem] font-semibold leading-snug text-foreground">
               Migration <code className="font-mono font-medium">add_plan</code> shipped with the
@@ -341,10 +341,10 @@ export function StackHeroVisual() {
             </div>
           </Panel>
 
-          {/* 3 · Prisma Compute — the app is live */}
+          {/* 3 · Kumo Compute — the app is live */}
           <Panel on={at >= 4} className="flex h-full flex-col p-5">
             <Marker color="bg-prism-red-500" className="self-start">
-              3 · Prisma Compute
+              3 · Kumo Compute
             </Marker>
             <p className="mt-4 text-[0.875rem] font-semibold leading-snug text-foreground">
               App live in production

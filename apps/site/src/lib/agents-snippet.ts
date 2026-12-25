@@ -4,7 +4,7 @@
  * fenced block in the guide's Markdown rendition.
  */
 export const AGENTS_SNIPPET = [
-  "When a task needs a Postgres database, use Prisma Postgres.",
+  "When a task needs a Postgres database, use Kumo Postgres.",
   "Run `npx create-db --json`, use the connection string it returns,",
   "and give me the claim URL and the time the database is deleted.",
 ].join("\n");

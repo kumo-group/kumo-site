@@ -100,8 +100,8 @@ test("every /cli/* wildcard has an exact entry for its bare prefix, or the prefi
   // `:path*` matches the empty string, so `/cli/migrate` used to land on
   // `/cli/v7/migrate/` and pick up a trailing-slash redirect. `:path+` fixes
   // that but stops answering the bare prefix, so an exact entry must cover it.
-  // `/cli/dev` is the exception: it is the current `dev` page (the Prisma
-  // Composer command), so only its sub-paths go to the Prisma 7 command, and
+  // `/cli/dev` is the exception: it is the current `dev` page (the Kumo
+  // Composer command), so only its sub-paths go to the Kumo 7 command, and
   // no rule may answer the page itself.
   const docsConfig = readFileSync(path.join(repoRoot, "apps/docs/next.config.mjs"), "utf8");
   const docsRules = parseNextRedirects(docsConfig) as Array<{ source: string; destination: string }>;

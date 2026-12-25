@@ -5,11 +5,11 @@ import { TemplateGallery } from "./_components/template-gallery";
 import { loadTemplates } from "./_lib/manifest";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Compute apps",
+  title: "Kumo Compute apps",
   description:
-    "Browse open-source TypeScript templates by framework, preview what each one looks like, and deploy it with Prisma Postgres and Prisma Compute.",
+    "Browse open-source TypeScript templates by framework, preview what each one looks like, and deploy it with Kumo Postgres and Kumo Compute.",
   path: "/apps",
-  ogKicker: "Prisma Compute",
+  ogKicker: "Kumo Compute",
   ogAccent: "red",
 });
 
@@ -20,7 +20,7 @@ export default async function AppsPage() {
     <>
       <section className="bg-background px-3 pt-3 sm:px-4 sm:pt-4">
         <div className="relative mx-auto max-w-[96rem] overflow-hidden rounded-[1.5rem] border border-contrast/[0.06] bg-background">
-          {/* compute-red wash — these apps deploy to Prisma Compute, so the
+          {/* compute-red wash — these apps deploy to Kumo Compute, so the
               hero carries its accent (same treatment as /ecosystem's cyan) */}
           <div
             aria-hidden
@@ -44,11 +44,11 @@ export default async function AppsPage() {
                 Start from an app
               </h1>
               <p className="mt-4 max-w-[62ch] text-pretty leading-relaxed text-muted-foreground md:text-lg">
-                Open-source templates on the Prisma Stack, each one a click away from running on
-                Prisma Compute. Preview one, check its stack, make it yours.
+                Open-source templates on the Kumo Stack, each one a click away from running on
+                Kumo Compute. Preview one, check its stack, make it yours.
               </p>
               <p className="mt-3 text-sm text-muted-foreground">
-                Built a template on the Prisma Stack?{" "}
+                Built a template on the Kumo Stack?{" "}
                 <a
                   href="#apps-contribute"
                   className="spectrum-underline font-semibold text-foreground"
@@ -79,14 +79,14 @@ export default async function AppsPage() {
       <CtaBurst
         headline="Bring your own app"
         headlineMaxWidth="max-w-[18ch]"
-        body="Not starting from a template? Prisma Compute runs Node.js and Bun apps straight from a GitHub repository, with the same database and deploy flow."
+        body="Not starting from a template? Kumo Compute runs Node.js and Bun apps straight from a GitHub repository, with the same database and deploy flow."
         checks={[
-          { label: "Prisma Postgres provisioned on first deploy", color: "text-prism-yellow-400" },
+          { label: "Kumo Postgres provisioned on first deploy", color: "text-prism-yellow-400" },
           { label: "Every push to the connected branch deploys", color: "text-prism-red-500" },
           { label: "Open source, fork it and make it yours", color: "text-prism-cyan-500" },
         ]}
         primaryCta={{ label: "Read the Compute docs", href: "/docs/compute" }}
-        secondaryCta={{ label: "How Prisma Compute works", href: "/compute" }}
+        secondaryCta={{ label: "How Kumo Compute works", href: "/compute" }}
       />
     </>
   );

@@ -79,12 +79,12 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma Postgres, Prisma ORM, and Prisma Compute",
+    product: "Kumo Postgres, Kumo ORM, and Kumo Compute",
     links: [
-      { label: "Prisma Postgres", href: "/docs/postgres" },
-      { label: "Prisma ORM docs", href: "/docs/orm" },
+      { label: "Kumo Postgres", href: "/docs/postgres" },
+      { label: "Kumo ORM docs", href: "/docs/orm" },
       { label: "Supported databases", href: "/docs/orm/supported-databases" },
-      { label: "Prisma Compute", href: "/docs/compute" },
+      { label: "Kumo Compute", href: "/docs/compute" },
       { label: "Compute limitations", href: "/docs/compute/limitations" },
       { label: "Composer building blocks", href: "/docs/composer/building-blocks" },
       {
@@ -92,7 +92,7 @@ const SOURCES = [
         href: "/docs/prisma-orm/add-to-existing-project/postgresql",
       },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
-      { label: "Prisma Postgres pricing", href: "/pricing" },
+      { label: "Kumo Postgres pricing", href: "/pricing" },
     ],
   },
 ] as const;
@@ -119,15 +119,15 @@ function buildConvexPage(minutes: number) {
       <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-foreground">
         Pick{" "}
         <Link href="/docs/postgres" className={INLINE}>
-          Prisma Postgres
+          Kumo Postgres
         </Link>{" "}
         when you want a standard SQL database. It is PostgreSQL,{" "}
         <Link href="/docs/orm" className={INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>{" "}
         is optional, and{" "}
         <Link href="/docs/compute" className={INLINE}>
-          Prisma Compute
+          Kumo Compute
         </Link>{" "}
         hosts the TypeScript app as HTTP services. Pick{" "}
         <a href="https://docs.convex.dev/understanding/" className={INLINE}>
@@ -141,17 +141,17 @@ function buildConvexPage(minutes: number) {
       {comparisonDisclosure({
         competitor: "Convex",
         checked: CHECKED,
-        prismaProduct: "Prisma Postgres",
+        prismaProduct: "Kumo Postgres",
       })}
     </div>,
     <div key="body" className={BODY}>
       <section className={SECTION}>
         <AnchorHeading level={2} id="choose">
-          When should I choose Convex or Prisma Postgres?
+          When should I choose Convex or Kumo Postgres?
         </AnchorHeading>
         {comparisonChooseTable({
           competitor: "Convex",
-          prisma: "Prisma Postgres",
+          prisma: "Kumo Postgres",
           competitorItems: CHOOSE_CONVEX,
           prismaItems: CHOOSE_PRISMA,
         })}
@@ -159,17 +159,17 @@ function buildConvexPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="feature-table">
-          How do Convex and Prisma Postgres compare?
+          How do Convex and Kumo Postgres compare?
         </AnchorHeading>
         <p className="max-w-[68ch]">
           Convex is a reactive database. Application queries are TypeScript functions. Convex cloud
-          stores data in MySQL on PlanetScale. Prisma Postgres is managed PostgreSQL, with an
+          stores data in MySQL on PlanetScale. Kumo Postgres is managed PostgreSQL, with an
           optional ORM and separate app hosting. Columns are in alphabetical order.
         </p>
         <CompareTable
           labelledBy="feature-table"
           corner="Feature"
-          columns={["Convex", "Prisma Postgres"]}
+          columns={["Convex", "Kumo Postgres"]}
           minWidth="40rem"
           rows={COMPARE_ROWS.map((row) => ({
             label: row.feature,
@@ -200,15 +200,15 @@ function buildConvexPage(minutes: number) {
             </ul>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className={CHOOSE_LABEL}>Prisma Postgres</h3>
+            <h3 className={CHOOSE_LABEL}>Kumo Postgres</h3>
             <p>
-              Prisma Postgres fits a team that wants PostgreSQL.{" "}
+              Kumo Postgres fits a team that wants PostgreSQL.{" "}
               <Link href="/docs/orm" className={INLINE}>
-                Prisma ORM
+                Kumo ORM
               </Link>{" "}
               is optional.{" "}
               <Link href="/docs/compute" className={INLINE}>
-                Prisma Compute
+                Kumo Compute
               </Link>{" "}
               is separate app hosting.
             </p>
@@ -223,7 +223,7 @@ function buildConvexPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="apart">
-          {"What does Prisma Postgres do that Convex doesn't?"}
+          {"What does Kumo Postgres do that Convex doesn't?"}
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {APART.map((item) => (
@@ -243,14 +243,14 @@ function buildConvexPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do Convex and Prisma Postgres cost?
+          How much do Convex and Kumo Postgres cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
           corner="Cost"
           columns={[
             { label: "Convex", id: "pricing-convex" },
-            { label: "Prisma Postgres", id: "pricing-prisma" },
+            { label: "Kumo Postgres", id: "pricing-prisma" },
           ]}
           rows={PRICING.map((row) => ({
             label: row.label,
@@ -258,7 +258,7 @@ function buildConvexPage(minutes: number) {
           }))}
           note={
             <>
-              Prisma Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
+              Kumo Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
               and 50 databases. The{" "}
               <Link href="/pricing" className={QUIET_LINK}>
                 pricing page
@@ -276,7 +276,7 @@ function buildConvexPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma Postgres the wrong choice?
+          When is Kumo Postgres the wrong choice?
         </AnchorHeading>
         <ul className={LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -287,11 +287,11 @@ function buildConvexPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate">
-          How do I switch from Convex to Prisma Postgres?
+          How do I switch from Convex to Kumo Postgres?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create the PostgreSQL database. Prisma ORM is optional. When the tables already exist,
+            Create the PostgreSQL database. Kumo ORM is optional. When the tables already exist,
             the{" "}
             <Link href="/docs/prisma-orm/add-to-existing-project/postgresql" className={INLINE}>
               existing-database guide
@@ -309,7 +309,7 @@ function buildConvexPage(minutes: number) {
             yourself. This page does not include a converter.
           </li>
           <li>
-            Point the app at the Postgres connection string. Host the HTTP app on Prisma Compute, or
+            Point the app at the Postgres connection string. Host the HTTP app on Kumo Compute, or
             keep the frontend host you already use.
           </li>
         </ol>
@@ -317,7 +317,7 @@ function buildConvexPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Prisma Postgres to Convex?
+          How do I switch from Kumo Postgres to Convex?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
@@ -336,17 +336,17 @@ function buildConvexPage(minutes: number) {
             <a href="https://docs.convex.dev/production/hosting" className={INLINE}>
               hosting guide
             </a>{" "}
-            describes. Prisma Postgres stays in place until you stop using it.
+            describes. Kumo Postgres stays in place until you stop using it.
           </li>
         </ol>
       </section>
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma Postgres?
+          What do teams say about Kumo Postgres?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Two teams on what Prisma ORM and Prisma Postgres do for them.
+          Two teams on what Kumo ORM and Kumo Postgres do for them.
         </p>
         {comparisonProofCards(
           PROOF.map((item) => ({

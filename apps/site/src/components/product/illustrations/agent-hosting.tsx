@@ -16,7 +16,7 @@ const NEEDS = [
 
 export function AgentHosting() {
   return (
-    <SurfaceCard label="Illustration of an agent hosted on Prisma Compute: a process streaming a response, holding its memory while it waits on a model API, and scaling to zero between tasks">
+    <SurfaceCard label="Illustration of an agent hosted on Kumo Compute: a process streaming a response, holding its memory while it waits on a model API, and scaling to zero between tasks">
       <CardChrome file="agent" />
       <div className="flex flex-1 flex-col justify-center gap-3 px-4 py-3 font-mono text-[0.625rem] leading-none text-foreground">
         <div className="flex flex-wrap items-center gap-1.5">

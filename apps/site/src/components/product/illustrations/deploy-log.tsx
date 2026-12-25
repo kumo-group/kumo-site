@@ -9,7 +9,7 @@ import { ACCENT_CHIP, ACCENT_PANEL, CardChrome, HeroPanel, LiveStatus, StatRow }
 // deploy does: it assembles what your build produced and does not build for
 // you (cli/deploy.mdx, composer/deploying.mdx), so no step here says "built".
 // The migrations step is what composer/databases.mdx describes for a database
-// typed by a Prisma ORM contract. There is no health-check step: the docs
+// typed by a Kumo ORM contract. There is no health-check step: the docs
 // describe one only for the Alchemy route (compute/alchemy.mdx), not for
 // prisma deploy. The timings are this build's own: they are not a platform
 // performance claim, and nothing here is a latency figure. The "deployed in"
@@ -38,7 +38,7 @@ function Chip({ icon: Icon, label }: { icon: typeof AppWindow; label: string }) 
 
 export function DeployLog() {
   return (
-    <HeroPanel label="Illustration of a Prisma Compute deploy running: the three services declared in module.ts uploaded from your build, a database provisioned and migrated alongside the app, and the app live on its own URL">
+    <HeroPanel label="Illustration of a Kumo Compute deploy running: the three services declared in module.ts uploaded from your build, a database provisioned and migrated alongside the app, and the app live on its own URL">
       <CardChrome file="deploy" right={<LiveStatus>deploying</LiveStatus>} />
 
       <div className="flex flex-1 flex-col justify-between gap-4 px-5 py-5">

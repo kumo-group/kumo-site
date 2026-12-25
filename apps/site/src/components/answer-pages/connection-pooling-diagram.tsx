@@ -1,4 +1,4 @@
-// Five functions, two connections: how PgBouncer in Prisma Postgres shares a
+// Five functions, two connections: how PgBouncer in Kumo Postgres shares a
 // few database connections between many function instances. Rebuilt from the
 // "Five functions, two connections" design mockup in the same language as the
 // serverless guide's diagram: HTML and CSS boxes that size to their text, with
@@ -167,12 +167,12 @@ function PgBouncer({ className = "" }: { className?: string }) {
   );
 }
 
-function PrismaHeader() {
+function KumoHeader() {
   return (
     <div className="flex h-5 items-center justify-between gap-3">
       <span className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.1em] text-(--diagram-ink) uppercase">
         <Logo logo={PRISMA_LOGO} className="size-3.5" />
-        Prisma Postgres
+        Kumo Postgres
       </span>
       <span className="rounded-full border border-(--diagram-edge) bg-card px-2.5 py-0.5 text-[10.5px] font-medium text-(--diagram-muted)">
         One region
@@ -215,7 +215,7 @@ function WideDiagram() {
       </div>
 
       <div className="rounded-2xl border border-(--diagram-zone-edge) bg-(--diagram-zone) p-5">
-        <PrismaHeader />
+        <KumoHeader />
         <div className="mt-4 flex items-center" style={{ height: STACK_H }}>
           <PgBouncer className="h-24 min-w-0 flex-[0_1_210px]" />
           <DbConnections className="min-w-[96px] flex-1" />
@@ -262,7 +262,7 @@ function NarrowDiagram() {
         <HostPill />
       </div>
       <div className="rounded-2xl border border-(--diagram-zone-edge) bg-(--diagram-zone) p-4">
-        <PrismaHeader />
+        <KumoHeader />
         <PgBouncer className="mt-3 py-3.5" />
         <div className="flex items-center justify-center gap-2 py-2">
           <DownArrow double />

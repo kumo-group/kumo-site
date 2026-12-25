@@ -1,8 +1,8 @@
 /**
- * Prisma 8 extension directory registry.
+ * Kumo 8 extension directory registry.
  *
  * Two JSON files back the directory at prisma.io/extensions and the catalog
- * in the docs. `official.json` lists packages maintained by Prisma;
+ * in the docs. `official.json` lists packages maintained by Kumo;
  * `community.json` lists packages maintained by everyone else and is the file
  * the submission form appends to. See ./extensions/README.md for the entry
  * shape and the submission flow.
@@ -11,10 +11,10 @@ import communityEntries from "./extensions/community.json";
 import officialEntries from "./extensions/official.json";
 
 export const EXTENSION_SOURCES = ["official", "community"] as const;
-/** Maturity levels of Prisma's versioning policy. A community author picks one for their own package. */
+/** Maturity levels of Kumo's versioning policy. A community author picks one for their own package. */
 export const MATURITY_LEVELS = ["ga", "release-candidate", "preview", "early-access"] as const;
 /**
- * Databases Prisma 8 ships or plans today. `databases` on an entry is not
+ * Databases Kumo 8 ships or plans today. `databases` on an entry is not
  * limited to this list: an extension that adds a new database names it here
  * with its own lowercase slug (for example `cockroachdb`).
  */
@@ -26,7 +26,7 @@ export type MaturityLevel = (typeof MATURITY_LEVELS)[number];
 export type ExtensionEntry = {
   source: ExtensionSource;
   /**
-   * The package's maturity level, or `null` for none. Prisma sets it for an
+   * The package's maturity level, or `null` for none. Kumo sets it for an
    * official entry; the author sets it for a community entry.
    */
   level: MaturityLevel | null;
@@ -65,7 +65,7 @@ export type ExtensionEntry = {
 };
 
 export const EXTENSION_SOURCE_LABELS: Record<ExtensionSource, string> = {
-  official: "By Prisma",
+  official: "By Kumo",
   community: "Community",
 };
 
@@ -100,7 +100,7 @@ export const MATURITY_LEVEL_SUMMARIES: Record<MaturityLevel, string> = {
 };
 export const MATURITY_LEVELS_URL = "/docs/versioning-and-support#maturity-levels";
 
-/** The level as the detail page states it. A community entry's level is its author's claim, not Prisma's. */
+/** The level as the detail page states it. A community entry's level is its author's claim, not Kumo's. */
 export function getMaturityLabel(entry: ExtensionEntry): string {
   if (entry.source === "official") {
     return entry.level === null ? "No maturity level" : MATURITY_LEVEL_LABELS[entry.level];

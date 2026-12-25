@@ -1,6 +1,6 @@
 # Builders Handbook
 
-A handbook for people who build software with AI, technical or not. Published by Prisma. Next.js + Fumadocs, one chapter per MDX file, served under `basePath: "/handbook"` as a multi-zone app alongside docs and blog.
+A handbook for people who build software with AI, technical or not. Published by Kumo. Next.js + Fumadocs, one chapter per MDX file, served under `basePath: "/handbook"` as a multi-zone app alongside docs and blog.
 
 **Content is written by Shane, structured with AI assistance.** Read `AUTHORING.md` before touching anything under `content/`.
 

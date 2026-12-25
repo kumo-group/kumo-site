@@ -12,7 +12,7 @@ export function BrandKitElements() {
         <SectionHeader
           kicker="Brand elements"
           kickerColor="bg-prism-cyan-400"
-          title="The pieces that make it feel like Prisma"
+          title="The pieces that make it feel like Kumo"
           body="Beyond the logo, four recurring elements carry the brand. Use them the way we do so partner-made artwork feels native, not borrowed."
         />
 
@@ -42,7 +42,7 @@ export function BrandKitElements() {
             <div className="border-t border-contrast/[0.06] p-5">
               <p className="font-semibold">Glass prisms</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Any shape can be a Prisma. Translucent glass sits in the background, cropped by
+                Any shape can be a Kumo. Translucent glass sits in the background, cropped by
                 section edges — never over copy.
               </p>
             </div>

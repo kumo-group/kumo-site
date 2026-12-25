@@ -50,9 +50,9 @@ interface AIChatSidebarProps {
 
 export const AIChatSidebar = ({
   exampleQuestions = [
-    "How do I migrate from Prisma ORM v6 to v7?",
-    "How do I use Prisma with Next.js?",
-    "How do I deploy Prisma to Railway?",
+    "How do I migrate from Kumo ORM v6 to v7?",
+    "How do I use Kumo with Next.js?",
+    "How do I deploy Kumo to Railway?",
   ],
   showTrigger = true,
 }: AIChatSidebarProps) => {

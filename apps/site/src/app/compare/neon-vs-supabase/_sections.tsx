@@ -90,15 +90,15 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma Postgres",
+    product: "Kumo Postgres",
     links: [
-      { label: "Prisma Postgres", href: "/docs/postgres" },
-      { label: "Prisma Postgres pricing", href: "/pricing" },
+      { label: "Kumo Postgres", href: "/docs/postgres" },
+      { label: "Kumo Postgres pricing", href: "/pricing" },
       { label: "Backups", href: "/docs/postgres/database/backups" },
       { label: "Point-in-time recovery", href: "/docs/postgres/database/point-in-time-recovery" },
       { label: "create-db", href: "/docs/postgres/npx-create-db" },
       { label: "Object Store buckets", href: "/docs/storage" },
-      { label: "Prisma Compute", href: "/docs/compute" },
+      { label: "Kumo Compute", href: "/docs/compute" },
       { label: "Compute limitations", href: "/docs/compute/limitations" },
       { label: "Compute branching", href: "/docs/compute/branching" },
       { label: "Migrate from Neon", href: "/docs/guides/switch-to-prisma-postgres/from-neon" },
@@ -113,7 +113,7 @@ const SOURCES = [
 const FITS = [
   { product: "Neon", items: NEON_FITS },
   { product: "Supabase", items: SUPABASE_FITS },
-  { product: "Prisma Postgres", items: PRISMA_FITS },
+  { product: "Kumo Postgres", items: PRISMA_FITS },
 ] as const;
 
 /** Build the shared content tree for the HTML page and its Markdown rendition. */
@@ -137,16 +137,16 @@ function buildNeonVsSupabasePage(minutes: number) {
         when you want Postgres with Auth, Storage, Realtime, Edge Functions, and auto-generated APIs
         from one vendor, on a plan from $25 a month. A third option is{" "}
         <Link href="/docs/postgres" className={RIVAL_INLINE}>
-          Prisma Postgres
+          Kumo Postgres
         </Link>
         : managed PostgreSQL billed per operation, with a $0 Free plan that needs no credit card,
         any Postgres client or the optional{" "}
         <Link href="/docs/orm" className={RIVAL_INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>
         , and{" "}
         <Link href="/docs/compute" className={RIVAL_INLINE}>
-          Prisma Compute
+          Kumo Compute
         </Link>{" "}
         to host the TypeScript app in the same project.
       </p>
@@ -155,13 +155,13 @@ function buildNeonVsSupabasePage(minutes: number) {
       {comparisonDisclosure({
         competitor: "Neon and Supabase",
         checked: CHECKED,
-        prismaProduct: "Prisma Postgres",
+        prismaProduct: "Kumo Postgres",
       })}
       <p className="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-foreground">
         <strong>Short answer:</strong> a database that sits idle a lot and needs data-filled
         previews fits Neon. A backend that needs users, files, and live updates out of the box fits
         Supabase. A TypeScript app that should pay per operation and deploy next to its database
-        fits Prisma Postgres. All three are PostgreSQL, so <code>pg_dump</code> and{" "}
+        fits Kumo Postgres. All three are PostgreSQL, so <code>pg_dump</code> and{" "}
         <code>pg_restore</code> move data between them.
       </p>
     </div>,
@@ -189,9 +189,9 @@ function buildNeonVsSupabasePage(minutes: number) {
           How do Neon and Supabase compare?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Neon, Prisma Postgres, and Supabase are all managed PostgreSQL. Neon builds serverless
+          Neon, Kumo Postgres, and Supabase are all managed PostgreSQL. Neon builds serverless
           compute and data branches around the database. Supabase builds a backend platform on it.
-          Prisma Postgres works with any Postgres client, Prisma ORM included, and adds Prisma
+          Kumo Postgres works with any Postgres client, Kumo ORM included, and adds Kumo
           Compute. Columns are in alphabetical order.
         </p>
         <CompareTable
@@ -230,7 +230,7 @@ function buildNeonVsSupabasePage(minutes: number) {
 
       <section className={RIVAL_SECTION}>
         <AnchorHeading level={2} id="apart">
-          Where does Prisma Postgres fit next to Neon and Supabase?
+          Where does Kumo Postgres fit next to Neon and Supabase?
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {PRISMA_OPTION.map((item) => (
@@ -250,7 +250,7 @@ function buildNeonVsSupabasePage(minutes: number) {
 
       <section className={RIVAL_SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do Neon, Supabase, and Prisma Postgres cost?
+          How much do Neon, Supabase, and Kumo Postgres cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
@@ -277,7 +277,7 @@ function buildNeonVsSupabasePage(minutes: number) {
               <a href="https://supabase.com/pricing" className={QUIET_LINK}>
                 Supabase pricing
               </a>
-              , checked {CHECKED}. Prisma Postgres prices are from the{" "}
+              , checked {CHECKED}. Kumo Postgres prices are from the{" "}
               <Link href="/pricing" className={QUIET_LINK}>
                 pricing page
               </Link>
@@ -289,7 +289,7 @@ function buildNeonVsSupabasePage(minutes: number) {
 
       <section className={RIVAL_SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma Postgres the wrong choice?
+          When is Kumo Postgres the wrong choice?
         </AnchorHeading>
         <ul className={RIVAL_LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -325,7 +325,7 @@ function buildNeonVsSupabasePage(minutes: number) {
 
       <section className={RIVAL_SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Supabase to Neon, or to Prisma Postgres?
+          How do I switch from Supabase to Neon, or to Kumo Postgres?
         </AnchorHeading>
         <ol className={RIVAL_STEPS}>
           <li>
@@ -337,7 +337,7 @@ function buildNeonVsSupabasePage(minutes: number) {
             describes. Supabase Auth, Storage, and Edge Functions do not move with the dump.
           </li>
           <li>
-            To Prisma Postgres, from either one: follow{" "}
+            To Kumo Postgres, from either one: follow{" "}
             <Link href="/docs/guides/switch-to-prisma-postgres/from-neon" className={RIVAL_INLINE}>
               migrate from Neon
             </Link>{" "}
@@ -349,7 +349,7 @@ function buildNeonVsSupabasePage(minutes: number) {
               migrate from Supabase
             </Link>
             , which use <code>pg_dump</code> and <code>pg_restore</code> over the direct connection.
-            Prisma ORM is optional.
+            Kumo ORM is optional.
           </li>
           <li>
             Point the app at the new connection string and keep the old database until you stop
@@ -360,10 +360,10 @@ function buildNeonVsSupabasePage(minutes: number) {
 
       <section className={RIVAL_SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma Postgres?
+          What do teams say about Kumo Postgres?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Two teams on what Prisma ORM and Prisma Postgres do for them.
+          Two teams on what Kumo ORM and Kumo Postgres do for them.
         </p>
         {comparisonProofCards(RIVAL_PROOF)}
       </section>

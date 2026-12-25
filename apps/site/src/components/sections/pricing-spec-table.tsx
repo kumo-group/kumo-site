@@ -59,13 +59,13 @@ export const PITR_NOTE =
 
 // Footnote on the Accelerate cache group's first row. Those rows apply only to
 // hosted Accelerate connections, and readers took them for a cache built into
-// Prisma Postgres (docs postgres/faq "Caching" says there is none).
-export const NO_QUERY_CACHE_NOTE = "Prisma Postgres has no query cache of its own.";
+// Kumo Postgres (docs postgres/faq "Caching" says there is none).
+export const NO_QUERY_CACHE_NOTE = "Kumo Postgres has no query cache of its own.";
 
 // Footnote on the direct-connections row. Exported so the Markdown rendition
 // (lib/markdown/pricing.ts) prints the same sentence.
 export const DIRECT_CONNECTIONS_NOTE =
-  "Each database has 50 / 50 / 250 / 500 Postgres connections. 5 are reserved for Prisma's " +
+  "Each database has 50 / 50 / 250 / 500 Postgres connections. 5 are reserved for Kumo's " +
   "internal admin access, so 45 / 45 / 245 / 495 are available to you. The pooler's own " +
   "connections to Postgres (up to 25 / 25 / 125 / 250) count against this number, so on Pro " +
   "a busy pooler leaves 120 direct connections.";
@@ -99,7 +99,7 @@ type Group = {
 
 // Monthly price is plan-level, not a Postgres feature, so it sits above the
 // product groups rather than inside one — hoisted when "Database usage" was
-// renamed "Prisma Postgres" to mirror the plan cards' group labels (Shane,
+// renamed "Kumo Postgres" to mirror the plan cards' group labels (Shane,
 // 2026-08-24).
 const PLAN_ROW: Row = {
   label: "Monthly price",
@@ -108,7 +108,7 @@ const PLAN_ROW: Row = {
 
 export const GROUPS: Group[] = [
   {
-    label: "Prisma Postgres",
+    label: "Kumo Postgres",
     icon: Database,
     color: "text-prism-cyan-500",
     rows: [
@@ -147,7 +147,7 @@ export const GROUPS: Group[] = [
     // match the plan cards (pricing-plans.tsx). Free has hard monthly limits
     // for every meter and no usage billing. Paid plans include requests and
     // bill memory, CPU, and bandwidth by use.
-    label: "Prisma Compute",
+    label: "Kumo Compute",
     icon: AppWindow,
     // -500 rather than -400: at 16px on white the lighter amber reads as washed
     // out next to the cyan and red glyphs.
@@ -202,7 +202,7 @@ export const GROUPS: Group[] = [
       // instance with its own pooler, and each gets the plan's full limits
       // (confirmed by the Metal team, 2026-11-25). The direct figure is what
       // customers can use: 5 of each database's Postgres connections are
-      // reserved for Prisma's admin access, and the pooler's own connections
+      // reserved for Kumo's admin access, and the pooler's own connections
       // count against it. Free's pooled limit is published as 500 (product
       // decision, 2026-12-01).
       // Canonical table: docs postgres/database/connection-pooling#connection-limits.
@@ -220,7 +220,7 @@ export const GROUPS: Group[] = [
         values: ["60 minutes", "60 minutes", "60 minutes", "60 minutes"],
       },
       // Was "Auto-scaling: Included", carried over from the Accelerate
-      // connection pool. The Prisma Postgres pool has fixed per-plan limits
+      // connection pool. The Kumo Postgres pool has fixed per-plan limits
       // and runs PgBouncer "in transactional pool mode"
       // (docs/postgres/database/connection-pooling, checked 2026-10-22).
       {
@@ -253,7 +253,7 @@ export const GROUPS: Group[] = [
     // Accelerate limits restored 2026-08-25 — table only, not the plan cards
     // (see the header note). Values are the old site's last published figures.
     // Accelerate in front of other databases was retired on December 8, 2026.
-    // Hosted Accelerate connections to Prisma Postgres keep working (at least
+    // Hosted Accelerate connections to Kumo Postgres keep working (at least
     // 30 days' notice before any cutoff) and bill as below, so the rows stay
     // and the label says so. The header links to
     // /docs/accelerate#retirement-options, which gives the switch path.
@@ -351,7 +351,7 @@ export const GROUPS: Group[] = [
           3: [{ token: "HIPAA", href: "/postgres/hipaa" }],
         },
       },
-      { label: "Prisma ORM", values: ["Free", "Free", "Free", "Free"] },
+      { label: "Kumo ORM", values: ["Free", "Free", "Free", "Free"] },
     ],
   },
 ];
@@ -512,7 +512,7 @@ export function PricingSpecTable() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
-            Everything below is included with your plan, across Prisma Postgres and Prisma Compute.
+            Everything below is included with your plan, across Kumo Postgres and Kumo Compute.
           </p>
         </Reveal>
 

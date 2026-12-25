@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import test from "node:test";
-import { colorizePrismaOutput } from "@prisma-docs/ui/mdx/prisma-output-colors";
+import { colorizeKumoOutput } from "@prisma-docs/ui/mdx/prisma-output-colors";
 
 const DOCS = join(import.meta.dirname, "../../content/docs");
 const SNAPSHOT = join(import.meta.dirname, "prisma-output-colors.snapshot.txt");
@@ -58,7 +58,7 @@ function blocks(): Map<string, string> {
 }
 
 const markup = (block: string) =>
-  colorizePrismaOutput(block)
+  colorizeKumoOutput(block)
     .map((line) => line.map((run) => (run.tone ? `«${run.tone}:${run.text}»` : run.text)).join(""))
     .join("\n");
 
@@ -77,7 +77,7 @@ test("every prisma-output block in the docs gets some colour", () => {
     .filter(
       ([id, block]) =>
         !EXPECTED_PLAIN.has(id) &&
-        !colorizePrismaOutput(block)
+        !colorizeKumoOutput(block)
           .flat()
           .some((run) => run.tone),
     )
@@ -109,7 +109,7 @@ test("a closing fence on a CRLF page ends the block before the prose after it", 
 
 test("every prisma-output block's runs join back into its text", () => {
   for (const [id, block] of blocks()) {
-    const joined = colorizePrismaOutput(block).map((line) => line.map((run) => run.text).join(""));
+    const joined = colorizeKumoOutput(block).map((line) => line.map((run) => run.text).join(""));
     assert.deepEqual(joined, block.split("\n"), id);
   }
 });

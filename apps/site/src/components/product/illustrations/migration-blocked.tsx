@@ -6,7 +6,7 @@ import { CardChrome, HeroPanel, SectionLabel, StatRow } from "./parts";
 // safety is the strongest differentiator and the page only described it, so
 // this panel shows it happening: a real `prisma migrate dev` plan where two
 // steps are safe and the third would drop a column that still holds data, and
-// Prisma refuses the whole migration before touching the database.
+// Kumo refuses the whole migration before touching the database.
 //
 // Everything a reader needs to conclude "it stopped, and my data is fine" is
 // stated in plain terms — the warning names the column, the resolution line
@@ -23,7 +23,7 @@ const STEPS = [
 
 export function MigrationBlocked() {
   return (
-    <HeroPanel label="Illustration of Prisma refusing a destructive migration: a migrate plan with two safe steps checked and a drop-column step flagged as destructive, a warning that the column still contains data, and a confirmation that the migration was not applied and the database is unchanged">
+    <HeroPanel label="Illustration of Kumo refusing a destructive migration: a migrate plan with two safe steps checked and a drop-column step flagged as destructive, a warning that the column still contains data, and a confirmation that the migration was not applied and the database is unchanged">
       <CardChrome
         file="prisma migrate dev"
         right={

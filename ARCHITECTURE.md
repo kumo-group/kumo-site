@@ -7,7 +7,7 @@ setup runs all five websites as Compute services behind a shared HTTP gateway
 
 This repository is a pnpm monorepo with three closely related Next.js apps:
 
-- `apps/site`: the main Prisma website and the public multi-zone entrypoint
+- `apps/site`: the main Kumo website and the public multi-zone entrypoint
 - `apps/blog`: the blog zone
 - `apps/docs`: the docs zone
 
@@ -56,7 +56,7 @@ Important characteristics:
 - It does not use a `basePath`.
 - It serves its own static assets from `/site-static`.
 - It owns the cross-zone rewrites that make docs and blog look like subpaths of the main site.
-- It also contains a large `redirects()` table for legacy Prisma routes and hostnames.
+- It also contains a large `redirects()` table for legacy Kumo routes and hostnames.
 
 The most important part of the multi-zone setup lives in `apps/site/next.config.mjs`:
 
@@ -200,7 +200,7 @@ These links are plain `<a>` elements, because `next/link` would put `/blog` in f
 
 ### Docs navigation
 
-In `apps/docs/src/lib/layout.shared.tsx`, docs mostly links internally within the docs zone, but the Prisma logo links back to `https://www.prisma.io`.
+In `apps/docs/src/lib/layout.shared.tsx`, docs mostly links internally within the docs zone, but the Kumo logo links back to `https://www.prisma.io`.
 
 That makes docs feel like part of the main site, even though it is operationally a separate app.
 

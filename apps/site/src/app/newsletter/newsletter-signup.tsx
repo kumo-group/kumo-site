@@ -19,7 +19,7 @@ export function NewsletterSignup() {
     ? { text: error, className: "text-prism-red-600 dark:text-prism-red-400" }
     : isSubmitted
       ? {
-          text: "You're subscribed. Welcome to the Prisma newsletter!",
+          text: "You're subscribed. Welcome to the Kumo newsletter!",
           className: "text-prism-cyan-700 dark:text-prism-cyan-400",
         }
       : isAlreadySubscribed

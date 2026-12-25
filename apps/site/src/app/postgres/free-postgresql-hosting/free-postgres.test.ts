@@ -66,26 +66,26 @@ test("the Markdown rendition prints the page's last-modified date", () => {
 });
 
 test("title, meta and H1 match the brief", () => {
-  assert.equal(FREE_POSTGRES_TITLE, "Free PostgreSQL Hosting | Prisma Postgres");
+  assert.equal(FREE_POSTGRES_TITLE, "Free PostgreSQL Hosting | Kumo Postgres");
   assert.equal(
     FREE_POSTGRES_DESCRIPTION,
-    "Free PostgreSQL hosting: PostgreSQL 17, 2 GB, 200,000 operations a month (about 6,600 a day), 50 databases, and app hosting on Prisma Compute. No credit card.",
+    "Free PostgreSQL hosting: PostgreSQL 17, 2 GB, 200,000 operations a month (about 6,600 a day), 50 databases, and app hosting on Kumo Compute. No credit card.",
   );
   assert.equal(FREE_POSTGRES_H1, "Free PostgreSQL hosting");
   assert.equal(FREE_POSTGRES_PATH, "/postgres/free-postgresql-hosting");
   assert.equal(
     FREE_POSTGRES_SUBHEADLINE,
-    "A free PostgreSQL database with 2 GB of storage, 200,000 operations a month (one SQL statement each), and 50 databases, with no cold starts. Prisma Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Prisma Compute, in one project, with no credit card. To start with one command and no account, run npx create-db, then claim the database to keep it.",
+    "A free PostgreSQL database with 2 GB of storage, 200,000 operations a month (one SQL statement each), and 50 databases, with no cold starts. Kumo Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Kumo Compute, in one project, with no credit card. To start with one command and no account, run npx create-db, then claim the database to keep it.",
   );
   assert.equal(
     FREE_POSTGRES_MARKDOWN_SUBHEADLINE,
-    "A **free PostgreSQL database** with **2 GB** of storage, **200,000 operations** a month (one SQL statement each), and **50 databases**, with no cold starts. Prisma Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Prisma Compute, in one project, with no credit card. To start with one command and no account, run `npx create-db`, then claim the database to keep it.",
+    "A **free PostgreSQL database** with **2 GB** of storage, **200,000 operations** a month (one SQL statement each), and **50 databases**, with no cold starts. Kumo Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Kumo Compute, in one project, with no credit card. To start with one command and no account, run `npx create-db`, then claim the database to keep it.",
   );
   assert.deepEqual(
     [...FREE_POSTGRES_HERO_CHECKS],
     [
       "Without an account: instant databases are deleted after 72 hours unless claimed.",
-      "With a free account: no time limit, for claimed databases and databases created in the Prisma Console.",
+      "With a free account: no time limit, for claimed databases and databases created in the Kumo Console.",
     ],
   );
   assert.ok(!FREE_POSTGRES_SUBHEADLINE.includes("Instant databases are deleted"));
@@ -105,10 +105,10 @@ test("title, meta and H1 match the brief", () => {
       "Extensions",
       "Regions",
       "Query Insights",
-      "Prisma Studio",
-      "Prisma Compute",
+      "Kumo Studio",
+      "Kumo Compute",
       "App outbound",
-      "Prisma ORM",
+      "Kumo ORM",
     ],
   );
   assert.deepEqual(
@@ -164,7 +164,7 @@ test("FAQ answers strip cleanly and match FAQPage JSON-LD", () => {
   const structured = createFaqStructuredData(
     FREE_POSTGRES_PATH,
     FREE_POSTGRES_FAQ.map(({ question, answer }) => ({ question, answer })),
-    "Prisma Postgres Free plan FAQ",
+    "Kumo Postgres Free plan FAQ",
   );
 
   assert.equal(structured["@type"], "FAQPage");
@@ -329,9 +329,9 @@ test("the hero window is a plain terminal plus light agent sessions", () => {
   assert.ok(!markdown.includes("postgres://USER:PASSWORD@HOST"));
 
   for (const gone of [
-    "Prisma Postgres at a glance",
+    "Kumo Postgres at a glance",
     "A Postgres database and its connection string, with pooling built in.",
-    "Browse and edit rows in the browser with Prisma Studio.",
+    "Browse and edit rows in the browser with Kumo Studio.",
     "See which queries are slow with Query Insights.",
     "Create a database. Run npx create-db, or create one in the Console.",
     "Paste it into your app. Set it as DATABASE_URL.",
@@ -339,7 +339,7 @@ test("the hero window is a plain terminal plus light agent sessions", () => {
   ]) {
     assert.ok(!markdown.includes(gone), `old hero copy still in markdown: ${gone}`);
   }
-  assert.ok(!markdown.includes("[Prisma Postgres works with any Postgres client.](/postgres)"));
+  assert.ok(!markdown.includes("[Kumo Postgres works with any Postgres client.](/postgres)"));
   assert.ok(!markdown.includes("A connection string in seconds."));
   assert.ok(!markdown.includes("No credit card and no time limit."));
   const instantLink = markdown.indexOf(`[Create an instant database](${CREATE_DB_WEB_URL})`);
@@ -432,7 +432,7 @@ test("the hero window is a plain terminal plus light agent sessions", () => {
   assert.ok(markdown.includes("about 20,000 statements a day."));
   assert.ok(markdown.includes("1 GB for 15 days"));
   assert.ok(markdown.includes("4 hours of one CPU while the app is working"));
-  assert.ok(!markdown.includes("Built to work with the rest of Prisma"));
+  assert.ok(!markdown.includes("Built to work with the rest of Kumo"));
   assert.ok(!markdown.includes("Best together. Swappable when needed."));
   assert.ok(markdown.includes("## FAQ"));
   assert.ok(markdown.includes("Trusted by 500K+ TypeScript developers"));
@@ -441,11 +441,11 @@ test("the hero window is a plain terminal plus light agent sessions", () => {
   assert.ok(markdown.includes("Free tiers differ in storage, databases, and the limit."));
   assert.ok(!markdown.includes("Comparing free Postgres options?"));
   assert.ok(!markdown.includes("App hosting platforms with managed Postgres"));
-  assert.ok(markdown.includes("[Prisma Postgres vs Neon](/compare/neon):"));
-  assert.ok(markdown.includes("[Prisma Postgres vs Supabase](/compare/supabase):"));
+  assert.ok(markdown.includes("[Kumo Postgres vs Neon](/compare/neon):"));
+  assert.ok(markdown.includes("[Kumo Postgres vs Supabase](/compare/supabase):"));
   assert.ok(
     markdown.includes(
-      "[Serverless Postgres compared (2026): Neon, Supabase, Amazon RDS/Aurora and Prisma Postgres](/blog/serverless-postgres):",
+      "[Serverless Postgres compared (2026): Neon, Supabase, Amazon RDS/Aurora and Kumo Postgres](/blog/serverless-postgres):",
     ),
   );
   assert.ok(!markdown.includes("hair salon"));
@@ -464,7 +464,7 @@ test("the hero window is a plain terminal plus light agent sessions", () => {
   assert.ok(!sections.includes("Instant databases are deleted in 24 hours unless claimed."));
   assert.ok(
     !sections.includes(
-      "A claimed database, and a database created in the Prisma Console, has no time limit.",
+      "A claimed database, and a database created in the Kumo Console, has no time limit.",
     ),
   );
   assert.ok(!sections.includes("No card, no time limit on the Free workspace"));

@@ -10,7 +10,7 @@ import { blogListingTitle } from "@/lib/blog-metadata";
 export const revalidate = false;
 
 const PAGE_TITLE = "Series";
-const PAGE_DESCRIPTION = "Multi-part series from the Prisma blog. Explore a topic end to end.";
+const PAGE_DESCRIPTION = "Multi-part series from the Kumo blog. Explore a topic end to end.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = blogListingTitle(PAGE_TITLE);
@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: PAGE_DESCRIPTION,
     alternates: { canonical: withBlogBasePath("/series") },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       type: "website",
       title,
       description: PAGE_DESCRIPTION,

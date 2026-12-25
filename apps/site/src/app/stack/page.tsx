@@ -10,11 +10,11 @@ import { bestFor, comparison, cta, hero, stack, when } from "./content";
 import { StackHeroVisual } from "./stack-hero-visual";
 
 export const metadata = createPageMetadata({
-  title: "The Prisma Stack | ORM, Postgres, and Compute for TypeScript",
+  title: "The Kumo Stack | ORM, Postgres, and Compute for TypeScript",
   description:
     "ORM, Postgres, and Compute, one platform for your app and its database, with one shared context across your stack.",
   path: "/stack",
-  ogKicker: "The Prisma Stack",
+  ogKicker: "The Kumo Stack",
 });
 
 /** The copy marks inline code with backticks (content.ts stays React-free); set it in <code>. */
@@ -35,11 +35,11 @@ function withInlineCode(text: string) {
 // (unwrapped, since the hero directly above is the wrapped panel), the segment
 // pages' comparison table and "when to use" cards, a ruled audience list, and
 // the site's closing CTA.
-export default function PrismaStackPage() {
+export default function KumoStackPage() {
   return (
     <>
       <ProductHero
-        name="The Prisma Stack"
+        name="The Kumo Stack"
         accent="orm"
         hero={hero}
         visual={<StackHeroVisual />}

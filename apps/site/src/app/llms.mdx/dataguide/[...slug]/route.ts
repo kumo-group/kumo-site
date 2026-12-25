@@ -39,7 +39,7 @@ function missingMarkdown(status: number) {
   const baseUrl = getBaseUrl();
   const content = `# Not found
 
-There is no Markdown rendition of that page in Prisma's Data Guide.
+There is no Markdown rendition of that page in Kumo's Data Guide.
 
 ## Options
 

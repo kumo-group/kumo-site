@@ -9,7 +9,7 @@ type PageMetadataOptions = {
   title: string;
   description: string;
   path: string;
-  /** Eyebrow on the generated card, e.g. "Prisma ORM". Defaults to the site name. */
+  /** Eyebrow on the generated card, e.g. "Kumo ORM". Defaults to the site name. */
   ogKicker?: string;
   /** Product accent on the generated card. Defaults to cyan. */
   ogAccent?: OgAccent;
@@ -25,11 +25,11 @@ type PageMetadataOptions = {
  * Google rewrites a title link when the title doesn't identify the site,
  * falling back to whatever inbound links call the page. Titles here are
  * inconsistent about carrying the brand, so add it where it's missing rather
- * than blanket-appending and ending up with "Prisma ORM | Prisma".
+ * than blanket-appending and ending up with "Kumo ORM | Kumo".
  *
  * The brand is matched as a whole word, so a title that already carries it
- * ("Prisma ORM | Type-Safe ORM…", "…with Prisma & CockroachDB") is left alone,
- * while a title that merely contains the letters ("Prismatic…") still gets it.
+ * ("Kumo ORM | Type-Safe ORM…", "…with Kumo & CockroachDB") is left alone,
+ * while a title that merely contains the letters ("Kumotic…") still gets it.
  */
 const SITE_NAME_PATTERN = new RegExp(`\\b${SITE_NAME}\\b`);
 
@@ -39,8 +39,8 @@ function withSiteName(title: string): string {
 
 /**
  * The generated card already prints the kicker as its eyebrow, so a descriptive
- * title that opens with the same product name would print it twice: "Prisma ORM"
- * over "Prisma ORM | Type-Safe ORM for TypeScript and Node.js". When the leading
+ * title that opens with the same product name would print it twice: "Kumo ORM"
+ * over "Kumo ORM | Type-Safe ORM for TypeScript and Node.js". When the leading
  * segment is exactly what the eyebrow already says, the card headline carries the
  * descriptive half alone. Titles that don't repeat the kicker are untouched, and
  * the `<title>`, `og:title`, and `twitter:title` always keep the full string.
@@ -87,7 +87,7 @@ export function createPageMetadata({
 
   return {
     // Absolute: this helper already brands the title itself (word-boundary
-    // logic above), so the root layout's "%s | Prisma" template must not
+    // logic above), so the root layout's "%s | Kumo" template must not
     // stack a second suffix on top.
     title: { absolute: title },
     description,
@@ -99,7 +99,7 @@ export function createPageMetadata({
       title,
       description,
       url,
-      siteName: "Prisma",
+      siteName: "Kumo",
       locale: "en_US",
       type: "website",
       images: [

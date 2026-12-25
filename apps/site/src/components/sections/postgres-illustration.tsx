@@ -33,7 +33,7 @@ const BRANCHES = [
 
 const IN_VIEW = { margin: "0px 0px -20% 0px" } as const;
 
-// Prisma Postgres — the database as a 3D object. On scroll-in it comes alive:
+// Kumo Postgres — the database as a 3D object. On scroll-in it comes alive:
 // the database floats, the brand ray breathes light through it, a boot pulse
 // sweeps across the branch strip (main → pr-214 → feat-auth, the story of a
 // preview branch spinning up), and the "Live" dot breathes.
@@ -58,7 +58,7 @@ export function PostgresIllustration() {
       <div aria-hidden className="night-sky-light absolute inset-0 hidden dark:block" />
       <div className="relative flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-[0_8px_24px_-12px_rgba(21,21,21,0.16)]">
         <div className="relative dark:z-10 flex items-center justify-between px-4 pt-3 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-contrast">
-          <span>Prisma Postgres · us-west-1</span>
+          <span>Kumo Postgres · us-west-1</span>
           <span className="flex items-center gap-1.5 dark:rounded-full dark:bg-card/90 dark:px-1.5">
             <motion.span
               className="size-1.5 rounded-full bg-prism-cyan-400"

@@ -21,8 +21,8 @@ test("server card icons and website URL resolve against the given base URL", () 
 
 test("server card has a display title distinct from its technical name", () => {
   const card = buildMcpServerCard("https://example.com");
-  assert.equal(card.title, "Prisma");
-  assert.equal(card.name, "Prisma MCP");
+  assert.equal(card.title, "Kumo");
+  assert.equal(card.name, "Kumo MCP");
 });
 
 test("server card tools match the names and descriptions in the MCP docs", () => {
@@ -38,7 +38,7 @@ test("server card tools match the names and descriptions in the MCP docs", () =>
   assert.ok(documentedTools.length > 0);
   assert.equal(new Set(card.tools.map((tool) => tool.name)).size, card.tools.length);
   assert.deepEqual(card.tools, documentedTools);
-  assert.deepEqual(card.serverInfo, { name: "Prisma", version: "2.0.0" });
+  assert.deepEqual(card.serverInfo, { name: "Kumo", version: "2.0.0" });
 });
 
 test("every server card icon is an existing app metadata file", () => {

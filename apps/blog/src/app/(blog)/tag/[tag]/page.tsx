@@ -73,7 +73,7 @@ export async function generateMetadata({
     description,
     alternates: { canonical },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       type: "website",
       title,
       description,

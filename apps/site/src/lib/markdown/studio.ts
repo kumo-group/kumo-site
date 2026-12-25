@@ -15,7 +15,7 @@ export const STUDIO_SUBHEADLINE = STUDIO_HERO.subheadline;
 /** Markdown rendition of /studio (src/app/studio/page.tsx). */
 export function renderStudioMarkdown(): string {
   return joinBlocks([
-    // Hero. The H1, the subheadline and the "Prisma Studio" role kicker are
+    // Hero. The H1, the subheadline and the "Kumo Studio" role kicker are
     // the caller's job; the rendition starts at the hero CTAs. "Run it
     // locally" is an in-page jump to the next section, so only sign-up gets
     // a line.
@@ -70,7 +70,7 @@ export function renderStudioMarkdown(): string {
 
     // FAQ: the accordion's heading, then each question with its answer (the
     // answers' inline markup is already Markdown).
-    heading(2, "Prisma Studio FAQ"),
+    heading(2, "Kumo Studio FAQ"),
     ...STUDIO_FAQ.flatMap((item) => [heading(3, item.question), paragraphs(item.answer)]),
   ]);
 }

@@ -46,7 +46,7 @@ export default defineConfig({
   plugins: [lastModified()],
   mdxOptions: {
     // The fumadocs defaults (Shiki's inline token colours, which this app's CSS
-    // relies on), with the current Prisma mark for `prisma` code blocks, as in
+    // relies on), with the current Kumo mark for `prisma` code blocks, as in
     // apps/docs. fumadocs still ships the retired triangle icon.
     rehypeCodeOptions: {
       ...rehypeCodeDefaultOptions,

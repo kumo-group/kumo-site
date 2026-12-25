@@ -247,7 +247,7 @@ export const usagePricing: Record<BillablePricingPlanKey, UsagePricing> = {
   },
 };
 
-// Prisma Compute usage pricing — locked in on the /pricing page (Shane,
+// Kumo Compute usage pricing — locked in on the /pricing page (Shane,
 // 2026-08-24), whose plan cards and spec table are the source of truth these
 // values must match. The Free plan has monthly hard limits for every meter and
 // no usage billing. Paid plans include requests and bill every meter by use.
@@ -316,10 +316,10 @@ export const comparisonSections: Array<{
   },
   {
     // Accelerate in front of other databases was retired on December 8, 2026.
-    // Hosted Accelerate connections to Prisma Postgres keep working (at least
+    // Hosted Accelerate connections to Kumo Postgres keep working (at least
     // 30 days' notice before any cutoff) and bill as below, so the rows stay.
     // /docs/accelerate#retirement-options gives the switch path.
-    title: "Accelerate cache (Prisma Postgres only)",
+    title: "Accelerate cache (Kumo Postgres only)",
     rows: [
       [
         "Cache tag invalidations",
@@ -358,15 +358,15 @@ export const faqs: Array<{ question: string; answer: string }> = [
   {
     question: "What is an operation?",
     answer:
-      '<p>An operation is one SQL statement sent to your Prisma Postgres database, whether it’s a create, read, update, or delete, from any client and over pooled or direct connections. <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code> and failed statements count too, so a transaction with three inserts is five operations. One ORM query can send several statements, and each one is billed as its own operation.</p><p>By treating simple lookups and complex queries the same, you can directly correlate your database usage and costs with your product usage and user behavior. There’s no need to track write-heavy workloads or worry about bandwidth per operation: each of them is counted and billed the same, making your usage and budgeting simple and straightforward. You can learn more about <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/blog/operations-based-billing#what-is-an-operation">our operations-based pricing model</a> in our blog post.</p>',
+      '<p>An operation is one SQL statement sent to your Kumo Postgres database, whether it’s a create, read, update, or delete, from any client and over pooled or direct connections. <code>BEGIN</code>, <code>COMMIT</code>, <code>ROLLBACK</code> and failed statements count too, so a transaction with three inserts is five operations. One ORM query can send several statements, and each one is billed as its own operation.</p><p>By treating simple lookups and complex queries the same, you can directly correlate your database usage and costs with your product usage and user behavior. There’s no need to track write-heavy workloads or worry about bandwidth per operation: each of them is counted and billed the same, making your usage and budgeting simple and straightforward. You can learn more about <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/blog/operations-based-billing#what-is-an-operation">our operations-based pricing model</a> in our blog post.</p>',
   },
   {
     question: "How many operations do I need for my project?",
     answer:
-      '<p>While the answer to this question will vary from project to project, there are a couple of ways to get an idea of what you will need:</p><ul><li>If you already have a database with another provider, you can often look in their dashboard to see your current usage. The number of queries will be a good hint to the approximate number of operations you’ll use.</li><li>If you already use the Prisma ORM, you can enable the <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/docs/orm/v7/prisma-client/observability-and-logging/logging">metrics</a> feature to begin tracking your usage, which is an easy and accurate way to see your current usage.</li><li>If you’re starting a new project, we encourage you to just get started and see how many queries you typically use. We offer a free plan with 200,000 operations <strong>per month</strong>, meaning you can confidently get started without paying anything. From our experience, 200,000 operations per month is more than enough to get started with a project and serve your first users.</li></ul><p>You can find an <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/blog/operations-based-billing#calculation-example">example calculation </a>for a medium-sized workload in our blog post about our operations-based pricing model.</p>',
+      '<p>While the answer to this question will vary from project to project, there are a couple of ways to get an idea of what you will need:</p><ul><li>If you already have a database with another provider, you can often look in their dashboard to see your current usage. The number of queries will be a good hint to the approximate number of operations you’ll use.</li><li>If you already use the Kumo ORM, you can enable the <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/docs/orm/v7/prisma-client/observability-and-logging/logging">metrics</a> feature to begin tracking your usage, which is an easy and accurate way to see your current usage.</li><li>If you’re starting a new project, we encourage you to just get started and see how many queries you typically use. We offer a free plan with 200,000 operations <strong>per month</strong>, meaning you can confidently get started without paying anything. From our experience, 200,000 operations per month is more than enough to get started with a project and serve your first users.</li></ul><p>You can find an <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/blog/operations-based-billing#calculation-example">example calculation </a>for a medium-sized workload in our blog post about our operations-based pricing model.</p>',
   },
   {
-    question: "Can I use Prisma Postgres for free?",
+    question: "Can I use Kumo Postgres for free?",
     answer:
       "<p>We include a free threshold of 200,000 database operations <strong>per month</strong> on the Free plan. From our experience, 200,000 operations per month is more than enough to get started.</p><p>We always send usage notifications to let you know when you’re approaching the threshold.</p>",
   },
@@ -383,31 +383,31 @@ export const faqs: Array<{ question: string; answer: string }> = [
   {
     question: "What’s the difference between usage pricing and traditional database pricing?",
     answer:
-      '<p>Traditional pricing is where you choose a fixed database size and price, and the amount you pay is generally predictable. But that comes at the expense of flexibility, meaning it’s much harder to scale up and down with your application’s demands. This is usually fine for a small test database, but for production workloads, it can be burdensome: If you have low-traffic periods, and high-traffic periods (most production apps do) then you either under-provision and risk having downtime in busy periods, or you over-provision and pay a lot more for your database.</p><p>With usage pricing, you only pay for what you need, when you need it. If your app has a quiet period, you’ll pay less. If things get busy, we can simply scale up to handle it for you. Prisma Postgres comes with budget controls, so you can always stay in control of your spending, while taking advantage of the flexibility. You can learn more <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/blog/operations-based-billing#why-is-an-operations-based-pricing-model-better">on why operations-based pricing is better</a> in our blog post.</p>',
+      '<p>Traditional pricing is where you choose a fixed database size and price, and the amount you pay is generally predictable. But that comes at the expense of flexibility, meaning it’s much harder to scale up and down with your application’s demands. This is usually fine for a small test database, but for production workloads, it can be burdensome: If you have low-traffic periods, and high-traffic periods (most production apps do) then you either under-provision and risk having downtime in busy periods, or you over-provision and pay a lot more for your database.</p><p>With usage pricing, you only pay for what you need, when you need it. If your app has a quiet period, you’ll pay less. If things get busy, we can simply scale up to handle it for you. Kumo Postgres comes with budget controls, so you can always stay in control of your spending, while taking advantage of the flexibility. You can learn more <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/blog/operations-based-billing#why-is-an-operations-based-pricing-model-better">on why operations-based pricing is better</a> in our blog post.</p>',
   },
   {
-    question: "How is Prisma’s pricing different to others?",
+    question: "How is Kumo’s pricing different to others?",
     answer:
-      '<p>Prisma’s pricing is designed to provide maximum flexibility to developers, while aiming to be as intuitive as possible.</p><p>We charge primarily by <em>operation</em>, which is counted for each SQL statement your app sends to the database, including transaction statements such as <code>BEGIN</code> and <code>COMMIT</code>, whether it reads or writes data. Additionally we also charge for <em>storage</em>. All with a very generous free threshold each month.</p><p>We don’t charge by data transfer (bandwidth) or by compute/memory hours, simply because we felt that these metrics are more difficult to grasp as a developer.</p><p>We created a pricing model to more closely match how you use your database as a developer, not how the infrastructure works. You can learn more about our <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/blog/operations-based-billing#a-simpler-approach-to-database-pricing">approach to an operations-based database pricing model in this blog post</a>.</p>',
+      '<p>Kumo’s pricing is designed to provide maximum flexibility to developers, while aiming to be as intuitive as possible.</p><p>We charge primarily by <em>operation</em>, which is counted for each SQL statement your app sends to the database, including transaction statements such as <code>BEGIN</code> and <code>COMMIT</code>, whether it reads or writes data. Additionally we also charge for <em>storage</em>. All with a very generous free threshold each month.</p><p>We don’t charge by data transfer (bandwidth) or by compute/memory hours, simply because we felt that these metrics are more difficult to grasp as a developer.</p><p>We created a pricing model to more closely match how you use your database as a developer, not how the infrastructure works. You can learn more about our <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/blog/operations-based-billing#a-simpler-approach-to-database-pricing">approach to an operations-based database pricing model in this blog post</a>.</p>',
   },
   {
-    question: "How can I compare Prisma pricing to other providers?",
+    question: "How can I compare Kumo pricing to other providers?",
     answer:
-      "<p>Because we only charge you for what you actually use, the best way to see a comparison is to run your application on Prisma, and that’s why we offer a free threshold every month.</p><p>However, as a simple comparison, the average database <em>operation</em> size from current Prisma users is 10kb (measured from over 15b queries). Some providers charge by bandwidth used, meaning 5GB of bandwidth might equate to approximately 500,000 database operations.</p>",
+      "<p>Because we only charge you for what you actually use, the best way to see a comparison is to run your application on Kumo, and that’s why we offer a free threshold every month.</p><p>However, as a simple comparison, the average database <em>operation</em> size from current Kumo users is 10kb (measured from over 15b queries). Some providers charge by bandwidth used, meaning 5GB of bandwidth might equate to approximately 500,000 database operations.</p>",
   },
   {
-    question: "Can I get the power of Prisma with my own database?",
+    question: "Can I get the power of Kumo with my own database?",
     answer:
-      '<p>Yes. Prisma ORM is open source and works with your own database at no cost.</p><p>Prisma Accelerate in front of your own database was retired on December 8, 2026. The Accelerate rows on this page apply only to hosted Accelerate connections to Prisma Postgres, which keep working for now. See <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/docs/accelerate#retirement-options">how to switch</a>.</p>',
+      '<p>Yes. Kumo ORM is open source and works with your own database at no cost.</p><p>Kumo Accelerate in front of your own database was retired on December 8, 2026. The Accelerate rows on this page apply only to hosted Accelerate connections to Kumo Postgres, which keep working for now. See <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/docs/accelerate#retirement-options">how to switch</a>.</p>',
   },
   {
     question: "I'm an early stage startup, do you offer any discounts?",
     answer:
-      '<p>Building a startup is hard. Prisma helps you stay laser-focused on what matters the most, which is building features and winning users.</p><p>We offer $10k in credits to eligible startups. Learn more at <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/programs/startups">prisma.io/startups</a>.</p>',
+      '<p>Building a startup is hard. Kumo helps you stay laser-focused on what matters the most, which is building features and winning users.</p><p>We offer $10k in credits to eligible startups. Learn more at <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="/programs/startups">prisma.io/startups</a>.</p>',
   },
   {
-    question: "How do I upgrade my plan if I am using Prisma Postgres via Vercel?",
+    question: "How do I upgrade my plan if I am using Kumo Postgres via Vercel?",
     answer:
-      '<p>If you\'re using Prisma Postgres via Vercel, your billing is handled directly by Vercel. To upgrade your plan, you\'ll need to do so in the Vercel Dashboard. The instructions are available in our <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/docs/postgres/faq#how-do-i-upgrade-my-plan-if-i-am-using-prisma-postgres-via-vercel">docs</a>.</p>',
+      '<p>If you\'re using Kumo Postgres via Vercel, your billing is handled directly by Vercel. To upgrade your plan, you\'ll need to do so in the Vercel Dashboard. The instructions are available in our <a class="underline underline-offset-2 decoration-[var(--color-foreground-ppg)] text-foreground-neutral hover:text-foreground-neutral-weak" href="https://www.prisma.io/docs/postgres/faq#how-do-i-upgrade-my-plan-if-i-am-using-prisma-postgres-via-vercel">docs</a>.</p>',
   },
 ];

@@ -37,7 +37,7 @@ export function BrandKitVariants() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={assetHref(v, "svg")}
-                  alt={`Prisma logo — ${v.name}`}
+                  alt={`Kumo logo — ${v.name}`}
                   className={v.dir === "logo-mark" ? "h-24 w-auto" : "h-9 w-auto"}
                 />
               </div>

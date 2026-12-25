@@ -48,8 +48,8 @@ const PLANS = [
 ] as const;
 
 const ROWS = [
-  { key: "compute", label: "Prisma Compute", dot: "bg-prism-red-500" },
-  { key: "postgres", label: "Prisma Postgres", dot: "bg-prism-yellow-400" },
+  { key: "compute", label: "Kumo Compute", dot: "bg-prism-red-500" },
+  { key: "postgres", label: "Kumo Postgres", dot: "bg-prism-yellow-400" },
   { key: "platform", label: "平台", dot: "bg-prism-cyan-400" },
 ] as const;
 

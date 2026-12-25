@@ -121,8 +121,8 @@ export function FreePostgresSubtitle() {
       <strong className="font-semibold text-foreground">2 GB</strong> of storage,{" "}
       <strong className="font-semibold text-foreground">200,000 operations</strong> a month (one SQL
       statement each), and <strong className="font-semibold text-foreground">50 databases</strong>,
-      with no cold starts. Prisma Postgres works with any Postgres client. Free includes app hosting
-      too: deploy a Node.js, Bun or Next.js app next to the database on Prisma Compute, in one
+      with no cold starts. Kumo Postgres works with any Postgres client. Free includes app hosting
+      too: deploy a Node.js, Bun or Next.js app next to the database on Kumo Compute, in one
       project, with no credit card. To start with one command and no account, run{" "}
       <code className="font-mono">npx create-db</code>, then claim the database to keep it.
     </>
@@ -287,7 +287,7 @@ export function FreePostgresPage() {
   return (
     <>
       <ProductHero
-        name="Prisma Postgres"
+        name="Kumo Postgres"
         accent="postgres"
         visual={<FreePostgresTerminal />}
         visualAspect={false}

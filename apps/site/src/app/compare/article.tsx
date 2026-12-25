@@ -43,9 +43,9 @@ const RIVAL_TOC: readonly TocItem[] = [
   { id: "choose", label: "When to choose" },
   { id: "feature-table", label: "Features" },
   { id: "where-each", label: "Where each fits" },
-  { id: "apart", label: "Where Prisma Postgres fits" },
+  { id: "apart", label: "Where Kumo Postgres fits" },
   { id: "pricing", label: "Pricing" },
-  { id: "wrong-choice", label: "When Prisma Postgres is wrong" },
+  { id: "wrong-choice", label: "When Kumo Postgres is wrong" },
   { id: "migrate", label: "Switching", also: ["migrate-back"] },
   { id: "proof", label: "What teams say" },
   { id: "faq", label: "FAQ" },
@@ -61,7 +61,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
     { id: "same-query", label: "Same query" },
     { id: "feature-table", label: "Features" },
     { id: "databases", label: "Databases" },
-    { id: "apart", label: "Why Prisma ORM" },
+    { id: "apart", label: "Why Kumo ORM" },
     { id: "pricing", label: "Pricing" },
     { id: "wrong-choice", label: "When it is the wrong choice" },
     { id: "same-job", label: "Each task" },
@@ -75,7 +75,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
     { id: "same-query", label: "Same query" },
     { id: "feature-table", label: "Features" },
     { id: "databases", label: "Databases" },
-    { id: "apart", label: "Why Prisma ORM" },
+    { id: "apart", label: "Why Kumo ORM" },
     { id: "pricing", label: "Pricing" },
     { id: "wrong-choice", label: "When it is the wrong choice" },
     { id: "same-job", label: "Each task" },
@@ -88,7 +88,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
     { id: "choose", label: "When to choose" },
     { id: "feature-table", label: "Features" },
     { id: "where-each", label: "Where each fits" },
-    { id: "apart", label: "Why Prisma Postgres" },
+    { id: "apart", label: "Why Kumo Postgres" },
     { id: "pricing", label: "Pricing" },
     { id: "wrong-choice", label: "When it is the wrong choice" },
     { id: "migrate", label: "Switching", also: ["migrate-back"] },
@@ -100,7 +100,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
     { id: "choose", label: "When to choose" },
     { id: "feature-table", label: "Features" },
     { id: "where-each", label: "Where each fits" },
-    { id: "apart", label: "Why Prisma Postgres" },
+    { id: "apart", label: "Why Kumo Postgres" },
     { id: "pricing", label: "Pricing" },
     { id: "wrong-choice", label: "When it is the wrong choice" },
     { id: "migrate", label: "Switching", also: ["migrate-back"] },
@@ -112,7 +112,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
     { id: "choose", label: "When to choose" },
     { id: "feature-table", label: "Features" },
     { id: "where-each", label: "Where each fits" },
-    { id: "apart", label: "Why Prisma Postgres" },
+    { id: "apart", label: "Why Kumo Postgres" },
     { id: "pricing", label: "Pricing" },
     { id: "wrong-choice", label: "When it is the wrong choice" },
     { id: "migrate", label: "Switching", also: ["migrate-back"] },
@@ -124,7 +124,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
     { id: "choose", label: "When to choose" },
     { id: "feature-table", label: "Features" },
     { id: "where-each", label: "Where each fits" },
-    { id: "apart", label: "Why Prisma Postgres" },
+    { id: "apart", label: "Why Kumo Postgres" },
     { id: "pricing", label: "Pricing" },
     { id: "wrong-choice", label: "When it is the wrong choice" },
     { id: "migrate", label: "Switching", also: ["migrate-back"] },
@@ -136,7 +136,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
     { id: "choose", label: "When to choose" },
     { id: "feature-table", label: "Features" },
     { id: "where-each", label: "Where each fits" },
-    { id: "apart", label: "Why Prisma" },
+    { id: "apart", label: "Why Kumo" },
     { id: "pricing", label: "Pricing" },
     { id: "wrong-choice", label: "When it is the wrong choice" },
     { id: "migrate", label: "Switching", also: ["migrate-back"] },
@@ -153,7 +153,7 @@ const TOC: Record<ComparisonSlug, readonly TocItem[]> = {
 export function comparisonDisclosure({
   competitor,
   checked,
-  prismaProduct = "Prisma ORM",
+  prismaProduct = "Kumo ORM",
 }: {
   competitor: string;
   checked: string;
@@ -161,7 +161,7 @@ export function comparisonDisclosure({
 }) {
   return (
     <p className="mt-6 w-full min-w-0 text-sm leading-6 text-muted-foreground">
-      Prisma makes {prismaProduct}. {competitor} figures come from the pages listed under{" "}
+      Kumo makes {prismaProduct}. {competitor} figures come from the pages listed under{" "}
       <a href="#sources" className={QUIET_LINK}>
         Sources
       </a>
@@ -171,7 +171,7 @@ export function comparisonDisclosure({
 }
 
 /**
- * First body section: one row per choose contrast, competitor | Prisma.
+ * First body section: one row per choose contrast, competitor | Kumo.
  * Same CompareTable chrome and stacked-card phone layout as Features.
  */
 export function comparisonChooseTable({
@@ -234,7 +234,7 @@ export function comparisonHeroCtas(
   );
 }
 
-/** Closing action. ORM pages keep the 500K+ Prisma ORM figure and ORM-specific buttons. */
+/** Closing action. ORM pages keep the 500K+ Kumo ORM figure and ORM-specific buttons. */
 export function comparisonClosingCta(
   kind: "orm" | "postgres" = "postgres",
   options?: { instantDatabase?: boolean; secondary?: boolean; firstCheck?: string },

@@ -10,14 +10,14 @@ import { renderTestimonialsMarkdown } from "./testimonials";
  * /orm, /postgres and /compute are all instances of `ProductPageContent`, so
  * their Markdown is generated from the exact object the React page renders
  * from — there is no second copy of the marketing text to drift. Only the
- * template's own framing headings ("Built to work with the rest of Prisma",
+ * template's own framing headings ("Built to work with the rest of Kumo",
  * the swap line, the testimonials heading) are string literals here, because
  * they are literal JSX in the section components; `markdown-parity.test.ts`
  * scans those components and fails if one of them changes.
  */
 
 /** product-platform.tsx renders this h2 above `platform.body` on every page. */
-export const PRODUCT_PLATFORM_HEADING = "Built to work with the rest of Prisma";
+export const PRODUCT_PLATFORM_HEADING = "Built to work with the rest of Kumo";
 /** product-platform.tsx: SWAP_LINE, the bolded line under `platform.body`. */
 export const PRODUCT_PLATFORM_SWAP_LINE = "Best together. Swappable when needed.";
 /** product-page.tsx / app/orm/page.tsx pass this to <TestimonialsReveal />. */

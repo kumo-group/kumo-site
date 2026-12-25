@@ -52,7 +52,7 @@ const client = new Mixedbread({
           ? [
               {
                 file_id: "website",
-                metadata: { source: "website", title: "Prisma Postgres", url: "/postgres" },
+                metadata: { source: "website", title: "Kumo Postgres", url: "/postgres" },
               },
             ]
           : []),

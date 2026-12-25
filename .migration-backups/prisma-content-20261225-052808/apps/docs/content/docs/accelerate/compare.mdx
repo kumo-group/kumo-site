@@ -1,16 +1,16 @@
 ---
 title: Compare Accelerate
-description: Learn how Prisma Accelerate compares to other connection poolers like pgbouncer
+description: Learn how Kumo Accelerate compares to other connection poolers like pgbouncer
 url: /accelerate/compare
-metaTitle: Comparing Prisma Accelerate to other connection pooling options
-metaDescription: Learn how Prisma Accelerate compares to other connection poolers like pgbouncer.
+metaTitle: Comparing Kumo Accelerate to other connection pooling options
+metaDescription: Learn how Kumo Accelerate compares to other connection poolers like pgbouncer.
 ---
 
-Prisma Accelerate provides a global cache and a connection pool that spans multiple regions, so applications with users in many locations read data with low latency wherever the database is hosted.
+Kumo Accelerate provides a global cache and a connection pool that spans multiple regions, so applications with users in many locations read data with low latency wherever the database is hosted.
 
 The managed connection pool is designed for serverless infrastructure, where connection counts rise and fall with traffic.
 
-This page compares Prisma Accelerate with other global cache and connection pool options.
+This page compares Kumo Accelerate with other global cache and connection pool options.
 
 ## How Accelerate differs
 
@@ -23,7 +23,7 @@ Accelerate differs from the other options compared on this page in four ways:
 
 ## Accelerate global cache
 
-Prisma Accelerate's global cache serves data from the edge location closest to your users, wherever your database is hosted. This lowers latency for users and reduces read load on your database by avoiding roundtrips.
+Kumo Accelerate's global cache serves data from the edge location closest to your users, wherever your database is hosted. This lowers latency for users and reduces read load on your database by avoiding roundtrips.
 
 |                                     | Accelerate | Hyperdrive | PlanetScale Boost |
 | ----------------------------------- | ---------- | ---------- | ----------------- |
@@ -38,7 +38,7 @@ Prisma Accelerate's global cache serves data from the edge location closest to y
 
 **Why these matter**
 
-- Since Accelerate extends the Prisma client, you can control caching policies directly from your codebase with one extra line of code. Here is an example using the stale-while-revalidating caching strategy:
+- Since Accelerate extends the Kumo client, you can control caching policies directly from your codebase with one extra line of code. Here is an example using the stale-while-revalidating caching strategy:
   ```jsx
   await prisma.user.findMany({
     cacheStrategy: {
@@ -46,12 +46,12 @@ Prisma Accelerate's global cache serves data from the edge location closest to y
     },
   });
   ```
-- Query-level cache policies let you control which queries are cached and how each one is cached. You may want certain data in your app to be cached for several days, other data to be cached for a just a few minutes, and other data to be not cached at all. Of the options compared here, only Prisma Accelerate supports this.
+- Query-level cache policies let you control which queries are cached and how each one is cached. You may want certain data in your app to be cached for several days, other data to be cached for a just a few minutes, and other data to be not cached at all. Of the options compared here, only Kumo Accelerate supports this.
 - Automatic cache updates means that the cache is automatically updated when a change in the database occurs. With Accelerate, you are in control of how the cache is invalidated, using [various caching strategies](/accelerate/caching).
 
 ## Accelerate connection pool
 
-Prisma Accelerate includes a globally hosted connection pooler, which absorbs peak loads. Using a connection pool is important especially for serverless infrastructure, which by nature is not able to control connection volume to the database on its own. Prisma Accelerate offers a fully managed, globally colocated option that auto-scales with your workload.
+Kumo Accelerate includes a globally hosted connection pooler, which absorbs peak loads. Using a connection pool is important especially for serverless infrastructure, which by nature is not able to control connection volume to the database on its own. Kumo Accelerate offers a fully managed, globally colocated option that auto-scales with your workload.
 
 ### Management
 
@@ -82,7 +82,7 @@ Prisma Accelerate includes a globally hosted connection pooler, which absorbs pe
 **Why these matter**
 
 - Accelerate will automatically scale up and down to suit your application workload, so you do not run out of compute resources. This also provides redundancy against a single compute instance failing: if an instance goes down, Accelerate spawns a new one.
-- Cross-region TCP handshakes between the application server and PgBouncer or the database are costly and time-consuming. If connections are reused only at the PgBouncer layer, the TCP handshake and connection setup still consume unnecessary time on every single request, which undermines the efficiency of connection reuse. Prisma Accelerate improves this by using HTTP, which is more efficient for connection management. It reduces the overhead associated with TCP handshakes, resulting in faster, more responsive interactions between your application and the database.
+- Cross-region TCP handshakes between the application server and PgBouncer or the database are costly and time-consuming. If connections are reused only at the PgBouncer layer, the TCP handshake and connection setup still consume unnecessary time on every single request, which undermines the efficiency of connection reuse. Kumo Accelerate improves this by using HTTP, which is more efficient for connection management. It reduces the overhead associated with TCP handshakes, resulting in faster, more responsive interactions between your application and the database.
 - Isolated compute resources mean other customers' workloads do not affect your performance.
 
 ### Database Support

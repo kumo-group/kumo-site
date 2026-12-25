@@ -9,7 +9,7 @@ import {
 import { CheckBold, Shield } from "@/components/icons/forma";
 import { GlassGlide } from "@/components/brand/glass-glide";
 import { IconTile } from "@/components/brand/icon-tile";
-import { PrismaLockup } from "@/components/brand/prisma-lockup";
+import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { PrismButton, PrismButtonOutline } from "@/components/brand/prism-button";
 import { PrismRay } from "@/components/brand/prism-ray";
 import { RoleKicker } from "@/components/brand/role-kicker";
@@ -75,13 +75,13 @@ export function HipaaHero() {
           <div className="mx-auto grid max-w-site items-center gap-12 pb-20 pt-36 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:pb-28 md:pt-48 lg:gap-16">
             <div className="flex flex-col items-start">
               <RoleKicker color="bg-prism-yellow-400">
-                Prisma Postgres and Compute for healthcare
+                Kumo Postgres and Compute for healthcare
               </RoleKicker>
               <h1 className="isolate mt-4 max-w-[min(18ch,100%)] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
                 HIPAA compliant database and app hosting for <GlassGlide>healthcare</GlassGlide>
               </h1>
               <p className="mt-6 max-w-[46ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-                Your database on Prisma Postgres and your app on Prisma Compute, in one region and
+                Your database on Kumo Postgres and your app on Kumo Compute, in one region and
                 under one Business Associate Agreement.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -181,7 +181,7 @@ function ComplianceCard() {
   return (
     <div
       role="img"
-      aria-label="Illustration of a Prisma Business workspace with a signed BAA covering Prisma Postgres and Prisma Compute for covered entities or business associates, database encryption at rest and in transit, database tenant isolation, two US regions us-east-1 and us-west-1, 30 day daily database backups, and grey HIPAA, SOC 2 Type II, ISO 27001 and GDPR certification marks"
+      aria-label="Illustration of a Kumo Business workspace with a signed BAA covering Kumo Postgres and Kumo Compute for covered entities or business associates, database encryption at rest and in transit, database tenant isolation, two US regions us-east-1 and us-west-1, 30 day daily database backups, and grey HIPAA, SOC 2 Type II, ISO 27001 and GDPR certification marks"
       className="pointer-events-none relative flex w-full select-none flex-col overflow-hidden rounded-2xl border border-border bg-card text-left shadow-[0_1px_2px_rgba(21,21,21,0.04),0_8px_16px_-4px_rgba(21,21,21,0.06),0_32px_64px_-16px_rgba(21,21,21,0.14)]"
     >
       <div className="flex items-center gap-2 border-b border-border/70 px-5 py-3.5">
@@ -252,12 +252,12 @@ export function HipaaGlance() {
     body: React.ReactNode;
   }[] = [
     {
-      heading: "Do Prisma Postgres and Prisma Compute support HIPAA?",
+      heading: "Do Kumo Postgres and Kumo Compute support HIPAA?",
       body: (
         <>
-          Yes, on the Business plan. Prisma signs a Business Associate Agreement (BAA) with Business
+          Yes, on the Business plan. Kumo signs a Business Associate Agreement (BAA) with Business
           customers before they store or process protected health information (PHI), and it covers
-          both your Prisma Postgres databases and the apps you host on Prisma Compute.
+          both your Kumo Postgres databases and the apps you host on Kumo Compute.
         </>
       ),
     },
@@ -283,7 +283,7 @@ export function HipaaGlance() {
           <a href={BAA_MAILTO} className={INLINE_LINK}>
             compliance@prisma.io
           </a>{" "}
-          from your account email with your company and signatory details. Prisma sends it for
+          from your account email with your company and signatory details. Kumo sends it for
           e-signature.
         </>
       ),
@@ -292,16 +292,16 @@ export function HipaaGlance() {
       heading: "What does the BAA cover?",
       body: (
         <>
-          The BAA covers Prisma Postgres databases and apps hosted on{" "}
+          The BAA covers Kumo Postgres databases and apps hosted on{" "}
           <Link href="/compute" className={INLINE_LINK}>
-            Prisma Compute
+            Kumo Compute
           </Link>{" "}
           in a Business workspace. Keep protected health information in services covered by your
           signed BAA. Embeddable{" "}
           <Link href="/studio" className={INLINE_LINK}>
-            Prisma Studio
+            Kumo Studio
           </Link>{" "}
-          is not designed for regulated industries under Prisma&apos;s{" "}
+          is not designed for regulated industries under Kumo&apos;s{" "}
           <Link href="/legal/terms" className={INLINE_LINK}>
             Terms of Service
           </Link>
@@ -315,7 +315,7 @@ export function HipaaGlance() {
     { label: "HIPAA support", value: "Yes, with a signed BAA" },
     {
       label: "Covered products",
-      value: "Prisma Postgres databases and Prisma Compute apps",
+      value: "Kumo Postgres databases and Kumo Compute apps",
     },
     { label: "Plan", value: "Business only" },
     {
@@ -389,7 +389,7 @@ export function HipaaGlance() {
             HIPAA at a glance
           </h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
-            The short version, for your security review: what Prisma Postgres and Prisma Compute
+            The short version, for your security review: what Kumo Postgres and Kumo Compute
             offer for HIPAA, which plan you need, and how the Business Associate Agreement works.
           </p>
         </div>
@@ -409,7 +409,7 @@ export function HipaaGlance() {
         <div className="mx-auto mt-4 max-w-5xl overflow-hidden rounded-2xl border border-contrast/[0.08] bg-card shadow-[0_1px_2px_rgba(21,21,21,0.04),0_24px_64px_-32px_rgba(21,21,21,0.2)]">
           <div className="flex items-center gap-4 border-b border-contrast/[0.06] px-5 py-4 sm:px-7">
             <p className="text-[0.8125rem] font-semibold text-foreground">
-              Prisma HIPAA facts{" "}
+              Kumo HIPAA facts{" "}
               <span className="font-normal text-muted-foreground">Updated November 2026</span>
             </p>
           </div>
@@ -470,7 +470,7 @@ export function HipaaFoundations() {
             use it correctly.
           </p>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
-            Prisma Postgres and Prisma Compute give you the provider side of that on the Business
+            Kumo Postgres and Kumo Compute give you the provider side of that on the Business
             plan, so your team can spend its time on the healthcare product instead of on database
             and server operations.
           </p>
@@ -549,7 +549,7 @@ export function HipaaFeatures() {
       title: "Host your app under the same BAA",
       body: (
         <>
-          Host your Node.js, Bun or Next.js app on Prisma Compute. One BAA covers the app and its
+          Host your Node.js, Bun or Next.js app on Kumo Compute. One BAA covers the app and its
           database, so it can handle PHI without a separate hosting agreement. Secrets are encrypted
           at rest, and custom domains get TLS automatically.
         </>
@@ -560,8 +560,8 @@ export function HipaaFeatures() {
       photoPosition: "20% 90%",
       panel: (
         <MiniPanel label="deploy">
-          <MiniRow active>api&nbsp;&nbsp;Prisma Compute</MiniRow>
-          <MiniRow active>db&nbsp;&nbsp;&nbsp;Prisma Postgres</MiniRow>
+          <MiniRow active>api&nbsp;&nbsp;Kumo Compute</MiniRow>
+          <MiniRow active>db&nbsp;&nbsp;&nbsp;Kumo Postgres</MiniRow>
           <MiniRow>one plan, one BAA</MiniRow>
           <MiniRow>private connection</MiniRow>
         </MiniPanel>
@@ -623,14 +623,14 @@ export function HipaaFeatures() {
             <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
               The same{" "}
               <Link href="/postgres" className={INLINE_LINK}>
-                Prisma Postgres
+                Kumo Postgres
               </Link>{" "}
               and{" "}
               <Link href="/compute" className={INLINE_LINK}>
-                Prisma Compute
+                Kumo Compute
               </Link>{" "}
               teams run in production, with the controls a healthcare app needs. Connect from your
-              Compute app, any Postgres client or Prisma ORM, using{" "}
+              Compute app, any Postgres client or Kumo ORM, using{" "}
               <Link
                 href="/docs/postgres/database/connecting-to-your-database"
                 className={INLINE_LINK}
@@ -751,7 +751,7 @@ export function HipaaResponsibility() {
             Who is responsible for what under HIPAA?
           </h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
-            HIPAA compliance is shared. Prisma secures the managed database and app hosting
+            HIPAA compliance is shared. Kumo secures the managed database and app hosting
             platform, and you secure how your application and your team use it.
           </p>
         </div>
@@ -759,7 +759,7 @@ export function HipaaResponsibility() {
           <ResponsibilityCard
             dot="bg-prism-cyan-500"
             check="text-prism-cyan-500"
-            heading="Prisma handles"
+            heading="Kumo handles"
             items={prisma}
           />
           <ResponsibilityCard
@@ -772,15 +772,15 @@ export function HipaaResponsibility() {
         <div className="mx-auto mt-4 max-w-5xl rounded-2xl border border-contrast/[0.06] bg-card p-7">
           <p className="font-semibold text-foreground">Which products the BAA covers</p>
           <p className="mt-2 leading-relaxed text-muted-foreground">
-            The BAA covers Prisma Postgres databases and apps hosted on Prisma Compute in a Business
+            The BAA covers Kumo Postgres databases and apps hosted on Kumo Compute in a Business
             workspace. Keep protected health information in services covered by your signed BAA.
-            Prisma&apos;s{" "}
+            Kumo&apos;s{" "}
             <Link href="/legal/terms" className={INLINE_LINK}>
               Terms of Service
             </Link>{" "}
             state that Embeddable{" "}
             <Link href="/studio" className={INLINE_LINK}>
-              Prisma Studio
+              Kumo Studio
             </Link>{" "}
             is not designed for regulated industries such as healthcare.
           </p>
@@ -822,11 +822,11 @@ function ResponsibilityCard({
   );
 }
 
-// Logos: Prisma uses the same /logo/full-color.svg asset the site header
+// Logos: Kumo uses the same /logo/full-color.svg asset the site header
 // renders (see components/logo.tsx). Supabase and Render are the official
 // black wordmarks shipped in their public brand kits, committed under
 // /public/postgres/hipaa/logos/; the PR body carries the source URLs.
-// Supabase SVG: 581x113. Render SVG: 2909x1200. Prisma SVG: 264x67.
+// Supabase SVG: 581x113. Render SVG: 2909x1200. Kumo SVG: 264x67.
 const VENDOR_LOGOS = {
   prisma: { src: "/brand/logo/full-color.svg", alt: "Kumo", aspect: 264 / 67 },
   supabase: {
@@ -862,7 +862,7 @@ const STARTUP_ROWS: StartupRow[] = [
 // Builds the "HIPAA without an enterprise budget" section. The structure
 // mirrors the comparison table idiom used on /pricing (semantic <table>,
 // row-label scope="row", muted-foreground on labels, foreground on values),
-// with the Prisma column separated out as a visually emphasised column via
+// with the Kumo column separated out as a visually emphasised column via
 // a cyan top accent bar and a soft tinted background that stops at the panel
 // edge.
 export function HipaaStartups() {
@@ -892,7 +892,7 @@ export function HipaaStartups() {
           </h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
             Most database and app hosting providers put HIPAA behind enterprise plans or add-ons.
-            Prisma includes one signed BAA for Postgres and app hosting on Business, so early stage
+            Kumo includes one signed BAA for Postgres and app hosting on Business, so early stage
             healthcare startups can be compliant from day one.
           </p>
         </div>
@@ -933,7 +933,7 @@ export function HipaaStartups() {
                               inconsistently. The height is driven by CSS and
                               the width follows the file's intrinsic ratio. */}
                           {v.accent ? (
-                            <PrismaLockup className="h-7 w-auto" />
+                            <KumoLockup className="h-7 w-auto" />
                           ) : (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
@@ -1016,7 +1016,7 @@ export function HipaaStartups() {
 export function HipaaBaaSteps() {
   // The BAA request flow is email based: customers write to compliance@prisma.io
   // from their account email with their company and signatory details, and
-  // Prisma sends the agreement for e-signature. The marketing page does not
+  // Kumo sends the agreement for e-signature. The marketing page does not
   // take requests.
   const steps: {
     title: string;
@@ -1043,7 +1043,7 @@ export function HipaaBaaSteps() {
       title: "Sign up and upgrade to Business",
       body: (
         <>
-          Create a Prisma account from the Console and upgrade your workspace to the Business plan.
+          Create a Kumo account from the Console and upgrade your workspace to the Business plan.
         </>
       ),
     },
@@ -1062,7 +1062,7 @@ export function HipaaBaaSteps() {
     },
     {
       title: "Sign the BAA",
-      body: <>Prisma sends the agreement for e-signature.</>,
+      body: <>Kumo sends the agreement for e-signature.</>,
     },
   ];
 
@@ -1072,11 +1072,11 @@ export function HipaaBaaSteps() {
         <div className="relative mx-auto max-w-site px-4 py-20 sm:px-8 sm:py-24">
           <div className="mx-auto max-w-3xl text-center max-md:text-left">
             <h2 className="text-balance text-[clamp(1.75rem,2.75vw,2.375rem)] leading-[1.1]">
-              How do I get a BAA from Prisma?
+              How do I get a BAA from Kumo?
             </h2>
             <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
               A Business Associate Agreement is the contract HIPAA requires before a vendor handles
-              PHI for you. With Prisma it takes four steps and a few minutes of your time.
+              PHI for you. With Kumo it takes four steps and a few minutes of your time.
             </p>
           </div>
 
@@ -1131,11 +1131,11 @@ export function HipaaResources() {
       <div className="mx-auto max-w-site">
         <div className="mx-auto max-w-3xl text-center max-md:text-left">
           <h2 className="text-balance text-[clamp(1.75rem,2.75vw,2.375rem)] leading-[1.1]">
-            Build your healthcare app with Prisma
+            Build your healthcare app with Kumo
           </h2>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-muted-foreground">
             Guides for setting up, protecting and operating your database and your app. For
-            field-level encryption of the most sensitive columns, CipherStash works with Prisma ORM.
+            field-level encryption of the most sensitive columns, CipherStash works with Kumo ORM.
           </p>
         </div>
         <div className="mx-auto mt-14 grid max-w-5xl gap-3 md:grid-cols-2">
@@ -1225,9 +1225,9 @@ export function HipaaTrustStrip() {
 export function HipaaCloser() {
   return (
     <CtaBurst
-      headline="Build and host your healthcare app on Prisma"
+      headline="Build and host your healthcare app on Kumo"
       headlineMaxWidth="max-w-[30ch]"
-      body="Move to the Business plan, sign one BAA, and ship your app on Prisma Compute and its data on Prisma Postgres, both ready for protected health information."
+      body="Move to the Business plan, sign one BAA, and ship your app on Kumo Compute and its data on Kumo Postgres, both ready for protected health information."
       bodyMaxWidth="max-w-[78ch]"
       checks={[
         { label: "One signed BAA for database and app", color: "text-prism-cyan-500" },

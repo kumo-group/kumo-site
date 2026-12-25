@@ -1,6 +1,6 @@
 /**
  * MCP discovery document served at /docs/.well-known/mcp and /docs/.well-known/mcp.json.
- * The remote Prisma MCP server authenticates with Prisma Console via OAuth on first use.
+ * The remote Kumo MCP server authenticates with Kumo Console via OAuth on first use.
  * See content/docs/ai/tools/mcp-server.mdx.
  */
 export const mcpDiscoveryDocument = {

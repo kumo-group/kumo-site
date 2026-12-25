@@ -14,7 +14,7 @@ export const metadata = createPageMetadata({
   title: FREE_POSTGRES_TITLE,
   description: FREE_POSTGRES_DESCRIPTION,
   path: FREE_POSTGRES_PATH,
-  ogKicker: "Prisma Postgres",
+  ogKicker: "Kumo Postgres",
   ogAccent: "yellow",
 });
 
@@ -24,13 +24,13 @@ export const metadata = createPageMetadata({
 const faqStructuredData = createFaqStructuredData(
   FREE_POSTGRES_PATH,
   FREE_POSTGRES_FAQ.map(({ question, answer }) => ({ question, answer })),
-  "Prisma Postgres Free plan FAQ",
+  "Kumo Postgres Free plan FAQ",
 );
 
-// Where the page sits: under Prisma Postgres, named by its H1.
+// Where the page sits: under Kumo Postgres, named by its H1.
 const breadcrumbStructuredData = createBreadcrumbStructuredData([
-  { name: "Prisma", path: "/" },
-  { name: "Prisma Postgres", path: "/postgres" },
+  { name: "Kumo", path: "/" },
+  { name: "Kumo Postgres", path: "/postgres" },
   { name: FREE_POSTGRES_H1, path: FREE_POSTGRES_PATH },
 ]);
 

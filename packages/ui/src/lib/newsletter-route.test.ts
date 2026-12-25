@@ -118,7 +118,7 @@ describe("createNewsletterRoute", () => {
     const response = await route.POST(postRequest('{"email":"dev@example.com"}'));
 
     assert.equal(response.status, 200);
-    assert.deepEqual(await response.json(), { message: "Subscribed to the Prisma newsletter" });
+    assert.deepEqual(await response.json(), { message: "Subscribed to the Kumo newsletter" });
     assert.equal(responses.length, 0);
   });
 

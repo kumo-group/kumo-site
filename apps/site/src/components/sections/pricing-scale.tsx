@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import { CheckBold, X } from "@/components/icons/forma";
 import { PrismButton } from "@/components/brand/prism-button";
-import { PrismaLockup } from "@/components/brand/prisma-lockup";
+import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { Reveal } from "@/components/motion/reveal";
 import { CountUp } from "@/components/motion/count-up";
 import { cn } from "@/lib/utils";
@@ -35,7 +35,7 @@ const BULLETS = [
     rest: ", no database egress bill-shock",
   },
   {
-    lead: "Prisma ORM is free, always",
+    lead: "Kumo ORM is free, always",
     rest: "",
   },
   {
@@ -70,7 +70,7 @@ type Scenario = {
 //    "personal, non-commercial use", so a commercial app needs Vercel Pro,
 //    $20 a month with a $20 usage credit that covers this traffic. Neon Free
 //    is $0 and needs no card; Neon Launch for 140 CU-hours plus 1 GB is about
-//    $15. Total $20-35. Prisma is $0 inside the Free plan limits (200K ops, 1M
+//    $15. Total $20-35. Kumo is $0 inside the Free plan limits (200K ops, 1M
 //    requests, 2 GB, 10 GB bandwidth), otherwise Starter at $10 plus metered
 //    memory and CPU, about $22 at the top of this range.
 //  - The ~500K MAU card was removed: no written basis existed for its
@@ -121,7 +121,7 @@ const SCENARIOS: Scenario[] = [
 ];
 
 // The comparison as the site's before/after idiom in miniature: the typical
-// stack ghosted on the muted wash, Prisma lifted on the spectrum glow.
+// stack ghosted on the muted wash, Kumo lifted on the spectrum glow.
 // The off-screen slide stays mounted (it slides in on tab change) but is inert,
 // so screen readers and the tab order only see the selected scenario.
 function ComparisonSlide({
@@ -180,7 +180,7 @@ function ComparisonSlide({
             style={{ backgroundImage: SPECTRUM }}
           />
           <div className="relative flex h-full flex-col rounded-xl border border-border bg-card p-6 shadow-[0_1px_2px_rgba(21,21,21,0.04),0_12px_24px_-12px_rgba(21,21,21,0.12)] sm:p-7">
-            <PrismaLockup className="h-4 w-auto self-start" />
+            <KumoLockup className="h-4 w-auto self-start" />
             <CountUp
               value={scenario.prismaCost}
               active={active}
@@ -374,7 +374,7 @@ export function PricingScale() {
             </Reveal>
             <Reveal delay={0.08}>
               <p className="mt-5 max-w-[54ch] text-pretty leading-relaxed text-muted-foreground">
-                Start free with the ORM, which will always be free. Prisma Postgres has a{" "}
+                Start free with the ORM, which will always be free. Kumo Postgres has a{" "}
                 <Link
                   href="/postgres/free-postgresql-hosting"
                   className="font-medium text-foreground underline underline-offset-4 decoration-contrast/20 transition-colors hover:decoration-contrast/60"

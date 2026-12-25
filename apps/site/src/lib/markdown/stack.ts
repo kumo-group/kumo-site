@@ -27,7 +27,7 @@ export const STACK_SUBHEADLINE = hero.subheadline;
 const PRODUCT_ROWS = [
   {
     kicker: "Type-safe data layer",
-    name: "Prisma ORM",
+    name: "Kumo ORM",
     copy: stack.orm,
     href: "/orm",
     // <ConnectorStrip> after the row: the file that ties the neighbouring
@@ -36,14 +36,14 @@ const PRODUCT_ROWS = [
   },
   {
     kicker: "Managed database",
-    name: "Prisma Postgres",
+    name: "Kumo Postgres",
     copy: stack.postgres,
     href: "/postgres",
     connector: "`prisma.config.ts` — One config, both products",
   },
   {
     kicker: "App hosting",
-    name: "Prisma Compute",
+    name: "Kumo Compute",
     copy: stack.compute,
     href: "/compute",
     connector: undefined,
@@ -78,9 +78,9 @@ export function renderStackMarkdown(): string {
     // block helpers stop at level 3, so the tools are bold lead-ins with their
     // italic sublabel, then their own paragraph and link.
     heading(3, "Working across the stack"),
-    paragraphs("**Prisma Studio** — to inspect your data"),
+    paragraphs("**Kumo Studio** — to inspect your data"),
     paragraphs(stack.studio.body),
-    ctaList([{ label: "Learn more about Prisma Studio", href: "/postgres" }]),
+    ctaList([{ label: "Learn more about Kumo Studio", href: "/postgres" }]),
     paragraphs("**CLI + Management API** — to stay in the loop"),
     paragraphs(stack.cli.body),
     ctaList([{ label: "Learn more about the CLI and Management API", href: "/docs" }]),
@@ -89,7 +89,7 @@ export function renderStackMarkdown(): string {
     heading(2, comparison.headline),
     paragraphs(comparison.intro),
     table(
-      [comparison.pointHeader, comparison.assembledHeader, comparison.prismaHeader ?? "Prisma"],
+      [comparison.pointHeader, comparison.assembledHeader, comparison.prismaHeader ?? "Kumo"],
       comparison.rows.map((row) => [row.point, row.assembled, row.prisma]),
     ),
 

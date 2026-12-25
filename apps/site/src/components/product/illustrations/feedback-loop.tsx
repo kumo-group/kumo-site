@@ -63,7 +63,7 @@ export function FeedbackLoop() {
   return (
     <div
       role="img"
-      aria-label="Illustration of an agent's feedback loop with Prisma: a planned migration is rejected up front for schema drift with a reason, the agent edits the schema and re-plans, and the second pass is verified"
+      aria-label="Illustration of an agent's feedback loop with Kumo: a planned migration is rejected up front for schema drift with a reason, the agent edits the schema and re-plans, and the second pass is verified"
       className="pointer-events-none relative select-none overflow-hidden rounded-2xl border border-border bg-card text-left shadow-[0_1px_2px_rgba(21,21,21,0.04),0_8px_16px_-4px_rgba(21,21,21,0.06),0_32px_64px_-16px_rgba(21,21,21,0.14)]"
     >
       {/* window chrome */}

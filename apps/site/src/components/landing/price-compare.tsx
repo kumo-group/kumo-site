@@ -1,10 +1,10 @@
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-// Prisma Compute against Vercel Pro, meter by meter, in the shape of the
-// "Prisma vs Vercel" comparison post (apps/blog .../prisma-vs-vercel, updated
+// Kumo Compute against Vercel Pro, meter by meter, in the shape of the
+// "Kumo vs Vercel" comparison post (apps/blog .../prisma-vs-vercel, updated
 // 2026-10-13): plan fee, the four usage meters, then the two things Vercel
-// meters that Prisma does not. The honest rows stay: Vercel is cheaper per
+// meters that Kumo does not. The honest rows stay: Vercel is cheaper per
 // request and includes a terabyte of bandwidth.
 //
 // Every figure was read from the live pricing pages on CHECKED_ON:
@@ -66,7 +66,7 @@ const ROWS: Row[] = [
 
 export function PriceCompare({
   headline = "The same app costs less to run here",
-  body = "Both platforms bill the work your app does and nothing while it idles. Prisma stops there. Vercel also bills the workflow around the app: seats, edge requests and builds. Here are the rates side by side.",
+  body = "Both platforms bill the work your app does and nothing while it idles. Kumo stops there. Vercel also bills the workflow around the app: seats, edge requests and builds. Here are the rates side by side.",
 }: {
   headline?: string;
   body?: string;
@@ -94,7 +94,7 @@ export function PriceCompare({
                   <th scope="col" className="px-5 py-3.5 font-semibold text-foreground">
                     <span className="flex items-center gap-2">
                       <span aria-hidden className="size-2 rounded-full bg-prism-red-500" />
-                      Prisma Compute
+                      Kumo Compute
                     </span>
                   </th>
                   <th scope="col" className="px-5 py-3.5 font-semibold text-muted-foreground">
@@ -146,7 +146,7 @@ export function PriceCompare({
             </p>
             <p className="font-heading text-[1.75rem] leading-none text-foreground">
               about $98{" "}
-              <span className="text-base font-normal text-muted-foreground">on Prisma Compute</span>
+              <span className="text-base font-normal text-muted-foreground">on Kumo Compute</span>
             </p>
             <p className="font-heading text-[1.75rem] leading-none text-muted-foreground">
               about $236{" "}
@@ -163,7 +163,7 @@ export function PriceCompare({
         <p className="mt-5 max-w-[80ch] text-sm leading-relaxed text-muted-foreground">
           Rates as listed on prisma.io/pricing and vercel.com/pricing on {CHECKED_ON}. Vercel Pro
           rates are its &ldquo;starting at&rdquo; prices in its cheapest US regions. The worked
-          month is from Prisma&rsquo;s Compute vs Vercel pricing comparison.
+          month is from Kumo&rsquo;s Compute vs Vercel pricing comparison.
         </p>
       </div>
     </section>

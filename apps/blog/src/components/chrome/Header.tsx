@@ -15,7 +15,7 @@
 // navigation-wrapper so UTM propagation is unchanged.
 import { Button } from "@prisma/eclipse";
 import { useSearchContext } from "@fumadocs/base-ui/contexts/search";
-import { PrismaLogoMenu } from "@prisma-docs/ui/components/prisma-logo-menu";
+import { KumoLogoMenu } from "@prisma-docs/ui/components/prisma-logo-menu";
 import { useScrollThreshold } from "@prisma-docs/ui/hooks/use-scroll-threshold";
 import { cn } from "@prisma-docs/ui/lib/cn";
 import { ArrowRight, Menu, Search } from "lucide-react";
@@ -103,7 +103,7 @@ function SearchButton({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      aria-label="Search Prisma"
+      aria-label="Search Kumo"
       onPointerEnter={preloadSearch}
       onPointerDown={preloadSearch}
       onFocus={preloadSearch}
@@ -149,9 +149,9 @@ export function Header({ links, logoHref, loginHref, signupHref }: HeaderProps) 
         >
           {/* Right-clicking the logo opens the shared brand menu (the same one
               the site and docs headers use). */}
-          <PrismaLogoMenu section="blog" siteUrl={getSiteOrigin()}>
+          <KumoLogoMenu section="blog" siteUrl={getSiteOrigin()}>
             <Logo href={logoHref} />
-          </PrismaLogoMenu>
+          </KumoLogoMenu>
 
           {/* Spaced like the site header's nav (client, 2026-11-25: the items
               should "align perfectly with the home page"): unpadded 14px

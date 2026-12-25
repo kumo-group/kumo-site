@@ -36,10 +36,10 @@ export const templateManifestSchema = z.object({
       // Added to the manifest after the gallery shipped; older manifests may
       // omit it, in which case the framework is read from the registry below.
       framework: z.string().trim().min(1).optional(),
-      // Who built it. Prisma's own templates omit it; a community template
+      // Who built it. Kumo's own templates omit it; a community template
       // names its author here and the gallery credits them without a site
       // change. `logo` is an optional absolute URL. When it is omitted, the
-      // card paints the Prisma mark for Prisma and the GitHub profile photo
+      // card paints the Kumo mark for Kumo and the GitHub profile photo
       // for everyone else.
       author: z
         .object({
@@ -66,7 +66,7 @@ export type FrameworkMeta = {
   darkMark?: true;
   /** A second file for dark pages, for a logo that white alone would flatten. */
   logoOnDark?: string;
-  /** Where the framework chip links to: the site's framework page or the Prisma 8 guide. */
+  /** Where the framework chip links to: the site's framework page or the Kumo 8 guide. */
   href?: string;
 };
 
@@ -143,7 +143,7 @@ export function frameworkMeta(id: string): FrameworkMeta {
 
 // ---------------------------------------------------------------------------
 // Stack chips — the logos beneath each description. Every chip links to the
-// page on prisma.io (or the Prisma 8 guide) that explains that part of the
+// page on prisma.io (or the Kumo 8 guide) that explains that part of the
 // stack, so the gallery doubles as a way into the rest of the site.
 
 export type StackId = "prisma-orm" | "prisma-postgres" | "bun" | "typescript";
@@ -152,15 +152,15 @@ export type StackMeta = {
   id: StackId;
   label: string;
   href: string;
-  /** Path under /public, or `null` for the Prisma mark, which renders inline so it can take the ink colour. */
+  /** Path under /public, or `null` for the Kumo mark, which renders inline so it can take the ink colour. */
   logo: string | null;
 };
 
 export const STACK: Record<StackId, StackMeta> = {
-  "prisma-orm": { id: "prisma-orm", label: "Prisma ORM", href: "/orm", logo: null },
+  "prisma-orm": { id: "prisma-orm", label: "Kumo ORM", href: "/orm", logo: null },
   "prisma-postgres": {
     id: "prisma-postgres",
-    label: "Prisma Postgres",
+    label: "Kumo Postgres",
     href: "/postgres",
     logo: "/icons/technologies/prisma-postgres.svg",
   },
@@ -185,30 +185,30 @@ export type AuthorMeta = {
   href: string;
   /**
    * Explicit mark: a path under /public or an absolute URL.
-   * `null` is not "the Prisma mark". The card resolves that itself: Prisma
+   * `null` is not "the Kumo mark". The card resolves that itself: Kumo
    * keeps its mark, and a community author gets the GitHub profile photo.
    */
   logo: string | null;
 };
 
 export const PRISMA_AUTHOR: AuthorMeta = {
-  name: "Prisma",
+  name: "Kumo",
   href: "https://github.com/prisma",
   logo: null,
 };
 
-function isPrismaAuthor(author: Pick<AuthorMeta, "name" | "href">): boolean {
-  return author.name === "Prisma" && githubLogin(author.href)?.toLowerCase() === "prisma";
+function isKumoAuthor(author: Pick<AuthorMeta, "name" | "href">): boolean {
+  return author.name === "Kumo" && githubLogin(author.href)?.toLowerCase() === "prisma";
 }
 
-// What the byline paints. `logo: null` only means "no explicit mark": Prisma
+// What the byline paints. `logo: null` only means "no explicit mark": Kumo
 // still gets its own logo, and a community profile becomes
 // https://github.com/{login}.png. A photo that fails to load is the card's
-// concern; it falls back to the GitHub mark, never to Prisma.
+// concern; it falls back to the GitHub mark, never to Kumo.
 export type AuthorBadge = { kind: "prisma" } | { kind: "photo"; src: string } | { kind: "github" };
 
 export function authorBadge(author: AuthorMeta): AuthorBadge {
-  if (isPrismaAuthor(author)) return { kind: "prisma" };
+  if (isKumoAuthor(author)) return { kind: "prisma" };
   if (author.logo) return { kind: "photo", src: author.logo };
   const login = githubLogin(author.href);
   if (login) return { kind: "photo", src: `https://github.com/${login}.png` };
@@ -238,7 +238,7 @@ export type TemplateHighlight = { title: string; body: string };
 export type TemplatePageMeta = {
   /** One sentence under the name, in place of the manifest description. */
   tagline?: string;
-  /** `<title>` without the site name. Defaults to "{name} on Prisma Compute: {framework} app template". */
+  /** `<title>` without the site name. Defaults to "{name} on Kumo Compute: {framework} app template". */
   seoTitle?: string;
   /** Meta description, ideally under 160 characters. Defaults to the manifest description plus the deploy line. */
   seoDescription?: string;
@@ -264,7 +264,7 @@ export function pagePathFor(id: string): string {
 // Per-template registry
 
 type TemplateMeta = {
-  /** Who maintains the template. Defaults to Prisma. */
+  /** Who maintains the template. Defaults to Kumo. */
   author?: AuthorMeta;
   /** Short use-case label shown beside the framework ("REST API", "Full-stack app", "Personal site"). */
   useCase?: string;
@@ -336,10 +336,10 @@ export const TEMPLATE_META: Record<string, TemplateMeta> = {
       tagline: "Book meeting rooms on a drag-to-book timeline that never double-books.",
       seoTitle: "Room Booking: a Next.js app that never double-books",
       seoDescription:
-        "Drag to book a meeting room on a timeline; a red footprint blocks busy slots. Next.js, Prisma ORM and Prisma Postgres by Mohammed Obaid. Deploy it in one click.",
+        "Drag to book a meeting room on a timeline; a red footprint blocks busy slots. Next.js, Kumo ORM and Kumo Postgres by Mohammed Obaid. Deploy it in one click.",
       ogTitle: "Room Booking: meeting rooms that never double-book",
       ogDescription:
-        "A drag-to-book timeline in Next.js with Prisma ORM and Prisma Postgres, by Mohammed Obaid. Deploy it to Prisma Compute in one click.",
+        "A drag-to-book timeline in Next.js with Kumo ORM and Kumo Postgres, by Mohammed Obaid. Deploy it to Kumo Compute in one click.",
       highlights: [
         {
           title: "Drag to book",
@@ -379,16 +379,16 @@ export const TEMPLATE_META: Record<string, TemplateMeta> = {
     page: {
       tagline:
         "A searchable resource directory with full-text search, filters and cursor pagination that stay fast past a million rows.",
-      seoTitle: "Resource Discovery: a searchable directory in Next.js and Prisma",
+      seoTitle: "Resource Discovery: a searchable directory in Next.js and Kumo",
       seoDescription:
-        "Full-text search, filters and keyset pagination over a million rows. Next.js, Prisma ORM and Prisma Postgres by Anas Ibn Belal. Deploy it in one click.",
+        "Full-text search, filters and keyset pagination over a million rows. Next.js, Kumo ORM and Kumo Postgres by Anas Ibn Belal. Deploy it in one click.",
       ogTitle: "Resource Discovery: search a million rows in Next.js",
       ogDescription:
-        "A searchable resource directory in Next.js with Prisma ORM and Prisma Postgres, by Anas Ibn Belal. Deploy it to Prisma Compute in one click.",
+        "A searchable resource directory in Next.js with Kumo ORM and Kumo Postgres, by Anas Ibn Belal. Deploy it to Kumo Compute in one click.",
       highlights: [
         {
           title: "Search that uses an index",
-          body: 'Titles and descriptions sit behind a PostgreSQL full-text index declared in the Prisma contract, and tags behind a GIN index. Words match as prefixes, so typing "kuber" finds Kubernetes, and a term that matches nothing answers in milliseconds.',
+          body: 'Titles and descriptions sit behind a PostgreSQL full-text index declared in the Kumo contract, and tags behind a GIN index. Words match as prefixes, so typing "kuber" finds Kubernetes, and a term that matches nothing answers in milliseconds.',
         },
         {
           title: "Filters that seek",
@@ -448,7 +448,7 @@ export function deployUrlFor(id: string): string {
 }
 
 // The manifest names the author; the registry is the fallback for templates
-// that predate the field, and Prisma is the default for everything else.
+// that predate the field, and Kumo is the default for everything else.
 function authorFor(template: ManifestTemplate, meta: TemplateMeta | undefined): AuthorMeta {
   if (template.author) {
     return {
@@ -582,16 +582,16 @@ export function templatePage(template: GalleryTemplate): TemplatePage {
   const page = TEMPLATE_META[template.id]?.page;
   const title =
     page?.seoTitle ??
-    `${template.name} on Prisma Compute: ${template.framework.label} app template`;
+    `${template.name} on Kumo Compute: ${template.framework.label} app template`;
   const description =
     page?.seoDescription ??
-    `${template.description} Deploy it to Prisma Compute in one click, or fork the source on GitHub.`;
+    `${template.description} Deploy it to Kumo Compute in one click, or fork the source on GitHub.`;
 
   return {
     title,
     description,
     // The card headline is short on purpose; the SEO title carries the detail.
-    ogTitle: page?.ogTitle ?? `${template.name} on Prisma Compute`,
+    ogTitle: page?.ogTitle ?? `${template.name} on Kumo Compute`,
     ogDescription: page?.ogDescription ?? description,
     tagline: page?.tagline ?? template.description,
     highlights: page?.highlights ?? [],

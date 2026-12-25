@@ -49,7 +49,7 @@ async function validateFrontmatter(data: Record<string, unknown>) {
   return schema["~standard"].validate({
     title: "FAQ",
     url: "/compute/faq",
-    metaTitle: "Prisma Compute FAQ",
+    metaTitle: "Kumo Compute FAQ",
     metaDescription: "Answers about Compute.",
     ...data,
   });

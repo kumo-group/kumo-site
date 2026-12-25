@@ -3,8 +3,8 @@ import { Reveal } from "@/components/motion/reveal";
 import { renderFaqAnswer } from "@/lib/faq-answer";
 import { COMPARE_PRISMA_LINKS, type CompareLink } from "./compare-links-data";
 
-// The "Compare Prisma" reading list: the comparison posts and the import guide,
-// by their stable URLs, for the pages where someone is weighing Prisma against
+// The "Compare Kumo" reading list: the comparison posts and the import guide,
+// by their stable URLs, for the pages where someone is weighing Kumo against
 // other options (/postgres, /compute and /pricing). The list is shared; the
 // sentence above it comes from the page, so no paragraph repeats verbatim
 // across pages (content brief). Same rhythm as sections/faq.tsx: a
@@ -27,7 +27,7 @@ export function CompareLinks({
       <div className="mx-auto max-w-site">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            Compare Prisma
+            Compare Kumo
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">{intro}</p>
           {note ? (

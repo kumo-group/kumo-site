@@ -116,7 +116,7 @@ test("measures completed project creation once with attribution and no project d
     send_to: "G-4B72WBX9ET",
     page_location: "https://console.prisma.io/?gclid=CurrentClick",
     page_referrer: "",
-    page_title: "Prisma Console",
+    page_title: "Kumo Console",
     campaign_source: "google",
     campaign_medium: "cpc",
     campaign_name: "launch",

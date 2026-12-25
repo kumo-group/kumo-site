@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 import type { LandingContent } from "./content";
 
-// "Build with Prisma ORM 8, use Prisma Postgres, deploy with Prisma Compute":
+// "Build with Kumo ORM 8, use Kumo Postgres, deploy with Kumo Compute":
 // the product story in one wrapped panel, in the canonical cyan → yellow → red
 // order the homepage stack and the product pages use. One panel rather than
 // three bordered cards: the page already opens on a panel, and the sections
@@ -45,16 +45,16 @@ function PostgresMock({ className }: { className?: string }) {
 
 const STEPS = [
   {
-    product: "Prisma ORM 8",
+    product: "Kumo ORM 8",
     title: "Type your queries",
     Icon: Code,
-    body: "Write the data model once. Prisma generates a typed client, so a wrong field name fails in the editor, not in production.",
+    body: "Write the data model once. Kumo generates a typed client, so a wrong field name fails in the editor, not in production.",
     wash: "from-prism-cyan-50 dark:from-prism-cyan-900/50 to-prism-cyan-100 dark:to-prism-cyan-950/50",
     dot: "bg-prism-cyan-400",
     Mock: DefineMock,
   },
   {
-    product: "Prisma Postgres",
+    product: "Kumo Postgres",
     title: "Store the data",
     Icon: Database,
     body: "A managed Postgres database in seconds. Standard Postgres underneath, so any client works and you can leave any time.",
@@ -63,7 +63,7 @@ const STEPS = [
     Mock: PostgresMock,
   },
   {
-    product: "Prisma Compute",
+    product: "Kumo Compute",
     title: "Run the app next to it",
     Icon: Server,
     body: "One command deploys the app and its database and prints the live URL. Every feature branch can get its own preview.",

@@ -32,7 +32,7 @@ test("keeps historical mentions while rewriting the same version later on the li
 
 test("retired error history is preserved without exempting subsequent install pins", () => {
   const history =
-    "Retired. 8.0.0-rc.22 raised this when Prisma ORM was loaded from more than one folder.";
+    "Retired. 8.0.0-rc.22 raised this when Kumo ORM was loaded from more than one folder.";
   const content = `${history} Install \`prisma@8.0.0-rc.22\` today.`;
   assert.deepEqual(lintVersions(history, latest), []);
   assert.equal(fix(content), `${history} Install \`prisma@8.0.0-rc.25\` today.`);

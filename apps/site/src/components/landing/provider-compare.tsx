@@ -1,14 +1,14 @@
 import { Reveal } from "@/components/motion/reveal";
 import { cn } from "@/lib/utils";
 
-// Prisma Starter and Pro against the two setups the ad names, on list
+// Kumo Starter and Pro against the two setups the ad names, on list
 // prices: what each one charges for, what the database costs, where the
 // app runs, what data transfer costs, and what caps the bill. Every figure
 // was read from the live pricing pages on CHECKED_ON:
 //  - prisma.io/pricing: Starter $10 and Pro $49 a month; 1M / 10M operations
 //    included then $8 / $2 per million; 10 GB / 50 GB storage then $2.00 /
 //    $1.50 per GB; 1,000 databases; 5M / 20M Compute requests then $1 per
-//    million; unlimited Prisma Postgres data transfer; a spend limit you
+//    million; unlimited Kumo Postgres data transfer; a spend limit you
 //    set on paid plans (none until set, docs /console/more/billing); daily
 //    backups.
 //  - neon.com/pricing: Launch has no monthly fee, $0.106 per CU-hour,
@@ -118,7 +118,7 @@ export function ProviderCompare({
                   <th scope="col" className="px-5 py-3.5 font-semibold text-foreground">
                     <span className="flex items-center gap-2">
                       <span aria-hidden className="size-2 rounded-full bg-prism-cyan-400" />
-                      Prisma Starter and Pro
+                      Kumo Starter and Pro
                     </span>
                   </th>
                   <th scope="col" className="px-5 py-3.5 font-semibold text-muted-foreground">
@@ -154,7 +154,7 @@ export function ProviderCompare({
           Rates as listed on prisma.io/pricing, neon.com/pricing, vercel.com/pricing and
           supabase.com/pricing on {CHECKED_ON}. Neon and Vercel rates are their Launch and Pro
           plans&rsquo; &ldquo;starting at&rdquo; prices. The 50K MAU figures above are
-          Prisma&rsquo;s published scenario on prisma.io/pricing. Neon&rsquo;s quotas and the status
+          Kumo&rsquo;s published scenario on prisma.io/pricing. Neon&rsquo;s quotas and the status
           of Supabase Compute are as listed on neon.com/pricing and supabase.com/compute on{" "}
           {NOTES_CHECKED_ON}.
         </p>

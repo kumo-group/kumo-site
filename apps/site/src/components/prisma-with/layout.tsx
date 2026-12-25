@@ -5,7 +5,7 @@ import { ResourcesSection } from "./resources-section";
 import { QuoteSection } from "./quote-section";
 import { CommunitySection } from "./community-section";
 
-export type PrismaWithData = {
+export type KumoWithData = {
   hero: {
     tech: string;
     eyebrow?: string;
@@ -87,11 +87,11 @@ export type PrismaWithData = {
   };
 };
 
-export async function PrismaWithLayout({
+export async function KumoWithLayout({
   data,
   codeExamples,
 }: {
-  data: PrismaWithData;
+  data: KumoWithData;
   codeExamples: Record<string, string>;
 }) {
   return (

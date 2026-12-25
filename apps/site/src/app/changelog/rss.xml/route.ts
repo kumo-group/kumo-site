@@ -11,12 +11,12 @@ export function GET() {
   const baseUrl = getBaseUrl();
   const rss = generateRSS(
     {
-      title: "Prisma Changelog",
+      title: "Kumo Changelog",
       baseUrl,
       description:
-        "New features, improvements, and fixes across Prisma Compute, Prisma Postgres, Prisma ORM, and Prisma Studio.",
-      copyright: `All rights reserved ${new Date().getFullYear()}, Prisma Data, Inc.`,
-      author: { name: "Prisma Data, Inc." },
+        "New features, improvements, and fixes across Kumo Compute, Kumo Postgres, Kumo ORM, and Kumo Studio.",
+      copyright: `All rights reserved ${new Date().getFullYear()}, Kumo Data, Inc.`,
+      author: { name: "Kumo Data, Inc." },
     },
     getChangelogEntries().map((entry) => ({
       id: `${baseUrl}/changelog/${entry.slug}`,
@@ -24,7 +24,7 @@ export function GET() {
       title: entry.frontmatter.headline ?? entry.frontmatter.title,
       description: entry.frontmatter.metaDescription ?? extractPreview(entry.content) ?? undefined,
       date: new Date(entry.frontmatter.date),
-      categories: entry.frontmatter.tags?.filter((tag) => tag !== "Prisma"),
+      categories: entry.frontmatter.tags?.filter((tag) => tag !== "Kumo"),
     })),
   );
 

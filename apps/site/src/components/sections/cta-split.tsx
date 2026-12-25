@@ -40,7 +40,7 @@ function AssetSlot({ className }: { className?: string }) {
   );
 }
 
-// Prisma Postgres — the database console: table rows mid-query, branches
+// Kumo Postgres — the database console: table rows mid-query, branches
 // beside the reserved database slot, the ray passing through it.
 function PostgresAbstraction() {
   return (
@@ -132,7 +132,7 @@ function PostgresAbstraction() {
   );
 }
 
-// Prisma Compute — deployments shipping while traffic scales: versions on
+// Kumo Compute — deployments shipping while traffic scales: versions on
 // the left, the reserved chip slot on the ray, the autoscale chart below.
 function ComputeAbstraction() {
   return (
@@ -243,7 +243,7 @@ function ComputeAbstraction() {
   );
 }
 
-// Prisma ORM — the schema as source of truth: models on the left, the
+// Kumo ORM — the schema as source of truth: models on the left, the
 // reserved client slot on the ray, generate confirmed below.
 function OrmAbstraction() {
   return (

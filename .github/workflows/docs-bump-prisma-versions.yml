@@ -1,4 +1,4 @@
-name: Bump Pinned Prisma Versions
+name: Bump Pinned Kumo Versions
 
 on:
   schedule:
@@ -62,7 +62,7 @@ jobs:
         run: |
           VERSION=$(sed -n 's/^prisma@//p' "$RUNNER_TEMP/prisma-versions.log")
           test -n "$VERSION"
-          TITLE="docs: pin Prisma ${VERSION} in current docs"
+          TITLE="docs: pin Kumo ${VERSION} in current docs"
           BODY="$RUNNER_TEMP/prisma-versions-pr.md"
           {
             echo "Update current docs pins to the npm versions read by lint:versions."

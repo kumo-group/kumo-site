@@ -15,7 +15,7 @@ export const ENTRY_TYPE_PATH = "packages/ui/src/data/extensions.ts";
  * paths are checked against the repo in scripts/extensions-registry.test.ts.
  */
 export const AGENT_PROMPT_INTRO =
-  "List this repository's Prisma ORM 8 extension in the directory at prisma.io/extensions.";
+  "List this repository's Kumo ORM 8 extension in the directory at prisma.io/extensions.";
 
 export const AGENT_PROMPT_STEPS = [
   "Read this repository's package.json, README, and source to learn what the extension adds and how a project sets it up. Its package.json must list the `prisma-orm-extension` keyword.",

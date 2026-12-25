@@ -6,9 +6,9 @@ import { Texture } from "@/components/brand/texture";
 import { NewsletterSignup } from "./newsletter-signup";
 
 export const metadata = createPageMetadata({
-  title: "Sign up for Prisma's monthly newsletter",
+  title: "Sign up for Kumo's monthly newsletter",
   description:
-    "The Prisma newsletter is packed with all the latest releases, updates, blogs, and more. Sign up today to stay up-to-date with Prisma.",
+    "The Kumo newsletter is packed with all the latest releases, updates, blogs, and more. Sign up today to stay up-to-date with Kumo.",
   path: "/newsletter",
   ogKicker: "Newsletter",
 });

@@ -374,7 +374,7 @@ export default function BrandPage() {
                   ))}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  &ldquo;Any shape can be a Prisma&rdquo; — a polygon face extruded back into space
+                  &ldquo;Any shape can be a Kumo&rdquo; — a polygon face extruded back into space
                   as translucent glass, drawn from the brand Figma&apos;s 3D exploration. The
                   pentagon is the canonical brand shape; hexagon, rectangle, and triangle extend the
                   family. Lean away from the triangle.

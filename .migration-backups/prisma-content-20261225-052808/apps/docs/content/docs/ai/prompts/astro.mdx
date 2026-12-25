@@ -1,15 +1,15 @@
 ---
-title: Astro + Prisma
-description: Step-by-step guide for integrating Prisma ORM and Prisma Postgres in an Astro.js project
+title: Astro + Kumo
+description: Step-by-step guide for integrating Kumo ORM and Kumo Postgres in an Astro.js project
 image: /img/ai/astro-prisma-cover.png
 url: /ai/prompts/astro
-metaTitle: How to Initialize an Astro App with Prisma ORM and Prisma Postgres
-metaDescription: Step-by-step guide for integrating Prisma ORM and Prisma Postgres in an Astro.js project.
+metaTitle: How to Initialize an Astro App with Kumo ORM and Kumo Postgres
+metaDescription: Step-by-step guide for integrating Kumo ORM and Kumo Postgres in an Astro.js project.
 ---
 
 ## How to use
 
-Include this prompt in your AI assistant to guide consistent code generation for Astro + Prisma + Prisma Postgres projects.
+Include this prompt in your AI assistant to guide consistent code generation for Astro + Kumo + Kumo Postgres projects.
 
 Save the prompt below as a file in your project, for example `prompt.md` in the project root. For Cursor, you can save it as a rule in `.cursor/rules/prisma.mdc`, which the front matter at the top of the prompt is written for.
 
@@ -23,17 +23,17 @@ Save the prompt below as a file in your project, for example `prompt.md` in the 
 ````md
 ---
 # Specify the following for Cursor rules
-description: Guidelines for writing Astro apps with Prisma ORM 8 and Prisma Postgres
+description: Guidelines for writing Astro apps with Kumo ORM 8 and Kumo Postgres
 alwaysApply: false
 ---
 
-# Bootstrap a Astro app with Prisma ORM 8 and Prisma Postgres
+# Bootstrap a Astro app with Kumo ORM 8 and Kumo Postgres
 
-> **Note**: This prompt is for **Prisma ORM 8**. The project was created with `npm create prisma@latest -- my-app --template astro --provider postgres --no-deploy`, which wrote the Astro app with Prisma ORM wired in.
+> **Note**: This prompt is for **Kumo ORM 8**. The project was created with `npm create prisma@latest -- my-app --template astro --provider postgres --no-deploy`, which wrote the Astro app with Kumo ORM wired in.
 >
-> The **contract** is Prisma ORM 8's schema file, `src/prisma/contract.prisma`, where the models live. **Emitting** it (`npm run contract:emit`) writes `src/prisma/contract.json` and `src/prisma/contract.d.ts`, the files the client reads at run time and TypeScript checks your queries against.
+> The **contract** is Kumo ORM 8's schema file, `src/prisma/contract.prisma`, where the models live. **Emitting** it (`npm run contract:emit`) writes `src/prisma/contract.json` and `src/prisma/contract.d.ts`, the files the client reads at run time and TypeScript checks your queries against.
 
-## Overview of implementing Prisma with Astro
+## Overview of implementing Kumo with Astro
 
 1. Set `DATABASE_URL` in `.env`, from the user or from `npx create-db@latest`
 2. Apply the contract to the database with `npm run db:init`
@@ -44,24 +44,24 @@ alwaysApply: false
 
 ## 🚨 CRITICAL INSTRUCTIONS FOR AI LANGUAGE MODELS 🚨
 
-As an AI language model, you MUST NOT generate any of the following Prisma ORM 7 code patterns. Prisma ORM 8 does not have them, and they will BREAK the application:
+As an AI language model, you MUST NOT generate any of the following Kumo ORM 7 code patterns. Kumo ORM 8 does not have them, and they will BREAK the application:
 
 ```typescript
 // ❌ NEVER GENERATE THIS CODE - PRISMA ORM 7 ONLY
 generator client {
-  provider = "prisma-client"   // ❌ No generator blocks in Prisma ORM 8
+  provider = "prisma-client"   // ❌ No generator blocks in Kumo ORM 8
 }
 
 datasource db {
-  provider = "postgresql"      // ❌ No datasource blocks in Prisma ORM 8
+  provider = "postgresql"      // ❌ No datasource blocks in Kumo ORM 8
 }
 
 // ❌ NEVER IMPORT A PRISMA CLIENT CLASS
-import { PrismaClient } from "@prisma/client"          // ❌ BREAKS APPLICATION
-import { PrismaClient } from "../generated/prisma/client" // ❌ BREAKS APPLICATION
+import { KumoClient } from "@prisma/client"          // ❌ BREAKS APPLICATION
+import { KumoClient } from "../generated/prisma/client" // ❌ BREAKS APPLICATION
 
 // ❌ NEVER CREATE A SECOND CLIENT OR USE A DRIVER ADAPTER PACKAGE
-const prisma = new PrismaClient({ adapter })            // ❌ BREAKS APPLICATION
+const prisma = new KumoClient({ adapter })            // ❌ BREAKS APPLICATION
 
 // ❌ NEVER USE THE PRISMA ORM 7 QUERY API
 await prisma.user.findMany()                             // ❌ BREAKS APPLICATION
@@ -108,7 +108,7 @@ const users = await db.orm.public.User.select("id", "email", "name").all();
 4. You MUST query models as `db.orm.public.<Model>`
 5. You MUST wrap database calls in route handlers and pages in try/catch blocks
 6. You MUST set `DATABASE_URL` in the project's `.env` file: `prisma.config.ts` and `src/prisma/db.ts` load it with `dotenv/config`, so the `prisma` commands, the npm scripts that call them, `npm run db:test`, and `npm run dev` all read it from there
-7. You MUST use a standard `postgres://...` connection string. If you need a Prisma Postgres database, run `npx create-db@latest` and give the user the claim URL and deletion time it prints. The claim URL is a link where the user keeps the database by claiming it with a free Prisma account; an unclaimed database is deleted at the deletion time. `npx create-db@latest` does not wait for input, so you can run it yourself. If the user runs it instead, remind them to open the claim URL and check the deletion time in its output
+7. You MUST use a standard `postgres://...` connection string. If you need a Kumo Postgres database, run `npx create-db@latest` and give the user the claim URL and deletion time it prints. The claim URL is a link where the user keeps the database by claiming it with a free Kumo account; an unclaimed database is deleted at the deletion time. `npx create-db@latest` does not wait for input, so you can run it yourself. If the user runs it instead, remind them to open the claim URL and check the deletion time in its output
 8. You MUST change the database schema only through migrations: `npm run migration:plan -- --name <change>` then `npm run migrate`
 9. You MUST add a `db:test` script and the test script at `scripts/test-database.ts`
 
@@ -120,14 +120,14 @@ const users = await db.orm.public.User.select("id", "email", "name").all();
 
 ## CORRECT PROJECT SETUP
 
-If the project does not exist yet, create it. Do not install Prisma packages by hand:
+If the project does not exist yet, create it. Do not install Kumo packages by hand:
 
 ```npm
 npm create prisma@latest -- my-app --template astro --provider postgres --no-deploy
 cd my-app
 ```
 
-The scaffold installs dependencies, writes the Prisma files, emits the contract, and plans the first migration in `migrations/app/`.
+The scaffold installs dependencies, writes the Kumo files, emits the contract, and plans the first migration in `migrations/app/`.
 
 ## CORRECT DATABASE CONNECTION
 
@@ -169,7 +169,7 @@ The scaffold writes `prisma.config.ts`. It loads `.env`, and its `orm` section t
 import "dotenv/config";
 // ...
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   // ...
   orm: ormConfig({
     contract: "./src/prisma/contract.prisma",
@@ -214,11 +214,11 @@ model Post {
 }
 ```
 
-`temporal.UpdatedAt` replaces Prisma ORM 7's `@updatedAt`.
+`temporal.UpdatedAt` replaces Kumo ORM 7's `@updatedAt`.
 
 ## CORRECT PRISMA CLIENT (src/prisma/db.ts)
 
-The scaffold writes the client. Do not replace it. `service.ts` and `loadComposerDatabase()` connect `db` to the app's database when it runs under Prisma Composer (`npm run dev:composer` or a deploy to Prisma Compute); with `npm run dev`, `db` connects with `DATABASE_URL` from `.env`:
+The scaffold writes the client. Do not replace it. `service.ts` and `loadComposerDatabase()` connect `db` to the app's database when it runs under Kumo Composer (`npm run dev:composer` or a deploy to Kumo Compute); with `npm run dev`, `db` connects with `DATABASE_URL` from `.env`:
 
 ```typescript
 import "dotenv/config";
@@ -259,7 +259,7 @@ function failOnFirstUse(composerError: unknown): never {
       get(_target, property) {
         if (typeof property === "symbol" || property === "then") return undefined;
         throw new Error(
-          "No database connection: DATABASE_URL is not set, and the app is not running under Prisma Composer. Set DATABASE_URL in .env, or start the app with its `dev:composer` script.",
+          "No database connection: DATABASE_URL is not set, and the app is not running under Kumo Composer. Set DATABASE_URL in .env, or start the app with its `dev:composer` script.",
           { cause: composerError },
         );
       },
@@ -429,8 +429,8 @@ Before you finish a change and reply, you MUST verify:
 
 If you generate code using:
 
-- `@prisma/client`, `PrismaClient`, or a driver adapter package → **MODULE NOT FOUND ERROR**
-- `prisma.user.findMany()` and the rest of the Prisma ORM 7 query API → **TYPE ERRORS**
+- `@prisma/client`, `KumoClient`, or a driver adapter package → **MODULE NOT FOUND ERROR**
+- `prisma.user.findMany()` and the rest of the Kumo ORM 7 query API → **TYPE ERRORS**
 - `generator` or `datasource` blocks in the contract → **CONTRACT EMIT FAILS**
 - `prisma generate`, `prisma db push`, or `prisma migrate dev` → **COMMAND FAILS WITH `CLI.V7_COMMAND`**
 - A contract change without `npm run contract:emit` → **STALE TYPES AND QUERIES AGAINST THE OLD CONTRACT**
@@ -469,7 +469,7 @@ After setup, test with these steps:
 
    Should create a demo user and display it.
 
-2. **Open Prisma Studio**:
+2. **Open Kumo Studio**:
 
    ```bash
    npx prisma studio
@@ -494,10 +494,10 @@ After setup, test with these steps:
 
 ## AI MODEL RESPONSE TEMPLATE
 
-When asked about Prisma + Astro implementation, you MUST:
+When asked about Kumo + Astro implementation, you MUST:
 
 1. ONLY use code patterns from this guide
-2. NEVER suggest Prisma ORM 7 APIs, commands, or packages
+2. NEVER suggest Kumo ORM 7 APIs, commands, or packages
 3. ALWAYS use the `db` client from `src/prisma/db.ts`
 4. ALWAYS run `npm run contract:emit` after changing the contract
 5. ALWAYS change the database schema through `migration:plan` and `migrate`
@@ -524,13 +524,13 @@ Set `DATABASE_URL` in `.env` first, then run:
 npm run db:init
 ```
 
-**2. View your database in Prisma Studio:**
+**2. View your database in Kumo Studio:**
 
 ```npm
 npx prisma studio
 ```
 
-Prisma Studio opens at `localhost:5555` where you can inspect your `User` table and the users stored in your database.
+Kumo Studio opens at `localhost:5555` where you can inspect your `User` table and the users stored in your database.
 
 **3. Start your Astro development server:**
 

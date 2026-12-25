@@ -102,7 +102,7 @@ is the explicit cutover indexability gate.
 
 ## Rollback and release verification
 
-1. Before cutover, record the last successful **production** Prisma workflow
+1. Before cutover, record the last successful **production** Kumo workflow
    run ID, immutable commit SHA, gateway URL, service versions, Vercel deployment
    IDs and DNS/Cloudflare settings. Preserve both deployment paths.
 2. If a release is broken, follow the agreed DNS rollback to the still-verified
@@ -110,7 +110,7 @@ is the explicit cutover indexability gate.
    lineage change; do not assume asset retention crosses unrelated previews.
 3. To rebuild a known Compute release, inspect its recorded production run with
    `gh run view RUN_ID --repo prisma/web --json headSha,headBranch,workflowName`
-   and confirm the expected SHA/main/Prisma workflow. Then an authorized operator
+   and confirm the expected SHA/main/Kumo workflow. Then an authorized operator
    can use `gh run rerun RUN_ID --repo prisma/web`. GitHub re-runs keep the original
    SHA/ref and workflow, so the action's deployment metadata and retention branch
    still match the source. Do not dispatch a preview branch as “production” or

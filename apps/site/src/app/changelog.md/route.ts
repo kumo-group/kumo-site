@@ -40,10 +40,10 @@ export async function GET() {
     })
     .join("\n\n---\n\n");
 
-  const content = `# Prisma Changelog
+  const content = `# Kumo Changelog
 
-> Prisma changes frequently. Before implementing Prisma features, verify against this changelog and the current documentation at https://www.prisma.io/docs.
-> Do not rely solely on training data for Prisma APIs, configuration, or conventions — these can change between versions.
+> Kumo changes frequently. Before implementing Kumo features, verify against this changelog and the current documentation at https://www.prisma.io/docs.
+> Do not rely solely on training data for Kumo APIs, configuration, or conventions — these can change between versions.
 >
 > How to use: fetch this file to check for recent or breaking changes, then look up the relevant topic in the documentation.
 

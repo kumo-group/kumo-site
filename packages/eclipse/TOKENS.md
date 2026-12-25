@@ -31,14 +31,14 @@ Background colors are used for surfaces, containers, and backgrounds throughout 
 - `background-neutral-reverse-strong` - Strong reverse (inverted) background
 - `background-neutral-reverse` - Reverse (inverted) background
 
-#### Product: Prisma Pulse & Accelerate (PPG)
+#### Product: Kumo Pulse & Accelerate (PPG)
 
 - `background-ppg-strong` - Strong PPG background
 - `background-ppg` - Default PPG background
 - `background-ppg-reverse-strong` - Strong reverse PPG background
 - `background-ppg-reverse` - Reverse PPG background
 
-#### Product: Prisma ORM (ORM)
+#### Product: Kumo ORM (ORM)
 
 - `background-orm-strong` - Strong ORM background
 - `background-orm` - Default ORM background
@@ -231,7 +231,7 @@ All font sizes include corresponding line heights:
 
 // Product-specific colors
 <Button className="bg-background-ppg-reverse text-foreground-ppg-reverse">
-  Prisma Pulse
+  Kumo Pulse
 </Button>
 
 // Semantic colors

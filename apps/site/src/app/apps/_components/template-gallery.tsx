@@ -191,7 +191,7 @@ function ContributePanel() {
             Community templates
           </p>
           <h2 id="apps-contribute" className="mt-2 text-[1.375rem] leading-snug">
-            Add it here if you built a template using the Prisma Stack
+            Add it here if you built a template using the Kumo Stack
           </h2>
           <p className="mt-3 max-w-[80ch] text-pretty text-sm leading-relaxed text-muted-foreground">
             Put it in a folder under{" "}

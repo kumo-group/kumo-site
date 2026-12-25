@@ -229,7 +229,7 @@ body {
    cheap (client, 2026-11-25); of five variants the client picked the
    "hanging hairline": no box or fill, a thin rule on the left and the
    text indented from it, a step smaller than the body in a calm ink. The
-   rule runs the three Prisma colours, cyan to yellow to red, top to bottom
+   rule runs the three Kumo colours, cyan to yellow to red, top to bottom
    (client: "make the callout hairline the three prisma colours"); 2px so
    the colours read rather than blurring to grey. */
 .prose blockquote {
@@ -2495,7 +2495,7 @@ g[data-top="true"] .vector-demo-point {
   animation: cp-pulse 700ms ease-in-out infinite alternate;
 }
 
-/* every row on Prisma Postgres */
+/* every row on Kumo Postgres */
 .cp-sq[data-state="replicated"],
 .cp-legend i[data-state="replicated"] {
   background: var(--cp-ppg);

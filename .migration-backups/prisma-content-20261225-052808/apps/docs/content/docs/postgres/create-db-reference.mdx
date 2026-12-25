@@ -1,12 +1,12 @@
 ---
 title: create-db CLI reference
-description: Commands and flags for creating temporary Prisma Postgres databases, listing regions, checking database status and recovering claim links.
+description: Commands and flags for creating temporary Kumo Postgres databases, listing regions, checking database status and recovering claim links.
 url: /postgres/create-db-reference
-metaTitle: create-db CLI reference for Prisma Postgres
-metaDescription: Find commands and options to create a Prisma Postgres database, list regions, check its status and recover the claim link with a project ID.
+metaTitle: create-db CLI reference for Kumo Postgres
+metaDescription: Find commands and options to create a Kumo Postgres database, list regions, check its status and recover the claim link with a project ID.
 ---
 
-Run `npx create-db@latest` to create a temporary Prisma Postgres database. To check an existing database or recover its claim link, use [`status` or `claim`](/postgres/npx-create-db#recover-a-claim-link). `status` finds the database from the `.env` file that `--env` wrote, and both commands accept a project ID.
+Run `npx create-db@latest` to create a temporary Kumo Postgres database. To check an existing database or recover its claim link, use [`status` or `claim`](/postgres/npx-create-db#recover-a-claim-link). `status` finds the database from the `.env` file that `--env` wrote, and both commands accept a project ID.
 
 ## Commands
 
@@ -36,12 +36,12 @@ Use `--help` (`-h`) with any command to see its options. For JSON failures, see 
 
 ## Connection strings
 
-A Prisma Postgres database has two connection strings, and `create-db` returns both.
+A Kumo Postgres database has two connection strings, and `create-db` returns both.
 
 | Connection | Use it for | Terminal output | `--json` | `--env` |
 | --- | --- | --- | --- | --- |
 | Pooled | Your app at runtime, such as API handlers and serverless functions | `Pooled (use in your app):` | `pooledConnectionString` | `DATABASE_URL_POOLED` |
-| Direct | Migrations, Prisma Studio and `pg_dump` | `Connection String:` | `connectionString` | `DATABASE_URL` |
+| Direct | Migrations, Kumo Studio and `pg_dump` | `Connection String:` | `connectionString` | `DATABASE_URL` |
 
 Both work before you claim the database. If the service returns no direct endpoint, `connectionString` and `DATABASE_URL` hold the pooled string. If it returns no pooled string next to the direct one, the pooled line, field and key are absent. See [Which connection to use](/postgres/database/connecting-to-your-database#which-connection-to-use) for the cases that need the direct connection at runtime.
 
@@ -56,7 +56,7 @@ npx create-db@latest regions
 ```
 
 ```text
-●  Available Prisma Postgres regions:
+●  Available Kumo Postgres regions:
 │
 │
 │

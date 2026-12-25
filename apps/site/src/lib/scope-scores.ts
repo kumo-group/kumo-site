@@ -12,7 +12,7 @@ export const SCOPE_SCORES: ReadonlyArray<{
   value: number;
   highlight?: boolean;
 }> = [
-  { name: "Prisma Postgres", logo: "prisma-postgres", value: 83.1, highlight: true },
+  { name: "Kumo Postgres", logo: "prisma-postgres", value: 83.1, highlight: true },
   { name: "MotherDuck", logo: "motherduck", value: 53.0 },
   { name: "Neon", logo: "neon", value: 44.1 },
   { name: "TiDB Cloud", logo: "tidb-cloud", value: 43.1 },

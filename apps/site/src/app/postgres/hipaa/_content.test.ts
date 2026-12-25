@@ -5,24 +5,24 @@ import { stripFaqAnswerMarkup } from "@/lib/faq-answer";
 import { HIPAA_FAQ, HIPAA_PATH } from "./_content";
 
 const NEW_QUESTION =
-  "Can I use Prisma Postgres for a healthcare app that isn't written in TypeScript?";
+  "Can I use Kumo Postgres for a healthcare app that isn't written in TypeScript?";
 const COVERED_ENTITY_QUESTION =
-  "Will Prisma sign a BAA directly with a covered entity, such as a medical practice or clinic?";
-const AUDIT_LOGS_QUESTION = "Does Prisma Postgres provide audit logs?";
+  "Will Kumo sign a BAA directly with a covered entity, such as a medical practice or clinic?";
+const AUDIT_LOGS_QUESTION = "Does Kumo Postgres provide audit logs?";
 
 const DASH_PATTERN = /[\u2013\u2014]/;
 
 test("the non-TypeScript FAQ appears once and follows the ORM question", () => {
   const questions = HIPAA_FAQ.map((item) => item.question);
   assert.equal(questions.filter((question) => question === NEW_QUESTION).length, 1);
-  assert.equal(questions[questions.indexOf("Can I use Prisma ORM with PHI?") + 1], NEW_QUESTION);
+  assert.equal(questions[questions.indexOf("Can I use Kumo ORM with PHI?") + 1], NEW_QUESTION);
 });
 
 test("the covered-entity BAA FAQ sits with the other BAA questions", () => {
   const questions = HIPAA_FAQ.map((item) => item.question);
   assert.equal(questions.filter((question) => question === COVERED_ENTITY_QUESTION).length, 1);
   assert.equal(
-    questions[questions.indexOf("Does Prisma sign a BAA, and how do I get one?") + 1],
+    questions[questions.indexOf("Does Kumo sign a BAA, and how do I get one?") + 1],
     COVERED_ENTITY_QUESTION,
   );
   assert.equal(
@@ -91,7 +91,7 @@ test("the non-TypeScript answer links the connection docs first and stays valid 
   const structured = createFaqStructuredData(
     HIPAA_PATH,
     HIPAA_FAQ.map(({ question, answer }) => ({ question, answer })),
-    "Prisma Postgres HIPAA FAQ",
+    "Kumo Postgres HIPAA FAQ",
   );
   assert.equal(structured["@type"], "FAQPage");
   assert.equal(structured.mainEntity.length, HIPAA_FAQ.length);
@@ -113,9 +113,9 @@ test("the non-TypeScript answer links the connection docs first and stays valid 
   assert.equal(logsEntity.acceptedAnswer.text, stripFaqAnswerMarkup(logs.answer));
 });
 
-test("the BAA scope covers Prisma Compute and the hosting FAQ follows it", () => {
+test("the BAA scope covers Kumo Compute and the hosting FAQ follows it", () => {
   const questions = HIPAA_FAQ.map((item) => item.question);
-  const HOSTING_QUESTION = "Is Prisma Compute HIPAA compliant?";
+  const HOSTING_QUESTION = "Is Kumo Compute HIPAA compliant?";
   assert.equal(questions.filter((question) => question === HOSTING_QUESTION).length, 1);
   assert.equal(
     questions[questions.indexOf("Which products does the BAA cover?") + 1],
@@ -124,7 +124,7 @@ test("the BAA scope covers Prisma Compute and the hosting FAQ follows it", () =>
 
   const scope = HIPAA_FAQ.find((faq) => faq.question === "Which products does the BAA cover?");
   assert.ok(scope, "BAA scope FAQ missing");
-  assert.match(scope.answer, /\[Prisma Compute\]\(\/compute\)/);
+  assert.match(scope.answer, /\[Kumo Compute\]\(\/compute\)/);
 
   const hosting = HIPAA_FAQ.find((faq) => faq.question === HOSTING_QUESTION);
   assert.ok(hosting, "hosting FAQ missing");

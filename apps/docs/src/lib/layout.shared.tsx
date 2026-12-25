@@ -8,7 +8,7 @@ import logoDark from "@prisma-docs/ui/assets/brand/logo/full-color-white.svg";
 import logoMark from "@prisma-docs/ui/assets/brand/logo/mark.svg";
 import { DiscordIcon } from "@/components/icons/discord";
 import Link from "next/link";
-import { PrismaLogoMenu } from "@prisma-docs/ui/components/prisma-logo-menu";
+import { KumoLogoMenu } from "@prisma-docs/ui/components/prisma-logo-menu";
 
 // The full-colour lockup (prism mark + wordmark) from the redesign. Two files
 // rather than one recoloured file: the wordmark is solid black in the light
@@ -16,16 +16,16 @@ import { PrismaLogoMenu } from "@prisma-docs/ui/components/prisma-logo-menu";
 // cyan/yellow/red in both.
 // The link that wraps this lockup names itself (aria-label + a visually hidden
 // text node), so the two images are decorative here: one of the pair is always
-// hidden by CSS, and announcing "Prisma" twice inside one link helps nobody.
+// hidden by CSS, and announcing "Kumo" twice inside one link helps nobody.
 //
 // The mark on its own needs no dark sibling: it is the same cyan/yellow/red in
 // either theme. Copied from the brand kit
 // (apps/site/public/brand-kit/logo-mark/logo-mark.svg).
 export const logo = (
   <>
-    <Image alt="Prisma" src={logoLight} aria-hidden className="h-7 w-auto shrink-0 dark:hidden" />
+    <Image alt="Kumo" src={logoLight} aria-hidden className="h-7 w-auto shrink-0 dark:hidden" />
     <Image
-      alt="Prisma"
+      alt="Kumo"
       src={logoDark}
       aria-hidden
       className="hidden h-7 w-auto shrink-0 dark:block"
@@ -90,22 +90,22 @@ export function baseOptions(): BaseLayoutProps {
               text-only crawlers). */}
           {/* Right-clicking the logo opens the shared brand menu (the same one
               the site and blog headers use). */}
-          <PrismaLogoMenu section="docs">
+          <KumoLogoMenu section="docs">
             <Link
               href="https://www.prisma.io"
-              aria-label="Prisma home"
+              aria-label="Kumo home"
               className="mb-0 shrink-0 hover:mb-1 transition-[margin] duration-300 motion-reduce:transition-none"
             >
               <span className="max-lg:hidden lg:contents">{logo}</span>
               <Image
-                alt="Prisma"
+                alt="Kumo"
                 src={logoMark}
                 aria-hidden
                 className="h-7 w-auto shrink-0 lg:hidden"
               />
-              <span className="sr-only">Prisma home</span>
+              <span className="sr-only">Kumo home</span>
             </Link>
-          </PrismaLogoMenu>
+          </KumoLogoMenu>
           {/* A light, faint slash: it separates the two halves of the lockup
               without drawing the eye. */}
           <span className="font-light text-fd-foreground/30" aria-hidden="true">
@@ -113,16 +113,16 @@ export function baseOptions(): BaseLayoutProps {
           </span>
           {/* The visible wordmark stays "docs"; the hidden text makes the
               anchor specific rather than one more generic "docs" link. */}
-          <DocsHomeLink aria-label="Prisma documentation home">
+          <DocsHomeLink aria-label="Kumo documentation home">
             {/* The shared sub-brand lockup (handbook, eclipse): monospace, in the
                 wordmark's own black / white at medium weight so the two read
                 as one mark rather than a grey label beside it. */}
             <span className="block translate-y-px font-mono text-lg font-medium text-black dark:text-white">
               docs
             </span>
-            <span className="sr-only">Prisma documentation home</span>
+            <span className="sr-only">Kumo documentation home</span>
           </DocsHomeLink>
-          {/* The section the reader is in: `Prisma / docs / ORM`. */}
+          {/* The section the reader is in: `Kumo / docs / ORM`. */}
           <NavBreadcrumb />
         </>
       ),

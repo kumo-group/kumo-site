@@ -21,7 +21,7 @@ export default function ContactPage() {
       <CtaBurst
         headline="Don't need to talk to anyone?"
         headlineMaxWidth="max-w-[24ch]"
-        body="Prisma is free to start, no credit card required."
+        body="Kumo is free to start, no credit card required."
         bodyMaxWidth="max-w-[44ch]"
         checks={[
           {

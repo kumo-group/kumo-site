@@ -15,7 +15,7 @@ const KIND_TAGS = new Set(["announcement", "education", "case-study"]);
 
 /**
  * The one tag a post shows, the same on every listing: its first tag that names
- * a subject (Prisma Postgres, ORM, Platform, AI), or its first tag when it only
+ * a subject (Kumo Postgres, ORM, Platform, AI), or its first tag when it only
  * says what kind of post it is.
  */
 export function displayTag(tags: string[] = []): string | undefined {
@@ -110,7 +110,7 @@ export function PostRow({ post }: { post: BlogCardItem }) {
 }
 
 /**
- * The mountains behind the homepage's Prisma ORM card
+ * The mountains behind the homepage's Kumo ORM card
  * (apps/site/public/brand/feature-orm.jpg), cropped to a wide strip.
  */
 const MOUNTAINS = "/featured/mountains.webp";

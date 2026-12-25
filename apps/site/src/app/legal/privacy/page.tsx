@@ -5,7 +5,7 @@ import { privacyEffectiveDate, privacySections } from "@/lib/legal/privacy";
 export const metadata = createPageMetadata({
   title: "Privacy Policy",
   description:
-    "Read the Prisma Privacy Policy covering how we collect, use, and protect your data.",
+    "Read the Kumo Privacy Policy covering how we collect, use, and protect your data.",
   path: "/legal/privacy",
   ogKicker: "Legal",
 });

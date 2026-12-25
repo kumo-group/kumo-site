@@ -1,4 +1,4 @@
-name: Prisma deploy
+name: Kumo deploy
 
 on:
   push:

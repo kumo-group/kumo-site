@@ -1,25 +1,25 @@
 ---
 title: Overview
-description: 'Practical, step-by-step guides for Prisma ORM, Prisma Postgres, and Prisma Compute, each one run end to end before it ships.'
+description: 'Practical, step-by-step guides for Kumo ORM, Kumo Postgres, and Kumo Compute, each one run end to end before it ships.'
 url: /guides
 full: true
-metaTitle: 'Prisma guides: build, deploy, upgrade'
-metaDescription: 'Hands-on Prisma guides for frameworks, deployment, monorepos, Prisma Postgres, migrations, auth, CI, and upgrading to Prisma 8, each one tested end to end.'
+metaTitle: 'Kumo guides: build, deploy, upgrade'
+metaDescription: 'Hands-on Kumo guides for frameworks, deployment, monorepos, Kumo Postgres, migrations, auth, CI, and upgrading to Kumo 8, each one tested end to end.'
 ---
 
-On Prisma ORM 7? Its [guides](/guides/v7) are still here: switch with the version toggle in the sidebar.
+On Kumo ORM 7? Its [guides](/guides/v7) are still here: switch with the version toggle in the sidebar.
 
 <SectionRow compact title="Start here" description="Most readers begin with one of these.">
 
 <IconGrid columns={3} list>
   <IconLink href="/guides/frameworks/nextjs" title="Build a Next.js app" description="From scaffold to your data on screen." src="/img/technologies/nextjs.svg" invertDark />
-  <IconLink href="/guides/compute/deploy-existing-app" title="Deploy an existing app" description="Ship a Node.js server on Prisma 8 to Compute." icon={<Rocket />} />
-  <IconLink href="/guides/upgrade-prisma-orm" title="Upgrade to Prisma 8" description="Pick the path from Prisma ORM 6 or 7." icon={<Milestone />} />
+  <IconLink href="/guides/compute/deploy-existing-app" title="Deploy an existing app" description="Ship a Node.js server on Kumo 8 to Compute." icon={<Rocket />} />
+  <IconLink href="/guides/upgrade-prisma-orm" title="Upgrade to Kumo 8" description="Pick the path from Kumo ORM 6 or 7." icon={<Milestone />} />
 </IconGrid>
 
 </SectionRow>
 
-<SectionRow compact title="Build an app" description="A working app with Prisma ORM in your framework or runtime, from setup to your first query.">
+<SectionRow compact title="Build an app" description="A working app with Kumo ORM in your framework or runtime, from setup to your first query.">
 
 <IconGrid columns={3} list>
   <IconLink href="/guides/frameworks/nextjs" title="Next.js" src="/img/technologies/nextjs.svg" invertDark />
@@ -41,7 +41,7 @@ On Prisma ORM 7? Its [guides](/guides/v7) are still here: switch with the versio
 
 </SectionRow>
 
-<SectionRow compact title="Monorepos" description="Share one Prisma ORM database package across the apps in a workspace.">
+<SectionRow compact title="Monorepos" description="Share one Kumo ORM database package across the apps in a workspace.">
 
 <IconGrid columns={3} list>
   <IconLink href="/guides/deployment/turborepo" title="Turborepo" description="One database package for every app." src="/img/technologies/turborepo.svg" />
@@ -53,17 +53,17 @@ On Prisma ORM 7? Its [guides](/guides/v7) are still here: switch with the versio
 
 </SectionRow>
 
-<SectionRow compact title="Deploy" description="Ship your app to a host, a container, or Prisma Compute.">
+<SectionRow compact title="Deploy" description="Ship your app to a host, a container, or Kumo Compute.">
 
 <IconGrid columns={2} list>
   <IconLink href="/guides/deployment/vercel" title="Vercel" description="Deploy a Next.js app." src="/img/technologies/vercel.svg" invertDark />
   <IconLink href="/guides/deployment/docker" title="Docker" description="Run the app and its database in containers." src="/img/technologies/docker.svg" />
   <IconLink href="/guides/deployment/cloudflare-workers" title="Cloudflare Workers" description="Query PostgreSQL from a Worker." src="/img/technologies/cloudflare.svg" />
   <IconLink href="/guides/deployment/sevalla" title="Sevalla" description="Deploy an Express app with Sevalla PostgreSQL." icon={<Rocket />} />
-  <IconLink href="/guides/compute/deploy-existing-app" title="Deploy an existing app" description="Ship a Node.js server on Prisma 8 from GitHub." icon={<Rocket />} />
-  <IconLink href="/guides/compute/nextjs-build-time-secrets" title="Next.js build-time secrets" description="Build without runtime secrets on Prisma Compute." src="/img/technologies/nextjs.svg" invertDark />
-  <IconLink href="/guides/compute/astro-marketing-site" title="Marketing site with Astro" description="A static site on Prisma Compute." src="/img/technologies/astro.svg" darkSrc="/img/technologies/astrodark.svg" />
-  <IconLink href="/guides/compute/adonisjs" title="AdonisJS with Lucid" description="A React task manager on Prisma Postgres." icon={<Rocket />} />
+  <IconLink href="/guides/compute/deploy-existing-app" title="Deploy an existing app" description="Ship a Node.js server on Kumo 8 from GitHub." icon={<Rocket />} />
+  <IconLink href="/guides/compute/nextjs-build-time-secrets" title="Next.js build-time secrets" description="Build without runtime secrets on Kumo Compute." src="/img/technologies/nextjs.svg" invertDark />
+  <IconLink href="/guides/compute/astro-marketing-site" title="Marketing site with Astro" description="A static site on Kumo Compute." src="/img/technologies/astro.svg" darkSrc="/img/technologies/astrodark.svg" />
+  <IconLink href="/guides/compute/adonisjs" title="AdonisJS with Lucid" description="A React task manager on Kumo Postgres." icon={<Rocket />} />
   <IconLink href="/guides/compute/migrate-to-variable-groups" title="Migrate to variable groups" description="Move off prisma project env and branch overrides." icon={<Layers />} />
 </IconGrid>
 
@@ -82,7 +82,7 @@ On Prisma ORM 7? Its [guides](/guides/v7) are still here: switch with the versio
 
 </SectionRow>
 
-<SectionRow compact title="Prisma Postgres" description="Move your database over, and use Prisma Postgres from the tools you already have.">
+<SectionRow compact title="Kumo Postgres" description="Move your database over, and use Kumo Postgres from the tools you already have.">
 
 <IconGrid columns={2} list>
   <IconLink href="/guides/switch-to-prisma-postgres/from-supabase" title="Migrate from Supabase" description="Move your data and reconnect your app." src="/img/technologies/supabase.svg" />
@@ -94,8 +94,8 @@ On Prisma ORM 7? Its [guides](/guides/v7) are still here: switch with the versio
   <IconLink href="/guides/postgres/n8n" title="n8n" description="Create and query a database from a workflow." src="/img/technologies/n8n.svg" />
   <IconLink href="/guides/integrations/codeless-sync" title="Codeless Sync" description="Copy billing data from Stripe and others into tables." icon={<RefreshCw />} />
   <IconLink href="/guides/postgres/vscode" title="VS Code" description="Manage databases from your editor." icon={<SquareCode />} />
-  <IconLink href="/guides/postgres/idx" title="Firebase Studio" description="Use Prisma Postgres in the online editor." src="/img/technologies/firebase.svg" />
-  <IconLink href="/guides/postgres/viewing-data" title="Viewing data" description="Browse and edit data in Prisma Studio or another GUI." icon={<Table />} />
+  <IconLink href="/guides/postgres/idx" title="Firebase Studio" description="Use Kumo Postgres in the online editor." src="/img/technologies/firebase.svg" />
+  <IconLink href="/guides/postgres/viewing-data" title="Viewing data" description="Browse and edit data in Kumo Studio or another GUI." icon={<Table />} />
 </IconGrid>
 
 </SectionRow>
@@ -103,36 +103,36 @@ On Prisma ORM 7? Its [guides](/guides/v7) are still here: switch with the versio
 <SectionRow compact title="Add to your app" description="Sign-in, an AI chat, and migrations in GitHub Actions.">
 
 <IconGrid columns={2} list>
-  <IconLink href="/guides/authentication/clerk/nextjs" title="Clerk with Next.js" description="Sign-in, with users synced to Prisma Postgres." src="/img/technologies/clerk.svg" />
+  <IconLink href="/guides/authentication/clerk/nextjs" title="Clerk with Next.js" description="Sign-in, with users synced to Kumo Postgres." src="/img/technologies/clerk.svg" />
   <IconLink href="/guides/integrations/github-actions" title="GitHub Actions" description="Check pull requests and migrate production." src="/img/technologies/github.svg" invertDark />
   <IconLink href="/guides/integrations/ai-sdk" title="AI SDK" description="A chat app that stores its messages." icon={<Sparkles />} />
 </IconGrid>
 
 </SectionRow>
 
-<SectionRow compact title="Upgrade" description="Move a Prisma ORM 6 or 7 app to Prisma 8.">
+<SectionRow compact title="Upgrade" description="Move a Kumo ORM 6 or 7 app to Kumo 8.">
 
 <IconGrid columns={2} list>
-  <IconLink href="/guides/upgrade-prisma-orm" title="Upgrade to Prisma 8" description="Choose the path for your app." icon={<Milestone />} />
-  <IconLink href="/guides/upgrade-prisma-orm/postgresql" title="Prisma ORM 6 or 7 to 8 (PostgreSQL)" description="In one pass, keeping your schema and data." src="/img/technologies/postgresqlsimple.svg" />
-  <IconLink href="/guides/upgrade-prisma-orm/postgresql-incremental" title="Prisma ORM 7 to 8, route by route (PostgreSQL)" description="Both versions side by side, one route at a time." src="/img/technologies/postgresqlsimple.svg" />
-  <IconLink href="/guides/upgrade-prisma-orm/mongodb" title="Prisma ORM 6 to 8 (MongoDB)" description="Move a MongoDB project to Prisma 8." src="/img/technologies/mongodbsimple.svg" />
+  <IconLink href="/guides/upgrade-prisma-orm" title="Upgrade to Kumo 8" description="Choose the path for your app." icon={<Milestone />} />
+  <IconLink href="/guides/upgrade-prisma-orm/postgresql" title="Kumo ORM 6 or 7 to 8 (PostgreSQL)" description="In one pass, keeping your schema and data." src="/img/technologies/postgresqlsimple.svg" />
+  <IconLink href="/guides/upgrade-prisma-orm/postgresql-incremental" title="Kumo ORM 7 to 8, route by route (PostgreSQL)" description="Both versions side by side, one route at a time." src="/img/technologies/postgresqlsimple.svg" />
+  <IconLink href="/guides/upgrade-prisma-orm/mongodb" title="Kumo ORM 6 to 8 (MongoDB)" description="Move a MongoDB project to Kumo 8." src="/img/technologies/mongodbsimple.svg" />
 </IconGrid>
 
 </SectionRow>
 
-<SectionRow compact title="Still on Prisma ORM 7" description="These guides work today, on Prisma ORM 7. Each says so at the top.">
+<SectionRow compact title="Still on Kumo ORM 7" description="These guides work today, on Kumo ORM 7. Each says so at the top.">
 
 - **Auth.js, Better Auth, and Clerk with Astro**: in the sidebar, until they're ported.
 - **Most integrations, Fly.io, and Netlify**: in the sidebar, until they're ported.
-- **Cloudflare D1 and Accelerate**: only in the [Prisma ORM 7 guides](/guides/v7).
+- **Cloudflare D1 and Accelerate**: only in the [Kumo ORM 7 guides](/guides/v7).
 
 </SectionRow>
 
 <SectionRow compact title="Next steps">
 
-- [Create a new app with PostgreSQL](/prisma-orm/quickstart/postgresql) if you don't have a Prisma ORM project yet.
+- [Create a new app with PostgreSQL](/prisma-orm/quickstart/postgresql) if you don't have a Kumo ORM project yet.
 - [Learn the fundamentals](/orm/fundamentals/reading-data): reading, writing, relations, transactions, and advanced queries.
-- [Read the Prisma ORM overview](/orm) for the concepts behind contracts, typed queries, and migrations.
+- [Read the Kumo ORM overview](/orm) for the concepts behind contracts, typed queries, and migrations.
 
 </SectionRow>

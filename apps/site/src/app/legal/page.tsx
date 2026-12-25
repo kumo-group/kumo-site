@@ -7,7 +7,7 @@ import { privacyEffectiveDate } from "@/lib/legal/privacy";
 import { slaEffectiveDate } from "@/lib/legal/sla";
 import { termsEffectiveDate } from "@/lib/legal/terms";
 
-// A flat index of Prisma's legal and compliance documents, modeled on
+// A flat index of Kumo's legal and compliance documents, modeled on
 // vercel.com/legal: left-rail heading, right-rail list of document rows,
 // hairline dividers, no fills, no scroll-reveal, no section groupings.
 // Indexable now that every linked document is live (the BAA and DPA
@@ -61,7 +61,7 @@ function formatLastUpdated(source: string): string {
 const PAGE_PATH = "/legal";
 const PAGE_TITLE = "Legal documents and policies";
 const PAGE_DESCRIPTION =
-  "Prisma's legal and compliance documents in one place: Terms of Service, Privacy Policy, Data Processing Agreement, Service Level Agreement, Security and Compliance, and the HIPAA Business Associate Agreement.";
+  "Kumo's legal and compliance documents in one place: Terms of Service, Privacy Policy, Data Processing Agreement, Service Level Agreement, Security and Compliance, and the HIPAA Business Associate Agreement.";
 
 export const metadata = createPageMetadata({
   title: PAGE_TITLE,

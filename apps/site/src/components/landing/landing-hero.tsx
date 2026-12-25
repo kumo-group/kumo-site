@@ -25,7 +25,7 @@ function Headline({ headline, emphasis }: { headline: string; emphasis?: string 
 // ad brief asks for: one CTA instead of two, full width on phones, the offer
 // right under it and nothing else competing with it in the column, and the
 // visual slot taking either the product tour or a page-specific panel. The wrapped prismatic panel and the ray are the same so the page
-// reads as a Prisma page and not as a template.
+// reads as a Kumo page and not as a template.
 export function LandingHero({
   content,
   visual,

@@ -8,8 +8,8 @@ import {
   PRISMA_NEWSLETTER_LIST_ID,
   NewsletterServiceError,
   isValidNewsletterEmail,
-  subscribeToPrismaNewsletter,
-  unsubscribeFromPrismaNewsletter,
+  subscribeToKumoNewsletter,
+  unsubscribeFromKumoNewsletter,
 } from "./newsletter-subscription";
 
 describe("isValidNewsletterEmail", () => {
@@ -54,7 +54,7 @@ function silenceWarn() {
   return mock.method(console, "warn", () => {});
 }
 
-describe("subscribeToPrismaNewsletter", () => {
+describe("subscribeToKumoNewsletter", () => {
   it("subscribes a new website contact and sends one welcome email", async () => {
     const { calls, fetcher } = createFetch([
       jsonResponse({}, 404),
@@ -62,7 +62,7 @@ describe("subscribeToPrismaNewsletter", () => {
       jsonResponse({ messageId: "welcome-1" }, 201),
     ]);
 
-    const result = await subscribeToPrismaNewsletter({
+    const result = await subscribeToKumoNewsletter({
       apiKey: "test-key",
       email: " Dev@Example.com ",
       fetcher,
@@ -103,7 +103,7 @@ describe("subscribeToPrismaNewsletter", () => {
     const { calls, fetcher } = createFetch([]);
 
     await assert.rejects(
-      subscribeToPrismaNewsletter({
+      subscribeToKumoNewsletter({
         apiKey: "test-key",
         email: " not an email ",
         fetcher,
@@ -128,7 +128,7 @@ describe("subscribeToPrismaNewsletter", () => {
         jsonResponse({ messageId: `welcome-${run}` }, 201),
       ]);
 
-      await subscribeToPrismaNewsletter({
+      await subscribeToKumoNewsletter({
         apiKey: "test-key",
         email: "dev@example.com",
         fetcher,
@@ -161,7 +161,7 @@ describe("subscribeToPrismaNewsletter", () => {
       jsonResponse({ messageId: "welcome-2" }, 201),
     ]);
 
-    await subscribeToPrismaNewsletter({
+    await subscribeToKumoNewsletter({
       apiKey: "test-key",
       email: "returning@example.com",
       fetcher,
@@ -184,7 +184,7 @@ describe("subscribeToPrismaNewsletter", () => {
       jsonResponse({ emailBlacklisted: false, listIds: [PRISMA_NEWSLETTER_LIST_ID] }),
     ]);
 
-    const result = await subscribeToPrismaNewsletter({
+    const result = await subscribeToKumoNewsletter({
       apiKey: "test-key",
       email: "console-user@example.com",
       fetcher,
@@ -202,7 +202,7 @@ describe("subscribeToPrismaNewsletter", () => {
       jsonResponse({ messageId: "welcome-2" }, 201),
     ]);
 
-    const result = await subscribeToPrismaNewsletter({
+    const result = await subscribeToKumoNewsletter({
       apiKey: "test-key",
       email: "returning@example.com",
       fetcher,
@@ -224,7 +224,7 @@ describe("subscribeToPrismaNewsletter", () => {
         jsonResponse({ messageId: "welcome" }, 201),
       ]);
 
-      await subscribeToPrismaNewsletter({ apiKey: "test-key", email, fetcher, source: "website" });
+      await subscribeToKumoNewsletter({ apiKey: "test-key", email, fetcher, source: "website" });
       keys.push(JSON.parse(String(calls[2]?.init?.body)).headers["Idempotency-Key"]);
     }
 
@@ -241,7 +241,7 @@ describe("subscribeToPrismaNewsletter", () => {
         jsonResponse({ code: "temporary_failure" }, 503),
       ]);
 
-      const result = await subscribeToPrismaNewsletter({
+      const result = await subscribeToKumoNewsletter({
         apiKey: "test-key",
         email: "dev@example.com",
         fetcher,
@@ -276,7 +276,7 @@ describe("subscribeToPrismaNewsletter", () => {
         new DOMException("The operation timed out", "TimeoutError"),
       ]);
 
-      const result = await subscribeToPrismaNewsletter({
+      const result = await subscribeToKumoNewsletter({
         apiKey: "test-key",
         email: "dev@example.com",
         fetcher,
@@ -302,7 +302,7 @@ describe("subscribeToPrismaNewsletter", () => {
       const { fetcher } = createFetch([thrown]);
 
       await assert.rejects(
-        subscribeToPrismaNewsletter({
+        subscribeToKumoNewsletter({
           apiKey: "test-key",
           email: "private@example.com",
           fetcher,
@@ -327,7 +327,7 @@ describe("subscribeToPrismaNewsletter", () => {
     ]);
 
     await assert.rejects(
-      subscribeToPrismaNewsletter({
+      subscribeToKumoNewsletter({
         apiKey: "test-key",
         email: "dev@example.com",
         fetcher,
@@ -346,7 +346,7 @@ describe("subscribeToPrismaNewsletter", () => {
     const { fetcher } = createFetch([jsonResponse({ code: "unauthorized" }, 401)]);
 
     await assert.rejects(
-      subscribeToPrismaNewsletter({
+      subscribeToKumoNewsletter({
         apiKey: "test-key",
         email: "private@example.com",
         fetcher,
@@ -364,7 +364,7 @@ describe("subscribeToPrismaNewsletter", () => {
   });
 });
 
-describe("unsubscribeFromPrismaNewsletter", () => {
+describe("unsubscribeFromKumoNewsletter", () => {
   it("removes the contact from only the newsletter list", async () => {
     const token = "b".repeat(64);
     const { calls, fetcher } = createFetch([
@@ -379,7 +379,7 @@ describe("unsubscribeFromPrismaNewsletter", () => {
       jsonResponse({}, 204),
     ]);
 
-    const result = await unsubscribeFromPrismaNewsletter({
+    const result = await unsubscribeFromKumoNewsletter({
       apiKey: "test-key",
       fetcher,
       token,
@@ -398,7 +398,7 @@ describe("unsubscribeFromPrismaNewsletter", () => {
       jsonResponse({ contacts: [{ email: "dev@example.com", listIds: [99] }] }),
     ]);
 
-    const result = await unsubscribeFromPrismaNewsletter({
+    const result = await unsubscribeFromKumoNewsletter({
       apiKey: "test-key",
       fetcher,
       token: "c".repeat(64),
@@ -418,7 +418,7 @@ describe("unsubscribeFromPrismaNewsletter", () => {
       }),
     ]);
 
-    const result = await unsubscribeFromPrismaNewsletter({
+    const result = await unsubscribeFromKumoNewsletter({
       apiKey: "test-key",
       fetcher,
       token: "d".repeat(64),
@@ -431,7 +431,7 @@ describe("unsubscribeFromPrismaNewsletter", () => {
   it("rejects an invalid token without calling Brevo", async () => {
     const { calls, fetcher } = createFetch([]);
 
-    const result = await unsubscribeFromPrismaNewsletter({
+    const result = await unsubscribeFromKumoNewsletter({
       apiKey: "test-key",
       fetcher,
       token: "not-a-token",

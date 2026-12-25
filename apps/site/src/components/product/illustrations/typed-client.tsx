@@ -13,7 +13,7 @@ const OPTIONS = [
 
 export function TypedClient() {
   return (
-    <SurfaceCard label="Illustration of a typed Prisma query client: an autocomplete menu over a query, with the inferred result type shown below">
+    <SurfaceCard label="Illustration of a typed Kumo query client: an autocomplete menu over a query, with the inferred result type shown below">
       <CardChrome file="app.ts" />
       <div className="flex flex-1 flex-col justify-between px-4 py-3 font-mono text-[0.6875rem] leading-none text-foreground">
         <div>

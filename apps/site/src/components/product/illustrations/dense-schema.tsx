@@ -40,7 +40,7 @@ const LINES: React.ReactNode[] = [
 
 export function DenseSchema() {
   return (
-    <SurfaceCard label="Illustration of a Prisma schema file: two models with typed fields on ten numbered lines">
+    <SurfaceCard label="Illustration of a Kumo schema file: two models with typed fields on ten numbered lines">
       <CardChrome file="schema.prisma" />
       <div className="flex flex-1 flex-col justify-center gap-[0.22rem] px-4 py-3 font-mono text-[0.625rem] leading-none text-foreground">
         {LINES.map((line, i) => (

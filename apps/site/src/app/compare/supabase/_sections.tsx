@@ -84,11 +84,11 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma Postgres, Prisma ORM, and Prisma Compute",
+    product: "Kumo Postgres, Kumo ORM, and Kumo Compute",
     links: [
-      { label: "Prisma Postgres", href: "/docs/postgres" },
-      { label: "Prisma ORM docs", href: "/docs/orm" },
-      { label: "Prisma Compute", href: "/docs/compute" },
+      { label: "Kumo Postgres", href: "/docs/postgres" },
+      { label: "Kumo ORM docs", href: "/docs/orm" },
+      { label: "Kumo Compute", href: "/docs/compute" },
       { label: "Compute limitations", href: "/docs/compute/limitations" },
       { label: "Compute branching", href: "/docs/compute/branching" },
       { label: "Point-in-time recovery", href: "/docs/postgres/database/point-in-time-recovery" },
@@ -102,7 +102,7 @@ const SOURCES = [
         href: "/docs/prisma-orm/add-to-existing-project/postgresql",
       },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
-      { label: "Prisma Postgres pricing", href: "/pricing" },
+      { label: "Kumo Postgres pricing", href: "/pricing" },
     ],
   },
 ] as const;
@@ -129,17 +129,17 @@ function buildSupabasePage(minutes: number) {
       <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-foreground">
         Pick{" "}
         <Link href="/docs/postgres" className={INLINE}>
-          Prisma Postgres
+          Kumo Postgres
         </Link>{" "}
         when you want managed PostgreSQL that works with any Postgres client (pg, Drizzle, Kysely or{" "}
         <Link href="/docs/orm" className={INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>
         ), and{" "}
         <Link href="/docs/compute" className={INLINE}>
-          Prisma Compute
+          Kumo Compute
         </Link>{" "}
-        hosting the TypeScript app as HTTP services in the same Prisma project. Pick{" "}
+        hosting the TypeScript app as HTTP services in the same Kumo project. Pick{" "}
         <a href="https://supabase.com/pricing" className={INLINE}>
           Supabase
         </a>{" "}
@@ -151,17 +151,17 @@ function buildSupabasePage(minutes: number) {
       {comparisonDisclosure({
         competitor: "Supabase",
         checked: CHECKED,
-        prismaProduct: "Prisma Postgres",
+        prismaProduct: "Kumo Postgres",
       })}
     </div>,
     <div key="body" className={BODY}>
       <section className={SECTION}>
         <AnchorHeading level={2} id="choose">
-          When should I choose Supabase or Prisma Postgres?
+          When should I choose Supabase or Kumo Postgres?
         </AnchorHeading>
         {comparisonChooseTable({
           competitor: "Supabase",
-          prisma: "Prisma Postgres",
+          prisma: "Kumo Postgres",
           competitorItems: CHOOSE_SUPABASE,
           prismaItems: CHOOSE_PRISMA,
         })}
@@ -169,18 +169,18 @@ function buildSupabasePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="feature-table">
-          How do Supabase and Prisma Postgres compare?
+          How do Supabase and Kumo Postgres compare?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Supabase and Prisma Postgres are both managed PostgreSQL. Supabase adds Auth, Storage,
-          Realtime, APIs, and Edge Functions around the database. Prisma Postgres works with any
-          Postgres client, Prisma ORM included, and adds Prisma Compute. Columns are Supabase, then
-          Prisma Postgres.
+          Supabase and Kumo Postgres are both managed PostgreSQL. Supabase adds Auth, Storage,
+          Realtime, APIs, and Edge Functions around the database. Kumo Postgres works with any
+          Postgres client, Kumo ORM included, and adds Kumo Compute. Columns are Supabase, then
+          Kumo Postgres.
         </p>
         <CompareTable
           labelledBy="feature-table"
           corner="Feature"
-          columns={["Supabase", "Prisma Postgres"]}
+          columns={["Supabase", "Kumo Postgres"]}
           minWidth="40rem"
           rows={COMPARE_ROWS.map((row) => ({
             label: row.feature,
@@ -211,17 +211,17 @@ function buildSupabasePage(minutes: number) {
             </ul>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className={CHOOSE_LABEL}>Prisma Postgres</h3>
+            <h3 className={CHOOSE_LABEL}>Kumo Postgres</h3>
             <p>
-              Prisma Postgres fits a team that wants PostgreSQL next to the TypeScript app.{" "}
+              Kumo Postgres fits a team that wants PostgreSQL next to the TypeScript app.{" "}
               <Link href="/docs/orm" className={INLINE}>
-                Prisma ORM
+                Kumo ORM
               </Link>{" "}
               is optional.{" "}
               <Link href="/docs/compute" className={INLINE}>
-                Prisma Compute
+                Kumo Compute
               </Link>{" "}
-              is separate app hosting in the same Prisma project.
+              is separate app hosting in the same Kumo project.
             </p>
             <ul className={LIST}>
               {PRISMA_FITS.map((item) => (
@@ -234,7 +234,7 @@ function buildSupabasePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="apart">
-          {"What does Prisma Postgres do that Supabase doesn't?"}
+          {"What does Kumo Postgres do that Supabase doesn't?"}
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {APART.map((item) => (
@@ -254,14 +254,14 @@ function buildSupabasePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do Supabase and Prisma Postgres cost?
+          How much do Supabase and Kumo Postgres cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
           corner="Cost"
           columns={[
             { label: "Supabase", id: "pricing-supabase" },
-            { label: "Prisma Postgres", id: "pricing-prisma" },
+            { label: "Kumo Postgres", id: "pricing-prisma" },
           ]}
           rows={PRICING.map((row) => ({
             label: row.label,
@@ -273,7 +273,7 @@ function buildSupabasePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma Postgres the wrong choice?
+          When is Kumo Postgres the wrong choice?
         </AnchorHeading>
         <ul className={LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -284,23 +284,23 @@ function buildSupabasePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate">
-          How do I switch from Supabase to Prisma Postgres?
+          How do I switch from Supabase to Kumo Postgres?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create an empty Prisma Postgres database. Prisma ORM is optional. The{" "}
+            Create an empty Kumo Postgres database. Kumo ORM is optional. The{" "}
             <Link href="/docs/guides/switch-to-prisma-postgres/from-supabase" className={INLINE}>
               migrate from Supabase
             </Link>{" "}
             guide uses <code>pg_dump</code> and <code>pg_restore</code> over the direct connection.
           </li>
           <li>
-            Dump the PostgreSQL application data you own, then restore into Prisma Postgres. The
+            Dump the PostgreSQL application data you own, then restore into Kumo Postgres. The
             dump copies schemas and data. It does not migrate Auth users, Storage objects, Realtime
             configuration, or Edge Functions.
           </li>
           <li>
-            Point the app at the Prisma Postgres connection string. Host the HTTP app on Prisma
+            Point the app at the Kumo Postgres connection string. Host the HTTP app on Kumo
             Compute, or keep the frontend host you already use. Replace any Auth, Storage, or
             Realtime calls before you switch production traffic.
           </li>
@@ -309,11 +309,11 @@ function buildSupabasePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Prisma Postgres to Supabase?
+          How do I switch from Kumo Postgres to Supabase?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create a Supabase project and dump Prisma Postgres with <code>pg_dump</code> over the
+            Create a Supabase project and dump Kumo Postgres with <code>pg_dump</code> over the
             direct connection, then restore into Supabase. Both sides are PostgreSQL.
           </li>
           <li>
@@ -322,17 +322,17 @@ function buildSupabasePage(minutes: number) {
           </li>
           <li>
             Publish the UI on a separate host. Add Auth, Storage, Realtime, or Edge Functions if you
-            need those products. Prisma Postgres stays in place until you stop using it.
+            need those products. Kumo Postgres stays in place until you stop using it.
           </li>
         </ol>
       </section>
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma Postgres?
+          What do teams say about Kumo Postgres?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Two teams on what Prisma ORM and Prisma Postgres do for them.
+          Two teams on what Kumo ORM and Kumo Postgres do for them.
         </p>
         {comparisonProofCards(
           PROOF.map((item) => ({

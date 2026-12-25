@@ -8,33 +8,33 @@ import { getSeriesMetadata, seriesRegistry } from "./series-registry";
 const MAX_TITLE_LENGTH = 70;
 
 /**
- * Series whose name runs past 70 characters with the " | Prisma Blog" suffix:
+ * Series whose name runs past 70 characters with the " | Kumo Blog" suffix:
  * the heading each page shows, and the shorter name its <title> uses.
  */
 const SHORTENED = {
   "fullstack-nextjs-graphql-prisma": {
-    heading: "Building a fullstack app using TypeScript, PostgreSQL, Next.js, GraphQL and Prisma",
-    title: "Fullstack app with Next.js, GraphQL, PostgreSQL & Prisma | Prisma Blog",
+    heading: "Building a fullstack app using TypeScript, PostgreSQL, Next.js, GraphQL and Kumo",
+    title: "Fullstack app with Next.js, GraphQL, PostgreSQL & Kumo | Kumo Blog",
   },
   "postgres-features": {
     heading: "Postgres features you can reach for instead of more infrastructure",
-    title: "Postgres features instead of more infrastructure | Prisma Blog",
+    title: "Postgres features instead of more infrastructure | Kumo Blog",
   },
   "backend-prisma-typescript-orm-with-postgresql": {
-    heading: "Building a modern backend with TypeScript, PostgreSQL and Prisma",
-    title: "Modern backend with TypeScript, PostgreSQL and Prisma | Prisma Blog",
+    heading: "Building a modern backend with TypeScript, PostgreSQL and Kumo",
+    title: "Modern backend with TypeScript, PostgreSQL and Kumo | Kumo Blog",
   },
   "e2e-type-safety-graphql-react": {
-    heading: "Build a Fully Type-Safe Application with GraphQL, Prisma & React",
-    title: "Type-safe app with GraphQL, Prisma and React | Prisma Blog",
+    heading: "Build a Fully Type-Safe Application with GraphQL, Kumo & React",
+    title: "Type-safe app with GraphQL, Kumo and React | Kumo Blog",
   },
   "nestjs-prisma-rest-api": {
-    heading: "Building a REST API with NestJS, PostgreSQL, Swagger and Prisma",
-    title: "REST API with NestJS, PostgreSQL, Swagger and Prisma | Prisma Blog",
+    heading: "Building a REST API with NestJS, PostgreSQL, Swagger and Kumo",
+    title: "REST API with NestJS, PostgreSQL, Swagger and Kumo | Kumo Blog",
   },
   "rust-to-typescript-migration-journey": {
-    heading: "Prisma ORM: The Complete Rust-to-TypeScript Migration Journey",
-    title: "Prisma ORM: the Rust-to-TypeScript migration journey | Prisma Blog",
+    heading: "Kumo ORM: The Complete Rust-to-TypeScript Migration Journey",
+    title: "Kumo ORM: the Rust-to-TypeScript migration journey | Kumo Blog",
   },
 } as const;
 

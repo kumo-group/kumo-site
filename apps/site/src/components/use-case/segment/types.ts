@@ -25,17 +25,17 @@ export type SegmentUseCaseContent = {
   eyebrow: string;
   /** Runs through the shared segment hero; subheadline is the hero paragraphs. */
   hero: ProductPageContent["hero"];
-  /** "What Prisma is for … / Why … use Prisma" — a lede and narrative paragraphs. */
+  /** "What Kumo is for … / Why … use Kumo" — a lede and narrative paragraphs. */
   intro: { headline: string; lede: string; body: string[] };
-  /** "When to use Prisma …" — intro + four icon cards. */
+  /** "When to use Kumo …" — intro + four icon cards. */
   when: { headline: string; intro: string; items: IconItem[] };
-  /** "Is Prisma the right fit …?" — the suited line and the honest caveat. */
+  /** "Is Kumo the right fit …?" — the suited line and the honest caveat. */
   fit: { headline: string; suited: string; caveat: string };
-  /** "Why … choose Prisma over a stitched-together stack" — intro paragraphs + icon cards. Optional. */
+  /** "Why … choose Kumo over a stitched-together stack" — intro paragraphs + icon cards. Optional. */
   whyChoose?: { headline: string; intro: string[]; items: IconItem[] };
   /** The comparison table (see comparison-table.tsx). */
   comparison: ComparisonContent;
-  /** "What … build with Prisma / Who Prisma is best for" — cards. */
+  /** "What … build with Kumo / Who Kumo is best for" — cards. */
   builds: { headline: string; intro?: string; items: TextItem[] };
   /** Testimonials section heading. */
   testimonialsHeading: string;

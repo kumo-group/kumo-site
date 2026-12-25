@@ -12,7 +12,7 @@ globalThis.fetch = (async () => {
 
 const { proxy } = await import("@/proxy");
 
-test("Prisma MCP protocol requests bypass Ora even with Autopilot configured", async () => {
+test("Kumo MCP protocol requests bypass Ora even with Autopilot configured", async () => {
   const pending: Promise<unknown>[] = [];
   const event = {
     waitUntil: (job: Promise<unknown>) => pending.push(job),

@@ -3,10 +3,10 @@ import { COMPUTE_HOSTING_DETAILS, COMPUTE_HOSTING_SUMMARY } from "../_content";
 export const PLANETSCALE_PATH = "/compare/planetscale";
 
 export const PLANETSCALE_TITLE =
-  "Prisma Postgres vs PlanetScale: TypeScript app hosting or database-first Postgres?";
+  "Kumo Postgres vs PlanetScale: TypeScript app hosting or database-first Postgres?";
 
 export const PLANETSCALE_DESCRIPTION =
-  "Both are managed PostgreSQL. Pick Prisma Postgres for any Postgres client (pg, Drizzle, Kysely or Prisma ORM), Prisma Compute, and a $0 free plan. Pick PlanetScale for database-first SKUs, Metal, and Neki. Checked November 2026.";
+  "Both are managed PostgreSQL. Pick Kumo Postgres for any Postgres client (pg, Drizzle, Kysely or Kumo ORM), Kumo Compute, and a $0 free plan. Pick PlanetScale for database-first SKUs, Metal, and Neki. Checked November 2026.";
 
 export const CHECKED = "November 2026";
 
@@ -21,8 +21,8 @@ export const PLANETSCALE_PUBLISHED = { iso: "2026-10-19", label: "October 2026" 
 export const PLANETSCALE_UPDATED = { iso: "2026-11-09", label: "November 2026" } as const;
 
 export const CHOOSE_PRISMA = [
-  "You want managed Postgres that any Postgres client can use (pg, Drizzle, Kysely or [Prisma ORM](/docs/orm)), with a first-party ORM on the same platform if you want one.",
-  "You want [Prisma Compute](/docs/compute) to host the TypeScript app as HTTP services next to [Prisma Postgres](/docs/postgres).",
+  "You want managed Postgres that any Postgres client can use (pg, Drizzle, Kysely or [Kumo ORM](/docs/orm)), with a first-party ORM on the same platform if you want one.",
+  "You want [Kumo Compute](/docs/compute) to host the TypeScript app as HTTP services next to [Kumo Postgres](/docs/postgres).",
   "You want a [preview branch](/docs/compute/branching) that can own its app services and database.",
   "You want a [$0 free plan](/postgres/free-postgresql-hosting) with no credit card, then operation-based pricing with spend limits on paid plans.",
 ];
@@ -41,14 +41,14 @@ export type CompareRow = {
   sources: { planetscale: string; prisma: string };
 };
 
-/** Columns run Feature, PlanetScale, Prisma Postgres: alphabetical by product. */
+/** Columns run Feature, PlanetScale, Kumo Postgres: alphabetical by product. */
 export const COMPARE_ROWS: readonly CompareRow[] = [
   {
     feature: "Database",
     planetscale:
       "Managed PostgreSQL with branching and connection pooling. Single-node instances start at $5 a month. HA is one primary and two replicas. Metal uses local NVMe.",
     prisma:
-      "[Prisma Postgres](/docs/postgres) is managed PostgreSQL that autoscales, with no instance to size or upgrade. Any Postgres client works with it, so Prisma ORM is optional.",
+      "[Kumo Postgres](/docs/postgres) is managed PostgreSQL that autoscales, with no instance to size or upgrade. Any Postgres client works with it, so Kumo ORM is optional.",
     sources: {
       planetscale: "https://planetscale.com/pricing",
       prisma: "https://www.prisma.io/docs/postgres",
@@ -58,7 +58,7 @@ export const COMPARE_ROWS: readonly CompareRow[] = [
     feature: "ORM on the same platform",
     planetscale: "No first-party ORM. Teams pick an external ORM or SQL client.",
     prisma:
-      "[Prisma ORM](/docs/orm) is a first-party type-safe ORM on the same platform. It is optional.",
+      "[Kumo ORM](/docs/orm) is a first-party type-safe ORM on the same platform. It is optional.",
     sources: {
       planetscale: "https://planetscale.com/docs/postgres/branching",
       prisma: "https://www.prisma.io/docs/orm",
@@ -78,7 +78,7 @@ export const COMPARE_ROWS: readonly CompareRow[] = [
     planetscale:
       "A PlanetScale Postgres branch is an isolated database deployment. There is no data replication between branches. Branches created from the Branches page start as PS-DEV at $5 a month and do not copy schema or data. Restore from a backup to include schema and data.",
     prisma:
-      "A Prisma [preview branch](/docs/compute/branching) can own its Compute services and databases. Production data is not copied into that database.",
+      "A Kumo [preview branch](/docs/compute/branching) can own its Compute services and databases. Production data is not copied into that database.",
     sources: {
       planetscale: "https://planetscale.com/docs/postgres/branching",
       prisma: "https://www.prisma.io/docs/compute/branching",
@@ -88,7 +88,7 @@ export const COMPARE_ROWS: readonly CompareRow[] = [
     feature: "Free plan",
     planetscale: "No $0 Postgres plan. Single-node Postgres instances start at $5 a month.",
     prisma:
-      "Prisma Postgres Free is $0. No credit card required. 200,000 operations a month, 2 GB of storage, and 50 databases.",
+      "Kumo Postgres Free is $0. No credit card required. 200,000 operations a month, 2 GB of storage, and 50 databases.",
     sources: {
       planetscale: "https://planetscale.com/pricing",
       prisma: "https://www.prisma.io/pricing",
@@ -126,8 +126,8 @@ export const PLANETSCALE_FITS = [
 
 export const PRISMA_FITS = [
   "The database should be PostgreSQL, with SQL and the Postgres ecosystem.",
-  "Any Postgres client should work with the database, with Prisma ORM available but optional.",
-  "The TypeScript app should deploy as HTTP services on Prisma Compute, in the same Prisma project as the database.",
+  "Any Postgres client should work with the database, with Kumo ORM available but optional.",
+  "The TypeScript app should deploy as HTTP services on Kumo Compute, in the same Kumo project as the database.",
   "The database should have a $0 free plan, then operations and storage with spend limits on paid plans.",
 ];
 
@@ -135,7 +135,7 @@ export const APART = [
   {
     id: "optional-orm",
     title: "Any Postgres client, plus a first-party ORM",
-    body: "Prisma Postgres is PostgreSQL, so any Postgres client works with it: node-postgres (`pg`), Drizzle, Kysely, `psql`, or Prisma ORM. Prisma ORM is a type-safe data layer on the same platform. It is optional.",
+    body: "Kumo Postgres is PostgreSQL, so any Postgres client works with it: node-postgres (`pg`), Drizzle, Kysely, `psql`, or Kumo ORM. Kumo ORM is a type-safe data layer on the same platform. It is optional.",
   },
   {
     id: "http-hosting",
@@ -145,12 +145,12 @@ export const APART = [
   {
     id: "preview-app-and-db",
     title: "App and database on a preview branch",
-    body: "A Prisma preview branch can own its application services, deployments, and Prisma Postgres databases. Production data is not copied into that database. See [Compute branching](/docs/compute/branching).",
+    body: "A Kumo preview branch can own its application services, deployments, and Kumo Postgres databases. Production data is not copied into that database. See [Compute branching](/docs/compute/branching).",
   },
   {
     id: "free-tier",
     title: "A $0 free plan",
-    body: "Prisma Postgres Free is $0, with no credit card. PlanetScale Postgres single-node instances start at $5 a month. There is no $0 PlanetScale Postgres SKU on the pricing page checked October 2026.",
+    body: "Kumo Postgres Free is $0, with no credit card. PlanetScale Postgres single-node instances start at $5 a month. There is no $0 PlanetScale Postgres SKU on the pricing page checked October 2026.",
   },
 ];
 
@@ -164,7 +164,7 @@ export const PRICING: readonly {
     label: "Lowest listed Postgres price",
     planetscale: "Single-node PS-5 is $5 a month on AWS us-east-1. There is no $0 Postgres plan.",
     prisma:
-      "Prisma Postgres Free is $0. No credit card required. 200,000 operations a month, 2 GB of storage, and 50 databases.",
+      "Kumo Postgres Free is $0. No credit card required. 200,000 operations a month, 2 GB of storage, and 50 databases.",
     sources: {
       planetscale: "https://planetscale.com/pricing",
       prisma: "https://www.prisma.io/pricing",
@@ -174,7 +174,7 @@ export const PRICING: readonly {
     label: "High availability",
     planetscale:
       "HA Postgres is one primary and two replicas. PS-5 HA is $15 a month on AWS us-east-1.",
-    prisma: "No, Prisma Postgres doesn't run a standby server or fail over to one.",
+    prisma: "No, Kumo Postgres doesn't run a standby server or fail over to one.",
     sources: {
       planetscale: "https://planetscale.com/pricing",
       prisma: "https://www.prisma.io/postgres/high-availability",
@@ -194,7 +194,7 @@ export const PRICING: readonly {
     label: "Neki",
     planetscale:
       "Horizontally sharded Postgres in platform preview. No single-node SKU. Network-attached Neki starts at $30 a month per shard (PS-10 arm64 HA) plus routers, storage, backups, and network. PlanetScale says not to run production on it during the preview.",
-    prisma: "Not offered. Prisma Postgres is standard PostgreSQL.",
+    prisma: "Not offered. Kumo Postgres is standard PostgreSQL.",
     sources: {
       planetscale: "https://planetscale.com/blog/introducing-neki",
       prisma: "https://www.prisma.io/docs/postgres",
@@ -203,8 +203,8 @@ export const PRICING: readonly {
 ];
 
 export const WRONG_CHOICE = [
-  "You want database-first SKUs, Metal NVMe, or HA across three availability zones as the product. Prisma Postgres does not sell those cluster sizes. See [PlanetScale pricing](https://planetscale.com/pricing).",
-  "You want horizontally sharded Postgres. Neki is PlanetScale's product for that, in platform preview. Prisma Postgres is standard PostgreSQL. PlanetScale says not to run production on Neki during the preview. See [Introducing Neki](https://planetscale.com/blog/introducing-neki).",
+  "You want database-first SKUs, Metal NVMe, or HA across three availability zones as the product. Kumo Postgres does not sell those cluster sizes. See [PlanetScale pricing](https://planetscale.com/pricing).",
+  "You want horizontally sharded Postgres. Neki is PlanetScale's product for that, in platform preview. Kumo Postgres is standard PostgreSQL. PlanetScale says not to run production on Neki during the preview. See [Introducing Neki](https://planetscale.com/blog/introducing-neki).",
   "You want the database on PlanetScale and the app on another host, and a $5 cluster is acceptable because you do not need a $0 database plan.",
 ];
 
@@ -212,17 +212,17 @@ export const FAQ: readonly { question: string; answer: string }[] = [
   {
     question: "Does PlanetScale Postgres have a free plan?",
     answer:
-      "No $0 Postgres SKU is listed. Single-node Postgres instances start at $5 a month on AWS us-east-1. Prisma Postgres Free is $0, with no credit card, 200,000 operations, and 2 GB of storage. Source: [PlanetScale pricing](https://planetscale.com/pricing) and [Prisma pricing](/pricing), October 2026.",
+      "No $0 Postgres SKU is listed. Single-node Postgres instances start at $5 a month on AWS us-east-1. Kumo Postgres Free is $0, with no credit card, 200,000 operations, and 2 GB of storage. Source: [PlanetScale pricing](https://planetscale.com/pricing) and [Kumo pricing](/pricing), October 2026.",
   },
   {
-    question: "Do I need Prisma ORM to use Prisma Postgres?",
+    question: "Do I need Kumo ORM to use Kumo Postgres?",
     answer:
-      "No. Prisma Postgres is PostgreSQL. Any Postgres client works with it, so Prisma ORM is optional. Source: [Prisma Postgres](/docs/postgres), October 2026.",
+      "No. Kumo Postgres is PostgreSQL. Any Postgres client works with it, so Kumo ORM is optional. Source: [Kumo Postgres](/docs/postgres), October 2026.",
   },
   {
     question: "Does PlanetScale host the TypeScript app?",
     answer:
-      "No. PlanetScale is the database. Application hosting stays with another provider. Prisma Compute hosts TypeScript HTTP services next to Prisma Postgres. Source: [PlanetScale pricing](https://planetscale.com/pricing) and [Prisma Compute](/docs/compute), October 2026.",
+      "No. PlanetScale is the database. Application hosting stays with another provider. Kumo Compute hosts TypeScript HTTP services next to Kumo Postgres. Source: [PlanetScale pricing](https://planetscale.com/pricing) and [Kumo Compute](/docs/compute), October 2026.",
   },
   {
     question: "What is Neki?",
@@ -246,7 +246,7 @@ export const TOOLS = {
     url: "https://planetscale.com",
   },
   prisma: {
-    name: "Prisma Postgres",
+    name: "Kumo Postgres",
     softwareVersion: "current",
     license: "https://www.apache.org/licenses/LICENSE-2.0",
     codeRepository: "https://github.com/prisma/prisma",

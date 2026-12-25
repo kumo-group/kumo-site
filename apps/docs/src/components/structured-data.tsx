@@ -100,12 +100,12 @@ export function getTechArticleSchema(page: DocsPage) {
     dateModified: toIsoDate(lastModified),
     author: {
       "@type": "Organization",
-      name: "Prisma Data, Inc.",
+      name: "Kumo Data, Inc.",
       url: "https://www.prisma.io",
     },
     publisher: {
       "@type": "Organization",
-      name: "Prisma",
+      name: "Kumo",
       url: "https://www.prisma.io",
       logo: {
         "@type": "ImageObject",

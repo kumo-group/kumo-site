@@ -1,15 +1,15 @@
 ---
 title: Auth.js (with Next.js)
-description: Learn how to use Prisma ORM in a Next.js app with Auth.js
+description: Learn how to use Kumo ORM in a Next.js app with Auth.js
 image: /img/guides/prisma-authjs-nextjs-cover.png
 url: /guides/authentication/authjs/nextjs
-metaTitle: How to use Prisma ORM and Prisma Postgres with Auth.js and Next.js
-metaDescription: Learn how to use Prisma ORM in a Next.js app with Auth.js
+metaTitle: How to use Kumo ORM and Kumo Postgres with Auth.js and Next.js
+metaDescription: Learn how to use Kumo ORM in a Next.js app with Auth.js
 ---
 
-:::note[This guide uses Prisma ORM 7]
+:::note[This guide uses Kumo ORM 7]
 
-The commands and code on this page target Prisma ORM 7, which is still supported. To start a new Prisma ORM 8 project, see [Create a new app with PostgreSQL](/prisma-orm/quickstart/postgresql); to add Prisma ORM 8 to an existing app, see [Add Prisma ORM to an existing PostgreSQL database](/prisma-orm/add-to-existing-project/postgresql). A Prisma ORM 8 version of this guide is not available yet: `@auth/prisma-adapter` requires Prisma Client, which Prisma ORM 8 replaces with the `@prisma/orm-postgres` runtime.
+The commands and code on this page target Kumo ORM 7, which is still supported. To start a new Kumo ORM 8 project, see [Create a new app with PostgreSQL](/prisma-orm/quickstart/postgresql); to add Kumo ORM 8 to an existing app, see [Add Kumo ORM to an existing PostgreSQL database](/prisma-orm/add-to-existing-project/postgresql). A Kumo ORM 8 version of this guide is not available yet: `@auth/prisma-adapter` requires Kumo Client, which Kumo ORM 8 replaces with the `@prisma/orm-postgres` runtime.
 
 :::
 
@@ -17,12 +17,12 @@ The commands and code on this page target Prisma ORM 7, which is still supported
 
 [Auth.js](https://authjs.dev/) is a flexible, open-source authentication library designed to simplify adding authentication to your Next.js applications.
 
-In this guide, you'll wire Auth.js into a brand-new [Next.js](https://nextjs.org/) app and persist users in a [Prisma Postgres](https://www.prisma.io/postgres) database. You can find a complete example of this guide on [GitHub](https://github.com/prisma/prisma-examples/tree/latest/orm/authjs-nextjs).
+In this guide, you'll wire Auth.js into a brand-new [Next.js](https://nextjs.org/) app and persist users in a [Kumo Postgres](https://www.prisma.io/postgres) database. You can find a complete example of this guide on [GitHub](https://github.com/prisma/prisma-examples/tree/latest/orm/authjs-nextjs).
 
 ## Prerequisites
 
 - [Node.js 20.19+ on 20.x, 22.12+ on 22.x, or 24+](https://nodejs.org)
-- Basic familiarity with Next.js App Router and Prisma
+- Basic familiarity with Next.js App Router and Kumo
 
 ## 1. Set up your project
 
@@ -52,11 +52,11 @@ Navigate to the project directory:
 cd authjs-prisma
 ```
 
-## 2. Install and configure Prisma
+## 2. Install and configure Kumo
 
 ### 2.1. Install dependencies
 
-To get started with Prisma, you'll need to install a few dependencies:
+To get started with Kumo, you'll need to install a few dependencies:
 
 ```npm
 npm install prisma@prev tsx @types/pg --save-dev
@@ -72,7 +72,7 @@ If you are using a different database provider (MySQL, SQL Server, SQLite), inst
 
 :::
 
-Once installed, initialize Prisma in your project:
+Once installed, initialize Kumo in your project:
 
 ```npm
 npx prisma init --output ../app/generated/prisma
@@ -80,24 +80,24 @@ npx prisma init --output ../app/generated/prisma
 
 :::info
 
-`prisma init` creates the Prisma scaffolding and a local `DATABASE_URL`. In the next step, you will create a Prisma Postgres database and replace that value with a direct `postgres://...` connection string.
+`prisma init` creates the Kumo scaffolding and a local `DATABASE_URL`. In the next step, you will create a Kumo Postgres database and replace that value with a direct `postgres://...` connection string.
 
 :::
 
 This will create:
 
 - A `prisma` directory with a `schema.prisma` file.
-- A `prisma.config.ts` file for configuring Prisma
+- A `prisma.config.ts` file for configuring Kumo
 - A `.env` file containing a local `DATABASE_URL` at the project root.
-- A schema configuration that specifies where the Prisma Client will be generated (`../app/generated/prisma`).
+- A schema configuration that specifies where the Kumo Client will be generated (`../app/generated/prisma`).
 
-Create a Prisma Postgres database and replace the generated `DATABASE_URL` in your `.env` file with the `postgres://...` connection string from the CLI output:
+Create a Kumo Postgres database and replace the generated `DATABASE_URL` in your `.env` file with the `postgres://...` connection string from the CLI output:
 
 ```npm
 npx create-db
 ```
 
-### 2.2. Define your Prisma Schema
+### 2.2. Define your Kumo Schema
 
 In the `prisma/schema.prisma` file, swap the provider to `prisma-client` and add the runtime `vercel-edge` to the generator:
 
@@ -197,9 +197,9 @@ export default defineConfig({
 });
 ```
 
-### 2.4. Configure the Prisma Client generator
+### 2.4. Configure the Kumo Client generator
 
-Now, run the following command to create the database tables and generate the Prisma Client:
+Now, run the following command to create the database tables and generate the Kumo Client:
 
 ```npm
 npx prisma migrate dev --name init
@@ -209,32 +209,32 @@ npx prisma migrate dev --name init
 npx prisma generate
 ```
 
-### 2.5 Create a Prisma Client
+### 2.5 Create a Kumo Client
 
-Create a new folder in the root called `lib` and create a new file called `prisma.ts` in it. This file will contain the Prisma Client:
+Create a new folder in the root called `lib` and create a new file called `prisma.ts` in it. This file will contain the Kumo Client:
 
 ```typescript title="lib/prisma.ts" showLineNumbers
-import { PrismaClient } from "../app/generated/prisma/client"; // [!code ++]
-import { PrismaPg } from "@prisma/adapter-pg"; // [!code ++]
+import { KumoClient } from "../app/generated/prisma/client"; // [!code ++]
+import { KumoPg } from "@prisma/adapter-pg"; // [!code ++]
 // [!code ++]
-const adapter = new PrismaPg({
+const adapter = new KumoPg({
   // [!code ++]
   connectionString: process.env.DATABASE_URL!, // [!code ++]
 }); // [!code ++]
 // [!code ++]
-const globalForPrisma = global as unknown as {
+const globalForKumo = global as unknown as {
   // [!code ++]
-  prisma: PrismaClient; // [!code ++]
+  prisma: KumoClient; // [!code ++]
 }; // [!code ++]
 // [!code ++]
 const prisma =
-  globalForPrisma.prisma ||
-  new PrismaClient({
+  globalForKumo.prisma ||
+  new KumoClient({
     // [!code ++]
     adapter, // [!code ++]
   }); // [!code ++]
 // [!code ++]
-if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma; // [!code ++]
+if (process.env.NODE_ENV !== "production") globalForKumo.prisma = prisma; // [!code ++]
 // [!code ++]
 export default prisma; // [!code ++]
 ```
@@ -263,7 +263,7 @@ To get the `AUTH_SECRET`, you can run the following command:
 npx auth@1.2.3 secret --copy
 ```
 
-- `--copy` will copy the `AUTH_SECRET="..."` line to your clipboard. _(Normally, running `npx auth@1.2.3 secret` adds the secret to your `.env.local` file. To keep it tidy, you can use `--copy` and add it to the `.env` file that Prisma created earlier.)_
+- `--copy` will copy the `AUTH_SECRET="..."` line to your clipboard. _(Normally, running `npx auth@1.2.3 secret` adds the secret to your `.env.local` file. To keep it tidy, you can use `--copy` and add it to the `.env` file that Kumo created earlier.)_
 - The command pins `auth@1.2.3`, the last release of the Auth.js CLI. Later versions of the `auth` package on npm are the Better Auth CLI.
 
 Add the following to the `.env` file:
@@ -279,7 +279,7 @@ To get the `CLIENT_ID` and `CLIENT_SECRET`, you can create a new OAuth applicati
 2. Click on `New OAuth App`
 3. Enter a name for your app, a home page URL, and a callback URL
 
-- Name: `Auth.js + Prisma` (Or anything you want)
+- Name: `Auth.js + Kumo` (Or anything you want)
 - Homepage URL: `http://localhost:3000`
 - Callback URL: `http://localhost:3000/api/auth/callback/github`
 
@@ -317,16 +317,16 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 });
 ```
 
-Users will now be able to sign in with Github. To add them to your database, you'll need to use the [Prisma Adapter](https://authjs.dev/getting-started/adapters/prisma):
+Users will now be able to sign in with Github. To add them to your database, you'll need to use the [Kumo Adapter](https://authjs.dev/getting-started/adapters/prisma):
 
 ```typescript title="lib/auth.ts"
 import NextAuth from "next-auth";
-import { PrismaAdapter } from "@auth/prisma-adapter"; // [!code ++]
+import { KumoAdapter } from "@auth/prisma-adapter"; // [!code ++]
 import prisma from "@/lib/prisma"; // [!code ++]
 import GitHub from "next-auth/providers/github";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  adapter: PrismaAdapter(prisma), // [!code highlight]
+  adapter: KumoAdapter(prisma), // [!code highlight]
   providers: [GitHub],
 });
 ```
@@ -458,7 +458,7 @@ const Page = async () => {
       <div className="bg-neutral-800 rounded-lg p-6 max-w-xl w-full">
         {" "}
         // [!code ++]
-        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Prisma</h1> // [!code ++]
+        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Kumo</h1> // [!code ++]
       </div>{" "}
       // [!code ++]
     </div> // [!code ++]
@@ -482,7 +482,7 @@ const Page = async () => {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="bg-neutral-800 rounded-lg p-6 max-w-xl w-full">
-        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Prisma</h1>
+        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Kumo</h1>
       </div>
     </div>
   );
@@ -505,7 +505,7 @@ const Page = async () => {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="bg-neutral-800 rounded-lg p-6 max-w-xl w-full">
-        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Prisma</h1>
+        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Kumo</h1>
 
         {!session ? (
           <div className="text-center">
@@ -519,7 +519,7 @@ const Page = async () => {
             </div>
 
             <div className="text-center">
-              <p className="text-gray-300">Data fetched from DB with Prisma:</p>
+              <p className="text-gray-300">Data fetched from DB with Kumo:</p>
             </div>
 
             <div className="text-center">
@@ -562,7 +562,7 @@ const Page = async () => {
   return (
     <div className="min-h-screen bg-black flex items-center justify-center p-4">
       <div className="bg-neutral-800 rounded-lg p-6 max-w-xl w-full">
-        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Prisma</h1>
+        <h1 className="text-white text-xl mb-4 text-center">Auth.js + Kumo</h1>
 
         {!session ? (
           <div className="text-center">
@@ -575,7 +575,7 @@ const Page = async () => {
               <p className="text-white">{session.user?.email}</p>
             </div>
             <div className="text-center">
-              <p className="text-gray-300">Data fetched from DB with Prisma:</p>
+              <p className="text-gray-300">Data fetched from DB with Kumo:</p>
             </div>
             <div className="bg-neutral-900 rounded p-3">
               {" "}
@@ -630,7 +630,7 @@ npm run dev
 
 3. Click on **Sign In with github**, authorize the app, and you should be redirected to the dashboard. You can then sign out and sign back in.
 
-4. To view the user data directly in your database, you can use Prisma Studio:
+4. To view the user data directly in your database, you can use Kumo Studio:
 
 ```npm
 npx prisma studio
@@ -640,6 +640,6 @@ npx prisma studio
 
 :::success
 
-You now have a working authentication system built with Auth.js, Prisma, and Next.js.
+You now have a working authentication system built with Auth.js, Kumo, and Next.js.
 
 :::

@@ -25,7 +25,7 @@ function buildTree(): PageTree.Root {
     name: version,
     root: true,
     children: [
-      page(`Prisma ORM ${version}`, `/orm/${version}`),
+      page(`Kumo ORM ${version}`, `/orm/${version}`),
       { $id: `sep-${version}`, type: "separator", name: "Reference" },
       page(`Client reference ${version}`, `/orm/${version}/reference/prisma-client-reference`),
       page(`Schema reference ${version}`, `/orm/${version}/reference/prisma-schema-reference`),

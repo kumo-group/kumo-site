@@ -1,8 +1,8 @@
 ---
 title: Authentication
-description: Learn how to authenticate with the Prisma REST API using service tokens or OAuth 2.0
+description: Learn how to authenticate with the Kumo REST API using service tokens or OAuth 2.0
 metaTitle: REST API Authentication | Service Tokens & OAuth 2.0
-metaDescription: 'Authenticate with Prisma REST API: service tokens for scripts and CI/CD, or OAuth 2.0 with PKCE for user-facing apps. Bearer token in Authorization header.'
+metaDescription: 'Authenticate with Kumo REST API: service tokens for scripts and CI/CD, or OAuth 2.0 with PKCE for user-facing apps. Bearer token in Authorization header.'
 url: /rest-api/authentication
 ---
 
@@ -13,11 +13,11 @@ The REST API supports two authentication methods:
 
 ## Service tokens
 
-A service token is a bearer token you create once in Prisma Console and pass in the `Authorization` header. Use one for scripts, CI/CD pipelines, and backend services, where no user is present to grant consent.
+A service token is a bearer token you create once in Kumo Console and pass in the `Authorization` header. Use one for scripts, CI/CD pipelines, and backend services, where no user is present to grant consent.
 
 ### Creating a Service token
 
-1. Navigate to [Prisma Console](https://console.prisma.io) and log in
+1. Navigate to [Kumo Console](https://console.prisma.io) and log in
 2. Select your workspace
 3. Go to **Settings → Service Tokens**
 4. Click **New Service Token**
@@ -63,7 +63,7 @@ PKCE lets mobile and single-page applications, which cannot keep a client secret
 
 ### Creating an OAuth Application
 
-1. Navigate to [Prisma Console](https://console.prisma.io) and log in
+1. Navigate to [Kumo Console](https://console.prisma.io) and log in
 2. Click the **Integrations** tab in the left sidebar
 3. Under "Published Applications", click **New Application**
 4. Fill in your application details:
@@ -127,7 +127,7 @@ Redirect users to the authorization endpoint with the following query parameters
 https://auth.prisma.io/authorize?client_id=$CLIENT_ID&redirect_uri=$REDIRECT_URI&response_type=code&scope=workspace:admin
 ```
 
-This will redirect the user to the Prisma authorization page where they can grant your application access to their workspace.
+This will redirect the user to the Kumo authorization page where they can grant your application access to their workspace.
 
 #### 2. Receive the authorization code
 

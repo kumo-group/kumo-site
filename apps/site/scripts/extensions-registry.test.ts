@@ -57,7 +57,7 @@ const validInput = {
   package: "prisma-orm-extension-my-thing",
   repo: "https://github.com/someone/prisma-orm-extension-my-thing",
   tldr: "Adds a thing to PostgreSQL columns.",
-  description: "A long enough description of the thing this extension adds to a Prisma 8 project.",
+  description: "A long enough description of the thing this extension adds to a Kumo 8 project.",
   databases: ["postgresql"],
   authorName: "Someone",
   website: "",
@@ -479,14 +479,14 @@ test("prefillFromManifest takes the summary, repository, and author from package
   assert.deepEqual(
     prefillFromManifest({
       version: "1.2.0",
-      description: "Typed JSON columns for Prisma ORM 8.",
+      description: "Typed JSON columns for Kumo ORM 8.",
       repository: { url: "git+https://github.com/someone/mono.git", directory: "packages/json" },
       author: "Jane Doe <jane@example.com> (https://jane.dev)",
-      keywords: ["prisma", "Prisma-ORM-Extension"],
+      keywords: ["prisma", "Kumo-ORM-Extension"],
     }),
     {
       version: "1.2.0",
-      summary: "Typed JSON columns for Prisma ORM 8.",
+      summary: "Typed JSON columns for Kumo ORM 8.",
       repo: "https://github.com/someone/mono/tree/HEAD/packages/json",
       authorName: "Jane Doe",
       hasKeyword: true,
@@ -524,7 +524,7 @@ test("the badge exists and its Markdown links to the extension's page", () => {
   assert.ok(existsSync(path.join(REPO_ROOT, "apps/site/public", BADGE_PATH)));
   assert.equal(
     badgeMarkdown("autozod"),
-    "[![Prisma extension](https://www.prisma.io/badges/prisma-extension.svg)](https://www.prisma.io/extensions/autozod)",
+    "[![Kumo extension](https://www.prisma.io/badges/prisma-extension.svg)](https://www.prisma.io/extensions/autozod)",
   );
 });
 
@@ -576,7 +576,7 @@ test("the pull request mentions the repository owner and asks for a usage exampl
 });
 
 test("the description takes up to 4000 characters, in the form and in the registry check", () => {
-  const sentence = "Adds typed JSON columns to a Prisma 8 project, checked by a zod schema. ";
+  const sentence = "Adds typed JSON columns to a Kumo 8 project, checked by a zod schema. ";
   const fits = `${sentence
     .repeat(80)
     .slice(0, DESCRIPTION_MAX - 1)

@@ -6,15 +6,15 @@ toolSpecific: true
 
 You have a working version. Now it needs an address your friend can open from their own device. Deploying puts the application on hosting that can run it when your development preview is closed.
 
-We'll use [Prisma Compute](https://www.prisma.io/docs/compute/getting-started) for the version you share. You may already have a Prisma-hosted preview from setup. Now deploy the working version you've tested and check that someone else can use it.
+We'll use [Kumo Compute](https://www.prisma.io/docs/compute/getting-started) for the version you share. You may already have a Kumo-hosted preview from setup. Now deploy the working version you've tested and check that someone else can use it.
 
 ## Know which version you're putting online
 
 Start from the working checkpoint you tested in the last chapter. Save any changes you intend to include. If you've been experimenting in another version, check that you're deploying the one you actually tried.
 
-Use the Prisma project you created during setup. Check its workspace and application before deployment runs, especially if your account also contains other projects. This first release is for a friend trial with sample data.
+Use the Kumo project you created during setup. Check its workspace and application before deployment runs, especially if your account also contains other projects. This first release is for a friend trial with sample data.
 
-Stay within your Prisma plan's usage limits and know where to check usage in the Console. You don't need a custom domain for this trial; the address Prisma provides is enough if your friend can reach it.
+Stay within your Kumo plan's usage limits and know where to check usage in the Console. You don't need a custom domain for this trial; the address Kumo provides is enough if your friend can reach it.
 
 ## Connect the hosted app to the right data
 
@@ -28,21 +28,21 @@ The hosted database also needs the structure the current code expects. Confirm h
 
 ## Work through deployment with the AI
 
-Before deploying, ask the AI to check that it can run the project's build and deployment tools in its cloud session and has authorization for the intended Prisma workspace. If either is missing, have it explain the browser setup needed and complete that before continuing.
+Before deploying, ask the AI to check that it can run the project's build and deployment tools in its cloud session and has authorization for the intended Kumo workspace. If either is missing, have it explain the browser setup needed and complete that before continuing.
 
 <ToolInstructions>
   <ToolContent tool="chatgpt">
-    Return to the Work chat where ChatGPT created the Prisma application. Identify the version you've tested and ask it to build and deploy that version to the same Prisma Compute application.
+    Return to the Work chat where ChatGPT created the Kumo application. Identify the version you've tested and ask it to build and deploy that version to the same Kumo Compute application.
 
-    Have ChatGPT run the project's build and deployment tools in its cloud session. The Prisma plugin's [documented tools](https://www.prisma.io/docs/ai/mcp-tools#compute-apps-and-builds) can list existing apps and deployments and read runtime logs. Building and uploading the new code requires the project's deployment tools.
+    Have ChatGPT run the project's build and deployment tools in its cloud session. The Kumo plugin's [documented tools](https://www.prisma.io/docs/ai/mcp-tools#compute-apps-and-builds) can list existing apps and deployments and read runtime logs. Building and uploading the new code requires the project's deployment tools.
 
   </ToolContent>
   <ToolContent tool="claude">
-    Return to the tested project in Claude Code's browser session. Make sure the tested changes are saved to the GitHub branch you intend to deploy, then ask Claude to build and deploy them to the same Prisma Compute application.
+    Return to the tested project in Claude Code's browser session. Make sure the tested changes are saved to the GitHub branch you intend to deploy, then ask Claude to build and deploy them to the same Kumo Compute application.
 
-    If the repository is already connected to the Prisma project for [deploy on push](https://www.prisma.io/docs/compute/deploy-on-push), pushing the tested branch deploys it, with no workflow file needed. Have Claude check the deployment result for that branch.
+    If the repository is already connected to the Kumo project for [deploy on push](https://www.prisma.io/docs/compute/deploy-on-push), pushing the tested branch deploys it, with no workflow file needed. Have Claude check the deployment result for that branch.
 
-    Ask for the Prisma application URL and its deployment in the Console. A link to the Claude Code session or pull request takes your friend to the building work; the link you share should open the product itself.
+    Ask for the Kumo application URL and its deployment in the Console. A link to the Claude Code session or pull request takes your friend to the building work; the link you share should open the product itself.
 
   </ToolContent>
 </ToolInstructions>
@@ -50,7 +50,7 @@ Before deploying, ask the AI to check that it can run the project's build and de
 Use this prompt with either tool:
 
 ```text title="Prepare the friend-trial deployment"
-Inspect this project's setup and current Prisma deployment instructions.
+Inspect this project's setup and current Kumo deployment instructions.
 Identify the version to deploy, the destination workspace and app,
 and the database the hosted version will use.
 
@@ -59,11 +59,11 @@ Check whether database setup is included or needs a separate step.
 Run the project's build and relevant checks, and resolve failures.
 
 Run the build and deployment tools in your cloud environment.
-Deploy to the intended Prisma Compute application. Keep my steps
+Deploy to the intended Kumo Compute application. Keep my steps
 in the browser and explain any missing deployment authorization.
 Ask before adding a paid service.
 
-Give me the Prisma application URL and the deployment in Prisma
+Give me the Kumo application URL and the deployment in Kumo
 Console. Verify that the URL responds, and explain how to inspect
 logs and deploy the next change.
 ```
@@ -82,7 +82,7 @@ Then close your building session and try the hosted flow again. Record the worki
 
 <Checklist id="ch15-before-you-move-on">
   <Check>
-    You have a Prisma-hosted URL that works independently of your building
+    You have a Kumo-hosted URL that works independently of your building
     session.
   </Check>
   <Check>

@@ -445,7 +445,7 @@ const envLayers: FlowScene = {
 };
 
 const githubConnection: FlowScene = {
-  label: "How deploy on push works: a GitHub connection, then Prisma Builds",
+  label: "How deploy on push works: a GitHub connection, then Kumo Builds",
   width: 668,
   height: 256,
   groupLabels: [
@@ -465,7 +465,7 @@ const githubConnection: FlowScene = {
     },
     {
       id: "ghapp",
-      label: "Prisma GitHub App",
+      label: "Kumo GitHub App",
       sub: "installed",
       variant: "source",
       x: 250,
@@ -536,7 +536,7 @@ const githubConnection: FlowScene = {
     {
       title: "1. Install the app",
       caption:
-        "The connection has two levels. First, your workspace installs the Prisma GitHub App once. That installation is what lets Prisma see your repositories.",
+        "The connection has two levels. First, your workspace installs the Kumo GitHub App once. That installation is what lets Kumo see your repositories.",
       nodes: ["workspace", "ghapp"],
       edges: ["e-install"],
       emphasize: ["workspace", "ghapp"],
@@ -552,7 +552,7 @@ const githubConnection: FlowScene = {
     {
       title: "3. Push to deploy",
       caption:
-        "From then on, Prisma Builds builds and deploys each push, with no workflow file in the repository: the default branch updates production, and any other branch deploys a preview named after it. A prisma/cloud-deploy-action workflow is an option for custom build steps.",
+        "From then on, Kumo Builds builds and deploys each push, with no workflow file in the repository: the default branch updates production, and any other branch deploys a preview named after it. A prisma/cloud-deploy-action workflow is an option for custom build steps.",
       nodes: ["workspace", "ghapp", "project", "repo", "deploy"],
       edges: ["e-install", "e-connect", "e-push"],
       emphasize: ["deploy"],
@@ -570,7 +570,7 @@ const agentEnrollment: FlowScene = {
     {
       id: "you",
       label: "You",
-      sub: "Prisma Console",
+      sub: "Kumo Console",
       variant: "project",
       x: 285,
       y: 16,
@@ -589,7 +589,7 @@ const agentEnrollment: FlowScene = {
     },
     {
       id: "prisma",
-      label: "Prisma",
+      label: "Kumo",
       variant: "scope",
       x: 550,
       y: 156,
@@ -639,7 +639,7 @@ const agentEnrollment: FlowScene = {
     {
       title: "1. Request",
       caption:
-        "Your agent asks Prisma to start an enrollment, and Prisma gives it a short pairing code for you to approve.",
+        "Your agent asks Kumo to start an enrollment, and Kumo gives it a short pairing code for you to approve.",
       nodes: ["agent", "prisma"],
       edges: ["e-request"],
       emphasize: ["agent"],
@@ -655,7 +655,7 @@ const agentEnrollment: FlowScene = {
     {
       title: "3. Approve",
       caption:
-        "You enter the code in Prisma Console, check the device and the workspaces it will cover, and approve. You are now the agent's sponsor.",
+        "You enter the code in Kumo Console, check the device and the workspaces it will cover, and approve. You are now the agent's sponsor.",
       nodes: ["agent", "prisma", "you"],
       edges: ["e-request", "e-show", "e-approve"],
       emphasize: ["prisma"],
@@ -691,7 +691,7 @@ const agentAskToAct: FlowScene = {
     },
     {
       id: "api",
-      label: "Prisma REST API",
+      label: "Kumo REST API",
       sub: "checks the policy",
       variant: "scope",
       x: 310,
@@ -702,7 +702,7 @@ const agentAskToAct: FlowScene = {
     {
       id: "you",
       label: "You",
-      sub: "Prisma Console",
+      sub: "Kumo Console",
       variant: "project",
       x: 604,
       y: 26,
@@ -773,7 +773,7 @@ const agentAskToAct: FlowScene = {
     {
       title: "1. Allow",
       caption:
-        "Prisma checks each request the agent makes against its policy. When the answer is Allow, the request runs and the agent gets a normal response.",
+        "Kumo checks each request the agent makes against its policy. When the answer is Allow, the request runs and the agent gets a normal response.",
       nodes: ["agent", "api"],
       edges: ["e-req", "e-ok"],
       emphasize: ["api"],
@@ -781,7 +781,7 @@ const agentAskToAct: FlowScene = {
     {
       title: "2. Ask",
       caption:
-        "When the answer is Ask, Prisma doesn't run the request. It gives the agent an approval link to send you and shows an approval card in Prisma Console.",
+        "When the answer is Ask, Kumo doesn't run the request. It gives the agent an approval link to send you and shows an approval card in Kumo Console.",
       nodes: ["agent", "api", "you"],
       edges: ["e-req", "e-ask", "e-card"],
       emphasize: ["you"],
@@ -797,7 +797,7 @@ const agentAskToAct: FlowScene = {
     {
       title: "4. Retry",
       caption:
-        "After an approval, the agent sends the same request again, and Prisma runs it because it matches your approval. After a denial, the request is not run.",
+        "After an approval, the agent sends the same request again, and Kumo runs it because it matches your approval. After a denial, the request is not run.",
       nodes: ["agent", "api", "you"],
       edges: ["e-req", "e-ok"],
       emphasize: ["agent"],
@@ -1248,7 +1248,7 @@ const relationManyToMany: FlowScene = {
     {
       id: "post1",
       label: "Post",
-      sub: "Hello Prisma 8",
+      sub: "Hello Kumo 8",
       variant: "project",
       x: 24,
       y: 46,
@@ -1619,11 +1619,11 @@ const migrationRollback: FlowScene = {
 // What a Composer application is made of: services, the contracts between
 // them, and the resources they depend on. Teaches composition before syntax.
 const composerAppGraph: FlowScene = {
-  label: "A Prisma App: services, contracts, and resources",
+  label: "A Kumo App: services, contracts, and resources",
   width: 700,
   height: 300,
   groupLabels: [
-    { text: "Prisma App · store", x: 24, y: 18 },
+    { text: "Kumo App · store", x: 24, y: 18 },
     { text: "Resources", x: 520, y: 18 },
   ],
   nodes: [
@@ -1659,7 +1659,7 @@ const composerAppGraph: FlowScene = {
     },
     {
       id: "orders-db",
-      label: "Prisma Postgres",
+      label: "Kumo Postgres",
       sub: "orders database",
       variant: "project",
       x: 512,
@@ -1669,7 +1669,7 @@ const composerAppGraph: FlowScene = {
     },
     {
       id: "catalog-db",
-      label: "Prisma Postgres",
+      label: "Kumo Postgres",
       sub: "catalog database",
       variant: "project",
       x: 512,
@@ -1727,7 +1727,7 @@ const composerAppGraph: FlowScene = {
     {
       title: "3. Resources attach to services",
       caption:
-        "A resource is something a service depends on that is not a service: a Prisma Postgres database, an object-store bucket, a secret. Each service declares its own resources, so the orders and catalog services each get their own database.",
+        "A resource is something a service depends on that is not a service: a Kumo Postgres database, an object-store bucket, a secret. Each service declares its own resources, so the orders and catalog services each get their own database.",
       nodes: ["storefront", "orders", "catalog", "orders-db", "catalog-db"],
       edges: ["sf-orders", "sf-catalog", "orders-catalog", "orders-pg", "catalog-pg"],
       emphasize: ["orders-db", "catalog-db"],
@@ -1781,7 +1781,7 @@ const composerDeployFlow: FlowScene = {
     },
     {
       id: "compute",
-      label: "Prisma Compute",
+      label: "Kumo Compute",
       sub: "one service each",
       variant: "vars",
       x: 546,
@@ -1791,7 +1791,7 @@ const composerDeployFlow: FlowScene = {
     },
     {
       id: "postgres",
-      label: "Prisma Postgres",
+      label: "Kumo Postgres",
       sub: "one database each",
       variant: "project",
       x: 546,
@@ -1837,7 +1837,7 @@ const composerDeployFlow: FlowScene = {
     {
       title: "2. Deploy",
       caption:
-        "composer deploy loads the root module, compares the declared application against the deploy state stored on the platform for that environment, and creates or updates the services on Prisma Compute and the databases on Prisma Postgres. Re-running a deploy applies only the difference; unchanged resources are not recreated.",
+        "composer deploy loads the root module, compares the declared application against the deploy state stored on the platform for that environment, and creates or updates the services on Kumo Compute and the databases on Kumo Postgres. Re-running a deploy applies only the difference; unchanged resources are not recreated.",
       nodes: ["decl", "root", "deploy", "compute", "postgres"],
       edges: ["d-root", "root-deploy", "deploy-compute", "deploy-pg"],
       emphasize: ["deploy", "compute", "postgres"],
@@ -1853,9 +1853,9 @@ const composerDeployFlow: FlowScene = {
   ],
 };
 
-// Prisma Postgres request path: app, connection proxy, per-tenant PgBouncer, Postgres.
+// Kumo Postgres request path: app, connection proxy, per-tenant PgBouncer, Postgres.
 const postgresPoolerPath: FlowScene = {
-  label: "How a pooled connection reaches Prisma Postgres",
+  label: "How a pooled connection reaches Kumo Postgres",
   width: 728,
   height: 132,
   nodes: [

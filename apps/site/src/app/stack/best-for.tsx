@@ -35,7 +35,7 @@ export type BestForContent = {
   }[];
 };
 
-// "Who the Prisma Stack is best for" — a split list rather than another card
+// "Who the Kumo Stack is best for" — a split list rather than another card
 // grid, so it doesn't repeat the "When to use" cards directly above it. The
 // heading and intro hold the left column; the four audiences run down the
 // right as ruled rows, each led by its Prismo image.

@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 import { CardChrome, HeroPanel, LiveStatus, SectionLabel, StatRow } from "./parts";
 
 // A /postgres hero stop: Query Insights — which of your queries are slow, and
-// why. Real: the Prisma call shapes, the p95/call-count/total-time shape of an
+// why. Real: the Kumo call shapes, the p95/call-count/total-time shape of an
 // observability row, and the reasons a query is slow (a missing index, an n+1).
 // The durations belong to the application's own queries, so plausible figures
-// are fine here; nothing on this panel is a claim about Prisma's own speed.
+// are fine here; nothing on this panel is a claim about Kumo's own speed.
 
 // A day of p95, quiet until the window the slow query lands in. Heights are
 // literal utilities so Tailwind sees them; the strip is 24px tall (h-6).
@@ -96,7 +96,7 @@ const ROW = "grid grid-cols-[7rem_4.5rem_1fr_3rem_3.5rem] items-center gap-2 whi
 
 export function QueryInsights() {
   return (
-    <HeroPanel label="Illustration of Prisma Query Insights: the slowest queries ranked by total database time, each with a p95 duration and call count, with the outlier flagged as missing an index">
+    <HeroPanel label="Illustration of Kumo Query Insights: the slowest queries ranked by total database time, each with a p95 duration and call count, with the outlier flagged as missing an index">
       <CardChrome file="insights" right={<LiveStatus>live</LiveStatus>} />
 
       <div className="flex flex-1 flex-col justify-between gap-3 px-5 py-5">

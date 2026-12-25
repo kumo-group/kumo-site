@@ -142,14 +142,14 @@ export async function generateMetadata({
 
   const bio = getAuthorBioBySlug(slug);
   const title = blogListingTitle(profile.name);
-  const description = bio?.bio ?? `Posts by ${profile.name} on the Prisma blog.`;
+  const description = bio?.bio ?? `Posts by ${profile.name} on the Kumo blog.`;
 
   return {
     title,
     description,
     alternates: { canonical: withBlogBasePath(`/author/${profile.slug}`) },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       type: "website",
       title,
       description,

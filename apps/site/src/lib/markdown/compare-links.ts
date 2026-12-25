@@ -8,7 +8,7 @@ import { definitionList, heading, joinBlocks, paragraphs } from "./blocks";
  */
 
 /** compare-links.tsx renders this h2 above the list. */
-export const COMPARE_PRISMA_HEADING = "Compare Prisma";
+export const COMPARE_PRISMA_HEADING = "Compare Kumo";
 
 /** `intro` is the page's own sentence above the list, the one the section renders. */
 export function renderCompareLinksMarkdown(intro: string): string {

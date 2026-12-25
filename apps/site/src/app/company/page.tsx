@@ -10,7 +10,7 @@ import {
 export const metadata = createPageMetadata({
   title: "Company",
   description:
-    "At Prisma, our mission is to make working with databases easy, with a great developer experience at the core of every product we build.",
+    "At Kumo, our mission is to make working with databases easy, with a great developer experience at the core of every product we build.",
   path: "/company",
   ogKicker: "Company",
 });

@@ -3,15 +3,15 @@ import { Card, CardContent, Action } from "@prisma/eclipse";
 const capabilities = [
   {
     icon: "fa-regular fa-layer-group",
-    title: "Works alongside Prisma Schema & Migrate",
+    title: "Works alongside Kumo Schema & Migrate",
     description:
-      "TypedSQL complements Prisma Schema and Prisma Migrate. It extends the functionality you're already used to with type-safe SQL queries.",
+      "TypedSQL complements Kumo Schema and Kumo Migrate. It extends the functionality you're already used to with type-safe SQL queries.",
   },
   {
     icon: "fa-light fa-bolt",
-    title: "Use with Prisma Accelerate",
+    title: "Use with Kumo Accelerate",
     description:
-      "Continue using SQL queries while benefiting from products built for Prisma Client, such as connection pooling and caching provided by Accelerate.",
+      "Continue using SQL queries while benefiting from products built for Kumo Client, such as connection pooling and caching provided by Accelerate.",
   },
 ];
 
@@ -23,7 +23,7 @@ export const ExpandCapabilities = () => {
           Expand your capabilities
         </h2>
         <p className="text-foreground-neutral-weak! text-base max-w-2xl mx-auto">
-          Built on Prisma Client, TypedSQL pairs well with all Prisma products and features.
+          Built on Kumo Client, TypedSQL pairs well with all Kumo products and features.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-[900px] mx-auto">

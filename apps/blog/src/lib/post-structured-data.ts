@@ -28,7 +28,7 @@ export const POST_FAQ_HEADING = "Frequently asked questions";
 export function createPostBreadcrumbJsonLd({ path, title }: { path: string; title: string }) {
   const baseUrl = getBaseUrl();
   return createBreadcrumbListJsonLd([
-    { name: "Prisma", url: toAbsoluteUrl(baseUrl, "/") },
+    { name: "Kumo", url: toAbsoluteUrl(baseUrl, "/") },
     { name: "Blog", url: toAbsoluteUrl(baseUrl, withBlogBasePath("/")) },
     { name: title, url: toAbsoluteBlogUrl(baseUrl, path) },
   ]);

@@ -5,7 +5,7 @@ import type { ExtensionKind } from "./kinds";
 
 /**
  * Each kind of extension gets one of the brand's glass shapes ("any shape can
- * be a Prisma"): a hexagon for a database, the store everything sits in; a
+ * be a Kumo"): a hexagon for a database, the store everything sits in; a
  * rectangle for column types, a column or a cell; and a triangle for
  * middleware, the prism every query passes through.
  */

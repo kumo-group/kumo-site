@@ -1,20 +1,20 @@
 ---
 title: Query Insights
-description: Inspect slow queries, connect Prisma calls to SQL, and apply focused fixes with Prisma Postgres.
+description: Inspect slow queries, connect Kumo calls to SQL, and apply focused fixes with Kumo Postgres.
 url: /query-insights
-metaTitle: Query Insights with Prisma Postgres
-metaDescription: Inspect slow queries, connect Prisma calls to SQL, and apply focused fixes with Prisma Postgres.
+metaTitle: Query Insights with Kumo Postgres
+metaDescription: Inspect slow queries, connect Kumo calls to SQL, and apply focused fixes with Kumo Postgres.
 ---
 
-Query Insights is built into Prisma Postgres and helps you understand which queries are slow, why they are expensive, and what to change next. It does not automatically rewrite your queries or schema.
+Query Insights is built into Kumo Postgres and helps you understand which queries are slow, why they are expensive, and what to change next. It does not automatically rewrite your queries or schema.
 
 :::info
-Query Insights replaces Prisma Optimize and is now included with Prisma Postgres at no extra cost. You can try it today in the [Prisma Console](https://console.prisma.io).
+Query Insights replaces Kumo Optimize and is now included with Kumo Postgres at no extra cost. You can try it today in the [Kumo Console](https://console.prisma.io).
 :::
 
 ## Dashboard
 
-The main Query Insights view gives you a live summary of query activity for your database. To open it, open a Prisma Postgres database in the Console and click **Queries** in its sidebar. Admins and Developers can open it; see [Workspace roles and project access](/console/workspace-access).
+The main Query Insights view gives you a live summary of query activity for your database. To open it, open a Kumo Postgres database in the Console and click **Queries** in its sidebar. Admins and Developers can open it; see [Workspace roles and project access](/console/workspace-access).
 
 At the top of the page, you can inspect:
 
@@ -57,7 +57,7 @@ The detail view shows:
 - An AI-generated analysis explaining whether the query needs optimization and why
 - A copyable prompt you can paste directly into your editor or an AI coding assistant to apply the suggested fix
 
-AI analysis is off until a workspace Admin turns it on. When it is off, the detail view shows **Enable AI-powered recommendations** instead. Clicking **Show Query Insights** there turns on AI analysis of queries for every database in the workspace. When you open a query, Prisma then sends a generative AI model the query's SQL statement with parameter values removed, its latency, reads, rows returned and execution count, and the Prisma call that produced it.
+AI analysis is off until a workspace Admin turns it on. When it is off, the detail view shows **Enable AI-powered recommendations** instead. Clicking **Show Query Insights** there turns on AI analysis of queries for every database in the workspace. When you open a query, Kumo then sends a generative AI model the query's SQL statement with parameter values removed, its latency, reads, rows returned and execution count, and the Kumo call that produced it.
 
 The AI analysis describes the likely cause of the performance issue, the specific change it recommends, and the expected impact. The copyable prompt includes your actual query along with context, so you can paste it into your editor or a tool like Cursor, Copilot, or Claude and get a concrete code change without switching context.
 
@@ -65,11 +65,11 @@ The AI analysis describes the likely cause of the performance issue, the specifi
 Treat the AI analysis as a starting point, not a final answer. Review any suggested change before shipping it.
 :::
 
-## Prisma ORM attribution
+## Kumo ORM attribution
 
-When using Prisma ORM, Query Insights can trace the full chain from your application code to the SQL it generates. This means you can see which `prisma.*` call produced a slow query, even when a single Prisma call expands into multiple SQL statements.
+When using Kumo ORM, Query Insights can trace the full chain from your application code to the SQL it generates. This means you can see which `prisma.*` call produced a slow query, even when a single Kumo call expands into multiple SQL statements.
 
-For raw SQL or queries issued outside Prisma ORM, Query Insights still shows full SQL behavior, but ORM-level attribution requires the steps below.
+For raw SQL or queries issued outside Kumo ORM, Query Insights still shows full SQL behavior, but ORM-level attribution requires the steps below.
 
 ### Setup
 
@@ -79,30 +79,30 @@ To enable ORM attribution, install the `@prisma/sqlcommenter-query-insights` pac
 npm install @prisma/sqlcommenter-query-insights
 ```
 
-Then pass it to the `comments` option in your `PrismaClient` constructor:
+Then pass it to the `comments` option in your `KumoClient` constructor:
 
 ```ts
 import "dotenv/config";
-import { PrismaClient } from "../generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+import { KumoClient } from "../generated/prisma/client";
+import { KumoPg } from "@prisma/adapter-pg";
 import { prismaQueryInsights } from "@prisma/sqlcommenter-query-insights";
 
-const adapter = new PrismaPg({
+const adapter = new KumoPg({
   connectionString: process.env.DATABASE_URL,
 });
 
-export const prisma = new PrismaClient({
+export const prisma = new KumoClient({
   adapter: adapter,
   comments: [prismaQueryInsights()],
 })
 
 ```
 
-This adds SQL comment annotations to queries so Query Insights can map SQL statements back to the Prisma calls that generated them. It is built on top of the [SQL comments](/orm/v7/prisma-client/observability-and-logging/sql-comments) feature in Prisma Client.
+This adds SQL comment annotations to queries so Query Insights can map SQL statements back to the Kumo calls that generated them. It is built on top of the [SQL comments](/orm/v7/prisma-client/observability-and-logging/sql-comments) feature in Kumo Client.
 
 ## Availability
 
-Query Insights is included with Prisma Postgres at no extra cost. You can try it today in the [Prisma Console](https://console.prisma.io).
+Query Insights is included with Kumo Postgres at no extra cost. You can try it today in the [Kumo Console](https://console.prisma.io).
 
 ## Typical issues
 
@@ -131,7 +131,7 @@ When an endpoint gets slow, Query Insights gives you a practical workflow:
 
 In most cases, the next change falls into one of these buckets:
 
-- Change the Prisma query shape
+- Change the Kumo query shape
 - Add or adjust an index
 - Return fewer fields or fewer rows
 - Cache repeated work
@@ -182,4 +182,4 @@ The same pattern applies to other issues. Query Insights helps you identify the 
 
 - Review [Connection pooling](/postgres/database/connection-pooling) for high-concurrency workloads
 - Use [Connecting to your database](/postgres/database/connecting-to-your-database) when choosing connection strings for other tools
-- See [Prisma Client query optimization](/orm/v7/prisma-client/queries/advanced/query-optimization-performance) for related Prisma ORM patterns
+- See [Kumo Client query optimization](/orm/v7/prisma-client/queries/advanced/query-optimization-performance) for related Kumo ORM patterns

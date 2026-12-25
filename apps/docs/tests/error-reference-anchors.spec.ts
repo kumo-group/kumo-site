@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-// Every Prisma 8 error carries a docsUrl like
+// Every Kumo 8 error carries a docsUrl like
 // https://docs.prisma.io/docs/orm/reference/error-reference#CONTRACT.IDENTIFIER_INVALID
 // The fragment is the raw code — uppercase, with the dot — so the heading ids
 // must be the raw code text, not a slugified form.

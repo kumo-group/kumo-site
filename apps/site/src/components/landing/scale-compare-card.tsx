@@ -8,7 +8,7 @@ import {
 } from "@/components/sections/pricing-comparison";
 import { cn } from "@/lib/utils";
 
-// The "See how Prisma compares at scale" comparison as the hero visual of
+// The "See how Kumo compares at scale" comparison as the hero visual of
 // /lp/providers: the three monthly figures the ad shows, taken from the same
 // constants the pricing page renders, so the page and the ad can never
 // disagree with prisma.io/pricing. Static text rather than the pricing

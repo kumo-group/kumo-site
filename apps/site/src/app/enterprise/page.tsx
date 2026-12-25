@@ -5,9 +5,9 @@ import { PrismButton } from "@/components/brand/prism-button";
 import { BENEFITS, CONTACT_URL, DATABASES } from "./enterprise-content";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Enterprise | ORM Support and Database Workflows for Teams",
+  title: "Kumo Enterprise | ORM Support and Database Workflows for Teams",
   description:
-    "Enterprise-level support, security, and guidance for teams running Prisma in production.",
+    "Enterprise-level support, security, and guidance for teams running Kumo in production.",
   path: "/enterprise",
   ogKicker: "Enterprise",
 });
@@ -24,15 +24,15 @@ export default function EnterprisePage() {
                 Enterprise
               </RoleKicker>
               <h1 className="isolate mt-4 max-w-[22ch] text-balance text-[clamp(2.25rem,3.5vw,3.25rem)] leading-[1.08]">
-                Prisma at enterprise scale
+                Kumo at enterprise scale
               </h1>
               <p className="mt-6 max-w-[54ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-                By integrating Prisma into your development workflow, you build adaptable
+                By integrating Kumo into your development workflow, you build adaptable
                 applications with less code and fewer errors, and as you grow, your data layer
                 scales without sacrificing performance or security.
               </p>
               <div className="mt-8">
-                <PrismButton href={CONTACT_URL}>Talk to the Prisma team</PrismButton>
+                <PrismButton href={CONTACT_URL}>Talk to the Kumo team</PrismButton>
               </div>
             </div>
           </div>
@@ -94,7 +94,7 @@ export default function EnterprisePage() {
           <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Connect with us</h2>
           <p className="max-w-[52ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
             Tell us about your team, and we&apos;ll show you how our support options fit your agency
-            or enterprise&apos;s work with Prisma.
+            or enterprise&apos;s work with Kumo.
           </p>
           <PrismButton href={CONTACT_URL}>Contact enterprise sales</PrismButton>
         </div>

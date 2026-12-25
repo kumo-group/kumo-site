@@ -162,7 +162,7 @@ export function PitrRestoreDiagram() {
         <div className="flex h-5 items-center justify-between gap-3" aria-hidden>
           <span className={`inline-flex items-center gap-2 whitespace-nowrap ${LABEL}`}>
             <Logo logo={PRISMA_LOGO} className="size-3.5" />
-            Prisma Postgres
+            Kumo Postgres
           </span>
           <span className={`border-(--diagram-edge) text-(--diagram-muted) ${PILL}`}>
             <span className="hidden @min-[440px]:inline">Same project, branch and region</span>

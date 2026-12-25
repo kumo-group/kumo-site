@@ -3,13 +3,13 @@ import { cn } from "@/lib/utils";
 import { ACCENT_CHIP, CardChrome, HeroPanel, SectionLabel, StatRow } from "./parts";
 
 // The /orm tour's breadth stop. Review feedback was that the current page makes
-// it obvious Prisma works across many databases and the redesign should keep
+// it obvious Kumo works across many databases and the redesign should keep
 // that obvious, so this reads as a datasource switcher: the one value that
 // changes is the provider string, and the schema and the generated client above
 // it are visibly untouched.
 //
-// No logos — we have no assets for them. Every value here is a real Prisma
-// `provider` string, and the list is exactly the set Prisma supports: hosts
+// No logos — we have no assets for them. Every value here is a real Kumo
+// `provider` string, and the list is exactly the set Kumo supports: hosts
 // like PlanetScale or Neon are reached through one of these (PlanetScale is
 // `mysql`), so listing them beside the engines would misrepresent what the
 // provider field actually takes. Six also grids evenly, with no orphan card.
@@ -29,7 +29,7 @@ function Kw({ children }: { children: React.ReactNode }) {
 
 export function AnyDatabase() {
   return (
-    <HeroPanel label="Illustration of one Prisma schema running on any database: a datasource block with the provider value highlighted as the only thing that changes, the same generated client query above it, and a grid of providers — PostgreSQL, MySQL, SQLite, MongoDB, SQL Server and CockroachDB — with PostgreSQL active">
+    <HeroPanel label="Illustration of one Kumo schema running on any database: a datasource block with the provider value highlighted as the only thing that changes, the same generated client query above it, and a grid of providers — PostgreSQL, MySQL, SQLite, MongoDB, SQL Server and CockroachDB — with PostgreSQL active">
       <CardChrome
         file="schema.prisma"
         right={

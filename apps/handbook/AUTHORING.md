@@ -164,7 +164,7 @@ Keep shared prose and headings outside the variants so the table of contents
 works for either choice. Wrap each pair of instructions like this:
 
 ```mdx
-## Connect Prisma
+## Connect Kumo
 
 <ToolInstructions>
   <ToolContent tool="chatgpt">

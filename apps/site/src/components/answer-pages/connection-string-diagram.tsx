@@ -1,4 +1,4 @@
-// A Prisma Postgres connection string, labelled part by part, from the format
+// A Kumo Postgres connection string, labelled part by part, from the format
 // in docs/postgres/database/connecting-to-your-database.mdx.
 //
 // Same visual language as the serverless and pooling guides' diagrams: tinted
@@ -21,7 +21,7 @@ const MONO_ADVANCE = 0.64;
 
 /** Text alternative for screen readers. */
 const CONNSTRING_DIAGRAM_LABEL =
-  "An annotated Prisma Postgres connection string: postgres://USER:PASSWORD@pooled.db.prisma.io:5432/postgres?sslmode=require. The scheme postgres:// marks it as PostgreSQL. USER is the database user. PASSWORD follows a colon and must be percent-encoded. The host after the @ is pooled.db.prisma.io, or db.prisma.io for a direct connection. The port is 5432, the database is postgres, and the parameter sslmode=require follows a question mark.";
+  "An annotated Kumo Postgres connection string: postgres://USER:PASSWORD@pooled.db.prisma.io:5432/postgres?sslmode=require. The scheme postgres:// marks it as PostgreSQL. USER is the database user. PASSWORD follows a colon and must be percent-encoded. The host after the @ is pooled.db.prisma.io, or db.prisma.io for a direct connection. The port is 5432, the database is postgres, and the parameter sslmode=require follows a question mark.";
 
 type Tone = { fill: string; edge: string };
 
@@ -250,7 +250,7 @@ function NarrowDiagram() {
   );
 }
 
-/** The parts of a Prisma Postgres connection string, labelled. */
+/** The parts of a Kumo Postgres connection string, labelled. */
 export function ConnectionStringDiagram() {
   return (
     <figure
@@ -261,7 +261,7 @@ export function ConnectionStringDiagram() {
         <NarrowDiagram />
       </div>
       <figcaption className="border-t border-[#E5E5E4] dark:border-border px-5 py-3.5 text-sm leading-relaxed text-muted-foreground">
-        A pooled Prisma Postgres connection string. The direct string is the same with the host{" "}
+        A pooled Kumo Postgres connection string. The direct string is the same with the host{" "}
         <code className="font-mono text-[0.9em] text-foreground">db.prisma.io</code>.
       </figcaption>
     </figure>

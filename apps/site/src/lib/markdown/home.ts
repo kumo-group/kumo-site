@@ -79,7 +79,7 @@ export function renderHomeMarkdown(): string {
 
     // ---- LogoCloud (logo-cloud.tsx) ----
     // No visible label in the HTML; the section's aria-label leads the list.
-    paragraphs(`Companies that use Prisma: ${LOGO_CLOUD_COMPANIES.join(", ")}.`),
+    paragraphs(`Companies that use Kumo: ${LOGO_CLOUD_COMPANIES.join(", ")}.`),
 
     // ---- Comparison (comparison.tsx; copy in comparison-content.ts) ----
     heading(2, COMPARISON_HEADING),
@@ -110,7 +110,7 @@ export function renderHomeMarkdown(): string {
       "ORM, database, and hosting designed to work together, so your agent can build, deploy, " +
         "and iterate without coordinating between vendors.",
     ),
-    heading(3, "Prisma ORM"),
+    heading(3, "Kumo ORM"),
     paragraphs("*Type-safe data layer*"),
     paragraphs(
       "A declarative, type-safe schema rebuilt in native TypeScript, the shared contract your " +
@@ -122,11 +122,11 @@ export function renderHomeMarkdown(): string {
       "Rebuilt in native TypeScript for the fastest type-checking at scale",
       "Free, open-source, the foundation 500K+ developers already trust",
     ]),
-    ctaList([{ label: "Learn more about Prisma ORM", href: "/orm" }]),
+    ctaList([{ label: "Learn more about Kumo ORM", href: "/orm" }]),
     // <ConnectorStrip> between the product rows: the file that ties the
     // neighbouring products together, plus its caption.
     paragraphs("`contract.prisma`: The shared contract across your stack"),
-    heading(3, "Prisma Postgres"),
+    heading(3, "Kumo Postgres"),
     paragraphs("*Managed database*"),
     paragraphs(
       "Managed Postgres already wired to your schema and co-located with your app hosting, on " +
@@ -136,12 +136,12 @@ export function renderHomeMarkdown(): string {
       "Unikernel microVMs on bare metal, single-digit ms boot",
       "Operation-based pricing with spend limits, no bill shock",
       "A preview database per feature branch, integrated with hosting previews",
-      "Works with any ORM if you're not using Prisma's",
+      "Works with any ORM if you're not using Kumo's",
       "Query Insights built in: spot slow queries and get an agent-ready prompt to fix them",
     ]),
-    ctaList([{ label: "Learn more about Prisma Postgres", href: "/postgres" }]),
+    ctaList([{ label: "Learn more about Kumo Postgres", href: "/postgres" }]),
     paragraphs("`prisma.config.ts`: One config, both products"),
-    heading(3, "Prisma Compute"),
+    heading(3, "Kumo Compute"),
     paragraphs("*App hosting*"),
     paragraphs(
       "TypeScript app hosting on the same platform and in the same region as your database, so " +
@@ -149,23 +149,23 @@ export function renderHomeMarkdown(): string {
     ),
     bulletList([
       "Bun runtime on bare metal",
-      "Co-located with Prisma Postgres, single-digit ms query latency",
+      "Co-located with Kumo Postgres, single-digit ms query latency",
       "WebSocket servers and streaming HTTP responses",
       "Use waitUntil for short background tasks. Run continuous workers separately.",
       "Built-in cron (coming soon)",
       "Versioned deployments with preview URLs, [deploy by git push](/docs/compute/deploy-on-push) or CLI",
     ]),
-    ctaList([{ label: "Learn more about Prisma Compute", href: "/compute" }]),
+    ctaList([{ label: "Learn more about Kumo Compute", href: "/compute" }]),
     // "Working across the stack" is an <h3> whose two tools are <h4>s; the
     // block helpers stop at level 3, so the tools are flattened to bold
     // lead-ins with their own paragraph and link below.
     heading(3, "Working across the stack"),
-    paragraphs("**Prisma Studio**: to inspect your data"),
+    paragraphs("**Kumo Studio**: to inspect your data"),
     paragraphs(
       "Visual data browser and editor built into the Console. See what your agent did to your " +
         "database, collaborate with teammates without SQL, embeddable in your own apps.",
     ),
-    ctaList([{ label: "Learn more about Prisma Studio", href: "/studio" }]),
+    ctaList([{ label: "Learn more about Kumo Studio", href: "/studio" }]),
     paragraphs("**CLI + Management API**: to stay in the loop"),
     paragraphs(
       "The agent interface for the full platform. Structured output and `--json` modes " +
@@ -196,7 +196,7 @@ export function renderHomeMarkdown(): string {
     // ---- PricingScale (pricing-scale.tsx) ----
     heading(2, "Pricing that scales with you"),
     paragraphs(
-      "Start free with the ORM, which will always be free. Prisma Postgres has a " +
+      "Start free with the ORM, which will always be free. Kumo Postgres has a " +
         "[free tier](/postgres/free-postgresql-hosting) with a hard cap, so you can build without " +
         "a credit card. When you outgrow it, you're on operation-based pricing with spend limits, " +
         "and database data transfer is always included.",
@@ -206,7 +206,7 @@ export function renderHomeMarkdown(): string {
       "**Free Postgres tier** with a hard cap, no credit card required",
       "**Spend limits on every paid tier**, so your bill never surprises you",
       "**Unlimited database data transfer included**, no database egress bill-shock",
-      "**Prisma ORM is free, always**",
+      "**Kumo ORM is free, always**",
       "**A preview database per feature branch**, no surcharge",
       "**SOC 2, [HIPAA](/postgres/hipaa), ISO 27001, and GDPR** at the Business tier",
     ]),
@@ -220,7 +220,7 @@ export function renderHomeMarkdown(): string {
       "Database data transfer: 5 GB on Neon Free; 500 GB on Launch, then $0.10 per GB",
       "Paid Vercel plan for commercial use",
     ]),
-    paragraphs("Prisma: $0-22 per month"),
+    paragraphs("Kumo: $0-22 per month"),
     bulletList([
       "Free plan needs no credit card",
       "Database data transfer included",
@@ -233,7 +233,7 @@ export function renderHomeMarkdown(): string {
       "Database data transfer: 500 GB per project included, then $0.10 per GB",
       "Spend controls: Neon notifications, Vercel budget with optional pause",
     ]),
-    paragraphs("Prisma: $72-90 per month"),
+    paragraphs("Kumo: $72-90 per month"),
     bulletList([
       "One bill, one platform",
       "Database data transfer included",
@@ -253,20 +253,20 @@ export function renderHomeMarkdown(): string {
     heading(2, "FAQ"),
     heading(3, "Do I have to use all three products?"),
     paragraphs(
-      "No. Prisma Postgres works with any ORM. Prisma Compute works with TypeScript services " +
+      "No. Kumo Postgres works with any ORM. Kumo Compute works with TypeScript services " +
         "built for Node.js, Bun or Next.js. The ORM is free and works with any database. Use " +
         "whichever pieces solve your problem, and add the rest when you're ready.",
     ),
     heading(3, "What if I'm not using an AI coding agent?"),
     paragraphs(
       "Everything works without one. The CLI and Management API are built so agents can drive " +
-        "them, but they're also just well-designed developer tools. Use Prisma the way you've " +
-        "always used Prisma.",
+        "them, but they're also just well-designed developer tools. Use Kumo the way you've " +
+        "always used Kumo.",
     ),
     heading(3, "Is my schema locked in?"),
     paragraphs(
       "No. `contract.prisma` is yours, your data sits in standard Postgres, and you can migrate " +
-        "away whenever you want. Migration paths from Prisma to other tools are documented.",
+        "away whenever you want. Migration paths from Kumo to other tools are documented.",
     ),
     heading(3, "How do I know what an operation will cost me?"),
     paragraphs(
@@ -274,18 +274,18 @@ export function renderHomeMarkdown(): string {
         "pricing calculator on the pricing page gives you a usage estimate, and full operation " +
         "definitions are in the docs.",
     ),
-    heading(3, "Should I run production on Prisma Compute?"),
+    heading(3, "Should I run production on Kumo Compute?"),
     paragraphs(
       "Compute is generally available: pricing is live, and every paid plan includes spend " +
-        "limits. The ORM and Prisma Postgres are production-ready and used by teams from solo " +
+        "limits. The ORM and Kumo Postgres are production-ready and used by teams from solo " +
         "developers to companies like Lush, Rapha, and Elsevier.",
     ),
-    heading(3, "What about Prisma 7 / Prisma ORM users today?"),
+    heading(3, "What about Kumo 7 / Kumo ORM users today?"),
     paragraphs(
-      "Prisma 7 gets bug fixes and security updates for 18 months after the release of Prisma " +
-        "8.0. Prisma 8, now the current version, is a separate, opinionated product built for " +
-        "agentic workflows, not a forced upgrade. When you are ready to move, the Prisma 8 docs " +
-        "include an upgrade guide from Prisma 7.",
+      "Kumo 7 gets bug fixes and security updates for 18 months after the release of Kumo " +
+        "8.0. Kumo 8, now the current version, is a separate, opinionated product built for " +
+        "agentic workflows, not a forced upgrade. When you are ready to move, the Kumo 8 docs " +
+        "include an upgrade guide from Kumo 7.",
     ),
 
     // ---- CtaBurst (cta-burst.tsx), rendered with its default props ----

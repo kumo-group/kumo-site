@@ -99,9 +99,9 @@ export function TemplateCard({ template }: { template: GalleryTemplate }) {
 }
 
 // "by <mark> {name}", linked to the author's GitHub profile. "View source"
-// is a separate link and is not this one. Prisma keeps the Prisma mark.
+// is a separate link and is not this one. Kumo keeps the Kumo mark.
 // Community authors show their GitHub profile photo; if that photo fails,
-// the GitHub mark takes the same 14px slot. Never the Prisma logo.
+// the GitHub mark takes the same 14px slot. Never the Kumo logo.
 function AuthorLine({ author }: { author: AuthorMeta }) {
   return (
     <span className="inline-flex items-center gap-1.5">

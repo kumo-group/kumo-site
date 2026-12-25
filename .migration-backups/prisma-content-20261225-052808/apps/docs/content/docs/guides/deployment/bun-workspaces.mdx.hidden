@@ -1,19 +1,19 @@
 ---
 title: Bun workspaces
-description: 'Set up Prisma ORM in a Bun workspaces monorepo through a shared database package, seed it with Bun, and query it from a Next.js app in the same workspace.'
+description: 'Set up Kumo ORM in a Bun workspaces monorepo through a shared database package, seed it with Bun, and query it from a Next.js app in the same workspace.'
 image: /img/guides/prisma-bun-workspaces-cover.png
 url: /guides/deployment/bun-workspaces
-metaTitle: How to use Prisma ORM in a Bun workspaces monorepo
-metaDescription: 'Set up Prisma ORM in a Bun workspaces monorepo through a shared database package, seed it with Bun, and query it from a Next.js app in the same workspace.'
+metaTitle: How to use Kumo ORM in a Bun workspaces monorepo
+metaDescription: 'Set up Kumo ORM in a Bun workspaces monorepo through a shared database package, seed it with Bun, and query it from a Next.js app in the same workspace.'
 ---
 
 ## Introduction
 
-This guide shows you how to use Prisma ORM in a [Bun workspaces](https://bun.sh/docs/install/workspaces) monorepo. You create a shared `database` package that owns the schema, the database client, and a seed script, then import that client from a Next.js app in the same workspace. Every workspace member shares one lockfile and one `bun install`, so the database package is wired into the app like any other dependency.
+This guide shows you how to use Kumo ORM in a [Bun workspaces](https://bun.sh/docs/install/workspaces) monorepo. You create a shared `database` package that owns the schema, the database client, and a seed script, then import that client from a Next.js app in the same workspace. Every workspace member shares one lockfile and one `bun install`, so the database package is wired into the app like any other dependency.
 
-:::note[Using Prisma ORM 7?]
+:::note[Using Kumo ORM 7?]
 
-Prisma ORM 8 is the current version. Prisma ORM 7 is still [supported](/orm/release-status); the Prisma ORM 7 version of this guide is at [/guides/v7/deployment/bun-workspaces](/guides/v7/deployment/bun-workspaces).
+Kumo ORM 8 is the current version. Kumo ORM 7 is still [supported](/orm/release-status); the Kumo ORM 7 version of this guide is at [/guides/v7/deployment/bun-workspaces](/guides/v7/deployment/bun-workspaces).
 
 :::
 
@@ -21,7 +21,7 @@ Prisma ORM 8 is the current version. Prisma ORM 7 is still [supported](/orm/rele
 
 - [Bun](https://bun.sh/docs/installation) 1.3 or later (`bun --version`)
 - [Node.js](https://nodejs.org) 22.18 or newer on the 22 line, 24.11 or newer on the 24 line, or 26 or newer (24 recommended): Bun runs the scripts, and Next.js runs on Node.js
-- A PostgreSQL connection string, or nothing at all: `bunx create-db@latest` can create a [Prisma Postgres](/postgres) database for you
+- A PostgreSQL connection string, or nothing at all: `bunx create-db@latest` can create a [Kumo Postgres](/postgres) database for you
 
 ## 1. Set up the workspace
 
@@ -49,9 +49,9 @@ mkdir -p packages/database
 
 ## 2. Set up the database package
 
-The `database` package owns the schema, the emitted contract, the Prisma ORM client, and the seed script. Every app in the workspace imports the client from it.
+The `database` package owns the schema, the emitted contract, the Kumo ORM client, and the seed script. Every app in the workspace imports the client from it.
 
-### 2.1. Initialize Prisma ORM
+### 2.1. Initialize Kumo ORM
 
 Give the package a `package.json`. `"main": "index.ts"` lets other workspace members import the TypeScript source directly, so there is no build step for the package:
 
@@ -65,7 +65,7 @@ Give the package a `package.json`. `"main": "index.ts"` lets other workspace mem
 }
 ```
 
-Then add Prisma ORM to the package:
+Then add Kumo ORM to the package:
 
 ```bash
 cd packages/database
@@ -87,10 +87,10 @@ Bun installs the workspace's dependencies into the root `node_modules` and write
 From now on, every `prisma` command ends with this line:
 
 ```text no-copy
-Prisma agent skills are out of date (installed @prisma/orm-postgres 8.0.0-rc.28, synced none). Run: prisma skills sync
+Kumo agent skills are out of date (installed @prisma/orm-postgres 8.0.0-rc.28, synced none). Run: prisma skills sync
 ```
 
-Prisma ships instructions for coding agents, called skills, inside its packages, and none have been copied into this project yet. Run `bunx prisma@latest init` once at the workspace root to copy them in, as [Use with your agent](#use-with-your-agent) describes. The line never makes a command fail, and [The staleness check](/cli/skills#the-staleness-check) lists the ways to turn it off.
+Kumo ships instructions for coding agents, called skills, inside its packages, and none have been copied into this project yet. Run `bunx prisma@latest init` once at the workspace root to copy them in, as [Use with your agent](#use-with-your-agent) describes. The line never makes a command fail, and [The staleness check](/cli/skills#the-staleness-check) lists the ways to turn it off.
 
 The generated client reads `DATABASE_URL` from the environment and loads `.env` first:
 
@@ -113,7 +113,7 @@ There is no driver adapter and no engine to configure: the runtime talks to Post
 
 ### 2.2. Set the connection string and add scripts
 
-Create `.env` in the database package. Use your own PostgreSQL connection string, or create a Prisma Postgres database with `bunx create-db@latest`, which prints a connection string and a claim URL. Claim the database with a free Prisma account if you want to keep it.
+Create `.env` in the database package. Use your own PostgreSQL connection string, or create a Kumo Postgres database with `bunx create-db@latest`, which prints a connection string and a claim URL. Claim the database with a free Kumo account if you want to keep it.
 
 ```bash title="packages/database/.env"
 DATABASE_URL="postgres://user:password@localhost:5432/mydb"
@@ -142,7 +142,7 @@ bun run db:init
 ```
 
 ```prisma-output no-copy
-The records Prisma keeps for itself in this database were brought up to date.
+The records Kumo keeps for itself in this database were brought up to date.
 ✔ Introspecting database schema
 ✔ Planning migration
 ✔ Initialising database across spaces
@@ -480,10 +480,10 @@ To delegate this guide to your coding agent, copy the prompt below and hand it o
 <AgentPrompt>
 
 ```text
-Create a Bun workspaces monorepo with a shared Prisma ORM database package and a Next.js app that queries it.
+Create a Bun workspaces monorepo with a shared Kumo ORM database package and a Next.js app that queries it.
 
 1. Create `my-monorepo` with a root `package.json` that sets `"workspaces": ["apps/*", "packages/*"]`, then create `apps/` and `packages/database/`. Give `packages/database` a `package.json` with `"name": "database"`, `"private": true`, `"type": "module"` and `"main": "index.ts"`.
-2. In `packages/database`, run `bunx prisma@latest orm init --yes --target postgres --authoring psl`. Then run `bunx prisma@latest init` at the workspace root so the Prisma agent skills are installed and stay current, and use them. Get a database connection string: use the one I give you, or create a Prisma Postgres database with `bunx create-db@latest` and show me the claim URL and exact deletion time it prints. Write the connection string as `DATABASE_URL` into `packages/database/.env`.
+2. In `packages/database`, run `bunx prisma@latest orm init --yes --target postgres --authoring psl`. Then run `bunx prisma@latest init` at the workspace root so the Kumo agent skills are installed and stay current, and use them. Get a database connection string: use the one I give you, or create a Kumo Postgres database with `bunx create-db@latest` and show me the claim URL and exact deletion time it prints. Write the connection string as `DATABASE_URL` into `packages/database/.env`.
 3. Add package scripts to `packages/database`: `db:init` (`prisma db init`), `db:update` (`prisma db update`), `db:seed` (`bun src/prisma/seed.ts`). Run `bun run db:init` there.
 4. Create `packages/database/index.ts` that re-exports `db` from `./src/prisma/db`, and `packages/database/src/prisma/seed.ts` that upserts three users with `db.orm.public.User.upsert({ create, update: {}, conflictOn: ["email"] })` and ends with `await db.close()`, following https://www.prisma.io/docs/guides/deployment/bun-workspaces.md. Run `bun run db:seed`.
 5. Add root scripts `dev`, `build`, `start`, `db:init`, `db:update` and `seed` that use `bun run --filter <package> <script>`.
@@ -491,12 +491,12 @@ Create a Bun workspaces monorepo with a shared Prisma ORM database package and a
 7. Replace `apps/web/app/page.tsx` with a server component that lists users from `db.orm.public.User.select("id", "name", "email").all()`, called after `await connection()` in a component wrapped in `<Suspense>`. Do not export `dynamic`: the app has Cache Components turned on.
 8. Start `bun run dev` from the root in the background, wait until it reports ready, verify `curl http://localhost:3000` returns the seeded users, then stop the dev server.
 
-Use the installed Prisma ORM skills.
+Use the installed Kumo ORM skills.
 ```
 
 </AgentPrompt>
 
-The prompt above runs [`bunx prisma@latest init`](/cli/init) at the workspace root in its second step. If you followed the steps by hand, run it once yourself in `my-monorepo`: it installs the [Prisma ORM skills](/ai/tools/skills#available-skills-for-prisma-8) for your coding agent and keeps them matching your installed packages. A workspace keeps one set of skills, at its root, for every package; see [Skills in a workspace](/cli/skills#in-a-workspace). `init` adds `prisma` to the root's `devDependencies` and a `postinstall` script that re-syncs the skills after every `bun install`, and writes a root `prisma.config.ts` that names the agents. Prompts you can give your agent after this guide:
+The prompt above runs [`bunx prisma@latest init`](/cli/init) at the workspace root in its second step. If you followed the steps by hand, run it once yourself in `my-monorepo`: it installs the [Kumo ORM skills](/ai/tools/skills#available-skills-for-prisma-8) for your coding agent and keeps them matching your installed packages. A workspace keeps one set of skills, at its root, for every package; see [Skills in a workspace](/cli/skills#in-a-workspace). `init` adds `prisma` to the root's `devDependencies` and a `postinstall` script that re-syncs the skills after every `bun install`, and writes a root `prisma.config.ts` that names the agents. Prompts you can give your agent after this guide:
 
 - "Using the prisma-8 skill, add a `packages/database/src/prisma/reset.ts` script that deletes all posts and users."
 - "Add a `/users/[id]` page in `apps/web` that loads one user with their posts from the shared `database` package."
@@ -504,9 +504,9 @@ The prompt above runs [`bunx prisma@latest init`](/cli/init) at the workspace ro
 
 ## Next steps
 
-You now have a Bun workspaces monorepo with a shared Prisma ORM database package integrated into a Next.js app.
+You now have a Bun workspaces monorepo with a shared Kumo ORM database package integrated into a Next.js app.
 
 - To add task orchestration and caching on top of this setup, see the [Turborepo](/guides/deployment/turborepo) guide.
 - To serve the same package from a plain Bun server instead of Next.js, see the [Bun](/guides/runtimes/bun) guide.
 - [Learn the fundamentals](/orm/fundamentals/reading-data): filtering, sorting, pagination, and writes.
-- [Read the Prisma ORM overview](/orm) for the concepts behind contracts and typed queries.
+- [Read the Kumo ORM overview](/orm) for the concepts behind contracts and typed queries.

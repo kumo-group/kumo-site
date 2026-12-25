@@ -25,10 +25,10 @@ const logo = (
 export function NavTitle({ className }: ComponentProps<"a">) {
   return (
     <div className={className}>
-      <Link href="https://www.prisma.io" aria-label="Prisma home" className="flex items-center">
+      <Link href="https://www.prisma.io" aria-label="Kumo home" className="flex items-center">
         <span className="max-lg:hidden lg:contents">{logo}</span>
         <Image alt="" src={logoMark} aria-hidden className="h-7 w-auto shrink-0 lg:hidden" />
-        <span className="sr-only">Prisma home</span>
+        <span className="sr-only">Kumo home</span>
       </Link>
       <span className="text-fd-muted-foreground" aria-hidden="true">
         /

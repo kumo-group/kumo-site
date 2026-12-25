@@ -22,13 +22,13 @@ test("heading text drops emoji and tidies spacing", () => {
 test("headings drop markdown, keep inline code, and are numbered when repeated", () => {
   const content = [
     "## **🎨 Connect with any ORM**",
-    "### Prisma 8 is now `prisma@latest`",
+    "### Kumo 8 is now `prisma@latest`",
     "## Fixes",
     "## Fixes",
   ].join("\n\n");
   assert.deepEqual(extractHeadings(content), [
     { depth: 2, text: "Connect with any ORM", id: "-connect-with-any-orm" },
-    { depth: 3, text: "Prisma 8 is now prisma@latest", id: "prisma-8-is-now-prismalatest" },
+    { depth: 3, text: "Kumo 8 is now prisma@latest", id: "prisma-8-is-now-prismalatest" },
     { depth: 2, text: "Fixes", id: "fixes" },
     { depth: 2, text: "Fixes", id: "fixes-1" },
   ]);
@@ -64,29 +64,29 @@ test("ids match the rendered page, even after a quoted heading of the same name"
 test("highlights are the leading h2s, stopping at the upgrade notes", () => {
   const content = [
     "Lede.",
-    "## Embed Prisma Studio in your product",
+    "## Embed Kumo Studio in your product",
     "## Plan your connection pools",
     "## What you need to do",
-    "## Breaking changes between Prisma ORM 8 release candidates",
-    "## Prisma Studio",
+    "## Breaking changes between Kumo ORM 8 release candidates",
+    "## Kumo Studio",
   ].join("\n\n");
   assert.deepEqual(
     extractHighlights(content).map((h) => h.text),
-    ["Embed Prisma Studio in your product", "Plan your connection pools"],
+    ["Embed Kumo Studio in your product", "Plan your connection pools"],
   );
 });
 
 test("highlights come from the h3s under a Highlights section, shown without their kicker", () => {
   const content = [
     "## Highlights",
-    "### New · Import any GitHub repository to Prisma Compute",
+    "### New · Import any GitHub repository to Kumo Compute",
     "### Docs · Follow one getting-started path",
-    "## Prisma 8",
+    "## Kumo 8",
     "### Not a highlight",
   ].join("\n\n");
   assert.deepEqual(extractHighlights(content), [
     {
-      text: "Import any GitHub repository to Prisma Compute",
+      text: "Import any GitHub repository to Kumo Compute",
       id: "new--import-any-github-repository-to-prisma-compute",
     },
     { text: "Follow one getting-started path", id: "docs--follow-one-getting-started-path" },
@@ -96,8 +96,8 @@ test("highlights come from the h3s under a Highlights section, shown without the
 test("newsletter-style sections are never highlights", () => {
   const content = [
     "## 🚀 Announcing on-demand cache invalidation",
-    "## Why choose Prisma for your data layer?",
-    "## 🧑‍🚀 More from the Prismasphere",
+    "## Why choose Kumo for your data layer?",
+    "## 🧑‍🚀 More from the Kumosphere",
     "## Hiring",
     "## Enterprise support",
   ].join("\n\n");

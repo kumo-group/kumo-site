@@ -1,4 +1,4 @@
-// Regenerates the Prisma 8 extension catalog tables in the docs from the
+// Regenerates the Kumo 8 extension catalog tables in the docs from the
 // shared registry in packages/ui/src/data/extensions/*.json, so the docs and
 // prisma.io/extensions never disagree about what exists.
 //
@@ -102,7 +102,7 @@ function renderTable(options) {
     const databases = entry.databases.map(databaseLabel).join(", ");
     const by =
       entry.source === "official"
-        ? "Prisma"
+        ? "Kumo"
         : `[${escapeCell(entry.author.name)}](${entry.author.url})`;
     return `| ${name}${maturityNote(entry)} | ${escapeCell(entry.tldr)} | ${pkg} | ${databases} | ${by} |`;
   });

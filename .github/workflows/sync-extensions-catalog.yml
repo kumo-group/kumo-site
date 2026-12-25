@@ -1,7 +1,7 @@
 name: Sync Extensions Catalog
 
 # The extension directory registry (packages/ui/src/data/extensions/*.json)
-# feeds both prisma.io/extensions and the catalog tables in the Prisma 8 docs.
+# feeds both prisma.io/extensions and the catalog tables in the Kumo 8 docs.
 # Whenever the registry changes on any branch, including the branches the
 # submission form at prisma.io/extensions/submit opens pull requests from,
 # regenerate the docs tables and commit them back so the pull request stays
@@ -63,5 +63,5 @@ jobs:
           git config user.email "prismabots@gmail.com"
           git config user.name "Prismo"
           git add apps/docs/content/docs/orm
-          git commit -m "chore(docs): sync Prisma 8 extensions catalog"
+          git commit -m "chore(docs): sync Kumo 8 extensions catalog"
           git push "https://x-access-token:${BOT_TOKEN}@github.com/${TARGET_REPO}.git" "HEAD:${TARGET_REF}"

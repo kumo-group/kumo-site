@@ -3,9 +3,9 @@ import { PricingCalculator } from "@/components/sections/pricing-calculator";
 import { createPageMetadata } from "@/lib/page-metadata";
 
 export const metadata = createPageMetadata({
-  title: "Pricing Calculator | Estimate Your Prisma Compute and Postgres Bill",
+  title: "Pricing Calculator | Estimate Your Kumo Compute and Postgres Bill",
   description:
-    "Estimate your monthly bill for Prisma Compute and Prisma Postgres. Pick what you're building and roughly how big it is, fine-tune the usage, and see the cheapest plan that covers it.",
+    "Estimate your monthly bill for Kumo Compute and Kumo Postgres. Pick what you're building and roughly how big it is, fine-tune the usage, and see the cheapest plan that covers it.",
   path: "/pricing/calculator",
   ogKicker: "Pricing",
 });

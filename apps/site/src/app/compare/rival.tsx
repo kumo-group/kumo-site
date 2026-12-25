@@ -6,7 +6,7 @@ import { QUIET_LINK } from "./table-styles";
 
 /**
  * Shared pieces for the pages that compare two other Postgres providers
- * (`/compare/<a>-vs-<b>`) and add Prisma Postgres as a third column. Each
+ * (`/compare/<a>-vs-<b>`) and add Kumo Postgres as a third column. Each
  * page keeps its literal headings in its own `_sections.tsx`; only styles,
  * sources, proof quotes and the facts builder live here.
  */
@@ -35,7 +35,7 @@ const LOGOS: Record<string, { src: string; width: number }> = {
   "Cal.com": { src: "/logos/companies/cal.svg", width: 96 },
 };
 
-/** The same two Prisma Postgres quotes the two-product Postgres pages use. */
+/** The same two Kumo Postgres quotes the two-product Postgres pages use. */
 export const RIVAL_PROOF: readonly ProofItem[] = TESTIMONIALS.filter(
   (item) => item.name === "Ron Cohen" || item.name === "Omar López",
 ).map((item) => ({

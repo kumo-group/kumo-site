@@ -13,7 +13,7 @@ const COPY_LABEL = "Copy this page as Markdown";
 const ICON =
   "inline-flex size-11 shrink-0 items-center justify-center rounded-md text-muted-foreground/80 transition-colors hover:bg-muted/50 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground/70 disabled:opacity-60";
 
-const KYSELY_PROMPT = `I am choosing between Prisma ORM and Kysely for a TypeScript app. Using only what the article states, plus my answers:
+const KYSELY_PROMPT = `I am choosing between Kumo ORM and Kysely for a TypeScript app. Using only what the article states, plus my answers:
 
 1. Tell me which tool fits if I already have SQL I like vs if I want a schema-first workflow.
 2. Call out the real tradeoffs (type safety, migrations, raw SQL, dialects) without selling.
@@ -21,7 +21,7 @@ const KYSELY_PROMPT = `I am choosing between Prisma ORM and Kysely for a TypeScr
 
 Ask me up to three short questions if you need my database, team size, or whether I already write SQL.`;
 
-const MONGOOSE_PROMPT = `I am choosing between Prisma ORM and Mongoose for a TypeScript app. Using only what the article states, plus my answers:
+const MONGOOSE_PROMPT = `I am choosing between Kumo ORM and Mongoose for a TypeScript app. Using only what the article states, plus my answers:
 
 1. Tell me which tool fits if my schema lives next to the model in application code vs if I want a schema-first contract file.
 2. Call out the real tradeoffs (MongoDB-only vs PostgreSQL too, populate vs include, untyped vs typed aggregations, middleware, migrations, early access) without selling.
@@ -29,7 +29,7 @@ const MONGOOSE_PROMPT = `I am choosing between Prisma ORM and Mongoose for a Typ
 
 Ask me up to three short questions if you need whether I already use MongoDB, whether I use populate on arrays of ids, or whether I need PostgreSQL as well.`;
 
-const CONVEX_PROMPT = `I am choosing between Prisma Postgres and Convex for a TypeScript app. Using only what the article states, plus my answers:
+const CONVEX_PROMPT = `I am choosing between Kumo Postgres and Convex for a TypeScript app. Using only what the article states, plus my answers:
 
 1. Tell me which fits if I want standard PostgreSQL vs if I want a reactive database with TypeScript query functions.
 2. Call out the real tradeoffs (SQL vs TypeScript queries, realtime WebSocket sync, per-developer fees, hosting) without selling.
@@ -37,57 +37,57 @@ const CONVEX_PROMPT = `I am choosing between Prisma Postgres and Convex for a Ty
 
 Ask me up to three short questions if you need whether I need live query updates, whether I want SQL, or whether I already have a Postgres database.`;
 
-const PLANETSCALE_PROMPT = `I am choosing between Prisma Postgres and PlanetScale for a TypeScript app. Using only what the article states, plus my answers:
+const PLANETSCALE_PROMPT = `I am choosing between Kumo Postgres and PlanetScale for a TypeScript app. Using only what the article states, plus my answers:
 
-1. Tell me which fits if I want Prisma ORM optional plus Prisma Compute in one project vs if I want database-first Postgres SKUs, Metal, HA, or Neki with the app on another host.
+1. Tell me which fits if I want Kumo ORM optional plus Kumo Compute in one project vs if I want database-first Postgres SKUs, Metal, HA, or Neki with the app on another host.
 2. Call out the real tradeoffs ($0 free plan vs $5 single-node, operations vs cluster SKUs, preview branches vs isolated PS-DEV branches, Neki preview not for production) without selling.
 3. Give me the first steps to try the one you recommend.
 
 Ask me up to three short questions if I need Metal/HA/Neki, whether I want the TypeScript app hosted next to Postgres, or whether a $0 database plan matters.`;
 
-const SUPABASE_PROMPT = `I am choosing between Prisma Postgres and Supabase for a TypeScript app. Using only what the article states, plus my answers:
+const SUPABASE_PROMPT = `I am choosing between Kumo Postgres and Supabase for a TypeScript app. Using only what the article states, plus my answers:
 
-1. Tell me which fits if I want Prisma ORM optional plus Prisma Compute in one project vs if I want Auth, Storage, Realtime, and Edge Functions next to Postgres with the UI elsewhere.
+1. Tell me which fits if I want Kumo ORM optional plus Kumo Compute in one project vs if I want Auth, Storage, Realtime, and Edge Functions next to Postgres with the UI elsewhere.
 2. Call out the real tradeoffs (operations vs plan-plus-hourly-compute, spend limits vs Spend Cap exclusions, HIPAA on Business $129 vs Team $599 plus add-on, preview branches) without selling.
 3. Give me the first steps to try the one you recommend.
 
 Ask me up to three short questions if I need Auth/Storage/Realtime out of the box, whether I want the TypeScript app hosted next to Postgres, or whether HIPAA/SOC 2/ISO 27001 matter.`;
 
-const VERCEL_NEON_DRIZZLE_PROMPT = `I am choosing between the Prisma platform and Vercel + Neon + Drizzle for a TypeScript backend. Using only what the article states, plus my answers:
+const VERCEL_NEON_DRIZZLE_PROMPT = `I am choosing between the Kumo platform and Vercel + Neon + Drizzle for a TypeScript backend. Using only what the article states, plus my answers:
 
-1. Tell me which fits if I want Prisma ORM, Prisma Postgres, and Prisma Compute in one platform vs if I want to wire Drizzle, Neon, and Vercel myself.
-2. Call out the real tradeoffs (one platform vs three providers, Prisma schema vs Drizzle SQL-first, preview branches vs Neon branches plus Vercel previews, operations vs CU-hours plus Vercel Pro) without selling.
+1. Tell me which fits if I want Kumo ORM, Kumo Postgres, and Kumo Compute in one platform vs if I want to wire Drizzle, Neon, and Vercel myself.
+2. Call out the real tradeoffs (one platform vs three providers, Kumo schema vs Drizzle SQL-first, preview branches vs Neon branches plus Vercel previews, operations vs CU-hours plus Vercel Pro) without selling.
 3. Give me the first steps to try the one you recommend.
 
 Ask me up to three short questions if I already use Vercel, whether I prefer Drizzle's query-builder style, or whether I want the TypeScript app hosted next to Postgres.`;
 
-const NEON_PROMPT = `I am choosing between Prisma Postgres and Neon for a TypeScript app. Using only what the article states, plus my answers:
+const NEON_PROMPT = `I am choosing between Kumo Postgres and Neon for a TypeScript app. Using only what the article states, plus my answers:
 
-1. Tell me which fits if I want Prisma ORM optional plus Prisma Compute in one project vs if I want Neon Functions, Auth, Object Storage, and AI Gateway with the UI elsewhere.
+1. Tell me which fits if I want Kumo ORM optional plus Kumo Compute in one project vs if I want Neon Functions, Auth, Object Storage, and AI Gateway with the UI elsewhere.
 2. Call out the real tradeoffs (copy-on-write data branches vs preview branches without production data, CU-hours vs operations, instant restore vs daily backups) without selling.
 3. Give me the first steps to try the one you recommend.
 
 Ask me up to three short questions if I need a copy of production data on previews, whether I need Neon's backend primitives, or whether I want the TypeScript app hosted next to Postgres.`;
 
-const NEON_VS_SUPABASE_PROMPT = `I am choosing between Neon and Supabase for a Postgres database, with Prisma Postgres as a third option. Using only what the article states, plus my answers:
+const NEON_VS_SUPABASE_PROMPT = `I am choosing between Neon and Supabase for a Postgres database, with Kumo Postgres as a third option. Using only what the article states, plus my answers:
 
-1. Tell me which fits if I want serverless Postgres with scale to zero and data branches vs Postgres with Auth, Storage, Realtime, and Edge Functions from one vendor vs a database billed per operation with the app on Prisma Compute.
+1. Tell me which fits if I want serverless Postgres with scale to zero and data branches vs Postgres with Auth, Storage, Realtime, and Edge Functions from one vendor vs a database billed per operation with the app on Kumo Compute.
 2. Call out the real tradeoffs (CU-hours vs instance compute vs operations, branches with data vs branches seeded empty, restore windows) without selling.
 3. Give me the first steps to try the one you recommend.
 
 Ask me up to three short questions if I need built-in auth or file storage, whether previews need a copy of production data, or whether I want the TypeScript app hosted next to Postgres.`;
 
-const NEON_VS_PLANETSCALE_PROMPT = `I am choosing between Neon and PlanetScale for a Postgres database, with Prisma Postgres as a third option. Using only what the article states, plus my answers:
+const NEON_VS_PLANETSCALE_PROMPT = `I am choosing between Neon and PlanetScale for a Postgres database, with Kumo Postgres as a third option. Using only what the article states, plus my answers:
 
-1. Tell me which fits if I want serverless Postgres with scale to zero and a free plan vs sized clusters with High Availability, Metal, or sharding vs a database billed per operation with the app on Prisma Compute.
+1. Tell me which fits if I want serverless Postgres with scale to zero and a free plan vs sized clusters with High Availability, Metal, or sharding vs a database billed per operation with the app on Kumo Compute.
 2. Call out the real tradeoffs (CU-hours vs instance size vs operations, branches with data vs empty branches, backup and restore windows) without selling.
 3. Give me the first steps to try the one you recommend.
 
 Ask me up to three short questions if I need sharding or replicas across availability zones, whether the database sits idle often, or whether I want the TypeScript app hosted next to Postgres.`;
 
-const PLANETSCALE_VS_SUPABASE_PROMPT = `I am choosing between PlanetScale and Supabase for a database, with Prisma Postgres as a third option. Using only what the article states, plus my answers:
+const PLANETSCALE_VS_SUPABASE_PROMPT = `I am choosing between PlanetScale and Supabase for a database, with Kumo Postgres as a third option. Using only what the article states, plus my answers:
 
-1. Tell me which fits if I want sized clusters with High Availability, Metal, or sharding vs Postgres with Auth, Storage, Realtime, and Edge Functions from one vendor vs a database billed per operation with the app on Prisma Compute.
+1. Tell me which fits if I want sized clusters with High Availability, Metal, or sharding vs Postgres with Auth, Storage, Realtime, and Edge Functions from one vendor vs a database billed per operation with the app on Kumo Compute.
 2. Call out the real tradeoffs (instance size vs plan plus compute vs operations, free plan or not, backup and restore windows) without selling.
 3. Give me the first steps to try the one you recommend.
 

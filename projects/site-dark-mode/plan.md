@@ -77,7 +77,7 @@ This slice changes what visitors see: the blog's front page turns dark for them 
 
 ## Changes to this plan
 
-- On 23 December 2026, with Prisma ORM 8.0.1 out and the unlocked preview looked at: dark mode merges ahead of the new `/orm` page (#9217) instead of waiting for it. The old `/orm` page is readable in dark, so the unlock doesn't need the new one.
+- On 23 December 2026, with Kumo ORM 8.0.1 out and the unlocked preview looked at: dark mode merges ahead of the new `/orm` page (#9217) instead of waiting for it. The old `/orm` page is readable in dark, so the unlock doesn't need the new one.
 - While unlocking: the old `/orm` page is not kept light until #9217 merges. Its one unreadable section and its drawings needed only class changes, which is less than keeping one page light. #9217 deletes those files when it merges.
 - After slice 1's final reviews: the clean-up of temporary parts is written into slice 7. Slice 1 no longer waits for #9217, because the overlap is three files.
 - After its first review: checking dark uses the real theme system instead of a class added from outside; shared components moved into slice 1; #9217's files are named; the blog slice takes over the theme system; an unlocked preview is available from the start.

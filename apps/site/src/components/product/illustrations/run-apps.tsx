@@ -38,7 +38,7 @@ const WORKLOADS = [
 
 export function RunApps() {
   return (
-    <HeroPanel label="Illustration of Prisma Compute starter apps: a recommended Next.js starter ready to deploy alongside Hono, Express, tRPC API and AI agent starters, over a strip naming the workloads Compute runs: HTTP services, WebSocket servers, streaming responses, bounded background work and AI agents, on the Bun runtime">
+    <HeroPanel label="Illustration of Kumo Compute starter apps: a recommended Next.js starter ready to deploy alongside Hono, Express, tRPC API and AI agent starters, over a strip naming the workloads Compute runs: HTTP services, WebSocket servers, streaming responses, bounded background work and AI agents, on the Bun runtime">
       <CardChrome
         file="apps"
         right={<span className="font-mono text-[0.625rem] text-muted-foreground">5 starters</span>}

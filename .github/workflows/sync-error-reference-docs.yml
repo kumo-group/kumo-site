@@ -138,7 +138,7 @@ jobs:
           git config user.email "prismabots@gmail.com"
           git config user.name "Prismo"
           git add apps/docs/content/docs/orm/reference/error-reference.mdx apps/docs/content/docs/cli/error-reference.mdx
-          git commit -m "chore(docs): sync Prisma 8 error reference"
+          git commit -m "chore(docs): sync Kumo 8 error reference"
           git push "https://x-access-token:${BOT_TOKEN}@github.com/${TARGET_REPO}.git" "HEAD:${TARGET_REF}"
 
       - name: Trigger Vercel deploy

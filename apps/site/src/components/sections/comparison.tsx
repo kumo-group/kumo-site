@@ -14,7 +14,7 @@ import {
 // registered in app/layout.tsx as --font-terminal.
 const MONO = "font-[family-name:var(--font-terminal)]";
 
-// The brand primaries, as one thin line over Prisma's half: the section's only
+// The brand primaries, as one thin line over Kumo's half: the section's only
 // colour besides the cyan prompt.
 const SPECTRUM_LINE =
   "linear-gradient(85deg, var(--color-prism-cyan-400), var(--color-prism-yellow-400) 50%, var(--color-prism-red-500))";
@@ -129,7 +129,7 @@ function Half({ transcript, lit }: { transcript: Transcript; lit: boolean }) {
 }
 
 // The same preview of a feature branch, deployed two ways: the vendor
-// transcript muted on the Paper console, Prisma's raised on white beside it.
+// transcript muted on the Paper console, Kumo's raised on white beside it.
 // Copy and transcripts live in comparison-content.ts, shared with the
 // homepage's Markdown rendition.
 export function Comparison() {

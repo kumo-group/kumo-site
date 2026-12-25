@@ -37,7 +37,7 @@ const PRODUCTS: Product[] = [
     tag: "Postgres",
     image: database3DImage,
     cta: "Get a DB",
-    ctaAriaLabel: "Get a database: sign up for Prisma Postgres",
+    ctaAriaLabel: "Get a database: sign up for Kumo Postgres",
     ctaLocation: "hero_b_database",
     command: "npx create-db",
   },
@@ -47,7 +47,7 @@ const PRODUCTS: Product[] = [
     tag: "TypeScript",
     image: cpu3DImage,
     cta: "Deploy",
-    ctaAriaLabel: "Deploy: sign up for Prisma Compute",
+    ctaAriaLabel: "Deploy: sign up for Kumo Compute",
     ctaLocation: "hero_b_compute",
     artScale: 1.15,
     // The project starter for now: `npx prisma deploy` stays off the hero
@@ -122,7 +122,7 @@ export async function HeroHomeB() {
               <span className={styles.free}>Start free, no credit card.</span>
             </p>
             <Link href="/orm" className={styles.ormLink}>
-              Prisma ORM is open source
+              Kumo ORM is open source
               <ArrowRight size={14} />
             </Link>
           </div>
@@ -194,7 +194,7 @@ export async function HeroHomeB() {
             </span>
           </p>
         )}
-        <LogoList className={styles.logos} label="Companies that use Prisma" />
+        <LogoList className={styles.logos} label="Companies that use Kumo" />
       </div>
     </div>
   );

@@ -11,7 +11,7 @@ import { bulletList, ctaList, heading, joinBlocks, link, paragraphs } from "./bl
 
 export const MCP_H1 = "Manage databases and apps from your AI tools";
 export const MCP_SUBHEADLINE =
-  "Connect your AI tools to Prisma Postgres, Prisma Compute, and Object Storage. Query databases, inspect app logs, and manage deployments through conversation.";
+  "Connect your AI tools to Kumo Postgres, Kumo Compute, and Object Storage. Query databases, inspect app logs, and manage deployments through conversation.";
 
 /**
  * One agent tile. A tile either deep-links an install flow — kept as a real
@@ -36,7 +36,7 @@ function renderAgent(agent: (typeof agents)[number]): string {
 /** Markdown rendition of /mcp (src/app/mcp/page.tsx and its _components). */
 export function renderMcpMarkdown(): string {
   return joinBlocks([
-    // Hero. The H1, the subheadline and the "Prisma MCP server" role kicker
+    // Hero. The H1, the subheadline and the "Kumo MCP server" role kicker
     // come from the caller; this starts at the hero CTA and its feature row.
     ctaList([{ label: "Add MCP server", href: DOCS_MCP }]),
     bulletList(heroFeatures.map((feature) => feature.text)),
@@ -65,13 +65,13 @@ export function renderMcpMarkdown(): string {
 
     heading(2, "Start building with AI"),
     paragraphs(
-      "Connect the Prisma MCP server to your AI tool and choose the workspace you want to manage.",
+      "Connect the Kumo MCP server to your AI tool and choose the workspace you want to manage.",
     ),
     // readDocsHref is a literal prop in page.tsx rather than a hoisted const.
     ctaList([
       { label: "Add MCP server", href: DOCS_MCP },
       { label: "Read the docs", href: "https://www.prisma.io/docs/ai" },
     ]),
-    paragraphs("Sign in with your Prisma account."),
+    paragraphs("Sign in with your Kumo account."),
   ]);
 }

@@ -17,7 +17,7 @@ test("the active Node and Bun Alchemy providers support our larger upload budget
   const source = `
     import { createRequire } from 'node:module';
     const require = createRequire(import.meta.resolve('@prisma/composer-prisma-cloud'));
-    const { MAX_DEPLOYMENT_ARTIFACT_BYTES } = await import(require.resolve('alchemy/Prisma/Deployment'));
+    const { MAX_DEPLOYMENT_ARTIFACT_BYTES } = await import(require.resolve('alchemy/Kumo/Deployment'));
     console.log(MAX_DEPLOYMENT_ARTIFACT_BYTES);
   `;
   for (const runtime of ["node", "bun"]) {

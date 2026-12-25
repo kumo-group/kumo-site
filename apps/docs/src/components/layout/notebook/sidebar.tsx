@@ -19,7 +19,7 @@ import { mergeRefs } from "../../../lib/merge-refs";
 import { getVersionedSidebarTree } from "../../../lib/versioned-sidebar-tree";
 
 export const itemVariants = cva(
-  // The Prisma Console's sidebar row: 30px tall (4px by 10px padding and a 1px
+  // The Kumo Console's sidebar row: 30px tall (4px by 10px padding and a 1px
   // transparent border around a 20px line), 6px corners, a 14px icon 10px from the label; colours, font and the
   // 3px between rows live in global.css ("Sidebar — Eclipse navigation").
   "relative flex flex-row items-center gap-2.5 rounded-[6px] border border-transparent px-2.5 py-1 text-start text-fd-foreground wrap-anywhere [&_svg]:size-3.5 [&_svg]:shrink-0",
@@ -153,7 +153,7 @@ export function SidebarSeparator({ className, style, children, ...props }: Compo
   return (
     <Base.SidebarSeparator
       className={cn(
-        // The Prisma Console's group label: DM Mono at 11.66px on a 16px line,
+        // The Kumo Console's group label: DM Mono at 11.66px on a 16px line,
         // uppercase, normal tracking, in --muted-foreground, 2px left of the
         // row labels and 8px above the first row.
         "mb-2 font-(family-name:--font-dm-mono) font-normal text-[11.66px] leading-4 uppercase text-(--eclipse-muted-foreground) [&_svg]:size-3.5 [&_svg]:shrink-0",

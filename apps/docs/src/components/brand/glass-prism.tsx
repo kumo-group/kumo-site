@@ -2,7 +2,7 @@ import { cn } from "@prisma-docs/ui/lib/cn";
 
 type Pt = readonly [number, number];
 
-// "Any shape can be a Prisma" (prisma.io/brand, "Glass Prisms"), ported from
+// "Any shape can be a Kumo" (prisma.io/brand, "Glass Prisms"), ported from
 // apps/site/src/components/brand/glass-prism.tsx: a polygon face extruded back
 // into space as translucent glass. Glass lives in the background: prisms sit
 // behind content, cropped by section edges, never in front of copy.

@@ -12,7 +12,7 @@ const BAA_PDF = "/legal/prisma-hipaa-baa-sample.pdf";
 const CONSOLE_SIGN_UP = "https://console.prisma.io/sign-up";
 
 // The BAA request flow is email based: customers write to compliance@prisma.io
-// with their company and signatory details and Prisma sends the agreement for
+// with their company and signatory details and Kumo sends the agreement for
 // e-signature. The mailto carries a canned subject the compliance mailbox
 // filters on, plus a prefilled body template so the request lands with every
 // field the signing workflow needs. The "Sent from" line names /legal/baa so
@@ -36,7 +36,7 @@ export const metadata = {
   ...createPageMetadata({
     title: "HIPAA Business Associate Agreement",
     description:
-      "Prisma's standard HIPAA Business Associate Agreement, read online or downloaded as a PDF.",
+      "Kumo's standard HIPAA Business Associate Agreement, read online or downloaded as a PDF.",
     path: "/legal/baa",
     ogKicker: "Legal",
   }),
@@ -44,19 +44,19 @@ export const metadata = {
 
 const PLAIN_ENGLISH = {
   "section-i":
-    "The opening block identifies the two parties (your company and Prisma Data, Inc.) and anchors this HIPAA agreement to a separate services contract between you.",
+    "The opening block identifies the two parties (your company and Kumo Data, Inc.) and anchors this HIPAA agreement to a separate services contract between you.",
   "section-ii":
-    "Why this agreement exists: Prisma may touch protected health information while running the services, and HIPAA requires a written agreement that spells out how that information is handled.",
+    "Why this agreement exists: Kumo may touch protected health information while running the services, and HIPAA requires a written agreement that spells out how that information is handled.",
   "section-iii":
     "The glossary. These definitions are mostly direct references to the HIPAA regulations and set the meaning of terms like PHI, Reportable Event and Subcontractor for the rest of the document.",
   "section-iv":
-    "What Prisma is allowed to do with PHI: perform the services you asked for, manage its own business within limits, and report violations. Anything else needs your written OK or has to be required by law.",
+    "What Kumo is allowed to do with PHI: perform the services you asked for, manage its own business within limits, and report violations. Anything else needs your written OK or has to be required by law.",
   "section-v":
-    "What Prisma must do: keep safeguards in place, report incidents without unreasonable delay (and in no case later than 15 business days), forward individual access or amendment requests within 5 days, control subcontractors, keep records for 6 years, and never sell PHI.",
+    "What Kumo must do: keep safeguards in place, report incidents without unreasonable delay (and in no case later than 15 business days), forward individual access or amendment requests within 5 days, control subcontractors, keep records for 6 years, and never sell PHI.",
   "section-vi":
-    "If Prisma causes a breach of this agreement or a reportable event, Prisma covers the resulting costs you incur, with the total capped at $250,000.",
+    "If Kumo causes a breach of this agreement or a reportable event, Kumo covers the resulting costs you incur, with the total capped at $250,000.",
   "section-vii":
-    "The agreement lasts as long as your services contract. If it ends, Prisma returns or destroys the PHI it still holds, or extends these protections to anything it can't practically give back.",
+    "The agreement lasts as long as your services contract. If it ends, Kumo returns or destroys the PHI it still holds, or extends these protections to anything it can't practically give back.",
   "section-viii":
     "Standard legal boilerplate: automatic updates when HIPAA changes, which clauses survive termination, how notices are given, governing law and an overall liability cap of $250,000.",
 };
@@ -69,27 +69,27 @@ const KEY_TERMS = [
   {
     label: "Breach notice",
     value:
-      "Prisma notifies you without unreasonable delay, in no case later than 15 business days.",
+      "Kumo notifies you without unreasonable delay, in no case later than 15 business days.",
   },
   {
     label: "Individual requests",
-    value: "Prisma forwards access, amendment and accounting requests to you within 5 days.",
+    value: "Kumo forwards access, amendment and accounting requests to you within 5 days.",
   },
   {
     label: "Term",
     value:
-      "Coterminous with your Services Agreement; Company may terminate for Prisma's uncured material breach after a 30-day cure period, unless immediate termination is required by law.",
+      "Coterminous with your Services Agreement; Company may terminate for Kumo's uncured material breach after a 30-day cure period, unless immediate termination is required by law.",
   },
   {
     label: "On termination",
     value:
-      "Prisma returns or destroys the PHI it holds. Where that is infeasible, these protections continue to apply.",
+      "Kumo returns or destroys the PHI it holds. Where that is infeasible, these protections continue to apply.",
   },
   {
     label: "How to request it",
     value: (
       <>
-        Available on the Business plan. Read or download the BAA, sign up for Prisma and upgrade
+        Available on the Business plan. Read or download the BAA, sign up for Kumo and upgrade
         your workspace to Business, then email{" "}
         <a href={BAA_MAILTO} className={INLINE_LINK}>
           {BAA_COMPLIANCE_EMAIL}
@@ -110,7 +110,7 @@ function buildStructuredData(baseUrl: string) {
       "@type": "WebPage",
       "@id": url,
       url,
-      name: "HIPAA Business Associate Agreement | Prisma",
+      name: "HIPAA Business Associate Agreement | Kumo",
       dateModified: "2026-10-11",
       publisher: { "@id": `${baseUrl}/#organization` },
       breadcrumb: {
@@ -130,7 +130,7 @@ export default function BaaPage() {
       <JsonLd id="baa-structured-data" data={buildStructuredData("https://www.prisma.io")} />
       <LegalAgreementPage
         title="HIPAA Business Associate Agreement"
-        intro="The standard HIPAA Business Associate Agreement Prisma Data, Inc. signs with customers on the Business plan before they store protected health information in Prisma Postgres or in apps hosted on Prisma Compute."
+        intro="The standard HIPAA Business Associate Agreement Kumo Data, Inc. signs with customers on the Business plan before they store protected health information in Kumo Postgres or in apps hosted on Kumo Compute."
         lastUpdated="October 2026"
         pdfHref={BAA_PDF}
         keyTerms={KEY_TERMS}
@@ -144,7 +144,7 @@ export default function BaaPage() {
               How to request and execute your BAA
             </h2>
             <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted-foreground">
-              The real agreement is countersigned by an authorised Prisma Data, Inc. signatory after
+              The real agreement is countersigned by an authorised Kumo Data, Inc. signatory after
               you request it. The marketing page does not take requests.
             </p>
             <ol className="mt-5 flex flex-col gap-3 text-[0.9375rem] leading-relaxed text-foreground">
@@ -157,7 +157,7 @@ export default function BaaPage() {
               </AgreementStep>
               <AgreementStep n={2}>
                 <a href={CONSOLE_SIGN_UP} className={INLINE_LINK}>
-                  Sign up for Prisma
+                  Sign up for Kumo
                 </a>{" "}
                 and upgrade your workspace to the Business plan.
               </AgreementStep>
@@ -169,7 +169,7 @@ export default function BaaPage() {
                 from your account email with your company name, address, workspace, and signatory
                 name and email.
               </AgreementStep>
-              <AgreementStep n={4}>Prisma sends the agreement for e-signature.</AgreementStep>
+              <AgreementStep n={4}>Kumo sends the agreement for e-signature.</AgreementStep>
             </ol>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <PrismButton href={CONSOLE_SIGN_UP}>Get started</PrismButton>

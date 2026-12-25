@@ -15,9 +15,9 @@ import { TestimonialsReveal } from "@/components/sections/testimonials-reveal";
 import { createBreadcrumbStructuredData, createFaqStructuredData } from "@/lib/structured-data";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Pricing | Usage-Based Plans for Postgres and Compute",
+  title: "Kumo Pricing | Usage-Based Plans for Postgres and Compute",
   description:
-    "Usage-based pricing for your whole stack — Prisma Compute app hosting and Prisma Postgres databases. Pay for the work your app does, not seats or deploys. Free tier with no time limit, hard spend limits on every paid plan.",
+    "Usage-based pricing for your whole stack — Kumo Compute app hosting and Kumo Postgres databases. Pay for the work your app does, not seats or deploys. Free tier with no time limit, hard spend limits on every paid plan.",
   path: "/pricing",
   ogKicker: "Pricing",
 });
@@ -49,10 +49,10 @@ const pricingFaqStructuredData = createFaqStructuredData(
     question,
     answer,
   })),
-  "Prisma pricing FAQ",
+  "Kumo pricing FAQ",
 );
 const pricingBreadcrumbStructuredData = createBreadcrumbStructuredData([
-  { name: "Prisma", path: "/" },
+  { name: "Kumo", path: "/" },
   { name: "Pricing", path: "/pricing" },
 ]);
 
@@ -83,9 +83,9 @@ export default function PricingPage() {
       {/* V2's closing CTA, copy verbatim. CtaBurst is the site's CTA idiom —
           fully parameterised, so this is copy only, no new component. */}
       <CtaBurst
-        headline="Start building on Prisma today"
+        headline="Start building on Kumo today"
         headlineMaxWidth="max-w-[24ch]"
-        body="Prisma ORM is free and always will be. Spin up a Prisma Postgres database and deploy your first app in minutes."
+        body="Kumo ORM is free and always will be. Spin up a Kumo Postgres database and deploy your first app in minutes."
         checks={[
           {
             label: "No credit card required to start",
@@ -108,8 +108,8 @@ export default function PricingPage() {
         secondaryCta={{ label: "Talk to us", href: "/contact" }}
       />
       <PricingFaq />
-      {/* The "Compare Prisma" reading list (2026-09-30): the comparison posts
-          and the import guide, for readers weighing Prisma against other
+      {/* The "Compare Kumo" reading list (2026-09-30): the comparison posts
+          and the import guide, for readers weighing Kumo against other
           options. The list is shared with /postgres, the sentence above it
           is this page's own; see sections/compare-links.tsx. */}
       <CompareLinks intro={PRICING_COMPARE_INTRO} />

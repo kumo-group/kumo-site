@@ -125,28 +125,28 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma ORM and Prisma Postgres",
+    product: "Kumo ORM and Kumo Postgres",
     links: [
-      { label: "Prisma ORM docs", href: "/docs/orm" },
+      { label: "Kumo ORM docs", href: "/docs/orm" },
       { label: "Supported databases", href: "/docs/orm/supported-databases" },
       {
-        label: "Prisma ORM 7 supported databases",
+        label: "Kumo ORM 7 supported databases",
         href: "/docs/orm/v7/reference/supported-databases",
       },
       {
         label: "Migrate from Mongoose",
         href: "/docs/guides/switch-to-prisma-orm/from-mongoose",
       },
-      { label: "Prisma ORM release status", href: "/docs/orm/release-status" },
+      { label: "Kumo ORM release status", href: "/docs/orm/release-status" },
       { label: "contract emit", href: "/docs/cli/contract-emit" },
       { label: "migration plan", href: "/docs/cli/migration-plan" },
       { label: "db migrate", href: "/docs/cli/db-migrate" },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
-      { label: "Prisma Postgres pricing", href: "/pricing" },
-      { label: "Prisma + MongoDB", href: PRISMA_MONGODB_PAGE },
+      { label: "Kumo Postgres pricing", href: "/pricing" },
+      { label: "Kumo + MongoDB", href: PRISMA_MONGODB_PAGE },
       { label: "MongoDB without compromise", href: PRISMA_MONGODB_BLOG },
       {
-        label: "Prisma Next: The TypeScript ODM You Always Wanted",
+        label: "Kumo Next: The TypeScript ODM You Always Wanted",
         href: MONGO_BLOG_PRISMA_NEXT,
       },
     ],
@@ -179,7 +179,7 @@ function buildMongoosePage(minutes: number) {
       <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-foreground">
         Both give you typed MongoDB access in TypeScript, from opposite ends.{" "}
         <Link href="/docs/orm" className={INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>{" "}
         starts from a contract file: you describe your collections once, and typed queries,
         aggregations, and migrations follow from it.{" "}
@@ -196,22 +196,22 @@ function buildMongoosePage(minutes: number) {
     <div key="body" className={BODY}>
       <section className={SECTION}>
         <AnchorHeading level={2} id="choose">
-          When should I choose Mongoose or Prisma ORM?
+          When should I choose Mongoose or Kumo ORM?
         </AnchorHeading>
         {comparisonChooseTable({
           competitor: "Mongoose",
-          prisma: "Prisma ORM",
+          prisma: "Kumo ORM",
           competitorItems: CHOOSE_MONGOOSE,
           prismaItems: CHOOSE_PRISMA,
         })}
         <p className="max-w-[68ch]">
           MongoDB&apos;s May 2026 post{" "}
           <a href={MONGO_BLOG_PRISMA_NEXT} className={INLINE}>
-            Prisma Next: The TypeScript ODM You Always Wanted
+            Kumo Next: The TypeScript ODM You Always Wanted
           </a>{" "}
           is their write-up of this work: typed documents, a typed aggregation pipeline, and
-          migrations for indexes instead of a deploy script. On prisma.io the same library is Prisma
-          ORM 8&apos;s MongoDB early access, not a separate product named Prisma Next.
+          migrations for indexes instead of a deploy script. On prisma.io the same library is Kumo
+          ORM 8&apos;s MongoDB early access, not a separate product named Kumo Next.
         </p>
       </section>
 
@@ -221,7 +221,7 @@ function buildMongoosePage(minutes: number) {
         </AnchorHeading>
         <p className="max-w-[68ch]">
           Each snippet reads published posts with their authors: Mongoose attaches the authors with{" "}
-          <code>populate(&quot;author&quot;)</code>, and Prisma ORM loads them with{" "}
+          <code>populate(&quot;author&quot;)</code>, and Kumo ORM loads them with{" "}
           <code>include(&quot;author&quot;)</code>. The MongoDB tab is representative of the
           commands both send, not captured from a live run.
         </p>
@@ -233,7 +233,7 @@ function buildMongoosePage(minutes: number) {
                   Mongoose
                 </CodeBlockTabsTrigger>
                 <CodeBlockTabsTrigger value="prisma" className={CODE_TAB}>
-                  Prisma ORM
+                  Kumo ORM
                 </CodeBlockTabsTrigger>
                 <CodeBlockTabsTrigger value="mongo" className={CODE_TAB}>
                   MongoDB sent
@@ -279,10 +279,10 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="feature-table">
-          How do Prisma ORM and Mongoose compare feature by feature?
+          How do Kumo ORM and Mongoose compare feature by feature?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Mongoose models MongoDB documents in application code. Prisma ORM is a contract-based ORM
+          Mongoose models MongoDB documents in application code. Kumo ORM is a contract-based ORM
           with a typed pipeline, polymorphic collections, and MongoDB migrations for indexes and
           validators. On MongoDB the PostgreSQL APIs (SQL query builder, relation filters) are
           absent. Columns are in alphabetical order.
@@ -290,7 +290,7 @@ function buildMongoosePage(minutes: number) {
         <CompareTable
           labelledBy="feature-table"
           corner="Feature"
-          columns={["Mongoose", "Prisma ORM"]}
+          columns={["Mongoose", "Kumo ORM"]}
           minWidth="40rem"
           rows={COMPARE_ROWS.map((row) => ({
             label: row.feature,
@@ -301,23 +301,23 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="databases">
-          Which databases do Prisma ORM and Mongoose support?
+          Which databases do Kumo ORM and Mongoose support?
         </AnchorHeading>
         <p>
-          Mongoose&apos;s MongoDB support next to the two Prisma ORM lines. Prisma ORM 8 is the
-          current version, and Prisma ORM 7 is still supported. No means no support. The{" "}
+          Mongoose&apos;s MongoDB support next to the two Kumo ORM lines. Kumo ORM 8 is the
+          current version, and Kumo ORM 7 is still supported. No means no support. The{" "}
           <Link href={PRISMA_MONGODB_PAGE} className={INLINE}>
             MongoDB product page
           </Link>{" "}
-          describes Prisma&apos;s schema and type-safe client for MongoDB, including embedded
-          documents and references. Its query samples use Prisma Client&apos;s <code>findMany</code>{" "}
-          API from earlier Prisma ORM lines. Prisma ORM 8 queries go through{" "}
+          describes Kumo&apos;s schema and type-safe client for MongoDB, including embedded
+          documents and references. Its query samples use Kumo Client&apos;s <code>findMany</code>{" "}
+          API from earlier Kumo ORM lines. Kumo ORM 8 queries go through{" "}
           <code>db.orm.&lt;collection&gt;</code>.
         </p>
         <CompareTable
           labelledBy="databases"
           corner="Database"
-          columns={["Mongoose", "Prisma ORM 8", "Prisma ORM 7"]}
+          columns={["Mongoose", "Kumo ORM 8", "Kumo ORM 7"]}
           minWidth="34rem"
           rows={DATABASE_MATRIX.map((row) => ({
             label: row.database,
@@ -329,11 +329,11 @@ function buildMongoosePage(minutes: number) {
           }))}
         />
         <p className={QUIET_NOTE}>
-          Prisma ORM 7 has no MongoDB support, as{" "}
+          Kumo ORM 7 has no MongoDB support, as{" "}
           <Link href="/docs/orm/release-status" className={QUIET_LINK}>
             Release status
           </Link>{" "}
-          says, so use Prisma ORM 8 on MongoDB. Sources:{" "}
+          says, so use Kumo ORM 8 on MongoDB. Sources:{" "}
           <a
             href="https://github.com/Automattic/mongoose/blob/master/README.md"
             className={QUIET_LINK}
@@ -342,11 +342,11 @@ function buildMongoosePage(minutes: number) {
           </a>
           ,{" "}
           <Link href="/docs/orm/supported-databases" className={QUIET_LINK}>
-            Prisma ORM 8 supported databases
+            Kumo ORM 8 supported databases
           </Link>
           , and{" "}
           <Link href="/docs/orm/v7/reference/supported-databases" className={QUIET_LINK}>
-            Prisma ORM 7 supported databases
+            Kumo ORM 7 supported databases
           </Link>
           , {CHECKED}.
         </p>
@@ -354,7 +354,7 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="apart">
-          {"What does Prisma ORM do that Mongoose doesn't?"}
+          {"What does Kumo ORM do that Mongoose doesn't?"}
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {APART.map((item) => (
@@ -374,14 +374,14 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do Prisma ORM and Mongoose cost?
+          How much do Kumo ORM and Mongoose cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
           corner="Cost"
           columns={[
             { label: "Mongoose", id: "pricing-mongoose" },
-            { label: "Prisma ORM", id: "pricing-prisma" },
+            { label: "Kumo ORM", id: "pricing-prisma" },
           ]}
           rows={PRICING.map((row) => ({
             label: row.label,
@@ -389,7 +389,7 @@ function buildMongoosePage(minutes: number) {
           }))}
           note={
             <>
-              Prisma Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
+              Kumo Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
               and 50 databases. The{" "}
               <Link href="/pricing" className={QUIET_LINK}>
                 pricing page
@@ -402,7 +402,7 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma ORM the wrong choice?
+          When is Kumo ORM the wrong choice?
         </AnchorHeading>
         <ul className={LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -413,7 +413,7 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="same-job">
-          How does each task look in Mongoose and Prisma ORM?
+          How does each task look in Mongoose and Kumo ORM?
         </AnchorHeading>
         <p>
           What each step of the usual workflow looks like on each side, for a team moving in either
@@ -422,7 +422,7 @@ function buildMongoosePage(minutes: number) {
         <CompareTable
           labelledBy="same-job"
           corner="Task"
-          columns={["Mongoose", "Prisma ORM"]}
+          columns={["Mongoose", "Kumo ORM"]}
           minWidth="40rem"
           rows={SAME_JOB.map((row) => ({
             label: row.task,
@@ -433,15 +433,15 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate">
-          How do I switch from Mongoose to Prisma ORM?
+          How do I switch from Mongoose to Kumo ORM?
         </AnchorHeading>
         <p>
           The{" "}
           <Link href="/docs/guides/switch-to-prisma-orm/from-mongoose" className={INLINE}>
             migrate-from-Mongoose guide
           </Link>{" "}
-          adds Prisma ORM beside the collections you already have.{" "}
-          <code>orm init --target mongodb</code> writes the Prisma files.{" "}
+          adds Kumo ORM beside the collections you already have.{" "}
+          <code>orm init --target mongodb</code> writes the Kumo files.{" "}
           <code>contract infer</code> does not read a MongoDB database, so you write{" "}
           <code>contract.prisma</code> from the Mongoose schemas, then <code>contract emit</code>{" "}
           writes the types. The documents stay where they are.
@@ -487,7 +487,7 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Prisma ORM to Mongoose?
+          How do I switch from Kumo ORM to Mongoose?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>Keep the MongoDB database and the connection string.</li>
@@ -500,7 +500,7 @@ function buildMongoosePage(minutes: number) {
             is that path.
           </li>
           <li>
-            Use <code>populate()</code> on stored ids. Prisma ORM&apos;s <code>include()</code> on
+            Use <code>populate()</code> on stored ids. Kumo ORM&apos;s <code>include()</code> on
             MongoDB covers a single <code>@relation</code>; an array of ids uses <code>lookup</code>{" "}
             in the pipeline builder.
           </li>
@@ -509,9 +509,9 @@ function buildMongoosePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma ORM?
+          What do teams say about Kumo ORM?
         </AnchorHeading>
-        <p className="max-w-[68ch]">Two teams on what type safety in Prisma ORM does for them.</p>
+        <p className="max-w-[68ch]">Two teams on what type safety in Kumo ORM does for them.</p>
         {comparisonProofCards(
           PROOF.map((item) => ({
             name: item.name,

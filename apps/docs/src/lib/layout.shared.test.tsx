@@ -57,7 +57,7 @@ function renderNavTitle(pathname = "/", sections: PageTree.Folder[] = []) {
 test("every anchor in the docs navbar title has an accessible name", () => {
   const found = anchors(renderNavTitle());
 
-  assert.equal(found.length, 2, "expected the Prisma lockup and the docs wordmark");
+  assert.equal(found.length, 2, "expected the Kumo lockup and the docs wordmark");
   for (const anchor of found) {
     assert.ok(
       anchor.text.length > 0 || anchor.ariaLabel.length > 0,
@@ -66,12 +66,12 @@ test("every anchor in the docs navbar title has an accessible name", () => {
   }
 });
 
-test("the Prisma lockup link is named for both assistive tech and text-only crawlers", () => {
+test("the Kumo lockup link is named for both assistive tech and text-only crawlers", () => {
   const lockup = anchors(renderNavTitle()).find((a) => a.href === "https://www.prisma.io");
 
   assert.ok(lockup, "expected a link to www.prisma.io");
-  assert.equal(lockup.ariaLabel, "Prisma home");
-  assert.equal(lockup.text, "Prisma home", "expected visually hidden anchor text");
+  assert.equal(lockup.ariaLabel, "Kumo home");
+  assert.equal(lockup.text, "Kumo home", "expected visually hidden anchor text");
 });
 
 test("the docs wordmark link keeps its visible text but is no longer a generic anchor", () => {
@@ -79,13 +79,13 @@ test("the docs wordmark link keeps its visible text but is no longer a generic a
   const wordmark = anchors(html).find((a) => a.href === "/");
 
   assert.ok(wordmark, "expected a link to the docs root");
-  assert.equal(wordmark.ariaLabel, "Prisma documentation home");
+  assert.equal(wordmark.ariaLabel, "Kumo documentation home");
   assert.ok(
     wordmark.text.startsWith("docs"),
     `expected the visible "docs" wordmark, got "${wordmark.text}"`,
   );
   assert.ok(
-    html.includes('<span class="sr-only">Prisma documentation home</span>'),
+    html.includes('<span class="sr-only">Kumo documentation home</span>'),
     "expected a visually hidden, specific anchor text",
   );
 });
@@ -97,14 +97,14 @@ test("the lockup images are decorative and keep their alt text", () => {
 
   assert.equal(images.length, 3, "expected the light and dark lockup plus the square mark");
   for (const attributes of images) {
-    assert.match(attributes, /alt="Prisma"/);
+    assert.match(attributes, /alt="Kumo"/);
     assert.match(attributes, /aria-hidden="true"/);
     assert.doesNotMatch(attributes, /aria-label=/, "the link names itself, the image should not");
   }
 });
 
 test("inside a section the navbar title ends with that section", () => {
-  // `Prisma / docs / Composer`: the sidebar no longer repeats the section's
+  // `Kumo / docs / Composer`: the sidebar no longer repeats the section's
   // name under "All docs", so the header carries it.
   const found = anchors(renderNavTitle("/composer/quickstart", [composerSection]));
 

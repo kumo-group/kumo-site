@@ -49,7 +49,7 @@ export function BrandKitMascot() {
             <Texture opacity={0.06} blend="multiply" />
             <Image
               src={LEAD}
-              alt={`The Prisma mascot, ${MASCOT_NAME}, smiling`}
+              alt={`The Kumo mascot, ${MASCOT_NAME}, smiling`}
               width={1254}
               height={1254}
               sizes="16rem"

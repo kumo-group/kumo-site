@@ -1,6 +1,6 @@
 /**
  * Docs URLs from earlier versions of the docs, which the "Docs pages removed in
- * earlier versions of the docs" and "Prisma 7 URL cutover" blocks in
+ * earlier versions of the docs" and "Kumo 7 URL cutover" blocks in
  * apps/docs/next.config.mjs answer.
  *
  * `retired-docs-redirects.fixture.json` lists each historical URL with the page
@@ -11,8 +11,8 @@
  * redirect, and that page has to be one the docs sitemap lists: an MDX page
  * that is not `noindex` and not a compatibility stub.
  *
- * `PRISMA_7_CUTOVER` below does the same for the Prisma 7 URLs that moved to
- * /v7 when Prisma 8 became the default docs version.
+ * `PRISMA_7_CUTOVER` below does the same for the Kumo 7 URLs that moved to
+ * /v7 when Kumo 8 became the default docs version.
  */
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -134,29 +134,29 @@ test("no redirect answers a docs page, apart from the compatibility stubs", () =
 });
 
 /**
- * Every source in the "Prisma 7 URL cutover" block apart from the
+ * Every source in the "Kumo 7 URL cutover" block apart from the
  * /cli/{migrate,dev,db,console} entries (seven: an exact entry and a `:path+`
  * wildcard for each, except /cli/dev, which is the current `dev` page and has
  * only the wildcard), with the page it reaches. An old URL
- * goes to the Prisma 8 page only where that page covers the same single topic;
+ * goes to the Kumo 8 page only where that page covers the same single topic;
  * otherwise it goes to its /v7 twin. For a wildcard, one URL under its prefix
- * stands in here, and the "pre-v7 URL of every Prisma 7 page" test below
+ * stands in here, and the "pre-v7 URL of every Kumo 7 page" test below
  * covers every page. Each URL's `.md` copy has to reach the page's `.md` copy
  * the same way.
  */
 const PRISMA_7_CUTOVER: Record<string, string> = {
-  // Prisma 8 pages on the same single topic.
+  // Kumo 8 pages on the same single topic.
   "/docs/orm/prisma-client/queries/relation-queries": "/docs/orm/fundamentals/relations-and-joins",
   "/docs/orm/prisma-client/queries/transactions": "/docs/orm/fundamentals/transactions",
   "/docs/orm/prisma-client/type-safety": "/docs/orm/fundamentals/types",
   "/docs/prisma-orm/quickstart/prisma-postgres": "/docs/prisma-postgres/quickstart/prisma-orm",
   "/docs/prisma-orm/add-to-existing-project/prisma-postgres":
     "/docs/prisma-orm/add-to-existing-project/postgresql",
-  // The Prisma 8 upgrade guide.
+  // The Kumo 8 upgrade guide.
   "/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-8":
     "/docs/guides/upgrade-prisma-orm",
-  // Pages whose topic Prisma 8 merges into a broader page, splits across
-  // several or rebuilds (Prisma Migrate): their /v7 twin.
+  // Pages whose topic Kumo 8 merges into a broader page, splits across
+  // several or rebuilds (Kumo Migrate): their /v7 twin.
   "/docs/orm/prisma-client": "/docs/orm/v7/prisma-client",
   "/docs/orm/prisma-client/queries/crud": "/docs/orm/v7/prisma-client/queries/crud",
   "/docs/orm/prisma-client/queries/select-fields":
@@ -183,7 +183,7 @@ const PRISMA_7_CUTOVER: Record<string, string> = {
   "/docs/orm/prisma-migrate/workflows/customizing-migrations":
     "/docs/orm/v7/prisma-migrate/workflows/customizing-migrations",
   // Never a page; vercel.json answers it ahead of the /orm/prisma-migrate/:path+
-  // wildcard. The Prisma 7 guide with that title, like the other Prisma Migrate URLs.
+  // wildcard. The Kumo 7 guide with that title, like the other Kumo Migrate URLs.
   "/docs/orm/prisma-migrate/workflows/expand-and-contract":
     "/docs/guides/v7/database/data-migration",
   // Page-to-page to the /v7 tree.
@@ -231,16 +231,16 @@ const PRISMA_7_CUTOVER: Record<string, string> = {
   ),
 };
 
-/** The text of the "Prisma 7 URL cutover" block in apps/docs/next.config.mjs. */
+/** The text of the "Kumo 7 URL cutover" block in apps/docs/next.config.mjs. */
 function cutoverBlock(): string {
   const text = readFileSync(path.join(repoRoot, "apps/docs/next.config.mjs"), "utf8");
-  const start = text.indexOf("── Prisma 7 URL cutover");
+  const start = text.indexOf("── Kumo 7 URL cutover");
   const end = text.indexOf("// ────", start + 1);
-  assert.ok(start !== -1 && end !== -1, "the Prisma 7 URL cutover block was not found");
+  assert.ok(start !== -1 && end !== -1, "the Kumo 7 URL cutover block was not found");
   return text.slice(start, end);
 }
 
-test("every Prisma 7 cutover URL and its .md copy reach the page in one permanent redirect", () => {
+test("every Kumo 7 cutover URL and its .md copy reach the page in one permanent redirect", () => {
   const failures: string[] = [];
   for (const [page, target] of Object.entries(PRISMA_7_CUTOVER)) {
     if (!pages.has(target)) failures.push(`${target}: not a docs sitemap page`);
@@ -304,7 +304,7 @@ test("moved pages reach their page in one redirect from their /v8 and /next copi
 });
 
 test("/guides/upgrade-prisma-orm/v8 is a temporary redirect to the upgrade guide", () => {
-  // prisma/orm#31151 links the Prisma 7 CLI's update notice here, and
+  // prisma/orm#31151 links the Kumo 7 CLI's update notice here, and
   // a dedicated v8 page may take the URL later, so a browser must not cache
   // this redirect. The next.config.mjs entry is the only rule for the URL
   // (prisma/web#8889, which would have added a twin to vercel.json, was
@@ -323,11 +323,11 @@ test("/guides/upgrade-prisma-orm/v8 is a temporary redirect to the upgrade guide
   assert.deepEqual(failures, [], failures.join("\n"));
 });
 
-test("every entry in the Prisma 7 cutover block is permanent and pinned above", () => {
+test("every entry in the Kumo 7 cutover block is permanent and pinned above", () => {
   // Browsers and crawlers cache a permanent redirect, so a destination change
   // here should be a deliberate edit of PRISMA_7_CUTOVER too.
   const block = cutoverBlock();
-  assert.doesNotMatch(block, /permanent:\s*false/, "a Prisma 7 cutover entry is temporary");
+  assert.doesNotMatch(block, /permanent:\s*false/, "a Kumo 7 cutover entry is temporary");
   const sources = [...block.matchAll(/\bsource:\s*"([^"]+)"/g)].map(([, source]) => source);
   assert.ok(sources.length >= 60, `expected the full cutover block, got ${sources.length} entries`);
   const pinned = Object.keys(PRISMA_7_CUTOVER);
@@ -342,7 +342,7 @@ test("every entry in the Prisma 7 cutover block is permanent and pinned above", 
   assert.deepEqual(unpinned, [], `no PRISMA_7_CUTOVER entry exercises: ${unpinned.join(", ")}`);
 });
 
-test("the pre-v7 URL of every Prisma 7 page reaches a page in one permanent redirect", () => {
+test("the pre-v7 URL of every Kumo 7 page reaches a page in one permanent redirect", () => {
   // Each wildcard in the block maps a prefix onto its /v7 tree, so the old URL
   // of any page there, or of any /v7 URL another entry redirects, must not
   // stop at a /v7 URL that redirects again.
@@ -378,7 +378,7 @@ test("the pre-v7 URL of every Prisma 7 page reaches a page in one permanent redi
       if (next) failures.push(`${old}: -> ${hop.destination} -> ${next.destination}`);
     }
   }
-  assert.ok(checked > 100, `expected the Prisma 7 pages, checked ${checked}`);
+  assert.ok(checked > 100, `expected the Kumo 7 pages, checked ${checked}`);
   assert.deepEqual(failures, [], failures.join("\n"));
 });
 
@@ -401,7 +401,7 @@ test("URL history follows redirects before counting compatibility stubs as pages
 });
 
 /**
- * Old ORM URLs that land on a Prisma 7 page that does not exist: links and
+ * Old ORM URLs that land on a Kumo 7 page that does not exist: links and
  * crawlers still request these under /docs/orm/v7/, and the same path without
  * the version (/docs/orm/<path>) used to reach that missing /v7 page through
  * the cutover wildcards. Each entry is the path after /docs/orm/v7/ and the

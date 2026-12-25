@@ -7,10 +7,10 @@
  * sidebar next to it. This check walks the Latest guides tree from
  * `guides/meta.json` (skipping the `v7` tree) and fails when a guide is:
  *
- * - neither linked from the overview nor marked as a Prisma ORM 7 guide
- *   (`:::note[This guide uses Prisma ORM 7]`), or
- * - marked as a Prisma ORM 7 guide but still linked from the overview, which
- *   lists only guides that work on Prisma 8.
+ * - neither linked from the overview nor marked as a Kumo ORM 7 guide
+ *   (`:::note[This guide uses Kumo ORM 7]`), or
+ * - marked as a Kumo ORM 7 guide but still linked from the overview, which
+ *   lists only guides that work on Kumo 8.
  *
  * Pages that are deliberately not on the overview go in `NOT_ON_OVERVIEW`, each
  * with its reason. No dev server or content loader needed.
@@ -23,14 +23,14 @@ const docsRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "content", 
 const guidesRoot = join(docsRoot, "guides");
 const overviewFile = join(guidesRoot, "index.mdx");
 
-/** The Prisma ORM 7 marker, as the note's exact title. */
-const ORM7_NOTE = ":::note[This guide uses Prisma ORM 7]";
+/** The Kumo ORM 7 marker, as the note's exact title. */
+const ORM7_NOTE = ":::note[This guide uses Kumo ORM 7]";
 
 /** Latest guides that stay off the overview on purpose, by URL, with why. */
 const NOT_ON_OVERVIEW: Record<string, string> = {
   "/guides/making-guides": "How to write a guide, for contributors, not readers.",
   "/guides/upgrade-prisma-orm/v7":
-    "Upgrades that stay on Prisma ORM 7; the overview lists Prisma 8.",
+    "Upgrades that stay on Kumo ORM 7; the overview lists Kumo 8.",
   "/guides/upgrade-prisma-orm/v6": "Upgrades between older versions, listed in the sidebar.",
   "/guides/upgrade-prisma-orm/v5": "Upgrades between older versions, listed in the sidebar.",
   "/guides/upgrade-prisma-orm/v4": "Upgrades between older versions, listed in the sidebar.",
@@ -38,7 +38,7 @@ const NOT_ON_OVERVIEW: Record<string, string> = {
   "/guides/upgrade-prisma-orm/v1": "Upgrades between older versions, listed in the sidebar.",
 };
 
-/** The Prisma ORM 7 guides tree, at the guides root: never the Latest map. */
+/** The Kumo ORM 7 guides tree, at the guides root: never the Latest map. */
 const VERSION_TREE = join(guidesRoot, "v7");
 
 type Guide = { url: string; file: string; orm7: boolean };
@@ -110,7 +110,7 @@ for (const guide of guides) {
 
   if (guide.orm7 && onOverview) {
     problems.push(
-      `${where}: marked as a Prisma ORM 7 guide but linked from the overview, which lists Prisma 8 guides. Remove its link, or drop the note once it is ported.`,
+      `${where}: marked as a Kumo ORM 7 guide but linked from the overview, which lists Kumo 8 guides. Remove its link, or drop the note once it is ported.`,
     );
   } else if (!guide.orm7 && !onOverview && !(guide.url in NOT_ON_OVERVIEW)) {
     problems.push(
@@ -133,5 +133,5 @@ if (problems.length > 0) {
 
 const orm7 = guides.filter((guide) => guide.orm7).length;
 console.log(
-  `Guides overview: ${guides.length} Latest guides checked (${orm7} marked Prisma ORM 7, ${Object.keys(NOT_ON_OVERVIEW).length} off the overview on purpose).`,
+  `Guides overview: ${guides.length} Latest guides checked (${orm7} marked Kumo ORM 7, ${Object.keys(NOT_ON_OVERVIEW).length} off the overview on purpose).`,
 );

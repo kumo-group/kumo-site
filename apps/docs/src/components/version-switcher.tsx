@@ -80,7 +80,7 @@ export function VersionSwitcher({
       getGuidesVersionFromPathname(pathname) ??
       getOrmVersionFromPathname(pathname));
   const currentVersion = detectedVersion ?? null;
-  // Getting Started, Guides, and the CLI exist only for Latest (Prisma 8) and
+  // Getting Started, Guides, and the CLI exist only for Latest (Kumo 8) and
   // v7; the ORM section lists every version, including v6.
   const visibleVersions =
     isGettingStartedVersion || isGuidesVersion || isCliVersion

@@ -66,11 +66,11 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: {
-    default: "Prisma Documentation",
-    template: "%s | Prisma Documentation",
+    default: "Kumo Documentation",
+    template: "%s | Kumo Documentation",
   },
   description:
-    "Documentation for Prisma ORM, Prisma Postgres, Prisma Accelerate, and the Prisma ecosystem. Build type-safe database applications with ease.",
+    "Documentation for Kumo ORM, Kumo Postgres, Kumo Accelerate, and the Kumo ecosystem. Build type-safe database applications with ease.",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -101,7 +101,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "CollectionPage",
-              name: "Prisma Documentation",
+              name: "Kumo Documentation",
               url: "https://www.prisma.io/docs",
               // @ids must match the nodes apps/site emits verbatim, which build
               // off an origin with no trailing slash.
@@ -166,7 +166,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             border: 0,
           }}
         >
-          For the complete Prisma documentation index optimized for AI agents, see{" "}
+          For the complete Kumo documentation index optimized for AI agents, see{" "}
           <a href="https://www.prisma.io/docs/llms.txt" tabIndex={-1}>
             https://www.prisma.io/docs/llms.txt
           </a>
@@ -192,9 +192,9 @@ export default function Layout({ children }: { children: ReactNode }) {
           className="prisma-next-banner text-fd-foreground"
         >
           <div className="prisma-next-banner-content flex w-full items-center justify-center gap-2 pr-8 text-xs sm:text-sm">
-            <span className="font-semibold">Prisma ORM 8 is here.</span>
+            <span className="font-semibold">Kumo ORM 8 is here.</span>
             <span className="hidden text-fd-muted-foreground sm:inline">
-              The docs now default to Prisma ORM 8. Prisma ORM 7 docs stay at /orm/v7.
+              The docs now default to Kumo ORM 8. Kumo ORM 7 docs stay at /orm/v7.
             </span>
             <Link
               href="/getting-started"

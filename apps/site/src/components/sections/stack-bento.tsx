@@ -54,7 +54,7 @@ const HOME_CONTENT: StackBentoContent = {
       "Unikernel microVMs on bare metal, single-digit ms boot",
       "Operation-based pricing with spend limits, no bill shock",
       "A preview database per feature branch, integrated with hosting previews",
-      "Works with any ORM if you're not using Prisma's",
+      "Works with any ORM if you're not using Kumo's",
       "Query Insights built in: spot slow queries and get an agent-ready prompt to fix them",
     ],
   },
@@ -62,7 +62,7 @@ const HOME_CONTENT: StackBentoContent = {
     body: "TypeScript app hosting on the same platform and in the same region as your database, so your agent can deploy, debug, and redeploy end-to-end.",
     bullets: [
       "Bun runtime on bare metal",
-      "Co-located with Prisma Postgres, single-digit ms query latency",
+      "Co-located with Kumo Postgres, single-digit ms query latency",
       "WebSocket servers and streaming HTTP responses",
       "Use waitUntil for short background tasks. Run continuous workers separately.",
       <>
@@ -126,13 +126,13 @@ export function StackBento({
       </Reveal>
 
       <div className="mx-auto mt-16 flex max-w-site flex-col">
-        {/* Prisma ORM — the foundation, full width */}
+        {/* Kumo ORM — the foundation, full width */}
         <Reveal className="overflow-hidden rounded-2xl border border-contrast/[0.06] bg-card">
           <div className="grid lg:grid-cols-2">
             <OrmIllustration />
             <div className="p-7 max-lg:order-last sm:p-9 lg:order-first">
               <RoleKicker color="bg-prism-cyan-400">Type-safe data layer</RoleKicker>
-              <h3 className="mt-3 text-2xl">Prisma ORM</h3>
+              <h3 className="mt-3 text-2xl">Kumo ORM</h3>
               <p className="mt-3 text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
                 {orm.body}
               </p>
@@ -141,7 +141,7 @@ export function StackBento({
                   <Bullet key={i}>{bullet}</Bullet>
                 ))}
               </ul>
-              <LearnMore href="/orm" product="Prisma ORM" />
+              <LearnMore href="/orm" product="Kumo ORM" />
             </div>
           </div>
         </Reveal>
@@ -152,13 +152,13 @@ export function StackBento({
           gradient="from-prism-cyan-400 to-prism-yellow-400"
         />
 
-        {/* Prisma Postgres — full-width row, illustration left */}
+        {/* Kumo Postgres — full-width row, illustration left */}
         <Reveal className="overflow-hidden rounded-2xl border border-contrast/[0.06] bg-card">
           <div className="grid lg:grid-cols-2">
             <PostgresIllustration />
             <div className="p-7 sm:p-9">
               <RoleKicker color="bg-prism-yellow-400">Managed database</RoleKicker>
-              <h3 className="mt-3 text-2xl">Prisma Postgres</h3>
+              <h3 className="mt-3 text-2xl">Kumo Postgres</h3>
               <p className="mt-3 text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
                 {postgres.body}
               </p>
@@ -167,7 +167,7 @@ export function StackBento({
                   <Bullet key={i}>{bullet}</Bullet>
                 ))}
               </ul>
-              <LearnMore href="/postgres" product="Prisma Postgres" />
+              <LearnMore href="/postgres" product="Kumo Postgres" />
             </div>
           </div>
         </Reveal>
@@ -178,13 +178,13 @@ export function StackBento({
           gradient="from-prism-yellow-400 to-prism-red-500"
         />
 
-        {/* Prisma Compute — full-width row, illustration right */}
+        {/* Kumo Compute — full-width row, illustration right */}
         <Reveal className="overflow-hidden rounded-2xl border border-contrast/[0.06] bg-card">
           <div className="grid lg:grid-cols-2">
             <ComputeIllustration />
             <div className="flex flex-col p-7 max-lg:order-last sm:p-9 lg:order-first">
               <RoleKicker color="bg-prism-red-500">App hosting</RoleKicker>
-              <h3 className="mt-3 text-2xl">Prisma Compute</h3>
+              <h3 className="mt-3 text-2xl">Kumo Compute</h3>
               <p className="mt-3 text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
                 {compute.body}
               </p>
@@ -193,7 +193,7 @@ export function StackBento({
                   <Bullet key={i}>{bullet}</Bullet>
                 ))}
               </ul>
-              <LearnMore href="/compute" product="Prisma Compute" className="mt-auto pt-5" />
+              <LearnMore href="/compute" product="Kumo Compute" className="mt-auto pt-5" />
             </div>
           </div>
         </Reveal>
@@ -214,12 +214,12 @@ export function StackBento({
               <IconTile className="size-14">
                 <Table className="size-6 text-foreground" />
               </IconTile>
-              <h4 className="mt-5 text-xl">Prisma Studio</h4>
+              <h4 className="mt-5 text-xl">Kumo Studio</h4>
               <em className="mt-0.5 block text-sm text-muted-foreground">to inspect your data</em>
               <p className="mt-3 text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
                 {studio.body}
               </p>
-              <LearnMore href="/studio" product="Prisma Studio" />
+              <LearnMore href="/studio" product="Kumo Studio" />
             </div>
             <div>
               <IconTile className="size-14">

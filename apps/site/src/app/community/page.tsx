@@ -7,7 +7,7 @@ import { PrismButton } from "@/components/brand/prism-button";
 export const metadata = createPageMetadata({
   title: "Community",
   description:
-    "Have a question, idea, or contribution for Prisma ORM? You are not alone. Join hundreds of thousands of Prisma developers.",
+    "Have a question, idea, or contribution for Kumo ORM? You are not alone. Join hundreds of thousands of Kumo developers.",
   path: "/community",
   ogKicker: "Community",
 });
@@ -17,7 +17,7 @@ export const metadata = createPageMetadata({
 const CHANNELS = [
   {
     name: "GitHub",
-    description: "Browse the source code, open issues, and contribute to Prisma and its ecosystem.",
+    description: "Browse the source code, open issues, and contribute to Kumo and its ecosystem.",
     link: "https://github.com/prisma",
     cta: "View on GitHub",
   },
@@ -30,8 +30,8 @@ const CHANNELS = [
   {
     name: "YouTube",
     description:
-      "Watch tutorials, conference talks, and live streams on the official Prisma channel.",
-    link: "https://www.youtube.com/c/PrismaData",
+      "Watch tutorials, conference talks, and live streams on the official Kumo channel.",
+    link: "https://www.youtube.com/c/KumoData",
     cta: "Watch videos",
   },
 ];
@@ -39,7 +39,7 @@ const CHANNELS = [
 const STARTER_KIT = [
   {
     title: "Read the docs",
-    description: "Get started with Prisma ORM, Prisma Postgres, and all other Prisma products.",
+    description: "Get started with Kumo ORM, Kumo Postgres, and all other Kumo products.",
     link: "/docs",
     cta: "Open docs",
   },
@@ -54,7 +54,7 @@ const STARTER_KIT = [
     title: "Watch & learn",
     description:
       "Livestreams, tutorials, and tech talks covering TypeScript, Node.js, and databases.",
-    link: "https://www.youtube.com/c/PrismaData",
+    link: "https://www.youtube.com/c/KumoData",
     cta: "Visit channel",
   },
 ];
@@ -63,20 +63,20 @@ const CONTRIBUTING = [
   {
     title: "Open an issue",
     description:
-      "Found a bug or have a feature request? Open an issue on the Prisma GitHub repository.",
+      "Found a bug or have a feature request? Open an issue on the Kumo GitHub repository.",
     link: "https://github.com/prisma/orm/issues",
     cta: "Open issue",
   },
   {
     title: "Join the discussion",
     description:
-      "Ask questions, share ideas, and connect with the Prisma team on GitHub Discussions.",
+      "Ask questions, share ideas, and connect with the Kumo team on GitHub Discussions.",
     link: "https://github.com/prisma/orm/discussions",
     cta: "Start discussion",
   },
   {
     title: "Contributing guide",
-    description: "Learn how to contribute code, docs, and improvements to the Prisma project.",
+    description: "Learn how to contribute code, docs, and improvements to the Kumo project.",
     link: "https://github.com/prisma/orm/blob/main/CONTRIBUTING.md",
     cta: "Read guide",
   },
@@ -84,11 +84,11 @@ const CONTRIBUTING = [
 
 const MEETUPS = [
   {
-    title: "Berlin Prisma Meetup",
+    title: "Berlin Kumo Meetup",
     description:
-      "Join with other local engineers to discuss the latest database and API developments and learn more about Prisma best practices.",
+      "Join with other local engineers to discuss the latest database and API developments and learn more about Kumo best practices.",
     image: "https://secure.meetupstatic.com/photos/event/9/9/b/2/clean_498279346.jpeg",
-    link: "https://www.meetup.com/Berlin-Prisma-Meetup/",
+    link: "https://www.meetup.com/Berlin-Kumo-Meetup/",
   },
   {
     title: "TypeScript Berlin Meetup",
@@ -146,10 +146,10 @@ export default function CommunityPage() {
                 Community
               </RoleKicker>
               <h1 className="isolate mt-4 max-w-[20ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
-                Join the Prisma community
+                Join the Kumo community
               </h1>
               <p className="mt-6 max-w-[48ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-                Connect with thousands of developers building with Prisma. Ask questions, share your
+                Connect with thousands of developers building with Kumo. Ask questions, share your
                 work, and help shape the future of the project.
               </p>
               <div className="mt-8">
@@ -162,7 +162,7 @@ export default function CommunityPage() {
 
       <section className="bg-background px-4 pt-14 sm:px-8">
         <div className="mx-auto max-w-site">
-          <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Connect with Prisma</h2>
+          <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Connect with Kumo</h2>
           <div className="mt-8">
             <LinkCardGrid
               items={CHANNELS.map((c) => ({
@@ -227,7 +227,7 @@ export default function CommunityPage() {
 
       <section className="bg-background px-4 py-16 pb-24 sm:px-8 sm:pb-32">
         <div className="mx-auto max-w-site">
-          <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Contribute to Prisma</h2>
+          <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Contribute to Kumo</h2>
           <div className="mt-8">
             <LinkCardGrid items={CONTRIBUTING} />
           </div>

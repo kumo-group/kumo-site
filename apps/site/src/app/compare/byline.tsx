@@ -22,7 +22,7 @@ export type ComparisonDate = {
 /**
  * Martin's profiles from the blog E-E-A-T author bios
  * (`apps/blog/src/lib/author-bios.ts`). GitHub was checked live: the
- * `vanrensbird` account is named Martin Janse van Rensburg and lists Prisma.
+ * `vanrensbird` account is named Martin Janse van Rensburg and lists Kumo.
  * LinkedIn and X are the same URLs the team maintains on that bio. Do not add
  * other authors' URLs here unless they are confirmed the same way.
  */

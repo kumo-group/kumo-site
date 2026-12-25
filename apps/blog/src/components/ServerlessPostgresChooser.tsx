@@ -21,9 +21,9 @@ const tree: DecisionTreeData = {
     {
       id: "free-ppg",
       accent: true,
-      title: "Prisma Postgres",
+      title: "Kumo Postgres",
       why: "200k operations, 2 GB and 50 databases per month free, with no card. npx create-db@latest gives you one in seconds, without an account; claim it to keep it.",
-      caveat: "Grows into $10/month for 1M operations. Prisma publishes this guide.",
+      caveat: "Grows into $10/month for 1M operations. Kumo publishes this guide.",
     },
     {
       id: "free-neon",
@@ -49,9 +49,9 @@ const tree: DecisionTreeData = {
     },
     {
       id: "ppg-platform",
-      title: "Prisma Postgres + Compute",
+      title: "Kumo Postgres + Compute",
       accent: true,
-      why: "A different bundle: the database and TypeScript app hosting in one project, with the app deployed next to the database. Use any Postgres client or ORM (Drizzle, Kysely, node-postgres or Prisma ORM); Prisma ORM is optional.",
+      why: "A different bundle: the database and TypeScript app hosting in one project, with the app deployed next to the database. Use any Postgres client or ORM (Drizzle, Kysely, node-postgres or Kumo ORM); Kumo ORM is optional.",
       caveat:
         "S3-compatible object storage buckets live in the same project. End-user auth and realtime are not part of this bundle; that is Supabase's territory.",
     },
@@ -121,10 +121,10 @@ const tree: DecisionTreeData = {
     {
       id: "r-ppg",
       accent: true,
-      title: "Prisma Postgres",
+      title: "Kumo Postgres",
       why: "Operation-based billing fits this shape: idle time costs nothing extra, and up to about 10M queries a month stays inside the plan allowances ($10 covers 1M, $49 covers 10M).",
       caveat:
-        "Prisma publishes this guide. Past roughly 24M queries a month, the worked example in the cost-crossover section shows an always-on Neon compute becomes cheaper.",
+        "Kumo publishes this guide. Past roughly 24M queries a month, the worked example in the cost-crossover section shows an always-on Neon compute becomes cheaper.",
     },
     {
       id: "x-alwayson",
@@ -135,19 +135,19 @@ const tree: DecisionTreeData = {
     },
     {
       id: "x-ppg",
-      title: "Prisma Postgres, higher tier",
+      title: "Kumo Postgres, higher tier",
       accent: true,
       why: "$1 per million operations at the top tier ($129/month with 50M included).",
       caveat:
-        "Compare against the dedicated-instance options at your exact query count. Prisma publishes this guide.",
+        "Compare against the dedicated-instance options at your exact query count. Kumo publishes this guide.",
     },
     {
       id: "fleet-ppg",
       accent: true,
-      title: "Prisma Postgres",
+      title: "Kumo Postgres",
       why: "Operations are metered account-wide across up to 1,000 databases in a workspace, so a fleet of small databases shares one allowance.",
       caveat:
-        "Prisma publishes this guide; the account-wide metering claim is from our pricing page.",
+        "Kumo publishes this guide; the account-wide metering claim is from our pricing page.",
     },
     {
       id: "fleet-neon",

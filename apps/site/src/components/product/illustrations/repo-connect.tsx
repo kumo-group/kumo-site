@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { ACCENT_CHIP, ACCENT_PANEL, CardChrome, HeroPanel, LiveStatus, StatRow } from "./parts";
 
 // Stop one of the /compute hero tour — "Connect". The console's get-started
-// screen as an abstraction: connect the repo for deploy on push (Prisma Builds
+// screen as an abstraction: connect the repo for deploy on push (Kumo Builds
 // builds and deploys every push, with no workflow file), or run one command
 // from your machine. Real: the CLI line, the GitHub App install step, the repo
 // and branch shape, the service names a module.ts declares (this panel shows
@@ -14,7 +14,7 @@ import { ACCENT_CHIP, ACCENT_PANEL, CardChrome, HeroPanel, LiveStatus, StatRow }
 
 export function RepoConnect() {
   return (
-    <HeroPanel label="Illustration of the first step of deploying on Prisma Compute: connecting a GitHub repository on the main branch for deploy on push, or deploying straight from your machine with one command, with the app's services declared in module.ts">
+    <HeroPanel label="Illustration of the first step of deploying on Kumo Compute: connecting a GitHub repository on the main branch for deploy on push, or deploying straight from your machine with one command, with the app's services declared in module.ts">
       <CardChrome file="get started" right={<LiveStatus>database ready</LiveStatus>} />
 
       <div className="flex flex-1 flex-col justify-between gap-4 px-5 py-5">
@@ -53,7 +53,7 @@ export function RepoConnect() {
               raised about CTA prominence. */}
           <span className="flex items-center justify-center gap-1.5 rounded-md bg-foreground px-3 py-2 text-[0.6875rem] font-semibold text-background">
             <Github className="size-3" />
-            Install Prisma on GitHub
+            Install Kumo on GitHub
           </span>
         </div>
 

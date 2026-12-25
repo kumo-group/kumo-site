@@ -73,7 +73,7 @@ export function createSiteStructuredData() {
             availableLanguage: "English",
           },
         ],
-        // Prisma Data, Inc.'s Delaware address, as the Terms of Service state it
+        // Kumo Data, Inc.'s Delaware address, as the Terms of Service state it
         // for the copyright agent (lib/legal/terms.tsx).
         address: {
           "@type": "PostalAddress",
@@ -98,7 +98,7 @@ export function createSiteStructuredData() {
         "@type": "WebSite",
         "@id": `${baseUrl}#website`,
         name: SITE_NAME,
-        alternateName: "Prisma.io",
+        alternateName: "Kumo.io",
         url: baseUrl,
         description,
         publisher: {
@@ -149,7 +149,7 @@ export function createSoftwareApplicationStructuredData({
   downloadUrl?: string;
   /** Screenshot path or URL. */
   image?: string;
-  /** Who built it, when it is not Prisma. */
+  /** Who built it, when it is not Kumo. */
   author?: { name: string; url: string };
   /**
    * Defaults to a free offer. `null` leaves offers out, for a page that does

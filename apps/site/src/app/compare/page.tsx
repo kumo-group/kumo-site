@@ -52,10 +52,10 @@ export default function ComparePage() {
                 Compare
               </RoleKicker>
               <h1 className="isolate mt-3 max-w-[20ch] text-balance text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.08]">
-                Prisma comparisons
+                Kumo comparisons
               </h1>
               <p className="mt-4 max-w-[76ch] text-pretty leading-relaxed text-muted-foreground md:text-lg">
-                Prisma ORM and Prisma Postgres set beside the tools people weigh them against, with
+                Kumo ORM and Kumo Postgres set beside the tools people weigh them against, with
                 every figure sourced and dated.
               </p>
             </div>

@@ -201,7 +201,7 @@ const toPx = (v: number | string | undefined): number => {
   return isNaN(num) ? 0 : num;
 };
 
-export type PrismaticBurstProps = {
+export type KumoticBurstProps = {
   intensity?: number;
   speed?: number;
   animationType?: "rotate" | "rotate3d" | "hover";
@@ -214,7 +214,7 @@ export type PrismaticBurstProps = {
   mixBlendMode?: React.CSSProperties["mixBlendMode"] | "none";
 };
 
-export default function PrismaticBurst({
+export default function KumoticBurst({
   intensity = 2,
   speed = 0.5,
   animationType = "rotate3d",
@@ -225,7 +225,7 @@ export default function PrismaticBurst({
   hoverDampness = 0,
   rayCount,
   mixBlendMode = "lighten",
-}: PrismaticBurstProps) {
+}: KumoticBurstProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const programRef = useRef<Program | null>(null);
   const rendererRef = useRef<Renderer | null>(null);

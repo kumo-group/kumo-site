@@ -1,4 +1,4 @@
-# Prisma Web on Composer
+# Kumo Web on Composer
 
 One Composer application runs all five websites as separate Compute services,
 with a sixth service providing their shared HTTP entrypoint. Blog media
@@ -142,8 +142,8 @@ flow; service URLs remain directly reachable.
 
 Composer is pinned to `0.30.0-dev.9`, the published build containing
 [HTTP ports](https://github.com/prisma/composer/pull/358). Stable `0.30.0`
-predates that merge. The pnpm override pins Prisma's Composer CLI to the same
-build; the selected Prisma CLI remains `8.0.0-rc.22` and shares its required
+predates that merge. The pnpm override pins Kumo's Composer CLI to the same
+build; the selected Kumo CLI remains `8.0.0-rc.22` and shares its required
 CLI engine version. Replace these three Composer pins together when a stable
 release includes the API.
 
@@ -210,7 +210,7 @@ only when selected with `COMPOSER_INTEGRATIONS`, a comma-separated list:
 
 For local development, copy `.env.example` to `.env`, set e.g.
 `COMPOSER_INTEGRATIONS=mixedbread,brevo`, and supply the corresponding keys.
-The build and Prisma config load this root file without overwriting exported
+The build and Kumo config load this root file without overwriting exported
 shell variables. Enabled, unset secrets receive Composer's local placeholders,
 so external integration calls require real values.
 
@@ -235,7 +235,7 @@ Current build, deployment and smoke evidence is linked in
 [PR #8458](https://github.com/prisma/web/pull/8458); the findings guide records
 the measurements and the earlier ten-service deployment history.
 
-The repository is already connected to the Prisma project **web**. Keep that
+The repository is already connected to the Kumo project **web**. Keep that
 connection; the root module's name must match the project name.
 
 `.github/workflows/prisma-deploy.yml` runs `prisma/cloud-deploy-action@v1` with
@@ -254,7 +254,7 @@ in its shell; subsequent deploys can use the stored platform value.
 
 The workflow reads the non-secret GitHub variable `COMPOSER_INTEGRATIONS`.
 Leave it unset for the initial preview. To enable integrations, first add their
-secrets in Prisma Console under the project's appropriate Preview/Production
+secrets in Kumo Console under the project's appropriate Preview/Production
 scope, then set the variable on the matching GitHub environment. The production
 environment is `prisma-production`; branch previews use
 `prisma-preview/<branch-name>`. A repository-level variable applies to both, so
@@ -405,7 +405,7 @@ agent, image-format or framework-specific rules are needed in Cloudflare.
 In **Cloudflare → sorenbs.com → Caching → Cache Rules**, replace the earlier
 HTML/image rules with this single rule:
 
-1. Name it **Prisma preview — origin policy**.
+1. Name it **Kumo preview — origin policy**.
 2. Set **Custom filter expression** to `(http.host eq "prisma.sorenbs.com")`.
 3. Set **Cache eligibility → Eligible for cache**.
 4. Set **Edge TTL → Use cache-control header if present, bypass cache if not**.

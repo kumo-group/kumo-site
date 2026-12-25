@@ -107,35 +107,35 @@ pnpm add @prisma/client
   {
     name: "Accordion and Youtube",
     input: `<Accordions>
-  <Accordion title="Watch video: Multi-file Prisma schema">
-    <Youtube videoId="abc123" title="How to split your Prisma schema" />
+  <Accordion title="Watch video: Multi-file Kumo schema">
+    <Youtube videoId="abc123" title="How to split your Kumo schema" />
   </Accordion>
 </Accordions>`,
-    expected: `### Watch video: Multi-file Prisma schema
+    expected: `### Watch video: Multi-file Kumo schema
 
-[How to split your Prisma schema](https://www.youtube.com/watch?v=abc123)`,
+[How to split your Kumo schema](https://www.youtube.com/watch?v=abc123)`,
   },
   {
     name: "Cards",
     input: `<Cards>
   <Card href="/postgres/npx-create-db" title="Create a temporary database" icon={<Database className="text-primary" />}>
-    Provision a short-lived Prisma Postgres database.
+    Provision a short-lived Kumo Postgres database.
   </Card>
 
   <Card href="/postgres/database/connecting-to-your-database" title="Connect to your database">
     Choose the right connection string.
   </Card>
 </Cards>`,
-    expected: `- [Create a temporary database](/postgres/npx-create-db): Provision a short-lived Prisma Postgres database.
+    expected: `- [Create a temporary database](/postgres/npx-create-db): Provision a short-lived Kumo Postgres database.
 
 - [Connect to your database](/postgres/database/connecting-to-your-database): Choose the right connection string.`,
   },
   {
     name: "Button",
     input: `<Button asChild variant="ppg">
-  <a href="https://cursor.com/marketplace/prisma">Install the Prisma plugin for Cursor</a>
+  <a href="https://cursor.com/marketplace/prisma">Install the Kumo plugin for Cursor</a>
 </Button>`,
-    expected: `[Install the Prisma plugin for Cursor](https://cursor.com/marketplace/prisma)`,
+    expected: `[Install the Kumo plugin for Cursor](https://cursor.com/marketplace/prisma)`,
   },
   {
     name: "SharedContent and Steps",
@@ -184,14 +184,14 @@ See the [Deploy guide](/prisma-compute/deploy).`,
 
 <SetupPath label="Postgres only" guideHref="/postgres/npx-create-db" guideTitle="create-db guide">
 
-Create a Prisma Postgres database with \`npx create-db\`.
+Create a Kumo Postgres database with \`npx create-db\`.
 
 Using Kysely? Follow the [Kysely quickstart](/prisma-postgres/quickstart/kysely).
 
 <SetupPrompt>
 
 \`\`\`text
-Create a Prisma Postgres database for this project.
+Create a Kumo Postgres database for this project.
 
 1. Run \`npx create-db@latest\`.
 \`\`\`
@@ -203,14 +203,14 @@ Create a Prisma Postgres database for this project.
 </SetupTabs>`,
     expected: `**Postgres only**
 
-Create a Prisma Postgres database with \`npx create-db\`.
+Create a Kumo Postgres database with \`npx create-db\`.
 
 Using Kysely? Follow the [Kysely quickstart](/prisma-postgres/quickstart/kysely).
 
 Follow the guide: [create-db guide](/postgres/npx-create-db)
 
 \`\`\`text
-Create a Prisma Postgres database for this project.
+Create a Kumo Postgres database for this project.
 
 1. Run \`npx create-db@latest\`.
 \`\`\``,
@@ -218,10 +218,10 @@ Create a Prisma Postgres database for this project.
   {
     name: "DocsIndex",
     input: `<DocsIndex>
-  <IndexLink href="/orm" title="Prisma ORM" description="Prisma ORM 8 and 7 docs" icon={<Boxes />} />
+  <IndexLink href="/orm" title="Kumo ORM" description="Kumo ORM 8 and 7 docs" icon={<Boxes />} />
   <IndexLink href="/cli" title="CLI reference" description="Every command and flag" icon={<Terminal />} />
 </DocsIndex>`,
-    expected: `- [Prisma ORM](/orm): Prisma ORM 8 and 7 docs
+    expected: `- [Kumo ORM](/orm): Kumo ORM 8 and 7 docs
 - [CLI reference](/cli): Every command and flag`,
   },
   {

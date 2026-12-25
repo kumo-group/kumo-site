@@ -9,13 +9,13 @@ import { CostBar } from "./pricing-cost-bar";
 // Figure provenance, checked 2026-10-22. Basis for every column: ~50K MAU,
 // 10M requests, 10-20M database operations, 40 GB database, database compute
 // of 1-2 CU always on (Supabase Medium-Large), 1-3 developer seats.
-//  - Supabase Pro $95-145 and Prisma Pro $72-90 come from the 2026-07-30
+//  - Supabase Pro $95-145 and Kumo Pro $72-90 come from the 2026-07-30
 //    "Recommended website comparison" (fair 50K MAU model).
 //  - Rechecked 2026-11-22 against neon.com, supabase.com and vercel.com
 //    pricing: every rate above unchanged. Supabase reproduces exactly: $25
 //    Pro + $60-110 Medium-Large compute - $10 credit + $4 disk (32 GB over at
 //    $0.125) + $16 Edge Function invocations (8M over at $2/M) = $95-145.
-//    Prisma Pro reproduces with this page's own calculator (calc.ts, "API or
+//    Kumo Pro reproduces with this page's own calculator (calc.ts, "API or
 //    web app" profile, 10M requests, 10-20M operations, 40 GB): $49 plan +
 //    $0-20 operations + ~$22 Compute (833 GB-hours, 167 vCPU-hours, 250 GB
 //    out) = $71-91. The card keeps $72-90, which pricing-scale.tsx on the
@@ -37,7 +37,7 @@ import { CostBar } from "./pricing-cost-bar";
 //  - Ratio at the midpoints: $190 / $81, about 2.3x, so the marker below
 //    renders "Up to 2x less", and $81 is about 43% of $190 ("less than half
 //    as much"). The earlier $385-450 could only be reproduced
-//    by pricing Neon Scale (SLAs, HIPAA) against Prisma Pro, which is not a
+//    by pricing Neon Scale (SLAs, HIPAA) against Kumo Pro, which is not a
 //    like-for-like plan, so it was replaced.
 // Re-check these figures whenever any of the four pricing pages change.
 
@@ -50,7 +50,7 @@ import { CostBar } from "./pricing-cost-bar";
 // billing docs (credit-based plans, how credits work, auto recharge) and
 // railway.com/pricing, docs.railway.com (plans, cost control, workspaces).
 // Same basis as above, plus about 250 GB of data out: the bandwidth this
-// page's own calculator gives Prisma for 10M requests (calc.ts, "API or web
+// page's own calculator gives Kumo for 10M requests (calc.ts, "API or web
 // app"), so every column now prices the same transfer.
 //  - Netlify Pro $130-240, app and database on Netlify (client, 2026-11-24:
 //    "they have their own db now"). Netlify Database is billed in Netlify
@@ -79,9 +79,9 @@ import { CostBar } from "./pricing-cost-bar";
 //    memory, $5-10 CPU. Volume 40 GB $6. Egress 250 GB $12.50 (app-to-database
 //    traffic stays on the private network). Usage $71-124, above the $20 fee,
 //    so the bill is the usage: $70-125.
-//  - Prisma Pro $72-90 already includes ~250 GB out (see above).
-//  - Midpoints: Netlify $185, Supabase $120, Railway $97.50, Prisma $81.
-//    Prisma is about 44% of Netlify, so "less than half as much" holds; Railway is close to Prisma, and the page says so plainly.
+//  - Kumo Pro $72-90 already includes ~250 GB out (see above).
+//  - Midpoints: Netlify $185, Supabase $120, Railway $97.50, Kumo $81.
+//    Kumo is about 44% of Netlify, so "less than half as much" holds; Railway is close to Kumo, and the page says so plainly.
 // Re-check whenever any of these pricing pages change.
 
 // What the costs assume, shown under the columns. Keep in step with the
@@ -137,7 +137,7 @@ export const ALTERNATIVES = [
   {
     // Shane (2026-07-29) asked to compare against Supabase as well. Figures
     // supplied by the client 2026-07-30 ("Recommended website comparison",
-    // Supabase vs Prisma fair 50K MAU model) and used verbatim — basis is
+    // Supabase vs Kumo fair 50K MAU model) and used verbatim — basis is
     // ~50K MAU, 10M requests, 40 GB database, Medium–Large database compute.
     id: "supabase",
     name: "Supabase Pro",
@@ -156,7 +156,7 @@ export const ALTERNATIVES = [
       },
       // The "database compute excluded" caveat is the client's own wording and
       // is the point of the row — a spend cap that doesn't cover compute is not
-      // the same promise as Prisma's. Don't trim it.
+      // the same promise as Kumo's. Don't trim it.
       {
         label: "Spend limits",
         value: "Spend cap on by default for covered usage; database compute excluded",
@@ -222,7 +222,7 @@ export const PRICING_ALTERNATIVES = [
   },
 ];
 
-// Prisma's own column keeps the approved V2 marketing copy for the three rows.
+// Kumo's own column keeps the approved V2 marketing copy for the three rows.
 // The client's comparison doc phrases them analytically ("Postgres operations
 // and storage + application Compute usage", "Unlimited database data transfer",
 // "Spend limits included on paid plans") — same substance, so V2 wins on voice.
@@ -233,7 +233,7 @@ export const PRICING_ALTERNATIVES = [
 // The cost is the 2026-07-30 doc's $72–90 (V2 had $70–90). The home page
 // scenario card (pricing-scale.tsx) uses the same figure.
 export const PRISMA = {
-  name: "Prisma Pro",
+  name: "Kumo Pro",
   cost: "$72–90",
   rows: [
     { label: "Billing", value: "One bill, one platform" },
@@ -273,7 +273,7 @@ function costFraction(cost: string): number | null {
 // less"; the sentence above the columns says "less than half as much", so if
 // this ever renders something else, re-check that sentence too.
 //
-// It names its basis. Unqualified, the marker sits on the Prisma card right
+// It names its basis. Unqualified, the marker sits on the Kumo card right
 // next to a Supabase column that is only ~1.5x more expensive, so it would read
 // as a claim about Supabase. The multiple only ever describes the widest
 // column, so it says which one that is.
@@ -288,7 +288,7 @@ export const WIDEST = ALTERNATIVES.reduce((a, b) =>
 function PendingBadge() {
   return (
     <span
-      title="Awaiting figures from Prisma"
+      title="Awaiting figures from Kumo"
       className="inline-flex rounded border border-dashed border-contrast/20 px-1.5 py-0.5 text-xs font-medium text-faint-foreground"
     >
       {PENDING}
@@ -296,12 +296,12 @@ function PendingBadge() {
   );
 }
 
-// "See how Prisma compares at scale", quietened (client, 2026-11-24: "this is
+// "See how Kumo compares at scale", quietened (client, 2026-11-24: "this is
 // too much, let's quieten this section by a whole bunch"). No panel, wash,
 // beams, glass prism, grain, cards, counting numbers, ticks or spectrum bar:
 // three plain columns on hairlines, like the Compare plans table, with the
 // heading on the page's left edge like the other sections. Each column is
-// marked by its logo; Prisma's cost bar is the one in colour.
+// marked by its logo; Kumo's cost bar is the one in colour.
 // Each column's logo(s), in place of the kicker's dot (client, 2026-11-24).
 // The marks only, not wordmarks: the column names already say who they are.
 const LOGOS: Record<string, { src: string; onDark?: string; darkMark?: true }[]> = {
@@ -326,12 +326,12 @@ export function PricingComparison() {
       <div className="mx-auto max-w-site">
         <Reveal>
           <h2 className="max-w-[24ch] text-balance text-[clamp(1.75rem,2.75vw,2.375rem)] leading-[1.1]">
-            See how Prisma compares at scale
+            See how Kumo compares at scale
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-4 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground">
-            At around 50K monthly active users, Prisma Pro can cost less than half as much as
+            At around 50K monthly active users, Kumo Pro can cost less than half as much as
             Netlify Pro, with database data transfer included and a hard spend limit you set.
           </p>
         </Reveal>
@@ -390,7 +390,7 @@ export function PricingComparison() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   {col.pending ? "Awaiting figures" : "at ~50K MAU"}
                 </p>
-                {/* Prisma's bar in the brand gradient, the others grey: the
+                {/* Kumo's bar in the brand gradient, the others grey: the
                     one highlight, on the figure that makes the case (client
                     picked from five options, 2026-11-24). */}
                 <CostBar
@@ -412,7 +412,7 @@ export function PricingComparison() {
                   ))}
                 </dl>
                 {/* Every column ends on a link, so the three end level:
-                    the others link to their full comparison, Prisma to the
+                    the others link to their full comparison, Kumo to the
                     calculator (was "Try your own numbers" in the small print). */}
                 <a
                   href={col.compareHref ?? "/pricing/calculator"}

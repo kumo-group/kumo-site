@@ -224,4 +224,4 @@ verify the HTTP adapter on Bun as well as the default Node test suite.
 ## License
 
 Apache-2.0; see [LICENSE](LICENSE). The Vercel compiler is a separate Apache-2.0
-dependency. The package contains no Prisma website content or credentials.
+dependency. The package contains no Kumo website content or credentials.

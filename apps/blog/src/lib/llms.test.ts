@@ -40,7 +40,7 @@ function posts(n: number, year = 2026): LlmsPost[] {
 }
 
 const series: LlmsSeries[] = [
-  { key: "prisma-compute", title: "Prisma Compute", description: "The story.", postCount: 3 },
+  { key: "prisma-compute", title: "Kumo Compute", description: "The story.", postCount: 3 },
   { key: "empty", title: "Empty", description: "No posts yet.", postCount: 0 },
 ];
 
@@ -63,19 +63,19 @@ test("a title that contains a backtick is not wrapped in a code span", () => {
 });
 
 test("brackets in a title stay literal: in a code span, or escaped next to a backtick", () => {
-  assert.equal(formatLinkLabel("Prisma 8 [Early Access]"), "`Prisma 8 [Early Access]`");
+  assert.equal(formatLinkLabel("Kumo 8 [Early Access]"), "`Kumo 8 [Early Access]`");
   assert.equal(
-    formatLinkLabel("Prisma 8 [Early Access] with the `info` argument"),
-    "Prisma 8 \\[Early Access\\] with the `info` argument",
+    formatLinkLabel("Kumo 8 [Early Access] with the `info` argument"),
+    "Kumo 8 \\[Early Access\\] with the `info` argument",
   );
 
   const line = formatPostLink(
-    post({ path: "/ea", title: "Prisma 8 [Early Access] with the `info` argument" }),
+    post({ path: "/ea", title: "Kumo 8 [Early Access] with the `info` argument" }),
     BASE_URL,
   );
   assert.ok(
     line.startsWith(
-      "- [Prisma 8 \\[Early Access\\] with the `info` argument](https://www.prisma.io/blog/ea)",
+      "- [Kumo 8 \\[Early Access\\] with the `info` argument](https://www.prisma.io/blog/ea)",
     ),
   );
 });
@@ -112,7 +112,7 @@ test("the index lists only series that have posts", () => {
 test("the index points at the full file, the docs index and the changelog", () => {
   const content = buildLlmsIndexContent(posts(1), series, BASE_URL);
 
-  assert.ok(content.startsWith("# Prisma Blog\n"));
+  assert.ok(content.startsWith("# Kumo Blog\n"));
   assert.ok(content.includes("https://www.prisma.io/blog/llms-full.txt"));
   assert.ok(content.includes("https://www.prisma.io/docs/llms.txt"));
   assert.ok(content.includes("https://www.prisma.io/changelog.md"));
@@ -134,7 +134,7 @@ test("a post's Markdown opens with its URL and dates, and skips empty fields", (
       title: "Hello",
       updatedAt: new Date("2026-04-02T00:00:00Z"),
       tags: ["orm", "ai"],
-      series: "Prisma 8",
+      series: "Kumo 8",
     }),
     "\nBody text.\n",
     BASE_URL,
@@ -151,7 +151,7 @@ test("a post's Markdown opens with its URL and dates, and skips empty fields", (
       "Updated: 2026-04-02",
       "Authors: Ada Lovelace",
       "Tags: orm, ai",
-      "Series: Prisma 8",
+      "Series: Kumo 8",
       "Description: A description.",
       "",
       "Body text.",
@@ -197,7 +197,7 @@ test("the full file orders posts newest first whatever order they arrive in", ()
     BASE_URL,
   );
 
-  assert.ok(content.startsWith("# Prisma Blog: full content"));
+  assert.ok(content.startsWith("# Kumo Blog: full content"));
   assert.ok(content.includes("3 posts"));
   assert.ok(content.indexOf("Newest body.") < content.indexOf("Middle body."));
   assert.ok(content.indexOf("Middle body.") < content.indexOf("Oldest body."));

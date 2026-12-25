@@ -16,10 +16,10 @@ test("keeps acronyms and mixed-case names", () => {
 });
 
 test("keeps product phrases whole", () => {
-  assert.equal(sentenceCase("Prisma Postgres"), "Prisma Postgres");
+  assert.equal(sentenceCase("Kumo Postgres"), "Kumo Postgres");
   assert.equal(sentenceCase("Query Insights"), "Query Insights");
   assert.equal(sentenceCase("Deploy To Cloudflare Workers"), "Deploy to Cloudflare Workers");
-  assert.equal(sentenceCase("Using Prisma Client Extensions"), "Using Prisma Client extensions");
+  assert.equal(sentenceCase("Using Kumo Client Extensions"), "Using Kumo Client extensions");
 });
 
 test("keeps proper nouns, ignoring punctuation", () => {

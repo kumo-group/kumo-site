@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { FEATURES } from "./query-insights-content";
 
 // Rebuilt in the 2026 redesign language: wrapped-panel hero, paper surfaces,
-// hairline borders, one accent (yellow: Query Insights ships with Prisma
+// hairline borders, one accent (yellow: Query Insights ships with Kumo
 // Postgres). Feature shots come from the old page, a light and a dark one
 // of each, on panels in the accent; copy and links carry over.
 
@@ -15,11 +15,11 @@ const GET_STARTED_URL = "/postgres";
 const DOCS_URL = "/docs/postgres/faq#query-insights";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Query Insights",
+  title: "Kumo Query Insights",
   description:
-    "Monitor slow queries in Prisma Postgres, understand their production impact, and generate AI-ready optimization prompts to fix performance issues faster.",
+    "Monitor slow queries in Kumo Postgres, understand their production impact, and generate AI-ready optimization prompts to fix performance issues faster.",
   path: "/query-insights",
-  ogKicker: "Prisma Postgres",
+  ogKicker: "Kumo Postgres",
   ogAccent: "yellow",
 });
 
@@ -53,7 +53,7 @@ export default function QueryInsightsPage() {
                 Query Insights
               </RoleKicker>
               <h1 className="isolate mt-4 max-w-[24ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
-                AI-powered insights built into Prisma Postgres
+                AI-powered insights built into Kumo Postgres
               </h1>
               <p className="mt-6 max-w-[54ch] text-pretty text-lg leading-relaxed text-muted-foreground">
                 Understand why your database queries are slow, see their real impact in production,
@@ -68,7 +68,7 @@ export default function QueryInsightsPage() {
                 </PrismButtonOutline>
               </div>
               <p className="mt-3.5 text-sm text-muted-foreground">
-                Query Insights is included with Prisma Postgres at no additional cost.
+                Query Insights is included with Kumo Postgres at no additional cost.
               </p>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function QueryInsightsPage() {
           <span aria-hidden className="absolute left-0 top-0 h-1 w-full bg-prism-yellow-300" />
           <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Built in and free</h2>
           <p className="max-w-[52ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
-            Already built into Prisma Postgres. No setup, no extra cost. Open the Queries tab and
+            Already built into Kumo Postgres. No setup, no extra cost. Open the Queries tab and
             start analyzing.
           </p>
           <div className="mt-1 flex flex-wrap items-center justify-center gap-3">

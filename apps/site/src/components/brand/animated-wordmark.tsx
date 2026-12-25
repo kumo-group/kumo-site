@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { motion, useReducedMotion } from "framer-motion";
 
-// Two halves of the designer's PrismaFooter.svg (identical 725×158 viewBox):
+// Two halves of the designer's KumoFooter.svg (identical 725×158 viewBox):
 // the solid-black letters, and the colour layer (prism stripes struck through
 // the letters + the trailing rays). Splitting them lets the black word stay
 // put while only the colour animates in.
@@ -17,7 +17,7 @@ const OUT = 1.0;
 const GAP = 1.2;
 const DUR = IN + HOLD + OUT;
 
-// Footer wordmark: solid-black "Prisma" always visible; the prism stripes and
+// Footer wordmark: solid-black "Kumo" always visible; the prism stripes and
 // trailing rays are revealed on top by a clipPath that sweeps in from the
 // right (rays first, then the colour fills the letters leftward), holds, and
 // retreats — looping. Respects prefers-reduced-motion (colour shown in full).

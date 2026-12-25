@@ -19,7 +19,7 @@ for (const name of ["web-search", "blog-search", "website-search"]) {
 if (inspectionFailed) process.exitCode = 1;
 if (!inspectionFailed && process.argv.includes("--verify")) {
   for (const source of ["website", "docs", "blog", "all"] as const) {
-    const result = await searchPages("Prisma Postgres", source);
+    const result = await searchPages("Kumo Postgres", source);
     assertSearchScope(result, source);
     if (source === "website") assert.ok(result.some((item) => item.url === "/postgres"));
     console.log(
@@ -30,7 +30,7 @@ if (!inspectionFailed && process.argv.includes("--verify")) {
       }),
     );
     const response = await GET(
-      new Request(`https://www.prisma.io/api/search?query=Prisma%20Postgres&tag=${source}`),
+      new Request(`https://www.prisma.io/api/search?query=Kumo%20Postgres&tag=${source}`),
     );
     assert.equal(response.status, 200);
     const body = await response.json();

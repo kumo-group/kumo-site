@@ -15,7 +15,7 @@ const appLayouts = [
   "apps/docs/src/app/layout.tsx",
 ];
 
-test("the snippet is a native async script with Prisma's project id and errors off", () => {
+test("the snippet is a native async script with Kumo's project id and errors off", () => {
   const html = renderToStaticMarkup(<PromptwatchScript />);
 
   assert.match(html, /<script\b[^>]*\basync\b/);

@@ -1,6 +1,6 @@
 # Eclipse Design System
 
-Eclipse is Prisma's comprehensive design system built with Tailwind CSS and design tokens from Figma.
+Eclipse is Kumo's comprehensive design system built with Tailwind CSS and design tokens from Figma.
 
 ## Documentation
 
@@ -109,4 +109,4 @@ When adding new components or tokens, please refer to the documentation files ab
 
 ## Support
 
-For questions or issues, please reach out to the Prisma design team or open an issue on GitHub.
+For questions or issues, please reach out to the Kumo design team or open an issue on GitHub.

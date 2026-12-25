@@ -1,30 +1,30 @@
 ---
 title: Getting Started
-description: Learn how to set up and use Prisma Studio to manage your database
+description: Learn how to set up and use Kumo Studio to manage your database
 url: /studio/getting-started
-metaTitle: 'Get started with Prisma Studio'
-metaDescription: 'Learn how to install Prisma Studio, connect to your database, browse and edit records, and export to CSV or JSON. The visual database browser for Prisma projects.'
+metaTitle: 'Get started with Kumo Studio'
+metaDescription: 'Learn how to install Kumo Studio, connect to your database, browse and edit records, and export to CSV or JSON. The visual database browser for Kumo projects.'
 ---
 
 ## Installation
 
-Prisma Studio comes bundled with the Prisma CLI. Make sure you have Node.js installed. The commands below run the CLI with `npx prisma`, which uses your project's Prisma CLI, or fetches it on demand outside a project, so no global install is needed.
+Kumo Studio comes bundled with the Kumo CLI. Make sure you have Node.js installed. The commands below run the CLI with `npx prisma`, which uses your project's Kumo CLI, or fetches it on demand outside a project, so no global install is needed.
 
 ## Launching Studio
 
-### With a Prisma Project
+### With a Kumo Project
 
-In a Prisma ORM project, run Studio from the project directory:
+In a Kumo ORM project, run Studio from the project directory:
 
 ```npm
 npx prisma studio
 ```
 
-Studio opens the database whose connection string is in the `db.connection` field of your `prisma.config.ts`, the same database that commands such as `prisma db migrate` use. The Prisma CLI does not read `.env` files itself: your `prisma.config.ts` decides where the connection string comes from. See [Environment variables](/cli/environment-variables).
+Studio opens the database whose connection string is in the `db.connection` field of your `prisma.config.ts`, the same database that commands such as `prisma db migrate` use. The Kumo CLI does not read `.env` files itself: your `prisma.config.ts` decides where the connection string comes from. See [Environment variables](/cli/environment-variables).
 
 Studio starts a local web server, at `http://localhost:5555` unless that port is taken, and opens it in your default browser. It runs until you stop it with Ctrl-C.
 
-### Without a Prisma Project
+### Without a Kumo Project
 
 You can also use Studio with any PostgreSQL, MySQL or SQLite database by passing its connection string with `--db`:
 
@@ -34,7 +34,7 @@ npx prisma studio --db "postgresql://user:password@localhost:5432/yourdb"
 
 For PostgreSQL, `sslmode=require` encrypts the connection without checking the server's certificate, unless you also set `sslrootcert`: then it checks the certificate as `verify-ca` does. `sslmode=verify-full` checks the certificate and the host name: use it, with `sslrootcert` for a private certificate authority, when Studio must verify the server. `sslmode=verify-ca` with `sslrootcert` checks only that the certificate was issued by that authority; without `sslrootcert`, Studio checks the host name too. A connection string written for node-postgres with `uselibpqcompat=true`, such as `?sslmode=require&uselibpqcompat=true`, works as it is and keeps these meanings: the connection is encrypted, but the server isn't verified. With `uselibpqcompat` set to anything else, every `sslmode` except `disable` checks the certificate and the host name, as node-postgres does.
 
-To read a [Prisma ORM](/orm) project's applied migration history in Studio, see [Studio with Prisma ORM](/studio/prisma-next).
+To read a [Kumo ORM](/orm) project's applied migration history in Studio, see [Studio with Kumo ORM](/studio/prisma-next).
 
 ## Basic Usage
 
@@ -63,7 +63,7 @@ When you add a record, each cell you leave empty shows what your database will d
 - `NULL`: the column is optional and has no default.
 - `(required)`: the column needs a value and has no default in the database. Enter one before you save. Without one, the database usually rejects the record; MySQL outside strict mode can store an implicit value, such as `0` or an empty string, instead.
 
-Studio reads defaults from your database, not from your Prisma schema. Defaults that only Prisma ORM applies when it writes a record, such as `@default(cuid())`, `@default(ulid())`, `@default(nanoid())`, `@default(uuid())` and `@updatedAt`, don't exist in the database. Unless the column also has a database default, Studio shows it as `(required)`, so enter a value yourself. If the column is optional, Studio shows `NULL`, and saves `NULL` when you leave it empty. Defaults that the database applies, such as `@default(now())`, `@default(autoincrement())`, `@default(dbgenerated("gen_random_uuid()"))` and literal values, work without any input.
+Studio reads defaults from your database, not from your Kumo schema. Defaults that only Kumo ORM applies when it writes a record, such as `@default(cuid())`, `@default(ulid())`, `@default(nanoid())`, `@default(uuid())` and `@updatedAt`, don't exist in the database. Unless the column also has a database default, Studio shows it as `(required)`, so enter a value yourself. If the column is optional, Studio shows `NULL`, and saves `NULL` when you leave it empty. Defaults that the database applies, such as `@default(now())`, `@default(autoincrement())`, `@default(dbgenerated("gen_random_uuid()"))` and literal values, work without any input.
 
 To save `NULL` or an empty string in a column that would otherwise get its default, open the cell and choose **NULL** or **empty string** after "Set to" at the bottom of the editor. With the keyboard, press the down arrow from the empty field, then Enter. If you change your mind about a value you typed, clear it and the cell goes back to its default. To undo **NULL** or **empty string** in a text cell, type a character, delete it, then press Enter.
 
@@ -133,6 +133,6 @@ Edits are staged, not saved: Studio writes them to your database only when you c
 
 ## Next Steps
 
-- Use Studio with a [Prisma ORM project](/studio/prisma-next) to read your applied migration history in the Migrations view
+- Use Studio with a [Kumo ORM project](/studio/prisma-next) to read your applied migration history in the Migrations view
 - Learn how to [embed Studio in your application](/studio/integrations/embedding)
 - Discover [VS Code integration](/studio/integrations/vscode-integration) features

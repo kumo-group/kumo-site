@@ -38,7 +38,7 @@ export function renderAnswerMarkdown({ data, content }: AnswerEntry) {
       )
       .replace(
         /<ServerlessPathsDiagram\s*\/>/g,
-        "How apps reach Prisma Postgres: serverless functions and Prisma Compute apps → `pooled.db.prisma.io` (PgBouncer, transaction mode, TCP port 5432). Edge runtimes → serverless driver over HTTP and WebSockets. Migrations, Prisma Studio and `pg_dump` → `db.prisma.io` (direct connection, session state kept). All three reach one PostgreSQL database in the region you chose.",
+        "How apps reach Kumo Postgres: serverless functions and Kumo Compute apps → `pooled.db.prisma.io` (PgBouncer, transaction mode, TCP port 5432). Edge runtimes → serverless driver over HTTP and WebSockets. Migrations, Kumo Studio and `pg_dump` → `db.prisma.io` (direct connection, session state kept). All three reach one PostgreSQL database in the region you chose.",
       )
       .replace(
         /<ConnectionStringDiagram\s*\/>/g,

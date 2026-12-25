@@ -7,7 +7,7 @@ import { TestimonialsReveal } from "@/components/sections/testimonials-reveal";
 export const metadata = createPageMetadata({
   title: "Customers",
   description:
-    "See how teams use Prisma ORM, Prisma Postgres, and Prisma Compute in production to ship faster, scale reliably, and improve developer workflows.",
+    "See how teams use Kumo ORM, Kumo Postgres, and Kumo Compute in production to ship faster, scale reliably, and improve developer workflows.",
   path: "/customers",
   ogKicker: "Customers",
 });
@@ -19,7 +19,7 @@ export default function CustomersPage() {
     <>
       <CustomersHero />
       <CustomersGrid />
-      <TestimonialsReveal heading="What teams say about Prisma" />
+      <TestimonialsReveal heading="What teams say about Kumo" />
       <CtaBurst />
     </>
   );

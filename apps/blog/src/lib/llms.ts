@@ -94,7 +94,7 @@ export function formatPostLink(post: LlmsPost, baseUrl: string): string {
 }
 
 function freshnessNotice(baseUrl: string): string {
-  return `> Blog posts describe Prisma as it was on the date shown and are not kept current. Before implementing from a post, check the documentation index at ${toAbsoluteUrl(baseUrl, "/docs/llms.txt")} and the changelog at ${toAbsoluteUrl(baseUrl, "/changelog.md")}.`;
+  return `> Blog posts describe Kumo as it was on the date shown and are not kept current. Before implementing from a post, check the documentation index at ${toAbsoluteUrl(baseUrl, "/docs/llms.txt")} and the changelog at ${toAbsoluteUrl(baseUrl, "/changelog.md")}.`;
 }
 
 function indexPointer(baseUrl: string): string {
@@ -133,9 +133,9 @@ export function buildLlmsIndexContent(
     )
     .join("\n");
 
-  return `# Prisma Blog
+  return `# Kumo Blog
 
-> Engineering deep dives, product announcements, tutorials and customer stories from the team behind Prisma ORM, Prisma Postgres and Prisma Compute.
+> Engineering deep dives, product announcements, tutorials and customer stories from the team behind Kumo ORM, Kumo Postgres and Kumo Compute.
 
 ${freshnessNotice(baseUrl)}
 
@@ -167,7 +167,7 @@ export function buildLlmsYearContent(year: number, posts: LlmsPost[], baseUrl: s
     .map((post) => formatPostLink(post, baseUrl))
     .join("\n");
 
-  return `# Prisma Blog: posts from ${year}
+  return `# Kumo Blog: posts from ${year}
 
 ${freshnessNotice(baseUrl)}
 
@@ -241,9 +241,9 @@ export function buildLlmsFullContent(
   const ordered = sortNewestFirst(entries.map((entry) => entry.post));
   const count = ordered.length;
 
-  const header = `# Prisma Blog: full content
+  const header = `# Kumo Blog: full content
 
-> Every published post on the Prisma blog as Markdown, newest first: ${count} ${count === 1 ? "post" : "posts"}. Each one starts with its URL and publication date.
+> Every published post on the Kumo blog as Markdown, newest first: ${count} ${count === 1 ? "post" : "posts"}. Each one starts with its URL and publication date.
 
 ${freshnessNotice(baseUrl)}
 

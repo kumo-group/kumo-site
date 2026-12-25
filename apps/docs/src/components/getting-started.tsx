@@ -852,7 +852,7 @@ export function DeployCallout({
 
 /**
  * A short list of "situation → command → guide" rows, for a section whose
- * whole job is to hand over a command (Prisma ORM 7 on the landing page).
+ * whole job is to hand over a command (Kumo ORM 7 on the landing page).
  * One hairline between rows, none above or below (the section dividers
  * already frame it), so the commands carry the weight. Each command is copyable and never wraps; the row stacks on small
  * screens. The label, command, and guide are props, so the generated .md /

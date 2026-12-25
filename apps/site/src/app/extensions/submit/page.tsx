@@ -13,11 +13,11 @@ import { createBreadcrumbStructuredData } from "@/lib/structured-data";
 const DOCS_PUBLISH = "https://www.prisma.io/docs/orm/extensions#publish-your-own-extension";
 
 export const metadata = createPageMetadata({
-  title: "Submit a Prisma 8 extension",
+  title: "Submit a Kumo 8 extension",
   description:
-    "List your Prisma ORM 8 extension in the Prisma extensions directory, where developers find packages that add databases, column types, indexes, and middleware. Submit with your coding agent or a short form.",
+    "List your Kumo ORM 8 extension in the Kumo extensions directory, where developers find packages that add databases, column types, indexes, and middleware. Submit with your coding agent or a short form.",
   path: "/extensions/submit",
-  ogKicker: "Prisma 8 Extensions",
+  ogKicker: "Kumo 8 Extensions",
 });
 
 // /extensions/submit: the utility page header over the form and its live card preview.
@@ -39,7 +39,7 @@ export default function SubmitExtensionPage() {
           />
         }
         title="Submit an extension"
-        lead="The Prisma extensions directory is where developers find packages that add to Prisma ORM 8: support for a database, new column types and indexes, middleware, and more. List yours here so they can find and install it."
+        lead="The Kumo extensions directory is where developers find packages that add to Kumo ORM 8: support for a database, new column types and indexes, middleware, and more. List yours here so they can find and install it."
       >
         <a href={DOCS_PUBLISH} className={UTILITY_HEADER_ACTION}>
           How to build an extension

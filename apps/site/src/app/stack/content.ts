@@ -3,7 +3,7 @@ import type { BestForContent } from "./best-for";
 import type { ComparisonContent } from "@/components/use-case/segment/comparison-table";
 import type { SegmentUseCaseContent } from "@/components/use-case/segment/types";
 
-// The Prisma Stack page. Every string is transcribed verbatim from the Notion
+// The Kumo Stack page. Every string is transcribed verbatim from the Notion
 // card "Stack- Copy", toggle V1 — nothing added, tightened or reworded. Icons
 // are decorative, not copy.
 //
@@ -36,19 +36,19 @@ export const stack = {
     ],
   },
   postgres: {
-    body: "Managed Postgres wired into your Prisma workflow and designed to run close to your app hosting.",
+    body: "Managed Postgres wired into your Kumo workflow and designed to run close to your app hosting.",
     bullets: [
       "Operation-based pricing with spend limits",
       "A preview database per feature branch, integrated with hosting previews",
-      "Works with any ORM if you’re not using Prisma ORM",
+      "Works with any ORM if you’re not using Kumo ORM",
       "Query Insights built in: spot slow queries and get an agent-ready prompt to fix them",
     ],
   },
   compute: {
-    body: "TypeScript app hosting that runs close to Prisma Postgres, so your agent can deploy, debug, and redeploy from one workflow.",
+    body: "TypeScript app hosting that runs close to Kumo Postgres, so your agent can deploy, debug, and redeploy from one workflow.",
     bullets: [
       "Bun runtime on bare metal",
-      "Co-located with Prisma Postgres for single-digit millisecond query latency",
+      "Co-located with Kumo Postgres for single-digit millisecond query latency",
       "Versioned deployments with preview URLs",
       "Deploy by git push or CLI",
       "WebSocket servers and streaming HTTP responses",
@@ -59,55 +59,55 @@ export const stack = {
     body: "Visual data browser and editor built into the Console. Inspect your data, see what your agent changed, and collaborate with teammates without writing SQL for every check.",
   },
   cli: {
-    body: "The agent interface for the full platform. Structured output and `--json` modes help agents create, deploy, inspect, fix, and redeploy through the same Prisma workflow.",
+    body: "The agent interface for the full platform. Structured output and `--json` modes help agents create, deploy, inspect, fix, and redeploy through the same Kumo workflow.",
   },
 } satisfies StackBentoContent;
 
 export const comparison: ComparisonContent = {
-  headline: "Prisma Stack vs. assembling your own backend stack",
+  headline: "Kumo Stack vs. assembling your own backend stack",
   intro: [],
   pointHeader: "Need",
   assembledHeader: "Assembled backend stack",
-  prismaHeader: "Prisma Stack",
+  prismaHeader: "Kumo Stack",
   recommended: false,
   rows: [
     {
       point: "Data model",
       assembled: "Schema, queries, migrations, and app code can live across separate tools.",
-      prisma: "Prisma schema gives the stack one shared contract.",
+      prisma: "Kumo schema gives the stack one shared contract.",
     },
     {
       point: "Database",
       assembled: "The database is usually configured and billed through a separate provider.",
-      prisma: "Prisma Postgres is managed Postgres connected to the Prisma workflow.",
+      prisma: "Kumo Postgres is managed Postgres connected to the Kumo workflow.",
     },
     {
       point: "Hosting",
       assembled: "App hosting is usually managed separately from the database workflow.",
-      prisma: "Prisma Compute runs TypeScript apps close to Prisma Postgres.",
+      prisma: "Kumo Compute runs TypeScript apps close to Kumo Postgres.",
     },
     {
       point: "Preview environments",
       assembled: "App previews and database branches often need separate setup.",
-      prisma: "Prisma can connect preview deployments with isolated app and database environments.",
+      prisma: "Kumo can connect preview deployments with isolated app and database environments.",
     },
     {
       point: "Agent workflow",
       assembled: "Agents may need to move across separate vendors, docs, CLIs, and APIs.",
-      prisma: "Agents can work through Prisma schema, CLI, and Management API.",
+      prisma: "Agents can work through Kumo schema, CLI, and Management API.",
     },
     {
       point: "Billing",
       assembled: "Separate tools mean separate bills, limits, and pricing models.",
-      prisma: "Prisma brings the core workflow into one platform and one bill.",
+      prisma: "Kumo brings the core workflow into one platform and one bill.",
     },
   ],
 };
 
 export const when: SegmentUseCaseContent["when"] = {
-  headline: "When to use the Prisma Stack",
+  headline: "When to use the Kumo Stack",
   intro:
-    "Use the Prisma Stack when you're building a TypeScript app and want your data model, database, queries, hosting, previews, and agent workflow to stay connected.",
+    "Use the Kumo Stack when you're building a TypeScript app and want your data model, database, queries, hosting, previews, and agent workflow to stay connected.",
   items: [
     {
       icon: "rocket",
@@ -135,9 +135,9 @@ export const when: SegmentUseCaseContent["when"] = {
 // Each audience gets a Prismo image — transparent cut-outs, fitted inside the
 // tinted frame. An item without `image` shows a reserved slot.
 export const bestFor: BestForContent = {
-  headline: "Who the Prisma Stack is best for",
+  headline: "Who the Kumo Stack is best for",
   intro:
-    "Prisma fits TypeScript teams of any size that want one connected backend workflow, whether a person or an agent is driving it.",
+    "Kumo fits TypeScript teams of any size that want one connected backend workflow, whether a person or an agent is driving it.",
   items: [
     {
       title: "Solo founders and small teams",

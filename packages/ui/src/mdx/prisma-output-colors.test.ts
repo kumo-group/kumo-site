@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test, { describe } from "node:test";
-import { colorizePrismaOutput, type PrismaOutputLine, type CliTone } from "./prisma-output-colors";
+import { colorizeKumoOutput, type KumoOutputLine, type CliTone } from "./prisma-output-colors";
 
 const CAPTURES = join(import.meta.dirname, "prisma-output-captures");
 
@@ -141,7 +141,7 @@ function styleName(style: Style): string {
   );
 }
 
-function cellsOf(lines: readonly PrismaOutputLine[]): Cell[][] {
+function cellsOf(lines: readonly KumoOutputLine[]): Cell[][] {
   return lines.map((runs) =>
     runs.flatMap((run) =>
       [...run.text].map((char) => ({ char, style: run.tone ? TONE_STYLE[run.tone] : {} })),
@@ -167,7 +167,7 @@ function render(lines: readonly Cell[][]): string[] {
 }
 
 const tones = (text: string) =>
-  colorizePrismaOutput(text).map((runs) => runs.map((run) => [run.text, run.tone ?? "plain"]));
+  colorizeKumoOutput(text).map((runs) => runs.map((run) => [run.text, run.tone ?? "plain"]));
 
 test("every capture has its command recorded, and every recorded capture exists", () => {
   const files = readdirSync(CAPTURES)
@@ -183,24 +183,24 @@ for (const name of Object.keys(COMMANDS)) {
       readFileSync(join(CAPTURES, `${name}.ansi`), "utf8").replace(/\n$/, ""),
     );
     const plain = expected.map((cells) => cells.map((cell) => cell.char).join("")).join("\n");
-    assert.deepEqual(render(cellsOf(colorizePrismaOutput(plain))), render(expected));
+    assert.deepEqual(render(cellsOf(colorizeKumoOutput(plain))), render(expected));
   });
 }
 
 test("the text is unchanged", () => {
   const text = "✔ Planned 1 operation(s)\n\nmigrations/app/x\n└─ Add column\n\nfrom:  (baseline)";
-  const lines = colorizePrismaOutput(text);
+  const lines = colorizeKumoOutput(text);
   assert.equal(lines.map((runs) => runs.map((run) => run.text).join("")).join("\n"), text);
 });
 
 test("a step line without its start line stays plain; a summary line is painted", () => {
-  const [step, done] = colorizePrismaOutput("✔ Introspecting database schema\n✔ Up to date");
+  const [step, done] = colorizeKumoOutput("✔ Introspecting database schema\n✔ Up to date");
   assert.deepEqual(step, [{ text: "✔ Introspecting database schema" }]);
   assert.equal(done[0].tone, "ok");
 });
 
 test("graph lanes rotate through six colours, and a connector takes its corner's lane", () => {
-  const [, row] = colorizePrismaOutput("○ ○ ○ ○   a\n│ │ │─╯");
+  const [, row] = colorizeKumoOutput("○ ○ ○ ○   a\n│ │ │─╯");
   const lanes = row.filter((run) => run.text.trim() !== "").map((run) => [run.text, run.tone]);
   assert.deepEqual(lanes, [
     ["│", "color-1"],
@@ -364,7 +364,7 @@ test("every capture's runs join back into its text, line for line", () => {
     const plain = readFileSync(join(CAPTURES, `${name}.ansi`), "utf8")
       .replace(/\n$/, "")
       .replace(SGR, "");
-    const lines = colorizePrismaOutput(plain).map((line) => line.map((run) => run.text).join(""));
+    const lines = colorizeKumoOutput(plain).map((line) => line.map((run) => run.text).join(""));
     assert.deepEqual(lines, plain.split("\n"), name);
   }
 });

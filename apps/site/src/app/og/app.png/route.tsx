@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { OG_COLORS, OG_HEIGHT, OG_WIDTH, PrismaLockup } from "@prisma-docs/ui/components/og-image";
+import { OG_COLORS, OG_HEIGHT, OG_WIDTH, KumoLockup } from "@prisma-docs/ui/components/og-image";
 import { loadOgFonts } from "@prisma-docs/ui/lib/og-fonts";
 import { authorBadge, templatePage, type GalleryTemplate } from "@/app/apps/_lib/catalog";
 import { findTemplate } from "@/app/apps/_lib/manifest";
@@ -60,7 +60,7 @@ async function loadPublicImage(publicPath: string | null): Promise<string | null
   }
 }
 
-// The byline mark, with the same rules as the gallery card: Prisma keeps its
+// The byline mark, with the same rules as the gallery card: Kumo keeps its
 // logomark, a community author gets their GitHub photo, and when the photo
 // cannot be fetched in time the card prints their initial instead.
 async function loadAvatar(template: GalleryTemplate): Promise<string | null> {
@@ -194,7 +194,7 @@ function AppCard({
               backgroundColor: OG_COLORS.red,
             }}
           />
-          <span style={{ color: "rgba(21, 21, 21, 0.72)" }}>Prisma Compute app</span>
+          <span style={{ color: "rgba(21, 21, 21, 0.72)" }}>Kumo Compute app</span>
           <span style={{ color: "rgba(21, 21, 21, 0.4)", fontWeight: 400 }}>
             {template.framework.label}
           </span>
@@ -281,7 +281,7 @@ function AppCard({
             <span style={{ color: OG_COLORS.muted, fontWeight: 400 }}>by</span>
             <span style={{ color: OG_COLORS.ink, fontWeight: 600 }}>{template.author.name}</span>
           </div>
-          <PrismaLockup />
+          <KumoLockup />
         </div>
       </div>
 

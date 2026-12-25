@@ -13,12 +13,12 @@ export function getRSS() {
 
   return generateRSS(
     {
-      title: "Prisma Blog",
+      title: "Kumo Blog",
       baseUrl,
-      description: "Latest posts from the Prisma blog",
-      copyright: `All rights reserved ${new Date().getFullYear()}, Prisma Data, Inc.`,
+      description: "Latest posts from the Kumo blog",
+      copyright: `All rights reserved ${new Date().getFullYear()}, Kumo Data, Inc.`,
       author: {
-        name: "Prisma Data, Inc.",
+        name: "Kumo Data, Inc.",
       },
     },
     pages.map((page) => {

@@ -32,8 +32,8 @@ export function EclipseShowcase() {
         <h3 className="text-xl font-semibold text-foreground-neutral">Button Variants</h3>
         <div className="flex flex-wrap gap-4">
           <Button variant="default">Default</Button>
-          <Button variant="ppg">Prisma Pulse & Accelerate</Button>
-          <Button variant="orm">Prisma ORM</Button>
+          <Button variant="ppg">Kumo Pulse & Accelerate</Button>
+          <Button variant="orm">Kumo ORM</Button>
           <Button variant="error">Error</Button>
           <Button variant="default-strong">Default Strong</Button>
           <Button variant="default-weak">Default Weak</Button>

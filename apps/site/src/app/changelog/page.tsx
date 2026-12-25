@@ -17,7 +17,7 @@ import { getBaseUrl } from "@/lib/url";
 const pageMetadata = createPageMetadata({
   title: "Changelog",
   description:
-    "New features, improvements, and fixes across Prisma Compute, Prisma Postgres, Prisma ORM, and Prisma Studio.",
+    "New features, improvements, and fixes across Kumo Compute, Kumo Postgres, Kumo ORM, and Kumo Studio.",
   path: "/changelog",
   ogKicker: "Changelog",
 });
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     types: {
       ...pageMetadata.alternates?.types,
       "application/rss+xml": [
-        { url: new URL("/changelog/rss.xml", getBaseUrl()).toString(), title: "Prisma Changelog" },
+        { url: new URL("/changelog/rss.xml", getBaseUrl()).toString(), title: "Kumo Changelog" },
       ],
     },
   },
@@ -75,8 +75,8 @@ export default function ChangelogPage() {
         title="Changelog"
         lead={
           <>
-            New features, improvements, and fixes across Prisma Compute, Prisma Postgres, Prisma
-            ORM, and Prisma Studio. A new release most weeks.
+            New features, improvements, and fixes across Kumo Compute, Kumo Postgres, Kumo
+            ORM, and Kumo Studio. A new release most weeks.
           </>
         }
       >

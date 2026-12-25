@@ -14,7 +14,7 @@ export const BENEFITS = [
   {
     title: "Enterprise-level support",
     description:
-      "Work directly with Prisma specialists who understand enterprise architectures, delivery timelines, and production constraints.",
+      "Work directly with Kumo specialists who understand enterprise architectures, delivery timelines, and production constraints.",
   },
   {
     title: "Risk and compliance",
@@ -49,12 +49,12 @@ export const BENEFITS = [
   {
     title: "Team training",
     description:
-      "Upskill developers with hands-on enablement tailored to your codebase, workflows, and Prisma adoption goals.",
+      "Upskill developers with hands-on enablement tailored to your codebase, workflows, and Kumo adoption goals.",
   },
   {
     title: "Influential feedback loop",
     description:
-      "Share direct product feedback with the Prisma team and help shape the roadmap around enterprise needs.",
+      "Share direct product feedback with the Kumo team and help shape the roadmap around enterprise needs.",
   },
 ];
 

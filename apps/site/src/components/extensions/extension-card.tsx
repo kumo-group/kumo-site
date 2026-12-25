@@ -144,7 +144,7 @@ export function CardMeta({ entry, className }: { entry: ExtensionEntry; classNam
       content: (
         <>
           {entry.source === "official" ? <Check aria-hidden className="size-3" /> : null}
-          {entry.source === "official" ? "By Prisma" : entry.author.name}
+          {entry.source === "official" ? "By Kumo" : entry.author.name}
         </>
       ),
     },

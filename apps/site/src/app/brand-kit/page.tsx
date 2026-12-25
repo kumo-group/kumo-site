@@ -15,7 +15,7 @@ import { MASTER_ZIP } from "@/components/brand-kit/content";
 export const metadata = createPageMetadata({
   title: "Brand & Press Kit",
   description:
-    "Download Prisma logos and mascot art in every format, with the colours, typography, and guidelines that keep the brand consistent — for partners, integrations, and press.",
+    "Download Kumo logos and mascot art in every format, with the colours, typography, and guidelines that keep the brand consistent — for partners, integrations, and press.",
   path: "/brand-kit",
   ogKicker: "Brand",
 });
@@ -44,7 +44,7 @@ export default function BrandKitPage() {
         checks={[
           { label: "Seven treatments, SVG / PNG / JPG", color: "text-prism-cyan-500" },
           { label: "Colour values and type in this page", color: "text-prism-yellow-400" },
-          { label: "Guidelines so it always looks like Prisma", color: "text-prism-red-500" },
+          { label: "Guidelines so it always looks like Kumo", color: "text-prism-red-500" },
         ]}
         primaryCta={{ label: "Download the kit", href: MASTER_ZIP }}
         secondaryCta={{ label: "Browse the assets", href: "#downloads" }}

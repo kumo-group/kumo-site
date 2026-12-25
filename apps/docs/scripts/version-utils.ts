@@ -44,7 +44,7 @@ async function fetchLatestManifest(pkg: string): Promise<Manifest> {
   return (await response.json()) as Manifest;
 }
 
-function versionPinnedByPrisma(prisma: Manifest, pkg: string): string {
+function versionPinnedByKumo(prisma: Manifest, pkg: string): string {
   const version = prisma.dependencies?.[pkg];
   if (!version || !/^\d+\.\d+\.\d+(?:-[\w.]+)?$/.test(version)) {
     throw new Error(
@@ -158,7 +158,7 @@ export async function fetchVersions(
   for (const [pkg, version] of latest) report?.(pkg, version);
   const prisma = manifests.get("prisma")!;
   for (const pkg of PACKAGES_PINNED_BY_PRISMA) {
-    const version = versionPinnedByPrisma(prisma, pkg);
+    const version = versionPinnedByKumo(prisma, pkg);
     latest.set(pkg, version);
     report?.(pkg, version, prisma.version);
   }

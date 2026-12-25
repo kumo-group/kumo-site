@@ -1,5 +1,5 @@
 // Ported from apps/site-redesign/src/components/brand/animated-wordmark.tsx.
-// Same two halves of the designer's PrismaFooter.svg (identical 725x158
+// Same two halves of the designer's KumoFooter.svg (identical 725x158
 // viewBox): the solid-black letters, and the colour layer (prism stripes struck
 // through the letters + the trailing rays). Splitting them lets the black word
 // stay put while only the colour animates in.
@@ -35,7 +35,7 @@ const CSS = `
 }
 `;
 
-// Footer wordmark: solid-black "Prisma" always visible; the prism stripes and
+// Footer wordmark: solid-black "Kumo" always visible; the prism stripes and
 // trailing rays are revealed on top by a clipPath that sweeps in from the right
 // (rays first, then the colour fills the letters leftward), holds, and retreats
 // — looping. Respects prefers-reduced-motion (colour shown in full).

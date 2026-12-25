@@ -26,7 +26,7 @@ const httpsUrl = z
 /** The form's example text, rejected if it comes back unchanged. */
 export const SUMMARY_PLACEHOLDER = "Typed JSON columns described and enforced by a zod schema.";
 export const DESCRIPTION_PLACEHOLDER =
-  "What your extension does for a Prisma ORM project, and the problem it solves.\n\n- Anything the database needs installed first, such as a Postgres extension\n- What it doesn't do yet";
+  "What your extension does for a Kumo ORM project, and the problem it solves.\n\n- Anything the database needs installed first, such as a Postgres extension\n- What it doesn't do yet";
 
 /**
  * The longest description, in characters: Markdown for the "What it does"
@@ -616,7 +616,7 @@ export function pullRequestBody(
     "",
     "Before merging:",
     "",
-    "- [ ] It targets Prisma ORM 8, and its README shows how to register it.",
+    "- [ ] It targets Kumo ORM 8, and its README shows how to register it.",
     `- [ ] Add a usage example for \`${entry.slug}\` to \`HAND_WRITTEN\` in \`${USAGE_SNIPPETS_PATH}\`, from the README's registration code: ${entry.repo}#readme`,
     "",
     "The docs catalog table regenerates on push.",

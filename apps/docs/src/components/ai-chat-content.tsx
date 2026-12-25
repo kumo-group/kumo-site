@@ -329,7 +329,7 @@ const ChatInner = ({
                 <div>
                   <h3 className="font-medium text-fd-foreground">How can I help?</h3>
                   <p className="text-sm text-fd-muted-foreground mt-1">
-                    Ask me anything about Prisma
+                    Ask me anything about Kumo
                   </p>
                 </div>
               </div>
@@ -509,7 +509,7 @@ export default function AIChatContent({
       <DrawerContent className="h-[80dvh]">
         <DrawerHeader className="sr-only">
           <DrawerTitle>AI Chat</DrawerTitle>
-          <DrawerDescription>Ask questions about Prisma</DrawerDescription>
+          <DrawerDescription>Ask questions about Kumo</DrawerDescription>
         </DrawerHeader>
         <ChatInner exampleQuestions={exampleQuestions} onClose={onClose} />
       </DrawerContent>

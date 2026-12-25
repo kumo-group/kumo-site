@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     default: "Builders Handbook",
     template: "%s | Builders Handbook",
   },
-  description: "A handbook for people who build software with AI, from Prisma.",
+  description: "A handbook for people who build software with AI, from Kumo.",
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

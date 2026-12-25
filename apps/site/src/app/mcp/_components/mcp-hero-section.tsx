@@ -38,13 +38,13 @@ export function McpHeroSection({
         <div className="relative px-4 sm:px-8">
           <div className="mx-auto flex max-w-site flex-col items-center pb-14 pt-32 text-center md:pb-16 md:pt-44">
             <RoleKicker color="bg-prism-cyan-400" className="justify-center">
-              Prisma MCP server
+              Kumo MCP server
             </RoleKicker>
             <h1 className="isolate mt-4 max-w-[22ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
               Manage databases and apps from your AI tools
             </h1>
             <p className="mt-6 max-w-[56ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-              Connect your AI tools to Prisma Postgres, Prisma Compute, and Object Storage. Query
+              Connect your AI tools to Kumo Postgres, Kumo Compute, and Object Storage. Query
               databases, inspect app logs, and manage deployments through conversation.
             </p>
             <div className="mt-8">

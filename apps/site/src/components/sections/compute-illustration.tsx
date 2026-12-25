@@ -71,7 +71,7 @@ const SPARKLES = [
 
 const IN_VIEW = { margin: "0px 0px -20% 0px" } as const;
 
-// Prisma Compute — versioned deployments, the newest live; the compute as a 3D
+// Kumo Compute — versioned deployments, the newest live; the compute as a 3D
 // chip that glows and sparkles, the brand ray masking in through it, the code
 // lines loading and a caret blinking on `git push`.
 export function ComputeIllustration() {

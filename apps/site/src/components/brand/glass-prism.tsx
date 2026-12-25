@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 type Pt = readonly [number, number];
 
-// "Any shape can be a Prisma": a polygon face extruded back into space as
+// "Any shape can be a Kumo": a polygon face extruded back into space as
 // translucent glass. Faces are hand-tuned irregular outlines (clockwise in
 // screen coords); `d` is the extrusion vector.
 export const SHAPES = {

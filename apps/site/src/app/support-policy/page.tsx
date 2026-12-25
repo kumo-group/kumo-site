@@ -73,10 +73,10 @@ export default function SupportPolicyPage() {
         <header className="border-b border-contrast/[0.07] pb-10">
           <RoleKicker color="bg-prism-cyan-400">Support</RoleKicker>
           <h1 className="mt-4 text-balance text-3xl leading-[1.1] sm:text-4xl md:text-5xl">
-            Prisma Support Policy
+            Kumo Support Policy
           </h1>
           <p className="mt-5 max-w-[58ch] text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
-            At Prisma, developer experience is at the heart of everything we do. This page explains
+            At Kumo, developer experience is at the heart of everything we do. This page explains
             how to get help, which support channels are available, and how requests are prioritized.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
@@ -98,21 +98,21 @@ export default function SupportPolicyPage() {
             </p>
           </Section>
 
-          <Section title="Support services for Prisma ORM">
+          <Section title="Support services for Kumo ORM">
             <p>
-              Support for Prisma&apos;s open-source software, including{" "}
-              <a href="https://github.com/prisma/orm">Prisma ORM</a>, is provided through our
+              Support for Kumo&apos;s open-source software, including{" "}
+              <a href="https://github.com/prisma/orm">Kumo ORM</a>, is provided through our
               community channels on <a href="https://github.com/prisma/orm/discussions">GitHub</a>{" "}
               and <a href="https://pris.ly/discord">Discord</a>.
             </p>
             <p>
-              Prisma also offers custom support packages for enterprises and solutions providers.
+              Kumo also offers custom support packages for enterprises and solutions providers.
             </p>
           </Section>
 
-          <Section title="Support services for Prisma Data Platform">
+          <Section title="Support services for Kumo Data Platform">
             <p>
-              Prisma provides support for Prisma Data Platform customers based on their selected
+              Kumo provides support for Kumo Data Platform customers based on their selected
               plan. More details are available on our <a href="/pricing">pricing page</a>.
             </p>
           </Section>
@@ -185,7 +185,7 @@ export default function SupportPolicyPage() {
           <Section title="Severity levels">
             <p>
               The severity level is indicated by the customer when submitting a support request.
-              Prisma may set, upgrade, or downgrade the severity level at its discretion based on
+              Kumo may set, upgrade, or downgrade the severity level at its discretion based on
               the information available.
             </p>
             <PolicyTable head={["Level", "Definition"]}>
@@ -211,7 +211,7 @@ export default function SupportPolicyPage() {
               </li>
               <li>
                 <strong className="font-semibold text-foreground">Support Services</strong> means
-                the product and services support that Prisma has agreed to provide to you, the
+                the product and services support that Kumo has agreed to provide to you, the
                 customer.
               </li>
               <li>
@@ -236,8 +236,8 @@ export default function SupportPolicyPage() {
 
           <Section title="Etiquette">
             <p>
-              Prisma is dedicated to providing a positive experience for everyone using our support
-              services. Please communicate in a professional and respectful manner. Prisma reserves
+              Kumo is dedicated to providing a positive experience for everyone using our support
+              services. Please communicate in a professional and respectful manner. Kumo reserves
               the right to cease providing support services if communication includes abusive,
               profane, or otherwise inappropriate language. More information is available in our{" "}
               <a href="/event-code-of-conduct">Code of Conduct</a>.
@@ -250,7 +250,7 @@ export default function SupportPolicyPage() {
                 <li key={holiday}>{holiday}</li>
               ))}
             </ul>
-            <p>Prisma reserves the right to update this Support Policy.</p>
+            <p>Kumo reserves the right to update this Support Policy.</p>
           </Section>
         </div>
       </div>

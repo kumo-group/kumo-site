@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import {
   NewsletterServiceError,
   isValidNewsletterEmail,
-  subscribeToPrismaNewsletter,
+  subscribeToKumoNewsletter,
   type NewsletterSource,
 } from "./newsletter-subscription";
 
@@ -69,7 +69,7 @@ export function createNewsletterRoute({ allowedOrigins, source }: NewsletterRout
       }
 
       try {
-        const result = await subscribeToPrismaNewsletter({ apiKey, email, source });
+        const result = await subscribeToKumoNewsletter({ apiKey, email, source });
 
         if (!result.welcomeSent && result.status === "subscribed") {
           console.warn("Newsletter subscription completed without welcome email", {
@@ -86,7 +86,7 @@ export function createNewsletterRoute({ allowedOrigins, source }: NewsletterRout
         }
 
         return NextResponse.json(
-          { message: "Subscribed to the Prisma newsletter" },
+          { message: "Subscribed to the Kumo newsletter" },
           { status: 200, headers: corsHeaders },
         );
       } catch (error) {

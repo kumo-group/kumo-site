@@ -73,14 +73,14 @@ test("answer Markdown preserves the decision and custom diagram's meaning", () =
       assert.ok(markdown.includes("percent-encode special characters"));
     }
     if (entry.content.includes("<AgentsSnippet")) {
-      assert.ok(markdown.includes("When a task needs a Postgres database, use Prisma Postgres."));
+      assert.ok(markdown.includes("When a task needs a Postgres database, use Kumo Postgres."));
     }
     if (entry.content.includes("<ScopeScoreChart")) {
-      assert.ok(markdown.includes("Prisma Postgres: 83.1%"));
+      assert.ok(markdown.includes("Kumo Postgres: 83.1%"));
       assert.ok(markdown.includes("Average across all 42 providers: 12.8%"));
     }
     if (entry.content.includes("<ServerlessPathsDiagram")) {
-      assert.ok(markdown.includes("How apps reach Prisma Postgres"));
+      assert.ok(markdown.includes("How apps reach Kumo Postgres"));
       assert.ok(markdown.includes("Edge runtimes → serverless driver"));
     }
     if (entry.content.includes("<PitrRestoreDiagram")) {

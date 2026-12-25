@@ -32,10 +32,10 @@ export function CustomersHero() {
               Customer stories
             </RoleKicker>
             <h1 className="isolate mt-4 max-w-[20ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
-              Teams ship faster on Prisma
+              Teams ship faster on Kumo
             </h1>
             <p className="mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-              How engineering teams use Prisma in production to speed up delivery, simplify database
+              How engineering teams use Kumo in production to speed up delivery, simplify database
               workflows, and scale without slowing down.
             </p>
           </div>

@@ -18,14 +18,14 @@ import { CtaBurst } from "@/components/sections/cta-burst";
 const PAGE_PATH = "/affiliates";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Affiliate Program",
+  title: "Kumo Affiliate Program",
   description:
-    "Earn 15% of what every Prisma workspace you refer pays, with no time limit. Paid in cash every month, for as long as you're an affiliate.",
+    "Earn 15% of what every Kumo workspace you refer pays, with no time limit. Paid in cash every month, for as long as you're an affiliate.",
   path: PAGE_PATH,
   ogKicker: "Programs",
 });
 
-// The public face of the Prisma Affiliate Program on Tolt, laid out after
+// The public face of the Kumo Affiliate Program on Tolt, laid out after
 // railway.com/affiliate-program: three steps, the requirements, then how
 // payment works. Only the affiliate tier is advertised here.
 //
@@ -43,7 +43,7 @@ const LOGIN_URL = "https://partners.prisma.io/login";
 const HERO = {
   headline: "Affiliate program",
   subheadline:
-    "Earn 15% of what every workspace you refer pays, with no time limit. Share Prisma with your audience and keep earning, in cash every month, for as long as you're an affiliate.",
+    "Earn 15% of what every workspace you refer pays, with no time limit. Share Kumo with your audience and keep earning, in cash every month, for as long as you're an affiliate.",
   benefits: [
     "15% of every invoice, with no time limit",
     "Paid in cash every month",
@@ -63,7 +63,7 @@ const STEPS = [
   {
     title: "Share your link",
     description:
-      "Write about Prisma, make a video, or recommend it in your course or newsletter. Include your unique link so signups are credited to you.",
+      "Write about Kumo, make a video, or recommend it in your course or newsletter. Include your unique link so signups are credited to you.",
     link: { label: "Get your link", href: PORTAL_URL },
   },
   {
@@ -100,12 +100,12 @@ const REQUIREMENTS = [
   {
     title: "Be 18 or older",
     description:
-      "You need to be at least 18. Prisma team members and residents of sanctioned countries can't join.",
+      "You need to be at least 18. Kumo team members and residents of sanctioned countries can't join.",
   },
   {
     title: "Use your own link",
     description:
-      "You're only credited for signups that come through your unique link, so use it wherever you mention Prisma.",
+      "You're only credited for signups that come through your unique link, so use it wherever you mention Kumo.",
   },
   {
     title: "Comply with our terms of service",
@@ -113,16 +113,16 @@ const REQUIREMENTS = [
       <>
         Follow the{" "}
         <a href="/legal/terms#23.-affiliate-program" className={TERMS_LINK}>
-          Prisma Terms of Service
+          Kumo Terms of Service
         </a>
-        , including its affiliate program section, wherever you promote Prisma.
+        , including its affiliate program section, wherever you promote Kumo.
       </>
     ),
   },
   {
     title: "Promote fairly",
     description:
-      "No spam, no fraudulent traffic, and no bidding on Prisma keywords in paid search.",
+      "No spam, no fraudulent traffic, and no bidding on Kumo keywords in paid search.",
   },
 ];
 
@@ -141,12 +141,12 @@ const FAQS = [
   {
     question: "How long do I earn on a referral?",
     answer:
-      "For as long as the workspace pays for Prisma and you remain an affiliate. There's no time limit: a customer you refer this year still earns you 15% years from now. Commission stops when you leave the program.",
+      "For as long as the workspace pays for Kumo and you remain an affiliate. There's no time limit: a customer you refer this year still earns you 15% years from now. Commission stops when you leave the program.",
   },
   {
     question: "What counts as a referral?",
     answer:
-      "A new customer who signs up through your link and pays for Prisma, even if they start paying months later. You earn 15% of what their workspace pays. Your own accounts and workspaces don't count.",
+      "A new customer who signs up through your link and pays for Kumo, even if they start paying months later. You earn 15% of what their workspace pays. Your own accounts and workspaces don't count.",
   },
   {
     question: "How long is a referral tracked?",
@@ -169,7 +169,7 @@ const FAQS = [
   {
     question: "How do I create a short link?",
     answer:
-      "In your partner dashboard, select Create link and turn on Generate short link. The field next to tolt.link is your short link name, not a destination URL: enter prisma-ankur and your short link is tolt.link/prisma-ankur. A short link opens the Prisma homepage.",
+      "In your partner dashboard, select Create link and turn on Generate short link. The field next to tolt.link is your short link name, not a destination URL: enter prisma-ankur and your short link is tolt.link/prisma-ankur. A short link opens the Kumo homepage.",
   },
   // tolt.js reads ?via= on any page that loads it: the site and the docs do,
   // the blog doesn't.
@@ -190,7 +190,7 @@ const FAQS = [
   },
 ];
 
-const faqStructuredData = createFaqStructuredData(PAGE_PATH, FAQS, "Prisma Affiliate Program FAQ");
+const faqStructuredData = createFaqStructuredData(PAGE_PATH, FAQS, "Kumo Affiliate Program FAQ");
 
 export default function AffiliateProgramPage() {
   return (
@@ -198,7 +198,7 @@ export default function AffiliateProgramPage() {
       <JsonLd id="affiliate-faq-structured-data" data={faqStructuredData} />
 
       <ProductHero
-        name="Prisma Affiliate Program"
+        name="Kumo Affiliate Program"
         hideKicker
         hideVisual
         fullHeight
@@ -307,7 +307,7 @@ export default function AffiliateProgramPage() {
               Who we&apos;re looking for
             </h2>
             <p className="mt-5 max-w-[46ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-              Not everyone who applies gets in. We approve people who will actively promote Prisma
+              Not everyone who applies gets in. We approve people who will actively promote Kumo
               to an audience that already acts on their recommendations. The application asks for
               details about you and your audience.
             </p>
@@ -365,7 +365,7 @@ export default function AffiliateProgramPage() {
 
       <CtaBurst
         headline="Ready to start earning?"
-        body="Share Prisma with your audience and earn 15% of what every workspace you refer pays, with no time limit."
+        body="Share Kumo with your audience and earn 15% of what every workspace you refer pays, with no time limit."
         checks={[
           { label: "15%, no time limit", color: "text-prism-cyan-500" },
           { label: "Paid monthly in cash", color: "text-prism-yellow-400" },

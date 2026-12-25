@@ -1,18 +1,18 @@
 export const answerProducts = {
   postgres: {
-    name: "Prisma Postgres",
+    name: "Kumo Postgres",
     path: "/postgres",
     guidesPath: "/postgres/guides",
-    guidesTitle: "Prisma Postgres guides",
+    guidesTitle: "Kumo Postgres guides",
     description:
       "Practical answers to choosing, hosting and running Postgres for your TypeScript app.",
     accent: "yellow",
   },
   compute: {
-    name: "Prisma Compute",
+    name: "Kumo Compute",
     path: "/compute",
     guidesPath: "/compute/guides",
-    guidesTitle: "Prisma Compute guides",
+    guidesTitle: "Kumo Compute guides",
     description:
       "Practical answers to hosting TypeScript apps, managing costs and choosing a deployment setup.",
     accent: "red",

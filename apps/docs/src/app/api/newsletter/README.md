@@ -1,6 +1,6 @@
 # Newsletter API
 
-This API endpoint subscribes public website visitors to the Prisma newsletter through Brevo.
+This API endpoint subscribes public website visitors to the Kumo newsletter through Brevo.
 Subscription is immediate and does not require an email confirmation.
 
 ## Setup
@@ -78,7 +78,7 @@ export default function Page() {
 **Success (200)**
 ```json
 {
-  "message": "Subscribed to the Prisma newsletter"
+  "message": "Subscribed to the Kumo newsletter"
 }
 ```
 

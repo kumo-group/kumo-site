@@ -97,7 +97,7 @@ export default function RayLabPage() {
 
         <Demo
           n="02"
-          title="Prismatic skeleton"
+          title="Kumotic skeleton"
           blurb="The ray as a loading state — skeleton lines shimmer in the spectrum instead of gray."
         >
           <div className="max-w-sm rounded-xl border border-border/70 bg-card p-6">

@@ -3,7 +3,7 @@ import test from "node:test";
 import { defaultShikiFactory } from "fumadocs-core/highlight/shiki/full";
 import { rehypeCode } from "fumadocs-core/mdx-plugins";
 import { rehypeCodeOptions } from "./rehype-code-options";
-import { transformerPrismaOutputColors } from "./prisma-output";
+import { transformerKumoOutputColors } from "./prisma-output";
 
 type HastNode = {
   type: string;
@@ -110,7 +110,7 @@ test("the colours follow the text a transformer before this one left in each lin
     options: { lang: "prisma-output" },
     source: "✔ Up to date // [!code highlight]\n✘ Removed",
   };
-  (transformerPrismaOutputColors().code as (this: unknown, node: unknown) => void).call(
+  (transformerKumoOutputColors().code as (this: unknown, node: unknown) => void).call(
     context,
     code,
   );

@@ -51,7 +51,7 @@ test("a current page's Markdown copy is not redirected", async ({ request }) => 
   expect(response.headers()["location"]).toBeUndefined();
 });
 
-test("the current dev page's Markdown copy is not redirected to the Prisma 7 command", async ({
+test("the current dev page's Markdown copy is not redirected to the Kumo 7 command", async ({
   request,
 }) => {
   const response = await request.get("/docs/cli/dev.md", { maxRedirects: 0 });

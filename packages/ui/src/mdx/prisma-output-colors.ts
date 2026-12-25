@@ -2,7 +2,7 @@
  * The tones the `prisma` CLI paints its human output with, recovered from the
  * plain text of that output.
  *
- * The rules match `prisma` 8.0.0-rc.39 with Prisma ORM 8.0.0-rc.28 and
+ * The rules match `prisma` 8.0.0-rc.39 with Kumo ORM 8.0.0-rc.28 and
  * Composer 0.41.2, and are read from three codebases:
  * - prisma-cli: the engine's block renderers and tones,
  *   `packages/cli-engine/src/execution/rendering.ts` and `palette.ts`;
@@ -45,16 +45,16 @@ export const CLI_TONES = [
 
 export type CliTone = (typeof CLI_TONES)[number];
 
-export interface PrismaOutputRun {
+export interface KumoOutputRun {
   readonly text: string;
   readonly tone?: CliTone;
 }
 
-export type PrismaOutputLine = readonly PrismaOutputRun[];
+export type KumoOutputLine = readonly KumoOutputRun[];
 
 type Tone = CliTone | undefined;
 
-const run = (text: string, tone?: CliTone): PrismaOutputRun =>
+const run = (text: string, tone?: CliTone): KumoOutputRun =>
   tone === undefined ? { text } : { text, tone };
 
 /** The migration graph's lane rotation (`TONE_MIGRATION_GRAPH_PALETTE`). */
@@ -105,7 +105,7 @@ const GUTTER = "│─╭╮╯╰↑↓○⟲◂ ";
 const CORNERS = "╭╮╯╰";
 const EDGE_GLYPHS = /[↑↓⟲]/;
 
-function splitHashes(text: string, tone: Tone): PrismaOutputRun[] {
+function splitHashes(text: string, tone: Tone): KumoOutputRun[] {
   return text
     .split(/([0-9a-f]{64})/)
     .filter((part) => part !== "")
@@ -113,7 +113,7 @@ function splitHashes(text: string, tone: Tone): PrismaOutputRun[] {
 }
 
 /** A label that names a hash, with the muted asides `db sign` prints (`hashSpans`, `spaceNode` in `orm/db/sign.ts`). */
-function hashLabel(text: string, tone: Tone): PrismaOutputRun[] {
+function hashLabel(text: string, tone: Tone): KumoOutputRun[] {
   const aside = /( \(was )([0-9a-f]{64})(\))$| \(no contract signature before\)$/.exec(text);
   if (!aside) return splitHashes(text, tone);
   const head = splitHashes(text.slice(0, aside.index), tone);
@@ -122,14 +122,14 @@ function hashLabel(text: string, tone: Tone): PrismaOutputRun[] {
 }
 
 /** A tree node with a status: its whole label takes the status's tone (`treeLabel` in `rendering.ts`). */
-function statusNode(glyph: string, label: string): PrismaOutputRun[] {
+function statusNode(glyph: string, label: string): KumoOutputRun[] {
   const tone = STATUS_TONE[glyph];
   return [run(glyph, tone), run(" "), ...hashLabel(label, tone)];
 }
 
 const SIGN_NODE = /^[\w-]+: (?:signed |unchanged, already signed with |not signed)/;
 
-function summaryText(text: string): PrismaOutputRun[] {
+function summaryText(text: string): KumoOutputRun[] {
   const advanced =
     /^((?:Advanced|Would advance) ref "[^"]+"(?: of space "[^"]+")? → )([0-9a-f]{64}.*)$/.exec(
       text,
@@ -153,14 +153,14 @@ function summaryText(text: string): PrismaOutputRun[] {
 }
 
 /** A summary block: only the glyph takes the status's tone (`renderBlock` in `rendering.ts`). */
-function summary(glyph: string, text: string): PrismaOutputRun[] {
+function summary(glyph: string, text: string): KumoOutputRun[] {
   if (SIGN_NODE.test(text)) return statusNode(glyph, text);
   const tone = glyph === "ℹ" && MUTED_INFO.test(text) ? "muted" : STATUS_TONE[glyph];
   return [run(glyph, tone), run(" "), ...summaryText(text)];
 }
 
 /** `renderNextAction`: the arrow, then a command or URL target after the label. */
-function nextAction(label: string): PrismaOutputRun[] {
+function nextAction(label: string): KumoOutputRun[] {
   const arrow = [run("→", "heading"), run(" ")];
   let at = label.indexOf(": ");
   while (at !== -1) {
@@ -191,7 +191,7 @@ const FIELD = /^([A-Za-z][\w .-]*?:)( *)(  )(\S.*)$/;
  * `writeFields`: the label and its padding in `heading`. A card behind a
  * `structure` rail is the command's header, which echoes its inputs unpainted.
  */
-function field(line: string, plainHashes: boolean): PrismaOutputRun[] | undefined {
+function field(line: string, plainHashes: boolean): KumoOutputRun[] | undefined {
   const rail = RAIL_FIELD.exec(line);
   const match = rail ?? FIELD.exec(line);
   if (!match) return undefined;
@@ -211,8 +211,8 @@ function field(line: string, plainHashes: boolean): PrismaOutputRun[] | undefine
 
 const TREE = /^((?:│  | {3})*)(├─|└─) (.*)$/;
 
-function treePrefix(prefix: string): PrismaOutputRun[] {
-  const runs: PrismaOutputRun[] = [];
+function treePrefix(prefix: string): KumoOutputRun[] {
+  const runs: KumoOutputRun[] = [];
   for (let at = 0; at < prefix.length; at += 3) {
     const piece = prefix.slice(at, at + 3);
     if (piece.startsWith("│")) runs.push(run("│", "structure"), run("  "));
@@ -236,7 +236,7 @@ const ROOT_TONE: Readonly<Record<RootKind, Tone>> = {
   files: "heading",
 };
 
-function treeChild(label: string, kind: RootKind): PrismaOutputRun[] {
+function treeChild(label: string, kind: RootKind): KumoOutputRun[] {
   if (kind === "files") return [run(label, "identifier")];
   const status = /^([✔✘⚠ℹ]) (.*)$/.exec(label);
   if (status) return statusNode(status[1], status[2]);
@@ -288,7 +288,7 @@ function tableSegments(line: string, starts: readonly number[]): TableSegment[] 
 const hashTone = (text: string): CliTone => (text === "∅" ? "structure" : "identifier");
 
 /** The styler's `from → to` hash pair (`formatEdgeHashColumn`, `formatHashTransition`), with any padding after it. */
-function hashPair(from: string, to: string, after = "", override?: CliTone): PrismaOutputRun[] {
+function hashPair(from: string, to: string, after = "", override?: CliTone): KumoOutputRun[] {
   return [
     run(from, override ?? hashTone(from)),
     run(" "),
@@ -301,7 +301,7 @@ function hashPair(from: string, to: string, after = "", override?: CliTone): Pri
 const HASH_PAIR = /^(∅|[0-9a-f]+) → (∅|[0-9a-f]+)(\s*)$/;
 
 /** A table cell, by the name of its column (`migration log`'s table, `migration ref list`'s grid). */
-function tableCell(cell: string, column: string): PrismaOutputRun[] {
+function tableCell(cell: string, column: string): KumoOutputRun[] {
   if (cell.trimEnd() === PLACEHOLDER) {
     return [run(PLACEHOLDER, "placeholder"), run(cell.slice(1))];
   }
@@ -324,7 +324,7 @@ function tableCell(cell: string, column: string): PrismaOutputRun[] {
 function tableRow(
   segments: readonly TableSegment[],
   columns: readonly string[],
-): PrismaOutputRun[] {
+): KumoOutputRun[] {
   return segments.flatMap(({ cell, gap }, index) => [...tableCell(cell, columns[index]), run(gap)]);
 }
 
@@ -392,7 +392,7 @@ interface GraphView {
   readonly arcLanes: ReadonlyMap<string, number>;
 }
 
-function gutterRuns(row: GraphRow, index: number, view: GraphView): PrismaOutputRun[] {
+function gutterRuns(row: GraphRow, index: number, view: GraphView): KumoOutputRun[] {
   return [...row.gutter].map((char, col) => {
     if (char === " ") return run(char);
     if (!view.highlight)
@@ -402,7 +402,7 @@ function gutterRuns(row: GraphRow, index: number, view: GraphView): PrismaOutput
 }
 
 /** `@labels` and `(refs)` after a node's hash (`createToneMigrationListStyler`). */
-function overlayRuns(text: string): PrismaOutputRun[] {
+function overlayRuns(text: string): KumoOutputRun[] {
   return text
     .split(/(@\S+|\([^)]*\))/)
     .filter((part) => part !== "")
@@ -415,7 +415,7 @@ function overlayRuns(text: string): PrismaOutputRun[] {
     });
 }
 
-function nodeLabel(label: string, dimmed: boolean): PrismaOutputRun[] {
+function nodeLabel(label: string, dimmed: boolean): KumoOutputRun[] {
   const match = /^(\S+)(.*)$/.exec(label);
   if (!match) return [run(label)];
   const hash = dimmed ? "muted" : match[1] === "∅" ? "structure" : "identifier";
@@ -423,7 +423,7 @@ function nodeLabel(label: string, dimmed: boolean): PrismaOutputRun[] {
 }
 
 /** The `ops`, `{invariants}` and status suffix (`formatEdgeAnnotationSuffix`); an off-path row wraps it in `muted`, and inner tones win. */
-function annotationRuns(suffix: string, base: Tone): PrismaOutputRun[] {
+function annotationRuns(suffix: string, base: Tone): KumoOutputRun[] {
   return suffix
     .split(/(\{[^}]*\}|[✓+] applied|[⧗>] pending)/)
     .filter((part) => part !== "")
@@ -435,7 +435,7 @@ function annotationRuns(suffix: string, base: Tone): PrismaOutputRun[] {
     });
 }
 
-function edgeLabel(row: GraphRow, index: number, view: GraphView): PrismaOutputRun[] {
+function edgeLabel(row: GraphRow, index: number, view: GraphView): KumoOutputRun[] {
   const offPath = view.highlight && !row.onPath;
   const lane = view.arcLanes.get(`${index}:${row.lane * 2}`) ?? row.lane;
   const name: CliTone = view.highlight ? (row.onPath ? "highlight" : "muted") : laneTone(lane);
@@ -453,7 +453,7 @@ function edgeLabel(row: GraphRow, index: number, view: GraphView): PrismaOutputR
   ];
 }
 
-function graphLine(row: GraphRow, index: number, view: GraphView): PrismaOutputRun[] {
+function graphLine(row: GraphRow, index: number, view: GraphView): KumoOutputRun[] {
   const label =
     row.kind === "node"
       ? nodeLabel(row.label, view.highlight && !row.onPath)
@@ -610,11 +610,11 @@ function backArcLanes(rows: ReadonlyMap<number, GraphRow>): Map<string, number> 
 const LEGEND_TOKEN = /(@\S+|^\s*\([^)]*\)|[0-9a-f]{6} → [0-9a-f]{6}|[○↑↓⟲∅✓⧗])/;
 
 /** A `--legend` line (`renderMigrationGraphLegend`): sample glyphs and tokens as the graph draws them, descriptions muted. */
-function legendLine(line: string): PrismaOutputRun[] {
+function legendLine(line: string): KumoOutputRun[] {
   return line
     .split(LEGEND_TOKEN)
     .filter((part) => part !== "")
-    .flatMap((part): PrismaOutputRun[] => {
+    .flatMap((part): KumoOutputRun[] => {
       if (part === "✓") return [run(part, "ok")];
       if (part === "⧗") return [run(part, "warn")];
       if (/^[○↑↓⟲∅]$/.test(part)) return [run(part)];
@@ -626,8 +626,8 @@ function legendLine(line: string): PrismaOutputRun[] {
     });
 }
 
-function merged(line: readonly PrismaOutputRun[]): PrismaOutputLine {
-  const runs: PrismaOutputRun[] = [];
+function merged(line: readonly KumoOutputRun[]): KumoOutputLine {
+  const runs: KumoOutputRun[] = [];
   for (const next of line) {
     const last = runs.at(-1);
     if (last && last.tone === next.tone)
@@ -638,11 +638,11 @@ function merged(line: readonly PrismaOutputRun[]): PrismaOutputLine {
 }
 
 /** Styles every line of a block of `prisma` CLI output. Text the rules do not recognise stays plain. */
-export function colorizePrismaOutput(text: string): PrismaOutputLine[] {
+export function colorizeKumoOutput(text: string): KumoOutputLine[] {
   return styleLines(text).map(merged);
 }
 
-function styleLines(text: string): PrismaOutputLine[] {
+function styleLines(text: string): KumoOutputLine[] {
   const lines = text.split("\n");
   const steps = new Set(lines.flatMap((line) => (line.startsWith("▸ ") ? [line.slice(2)] : [])));
   const plainHashes = lines.some((line) => PLAIN_HASH_SUMMARIES.has(line));
@@ -660,7 +660,7 @@ function styleLines(text: string): PrismaOutputLine[] {
   let tree: RootKind | undefined;
   let table: { starts: number[]; columns: string[] } | undefined;
 
-  return lines.map((line, index): PrismaOutputLine => {
+  return lines.map((line, index): KumoOutputLine => {
     const next = lines[index + 1];
     const startsTree =
       next !== undefined && TREE.test(next) && !next.startsWith("│") && !next.startsWith(" ");

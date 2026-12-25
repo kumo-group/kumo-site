@@ -46,7 +46,7 @@ export function BrandKitClearspace() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/logo/full-color.svg"
-                  alt="Prisma lockup with clear space"
+                  alt="Kumo lockup with clear space"
                   className="h-10 w-auto"
                 />
               </div>

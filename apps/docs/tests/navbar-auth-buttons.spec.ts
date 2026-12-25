@@ -27,7 +27,7 @@ test("a long section name clips before the logo squashes", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto("/docs/local-development");
 
-  const logo = page.locator('#nd-subnav a[aria-label="Prisma home"] img:visible');
+  const logo = page.locator('#nd-subnav a[aria-label="Kumo home"] img:visible');
   await expect(logo).toHaveCount(1);
   expect((await logo.boundingBox())?.width).toBeGreaterThan(27);
 });

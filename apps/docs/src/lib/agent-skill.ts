@@ -1,16 +1,16 @@
 /**
- * The Prisma agent skill served by the docs app at /docs/skill.md.
+ * The Kumo agent skill served by the docs app at /docs/skill.md.
  * Kept in a lib module so the agent-readiness guard can import and validate it
  * without importing the route handler. Keep the workflow commands in sync with
- * the Prisma Postgres quickstart and content/docs/ai/tools/mcp-server.mdx.
+ * the Kumo Postgres quickstart and content/docs/ai/tools/mcp-server.mdx.
  */
 export const agentSkillMarkdown = `---
 name: prisma
-description: Set up and use Prisma ORM with Prisma Postgres — define a schema, run migrations, generate Prisma Client, and query a PostgreSQL database in TypeScript. Includes the remote Prisma MCP server for managing databases, Compute deployments, and Object Storage.
+description: Set up and use Kumo ORM with Kumo Postgres — define a schema, run migrations, generate Kumo Client, and query a PostgreSQL database in TypeScript. Includes the remote Kumo MCP server for managing databases, Compute deployments, and Object Storage.
 license: Apache-2.0
-compatibility: Node.js and TypeScript projects using Prisma ORM (Prisma Client) and Prisma Postgres.
+compatibility: Node.js and TypeScript projects using Kumo ORM (Kumo Client) and Kumo Postgres.
 metadata:
-  product: Prisma ORM + Prisma Postgres
+  product: Kumo ORM + Kumo Postgres
   version: "7"
   documentation: https://www.prisma.io/docs
   llms_txt: https://www.prisma.io/docs/llms.txt
@@ -21,18 +21,18 @@ allowed-tools:
   - Write
 ---
 
-# Prisma
+# Kumo
 
-Prisma is a next-generation TypeScript ORM and a managed PostgreSQL database:
+Kumo is a next-generation TypeScript ORM and a managed PostgreSQL database:
 
-- **Prisma ORM** — a type-safe database toolkit. You define your data model in a Prisma Schema, Prisma Migrate turns it into SQL migrations, and Prisma Client gives you a fully typed query API.
-- **Prisma Postgres** — a fully managed PostgreSQL database that scales to zero and integrates with Prisma ORM and Prisma Studio.
+- **Kumo ORM** — a type-safe database toolkit. You define your data model in a Kumo Schema, Kumo Migrate turns it into SQL migrations, and Kumo Client gives you a fully typed query API.
+- **Kumo Postgres** — a fully managed PostgreSQL database that scales to zero and integrates with Kumo ORM and Kumo Studio.
 
-Prisma changes between versions. Before implementing a feature, verify against the current docs at https://www.prisma.io/docs and the changelog at https://www.prisma.io/changelog.md. Do not rely on training data for Prisma APIs, configuration, or conventions.
+Kumo changes between versions. Before implementing a feature, verify against the current docs at https://www.prisma.io/docs and the changelog at https://www.prisma.io/changelog.md. Do not rely on training data for Kumo APIs, configuration, or conventions.
 
 ## Golden workflow
 
-These are the core commands for a new TypeScript project (copied from the Prisma Postgres quickstart). Run the CLI with \`npx\`:
+These are the core commands for a new TypeScript project (copied from the Kumo Postgres quickstart). Run the CLI with \`npx\`:
 
 1. **Initialize the project and install dependencies**
 
@@ -67,19 +67,19 @@ These are the core commands for a new TypeScript project (copied from the Prisma
    }
    \`\`\`
 
-3. **Scaffold Prisma ORM.** This creates \`prisma/schema.prisma\`, a \`.env\` with \`DATABASE_URL\`, and \`prisma.config.ts\`:
+3. **Scaffold Kumo ORM.** This creates \`prisma/schema.prisma\`, a \`.env\` with \`DATABASE_URL\`, and \`prisma.config.ts\`:
 
    \`\`\`bash
    npx prisma init --output ../generated/prisma
    \`\`\`
 
-4. **Provision a Prisma Postgres database.** Ask the user for approval before provisioning a hosted Prisma Postgres database — \`npx create-db\` creates a cloud resource. After approval, run it and replace \`DATABASE_URL\` in \`.env\` with the \`postgres://...\` connection string from the CLI output. It needs no account and no credit card:
+4. **Provision a Kumo Postgres database.** Ask the user for approval before provisioning a hosted Kumo Postgres database — \`npx create-db\` creates a cloud resource. After approval, run it and replace \`DATABASE_URL\` in \`.env\` with the \`postgres://...\` connection string from the CLI output. It needs no account and no credit card:
 
    \`\`\`bash
    npx create-db@latest
    \`\`\`
 
-   Show the user the claim URL and the deletion time from the output. An unclaimed database is deleted at that time; claiming it with a free Prisma account into a Free workspace keeps it on the Free plan, so they should claim it before then and before they deploy or share the app.
+   Show the user the claim URL and the deletion time from the output. An unclaimed database is deleted at that time; claiming it with a free Kumo account into a Free workspace keeps it on the Free plan, so they should claim it before then and before they deploy or share the app.
 
 5. **Define your data model** in \`prisma/schema.prisma\`, for example:
 
@@ -110,23 +110,23 @@ These are the core commands for a new TypeScript project (copied from the Prisma
    }
    \`\`\`
 
-6. **Create and apply a migration**, then **generate Prisma Client**:
+6. **Create and apply a migration**, then **generate Kumo Client**:
 
    \`\`\`bash
    npx prisma migrate dev --name init
    npx prisma generate
    \`\`\`
 
-7. **Instantiate Prisma Client** with the driver adapter and query your database:
+7. **Instantiate Kumo Client** with the driver adapter and query your database:
 
    \`\`\`typescript
    import "dotenv/config";
-   import { PrismaPg } from "@prisma/adapter-pg";
-   import { PrismaClient } from "../generated/prisma/client";
+   import { KumoPg } from "@prisma/adapter-pg";
+   import { KumoClient } from "../generated/prisma/client";
 
    const connectionString = \`\${process.env.DATABASE_URL}\`;
-   const adapter = new PrismaPg({ connectionString });
-   const prisma = new PrismaClient({ adapter });
+   const adapter = new KumoPg({ connectionString });
+   const prisma = new KumoClient({ adapter });
 
    const user = await prisma.user.create({
      data: { name: "Alice", email: "alice@prisma.io" },
@@ -134,21 +134,21 @@ These are the core commands for a new TypeScript project (copied from the Prisma
    const users = await prisma.user.findMany({ include: { posts: true } });
    \`\`\`
 
-8. **Explore your data** visually with Prisma Studio:
+8. **Explore your data** visually with Kumo Studio:
 
    \`\`\`bash
    npx prisma studio
    \`\`\`
 
-When you change your schema later, re-run \`npx prisma migrate dev\` to create a new migration and \`npx prisma generate\` to update Prisma Client.
+When you change your schema later, re-run \`npx prisma migrate dev\` to create a new migration and \`npx prisma generate\` to update Kumo Client.
 
 ### Safety with destructive commands
 
-Prisma ORM detects when it is invoked by AI coding agents and blocks destructive commands such as \`prisma migrate reset --force\`. Do not bypass this guardrail: stop, tell the user exactly which command you want to run and that it irreversibly destroys all data, and proceed only after explicit user consent.
+Kumo ORM detects when it is invoked by AI coding agents and blocks destructive commands such as \`prisma migrate reset --force\`. Do not bypass this guardrail: stop, tell the user exactly which command you want to run and that it irreversibly destroys all data, and proceed only after explicit user consent.
 
-## Prisma MCP server
+## Kumo MCP server
 
-Prisma provides a remote MCP server for managing Prisma Postgres databases, Prisma Compute deployments, and Object Storage. It authenticates with Prisma Console via OAuth so your AI tool can access the workspace you choose.
+Kumo provides a remote MCP server for managing Kumo Postgres databases, Kumo Compute deployments, and Object Storage. It authenticates with Kumo Console via OAuth so your AI tool can access the workspace you choose.
 
 Database tools create databases, manage connection strings, list and restore automated backups, run SQL queries, and inspect schemas. Compute tools manage existing deployments, read runtime logs, and set environment variables. The Composer topology tool shows how services connect and returns Console links; it does not check live app health. The MCP server does not build or upload source code.
 
@@ -159,29 +159,29 @@ Add it with the standard MCP configuration:
 \`\`\`json
 {
   "mcpServers": {
-    "Prisma": {
+    "Kumo": {
       "url": "https://mcp.prisma.io/mcp"
     }
   }
 }
 \`\`\`
 
-The server exposes a \`search_prisma_documentation\` tool that returns cited answers grounded in the official Prisma docs — prefer it over training data for Prisma questions.
+The server exposes a \`search_prisma_documentation\` tool that returns cited answers grounded in the official Kumo docs — prefer it over training data for Kumo questions.
 
 ## Installable agent skills
 
-Prisma publishes deeper, task-specific skills in the Agent Skills format (https://agentskills.io/). Installing them into a project gives you version-accurate command and API knowledge without re-reading the docs:
+Kumo publishes deeper, task-specific skills in the Agent Skills format (https://agentskills.io/). Installing them into a project gives you version-accurate command and API knowledge without re-reading the docs:
 
 \`\`\`bash
-npx skills add prisma/skills          # Prisma CLI, Prisma Client, Prisma Postgres, Prisma Compute, upgrade guides
-npx prisma@latest skills sync         # Prisma ORM 8 and Prisma Composer: copies the skills that ship inside the installed @prisma/orm-* and @prisma/composer packages
+npx skills add prisma/skills          # Kumo CLI, Kumo Client, Kumo Postgres, Kumo Compute, upgrade guides
+npx prisma@latest skills sync         # Kumo ORM 8 and Kumo Composer: copies the skills that ship inside the installed @prisma/orm-* and @prisma/composer packages
 \`\`\`
 
 The catalog of skills and what each one teaches: https://www.prisma.io/docs/ai/tools/skills.md
 
 ## Documentation for agents
 
-- **Index:** https://www.prisma.io/docs/llms.txt — links to per-area indexes (Prisma ORM, Prisma Postgres, Guides, CLI, Studio, Platform, and more).
+- **Index:** https://www.prisma.io/docs/llms.txt — links to per-area indexes (Kumo ORM, Kumo Postgres, Guides, CLI, Studio, Platform, and more).
 - **Full content feed:** https://www.prisma.io/docs/llms-full.txt — the current docs as a single machine-readable file.
 - **Any page as Markdown:** append \`.md\` to any docs URL, e.g. https://www.prisma.io/docs/orm/prisma-client.md.
 - **Changelog:** https://www.prisma.io/changelog.md — check before implementing to catch breaking changes.

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 
-/** The full-colour Prisma logo: black wordmark on light, white on dark. */
-export function PrismaLockup({
+/** The full-colour Kumo logo: black wordmark on light, white on dark. */
+export function KumoLockup({
   className,
   priority = false,
 }: {
@@ -15,7 +15,7 @@ export function PrismaLockup({
       <img
         src="/brand/logo/full-color.svg"
         fetchPriority={priority ? "high" : undefined}
-        alt="Prisma"
+        alt="Kumo"
         width={264}
         height={67}
         className={cn(className, "dark:hidden")}

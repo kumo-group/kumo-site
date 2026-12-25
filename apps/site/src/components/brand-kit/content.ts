@@ -70,7 +70,7 @@ export const LOGO_VARIANTS: LogoVariant[] = [
   },
   {
     name: "Wordmark",
-    usage: "The Prisma wordmark on its own, where the mark already appears nearby.",
+    usage: "The Kumo wordmark on its own, where the mark already appears nearby.",
     dir: "logotype",
     file: "logotype",
     surface: "light",

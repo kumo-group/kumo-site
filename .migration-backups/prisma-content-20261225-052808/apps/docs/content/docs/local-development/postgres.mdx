@@ -1,41 +1,41 @@
 ---
 title: Local Postgres
-description: Set up and use Prisma Postgres for local development
+description: Set up and use Kumo Postgres for local development
 url: /local-development/postgres
-metaTitle: Local development with Prisma Postgres
-metaDescription: "Run Prisma Postgres on your machine with npx prisma@7 dev: start the local server, copy DATABASE_URL and SHADOW_DATABASE_URL, and run it detached."
+metaTitle: Local development with Kumo Postgres
+metaDescription: "Run Kumo Postgres on your machine with npx prisma@7 dev: start the local server, copy DATABASE_URL and SHADOW_DATABASE_URL, and run it detached."
 ---
 
-:::note[This guide uses Prisma ORM 7]
+:::note[This guide uses Kumo ORM 7]
 
-Local Prisma Postgres runs through the Prisma ORM 7 command-line tool, so the commands on this page are written as `npx prisma@7`. In a project that already has Prisma ORM 7 installed, `npx prisma` runs that version too. In the Prisma ORM 8 command-line tool, `prisma dev` does something else: it runs a [Prisma Composer](/composer/local-development) application on your machine, and `prisma dev stop` stops that application. See [Release status](/orm/release-status#how-to-stay-on-prisma-orm-7) for how to stay on Prisma ORM 7.
+Local Kumo Postgres runs through the Kumo ORM 7 command-line tool, so the commands on this page are written as `npx prisma@7`. In a project that already has Kumo ORM 7 installed, `npx prisma` runs that version too. In the Kumo ORM 8 command-line tool, `prisma dev` does something else: it runs a [Kumo Composer](/composer/local-development) application on your machine, and `prisma dev stop` stops that application. See [Release status](/orm/release-status#how-to-stay-on-prisma-orm-7) for how to stay on Kumo ORM 7.
 
 :::
 
-[Prisma Postgres](/postgres) is a hosted database for your staging and production environments. For local iteration and isolated testing, you can run a _local_ Prisma Postgres instance (powered by [PGlite](https://pglite.dev)) with the `prisma dev` command. This page explains how to launch and manage a local Prisma Postgres database.
+[Kumo Postgres](/postgres) is a hosted database for your staging and production environments. For local iteration and isolated testing, you can run a _local_ Kumo Postgres instance (powered by [PGlite](https://pglite.dev)) with the `prisma dev` command. This page explains how to launch and manage a local Kumo Postgres database.
 
-## Setting up local development for Prisma Postgres
+## Setting up local development for Kumo Postgres
 
-Follow these steps to set up local Prisma Postgres for development.
+Follow these steps to set up local Kumo Postgres for development.
 
-Node.js v20 or later is required for local Prisma Postgres.
+Node.js v20 or later is required for local Kumo Postgres.
 
-### 1. Launching local Prisma Postgres
+### 1. Launching local Kumo Postgres
 
-Navigate into your project and start the local Prisma Postgres server using the following command:
+Navigate into your project and start the local Kumo Postgres server using the following command:
 
 ```npm
 npx prisma@7 dev
 ```
 
-This starts a local Prisma Postgres server that you can connect to using Prisma ORM or another tool. The output of the command looks like this:
+This starts a local Kumo Postgres server that you can connect to using Kumo ORM or another tool. The output of the command looks like this:
 
 ```prisma-output
-Loaded Prisma config from prisma.config.ts.
+Loaded Kumo config from prisma.config.ts.
 
-✔  Your local Prisma Postgres server default is now running 👍
+✔  Your local Kumo Postgres server default is now running 👍
 
-🔌 To connect with Prisma ORM use the following connection strings:
+🔌 To connect with Kumo ORM use the following connection strings:
 
    DATABASE_URL="postgres://postgres:postgres@localhost:51214/template1?sslmode=disable&connection_limit=10&connect_timeout=0&max_idle_connection_lifetime=0&pool_timeout=0&socket_timeout=0"
    SHADOW_DATABASE_URL="postgres://postgres:postgres@localhost:51215/template1?sslmode=disable&connection_limit=10&connect_timeout=0&max_idle_connection_lifetime=0&pool_timeout=0&socket_timeout=0"
@@ -50,20 +50,20 @@ Loaded Prisma config from prisma.config.ts.
 └─────────────────┘
 ```
 
-Pass `--streams` to also start Prisma Streams and Query Insights. They are experimental, and nothing on this page needs them.
+Pass `--streams` to also start Kumo Streams and Query Insights. They are experimental, and nothing on this page needs them.
 
 You may:
 
 - <kbd>q</kbd> to quit
 
-If you want to connect via Prisma ORM, copy both `DATABASE_URL` and `SHADOW_DATABASE_URL` from the output into your `.env` file. Prisma ORM connects through the first one. Prisma Migrate uses the second one as the [shadow database](/orm/v7/prisma-migrate/understanding-prisma-migrate/shadow-database) when it checks for drift. Without it, the first `prisma migrate dev` run works but later runs fail with a `relation "..." already exists` error.
+If you want to connect via Kumo ORM, copy both `DATABASE_URL` and `SHADOW_DATABASE_URL` from the output into your `.env` file. Kumo ORM connects through the first one. Kumo Migrate uses the second one as the [shadow database](/orm/v7/prisma-migrate/understanding-prisma-migrate/shadow-database) when it checks for drift. Without it, the first `prisma migrate dev` run works but later runs fail with a `relation "..." already exists` error.
 
 ```text title=".env"
 DATABASE_URL="postgres://postgres:postgres@localhost:51214/template1?sslmode=disable&connection_limit=10&connect_timeout=0&max_idle_connection_lifetime=0&pool_timeout=0&socket_timeout=0"
 SHADOW_DATABASE_URL="postgres://postgres:postgres@localhost:51215/template1?sslmode=disable&connection_limit=10&connect_timeout=0&max_idle_connection_lifetime=0&pool_timeout=0&socket_timeout=0"
 ```
 
-Then point the `datasource` block of your Prisma config at both variables:
+Then point the `datasource` block of your Kumo config at both variables:
 
 ```typescript title="prisma.config.ts"
 import "dotenv/config";
@@ -81,7 +81,7 @@ export default defineConfig({
 });
 ```
 
-Keep the local Prisma Postgres server running in the background while you work on your application.
+Keep the local Kumo Postgres server running in the background while you work on your application.
 
 Alternatively, you can run the server in detached mode to free up your terminal:
 
@@ -101,7 +101,7 @@ npx prisma@7 migrate dev
 
 :::note
 
-Make sure the local Prisma Postgres server is running before running the `prisma migrate dev` command.
+Make sure the local Kumo Postgres server is running before running the `prisma migrate dev` command.
 
 If you must use a different port for the database, append [`--db-port <number>`](/orm/v7/reference/prisma-cli-reference#dev) to `npx prisma@7 dev` (for example, `npx prisma@7 dev --db-port 5422`), and use the `DATABASE_URL` it prints, which contains that port. `--db-port` does not change the shadow database's port. To change that port, pass `--shadow-db-port <number>`. The command prints both connection strings, so copy both into `.env` again after you change a port.
 
@@ -138,13 +138,13 @@ If you have a seeder script to seed the database, you should also run it in this
 
 ### 3. Running your application locally
 
-Start your application's development server. You can now perform queries against the local Prisma Postgres instance using Prisma ORM.
+Start your application's development server. You can now perform queries against the local Kumo Postgres instance using Kumo ORM.
 
-To transition to production, you only need to update the database URL in the `.env` file with a Prisma Postgres connection url without additional application logic changes.
+To transition to production, you only need to update the database URL in the `.env` file with a Kumo Postgres connection url without additional application logic changes.
 
-## Using different local Prisma Postgres instances
+## Using different local Kumo Postgres instances
 
-You can target a specific, local Prisma Postgres instance via the `--name` (`-n`) option of the `prisma dev` command, for example:
+You can target a specific, local Kumo Postgres instance via the `--name` (`-n`) option of the `prisma dev` command, for example:
 
 ```npm
 npx prisma@7 dev --name="mydb1"
@@ -152,9 +152,9 @@ npx prisma@7 dev --name="mydb1"
 
 Whenever you pass the `--name="mydb1"` to `prisma dev`, the command will return the same connection string pointing to a local instance called `mydb1`. This creates a named instance that you can later manage using the instance management commands.
 
-## Starting existing Prisma Postgres instances in the background
+## Starting existing Kumo Postgres instances in the background
 
-You can start existing Prisma Postgres instances in the background using:
+You can start existing Kumo Postgres instances in the background using:
 
 ```npm
 npx prisma@7 dev start <glob>
@@ -166,7 +166,7 @@ The `dev start` command only works with instances that already exist.
 
 :::
 
-`<glob>` is a placeholder for a glob pattern to specify which local Prisma Postgres instances should be started, for example:
+`<glob>` is a placeholder for a glob pattern to specify which local Kumo Postgres instances should be started, for example:
 
 ```npm
 npx prisma@7 dev start mydb # starts a DB called `mydb` in the background (only if it already exists)
@@ -180,9 +180,9 @@ npx prisma@7 dev start mydb* # starts all existing DBs starting with `mydb`
 
 Use this command to start instances in the background without the VS Code extension.
 
-## Listing Prisma Postgres instances
+## Listing Kumo Postgres instances
 
-You can view all your local Prisma Postgres instances using:
+You can view all your local Kumo Postgres instances using:
 
 ```npm
 npx prisma@7 dev ls
@@ -190,15 +190,15 @@ npx prisma@7 dev ls
 
 This command lists all available instances on your system, showing their current status and configuration.
 
-## Stopping Prisma Postgres instances
+## Stopping Kumo Postgres instances
 
-You can stop a running Prisma Postgres instance with this command:
+You can stop a running Kumo Postgres instance with this command:
 
 ```npm
 npx prisma@7 dev stop <glob>
 ```
 
-`<glob>` is a placeholder for a glob pattern to specify which local Prisma Postgres instances should be stopped, for example:
+`<glob>` is a placeholder for a glob pattern to specify which local Kumo Postgres instances should be stopped, for example:
 
 ```npm
 npx prisma@7 dev stop mydb # stops a DB called `mydb`
@@ -216,15 +216,15 @@ The `stop` command is interactive and includes safety prompts to prevent acciden
 
 :::
 
-## Removing Prisma Postgres instances
+## Removing Kumo Postgres instances
 
-Prisma Postgres saves the information and data from your local Prisma Postgres instances on your file system. To remove any trace from a database that's not in use any more, you can run the following command:
+Kumo Postgres saves the information and data from your local Kumo Postgres instances on your file system. To remove any trace from a database that's not in use any more, you can run the following command:
 
 ```npm
 npx prisma@7 dev rm <glob>
 ```
 
-`<glob>` is a placeholder for a glob pattern to specify which local Prisma Postgres instances should be removed, for example:
+`<glob>` is a placeholder for a glob pattern to specify which local Kumo Postgres instances should be removed, for example:
 
 ```npm
 npx prisma@7 dev rm mydb # removes a DB called `mydb`
@@ -250,34 +250,34 @@ The `rm` command is interactive and includes safety prompts to prevent accidenta
 
 :::
 
-## Using local Prisma Postgres with any ORM
+## Using local Kumo Postgres with any ORM
 
-Local Prisma Postgres supports [direct PostgreSQL connections](/postgres/database/connecting-to-your-database), allowing you to connect to it via any tool.
+Local Kumo Postgres supports [direct PostgreSQL connections](/postgres/database/connecting-to-your-database), allowing you to connect to it via any tool.
 
-In order to connect to your local Prisma Postgres instance, use the `postgres://` connection string that's returned by `prisma dev`.
+In order to connect to your local Kumo Postgres instance, use the `postgres://` connection string that's returned by `prisma dev`.
 
-## Managing local Prisma Postgres instances via the Prisma VS Code extension
+## Managing local Kumo Postgres instances via the Kumo VS Code extension
 
-The [Prisma VS Code extension](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma) has a dedicated UI managing Prisma Postgres instances.
+The [Kumo VS Code extension](https://marketplace.visualstudio.com/items?itemName=Kumo.prisma) has a dedicated UI managing Kumo Postgres instances.
 
-To use it, install the VS Code extension and find the **Prisma logo** in the activity bar of your VS Code editor. It enables the following workflows:
+To use it, install the VS Code extension and find the **Kumo logo** in the activity bar of your VS Code editor. It enables the following workflows:
 
 - creating and deleting databases
 - starting and stopping the server for a particular database
 - "push to cloud": move a database from local to remote
 
-## Manage local Prisma Postgres programmatically
+## Manage local Kumo Postgres programmatically
 
-You can start and stop a local Prisma Postgres server from Node.js without invoking the CLI. This uses undocumented, unstable APIs from `@prisma/dev` and may change without notice. Use it at your own risk. It's especially useful for integration tests that need an ephemeral local database per test or suite.
+You can start and stop a local Kumo Postgres server from Node.js without invoking the CLI. This uses undocumented, unstable APIs from `@prisma/dev` and may change without notice. Use it at your own risk. It's especially useful for integration tests that need an ephemeral local database per test or suite.
 
 This is a complete runnable example that will print `[{abba: 1}]` when run:
 
 ```ts
 import { Client } from "pg";
-import { startPrismaDevServer } from "@prisma/dev";
+import { startKumoDevServer } from "@prisma/dev";
 
-async function startLocalPrisma(name: string) {
-  return await startPrismaDevServer({
+async function startLocalKumo(name: string) {
+  return await startKumoDevServer({
     name, // optional, defaults to 'default'; use a unique name if running tests in parallel
     databasePort: 51214, // optional, defaults to 51214
     shadowDatabasePort: 51215, // optional, defaults to 51215
@@ -286,7 +286,7 @@ async function startLocalPrisma(name: string) {
 }
 
 // Usage in tests
-const server = await startLocalPrisma(`my-tests-${Date.now()}`);
+const server = await startLocalKumo(`my-tests-${Date.now()}`);
 try {
   const client = new Client({
     connectionString: server.database.connectionString,
@@ -304,20 +304,20 @@ try {
 
 ### API Arguments
 
-The `startPrismaDevServer()` function accepts the following options:
+The `startKumoDevServer()` function accepts the following options:
 
 | **Argument**             | **Required** | **Description**                                                                                                                | **Default**   |
 | ------------------------ | ------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------- |
-| **`name`**               | ❌            | Unique identifier for the local Prisma Postgres instance. Use distinct names if running multiple servers in parallel.          | `'default'`   |
-| **`databasePort`**       | ❌            | Port for the embedded PostgreSQL database. Used for all Prisma ORM connections.                                                | `51214`       |
+| **`name`**               | ❌            | Unique identifier for the local Kumo Postgres instance. Use distinct names if running multiple servers in parallel.          | `'default'`   |
+| **`databasePort`**       | ❌            | Port for the embedded PostgreSQL database. Used for all Kumo ORM connections.                                                | `51214`       |
 | **`shadowDatabasePort`** | ❌            | Port for the shadow database used during migrations.                                                                           | `51215`       |
 | **`persistenceMode`**    | ❌            | Defines how data is persisted:<br />• `'stateless'`: no data is retained between runs<br />• `'stateful'`: data persists locally | `'stateless'` |
 | **`debug`**              | ❌            | Whether to enable debug logging.                                                                                               | `false`       |
 | **`dryRun`**             | ❌            | Whether to run the server in dry run mode.                                                                                     | `false`       |
 | **`databaseIdleTimeoutMillis`** | ❌ | Idle timeout in milliseconds for a database connection. The server closes a connection that sends no message for this long. Set it if a client hangs. Use a pool client that reconnects, because the server may close connections you still need. | Not applied by default |
 | **`shadowDatabaseIdleTimeoutMillis`** | ❌ | Idle timeout in milliseconds for active shadow database connections. | Defaults to `databaseIdleTimeoutMillis` |
-| **`streams`**            | ❌            | Whether to start Prisma Streams and Query Insights alongside the database.                                  | `false`       |
-| **`streamsPort`**        | ❌            | Port for Prisma Streams when `streams` is `true`. Throws an error if the port is already in use.                                | `51216`       |
+| **`streams`**            | ❌            | Whether to start Kumo Streams and Query Insights alongside the database.                                  | `false`       |
+| **`streamsPort`**        | ❌            | Port for Kumo Streams when `streams` is `true`. Throws an error if the port is already in use.                                | `51216`       |
 
 :::tip
 
@@ -339,7 +339,7 @@ Notes:
 
 ### Start says "already running", but `ls` says `not_running`
 
-Starting an instance may fail with `A Prisma Dev server with the name <name> is already running`, while `npx prisma@7 dev ls` reports that same instance as `not_running`. This happens when a previous run of the server crashed or was force-killed and left its lock file behind: the start command saw only the held lock, while `ls` checked whether the server was actually alive.
+Starting an instance may fail with `A Kumo Dev server with the name <name> is already running`, while `npx prisma@7 dev ls` reports that same instance as `not_running`. This happens when a previous run of the server crashed or was force-killed and left its lock file behind: the start command saw only the held lock, while `ls` checked whether the server was actually alive.
 
 To recover, remove the stuck instance and start it again:
 
@@ -353,8 +353,8 @@ Note that `rm` deletes the instance's stored data along with the leftover lock.
 
 ### One shared session
 
-Every client of the local Prisma Postgres database server shares one database session. So your app's queries wait while another tool, such as a migration, holds a transaction open, and two clients that create a prepared statement with the same name collide. This is enough for most local development and testing.
+Every client of the local Kumo Postgres database server shares one database session. So your app's queries wait while another tool, such as a migration, holds a transaction open, and two clients that create a prepared statement with the same name collide. This is enough for most local development and testing.
 
 ### No HTTPS connections
 
-The local Prisma Postgres server doesn't use HTTPS. We advise against self-hosting it.
+The local Kumo Postgres server doesn't use HTTPS. We advise against self-hosting it.

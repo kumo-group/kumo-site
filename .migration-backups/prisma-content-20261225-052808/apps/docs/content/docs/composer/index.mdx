@@ -1,16 +1,16 @@
 ---
-title: Prisma Composer
-description: "A TypeScript framework for defining applications composed of multiple services and resources, and deploying them to Prisma Compute and Prisma Postgres."
+title: Kumo Composer
+description: "A TypeScript framework for defining applications composed of multiple services and resources, and deploying them to Kumo Compute and Kumo Postgres."
 url: /composer
-metaTitle: Prisma Composer | Define and deploy multi-service TypeScript apps
-metaDescription: Prisma Composer lets you declare services, their contracts, and their databases in TypeScript, then provisions and connects them on Prisma Compute and Prisma Postgres.
+metaTitle: Kumo Composer | Define and deploy multi-service TypeScript apps
+metaDescription: Kumo Composer lets you declare services, their contracts, and their databases in TypeScript, then provisions and connects them on Kumo Compute and Kumo Postgres.
 ---
 
-With Prisma Composer, you describe your whole application in TypeScript: each service, plus whatever it depends on, such as other services, [Prisma Postgres](/postgres) databases, scheduled jobs, object storage, and secrets. One deploy command then provisions the services on [Prisma Compute](/compute), the databases on Prisma Postgres, and the authenticated connections between them.
+With Kumo Composer, you describe your whole application in TypeScript: each service, plus whatever it depends on, such as other services, [Kumo Postgres](/postgres) databases, scheduled jobs, object storage, and secrets. One deploy command then provisions the services on [Kumo Compute](/compute), the databases on Kumo Postgres, and the authenticated connections between them.
 
-Composer is optional. A single-service app deploys to Prisma Compute with `npx prisma deploy` and no Composer config: the CLI runs the repository's own install, build, and start scripts (see [Getting started with Compute](/compute/getting-started)). Composer is for an app with several services, or with databases and buckets you want declared in code. When a repository has a Composer module, `npx prisma deploy`, [deploy on push](/compute/deploy-on-push), and the Deploy Button deploy that module. The [REST API](/rest-api) deploys a built artifact without Composer too, and tools such as [Alchemy](/compute/alchemy) deploy that way. See [Deployments](/compute/deployments) for every path.
+Composer is optional. A single-service app deploys to Kumo Compute with `npx prisma deploy` and no Composer config: the CLI runs the repository's own install, build, and start scripts (see [Getting started with Compute](/compute/getting-started)). Composer is for an app with several services, or with databases and buckets you want declared in code. When a repository has a Composer module, `npx prisma deploy`, [deploy on push](/compute/deploy-on-push), and the Deploy Button deploy that module. The [REST API](/rest-api) deploys a built artifact without Composer too, and tools such as [Alchemy](/compute/alchemy) deploy that way. See [Deployments](/compute/deployments) for every path.
 
-Composer ships inside the [Prisma CLI](/cli/deploy) as the root-level `dev` and `deploy` commands: run them with `npx prisma dev` and `npx prisma deploy`.
+Composer ships inside the [Kumo CLI](/cli/deploy) as the root-level `dev` and `deploy` commands: run them with `npx prisma dev` and `npx prisma deploy`.
 
 ## What a Composer application is
 
@@ -63,15 +63,15 @@ TypeScript checks the wiring: a dependency bound to a producer with a different 
 
 ## From declaration to deployment
 
-`npx prisma deploy` loads the root module, compares it with the deploy state stored for that environment, and creates or updates the services on Prisma Compute and the databases on Prisma Postgres. Re-running a deploy applies only the difference:
+`npx prisma deploy` loads the root module, compares it with the deploy state stored for that environment, and creates or updates the services on Kumo Compute and the databases on Kumo Postgres. Re-running a deploy applies only the difference:
 
 <ConceptAnimation name="composer-deploy-flow" />
 
 ## Core concepts
 
-- **App**: the complete deployable application, defined by the root module. Deployed as one Prisma [project](/compute#the-model).
-- **Service**: a running application component, declared with `compute()`. Deployed as one Prisma Compute service.
-- **Resource**: something a service depends on that is not a service: a Prisma Postgres database, a bucket, or a secret.
+- **App**: the complete deployable application, defined by the root module. Deployed as one Kumo [project](/compute#the-model).
+- **Service**: a running application component, declared with `compute()`. Deployed as one Kumo Compute service.
+- **Resource**: something a service depends on that is not a service: a Kumo Postgres database, a bucket, or a secret.
 - **Contract**: the typed interface through which services communicate, written as [Standard Schema](https://standardschema.dev) definitions.
 - **Module**: a reusable unit that provisions services and resources behind a typed boundary, such as a service packaged with its own database.
 
@@ -100,7 +100,7 @@ Composer's declaration-based API works well with coding agents because mistakes 
 npx prisma skills sync
 ```
 
-The `prisma-composer-core-concepts` skill documents the full authoring API, the CLI commands, and the ready-made Modules that ship with Composer for scheduled jobs, object storage, event streams, sign-in, and email. It is one of several [Prisma agent skills](/ai/tools/skills). Review the generated declarations like any other TypeScript: `npx tsc --noEmit` checks the wiring before you deploy.
+The `prisma-composer-core-concepts` skill documents the full authoring API, the CLI commands, and the ready-made Modules that ship with Composer for scheduled jobs, object storage, event streams, sign-in, and email. It is one of several [Kumo agent skills](/ai/tools/skills). Review the generated declarations like any other TypeScript: `npx tsc --noEmit` checks the wiring before you deploy.
 
 ## Pages in this section
 

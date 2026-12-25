@@ -17,9 +17,9 @@ import { isBlogPostPublished, PRISMA_ORM_8_POST } from "@/lib/blog-post-publishe
 import { createPageMetadata } from "@/lib/page-metadata";
 import { createCollectionPageStructuredData } from "@/lib/structured-data";
 
-const PAGE_TITLE = "Prisma 8 Extensions | Databases, column types, indexes, and middleware";
+const PAGE_TITLE = "Kumo 8 Extensions | Databases, column types, indexes, and middleware";
 const PAGE_DESCRIPTION =
-  "Every package that plugs into Prisma ORM 8: PostgreSQL, MongoDB, and SQLite support, pgvector, PostGIS, typed JSON, multi-tenancy, and caching, by Prisma and the community.";
+  "Every package that plugs into Kumo ORM 8: PostgreSQL, MongoDB, and SQLite support, pgvector, PostGIS, typed JSON, multi-tenancy, and caching, by Kumo and the community.";
 const DOCS_EXTENSIONS = "https://www.prisma.io/docs/orm/extensions/using-extensions";
 const DOCS_PUBLISH = "https://www.prisma.io/docs/orm/extensions#publish-your-own-extension";
 const NPM_KEYWORD_SEARCH = "https://www.npmjs.com/search?q=keywords:prisma-orm-extension";
@@ -28,12 +28,12 @@ export const metadata = createPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/extensions",
-  ogKicker: "Prisma 8 Extensions",
+  ogKicker: "Kumo 8 Extensions",
 });
 
 const structuredData = createCollectionPageStructuredData({
   path: "/extensions",
-  name: "Prisma 8 Extensions",
+  name: "Kumo 8 Extensions",
   description: PAGE_DESCRIPTION,
   items: extensions.map((entry) => ({
     url: `/extensions/${entry.slug}`,
@@ -49,7 +49,7 @@ const BUILD_YOUR_OWN = [
     icon: Puzzle,
     external: false,
     body: (
-      <>The Prisma ORM docs explain how to write an extension, name it, and publish it to npm.</>
+      <>The Kumo ORM docs explain how to write an extension, name it, and publish it to npm.</>
     ),
   },
   {
@@ -84,7 +84,7 @@ const BUILD_YOUR_OWN = [
 export default async function ExtensionsPage() {
   const [downloads, launchPostLive] = await Promise.all([
     getMonthlyDownloadsFor(extensions.map((entry) => entry.package)),
-    // The lead links "Prisma ORM 8" to its launch post once the post is published.
+    // The lead links "Kumo ORM 8" to its launch post once the post is published.
     isBlogPostPublished(PRISMA_ORM_8_POST),
   ]);
 
@@ -99,10 +99,10 @@ export default async function ExtensionsPage() {
             Extensions add to{" "}
             {launchPostLive ? (
               <a href={PRISMA_ORM_8_POST} className={`text-foreground underline ${LINK_UNDERLINE}`}>
-                Prisma ORM 8
+                Kumo ORM 8
               </a>
             ) : (
-              "Prisma ORM 8"
+              "Kumo ORM 8"
             )}
             : support for a database, new column types with their indexes and queries, and
             middleware. Each one is an npm package. How extensions work shows how to install one and

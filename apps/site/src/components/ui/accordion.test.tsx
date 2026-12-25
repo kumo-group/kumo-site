@@ -10,7 +10,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 const QA: Array<[question: string, answer: string]> = [
   ["Do I have to use all three products?", "No. Use whichever pieces solve your problem."],
   ["Is my schema locked in?", "No. Your data sits in standard Postgres."],
-  ["Are there egress fees?", "No egress fees on Prisma Postgres."],
+  ["Are there egress fees?", "No egress fees on Kumo Postgres."],
 ];
 
 function render(props: { defaultValue?: string; value?: string } = {}) {

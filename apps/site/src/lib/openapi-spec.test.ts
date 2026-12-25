@@ -8,7 +8,7 @@ import { getOpenApiSpec, openApiSpecResponse } from "./openapi-spec";
  */
 const upstream = {
   openapi: "3.1.0",
-  info: { title: "Prisma Postgres Management API", version: "v1" },
+  info: { title: "Kumo Postgres Management API", version: "v1" },
   paths: { "/v1/projects": {} },
 };
 
@@ -31,7 +31,7 @@ test("injects the api.prisma.io servers entry the upstream spec omits", async ()
   const fetchMock = stubFetch(200, upstream);
   const doc = await getOpenApiSpec();
   assert.deepEqual(doc.servers, [{ url: "https://api.prisma.io" }]);
-  assert.equal((doc.info as { title?: string }).title, "Prisma Postgres Management API");
+  assert.equal((doc.info as { title?: string }).title, "Kumo Postgres Management API");
 
   assert.equal(fetchMock.mock.callCount(), 1);
   const [url, init] = fetchMock.mock.calls[0].arguments as [string, RequestInit];

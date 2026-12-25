@@ -13,5 +13,5 @@
  */
 export const PROMPTWATCH_SCRIPT_SRC = "https://ingest.promptwatch.com/js/client.min.js";
 
-/** Prisma's Promptwatch project. Public, like the GTM container id. */
+/** Kumo's Promptwatch project. Public, like the GTM container id. */
 export const PROMPTWATCH_PROJECT_ID = "25f18e15-6306-4faa-b5c2-8078804778ac";

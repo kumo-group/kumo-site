@@ -1,4 +1,4 @@
-# Prisma Site Host
+# Kumo Site Host
 
 Primary host app for the multi-zone Next.js setup.
 

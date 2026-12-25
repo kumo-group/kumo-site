@@ -17,7 +17,7 @@ import { Textarea } from "@/components/ui/textarea";
 
 // Dropdown options, verbatim from the approved copy.
 const TOPICS = [
-  "Evaluating Prisma for my team",
+  "Evaluating Kumo for my team",
   "Migrating from another stack",
   "Partnership",
   "Support or account help",

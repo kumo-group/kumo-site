@@ -111,7 +111,7 @@ export function useShownSectionUrl(): string | null {
  * The rule here, in order:
  *
  * 1. Stay put: if the section the reader was just in lists the page, it stays
- *    open. Clicking "Upgrade to Prisma 8" in ORM keeps ORM open.
+ *    open. Clicking "Upgrade to Kumo 8" in ORM keeps ORM open.
  * 2. Otherwise the section that owns the URL by its path: `/guides/...` is
  *    Guides. This covers direct visits, search and in-page links.
  * 3. Otherwise the framework's own search (pages under no section's path,

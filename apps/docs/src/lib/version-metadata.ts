@@ -20,7 +20,7 @@ import {
 export interface PageVersion {
   /** The version segment as it appears in the URL, e.g. `v6`. */
   version: Version;
-  /** Human label, e.g. `Prisma ORM v6`. */
+  /** Human label, e.g. `Kumo ORM v6`. */
   label: string;
 }
 
@@ -35,24 +35,24 @@ function isNamedVersion(version: Version | null): version is Version {
 export function getPageVersion(pageUrl: string): PageVersion | null {
   const ormVersion = getOrmVersionFromPathname(pageUrl);
   if (isNamedVersion(ormVersion)) {
-    return { version: ormVersion, label: `Prisma ORM ${ormVersion}` };
+    return { version: ormVersion, label: `Kumo ORM ${ormVersion}` };
   }
 
   const cliVersion = getCliVersionFromPathname(pageUrl);
   if (isNamedVersion(cliVersion)) {
-    return { version: cliVersion, label: `Prisma CLI ${cliVersion}` };
+    return { version: cliVersion, label: `Kumo CLI ${cliVersion}` };
   }
 
   const guidesVersion = getGuidesVersionFromPathname(pageUrl);
   if (isNamedVersion(guidesVersion)) {
-    return { version: guidesVersion, label: `Prisma ORM ${guidesVersion}` };
+    return { version: guidesVersion, label: `Kumo ORM ${guidesVersion}` };
   }
 
   const gettingStartedVersion = getGettingStartedVersionFromPathname(pageUrl);
   if (isNamedVersion(gettingStartedVersion)) {
     return {
       version: gettingStartedVersion,
-      label: `Prisma ORM ${gettingStartedVersion}`,
+      label: `Kumo ORM ${gettingStartedVersion}`,
     };
   }
 
@@ -72,21 +72,21 @@ function escapeRegExp(value: string) {
 
 /**
  * True when the text already names the version, so we do not append a label
- * that would read as a stutter ("Upgrade to Prisma ORM v7 (Prisma ORM v7)").
+ * that would read as a stutter ("Upgrade to Kumo ORM v7 (Kumo ORM v7)").
  * Three spellings count: the full label, the bare `v7` token, and the product
- * form without the `v` ("What is Prisma 7?", "Prisma ORM 6 overview").
+ * form without the `v` ("What is Kumo 7?", "Kumo ORM 6 overview").
  */
 export function mentionsVersion(text: string, pageVersion: PageVersion): boolean {
   if (text.toLowerCase().includes(pageVersion.label.toLowerCase())) return true;
   const token = escapeRegExp(pageVersion.version);
   if (new RegExp(`(?<![a-z0-9])${token}(?![a-z0-9])`, "i").test(text)) return true;
   const number = escapeRegExp(pageVersion.version.replace(/^v/i, ""));
-  // `Prisma 6.16` still names the 6 line; `Prisma 60` does not.
+  // `Kumo 6.16` still names the 6 line; `Kumo 60` does not.
   return new RegExp(`\\bprisma(?:\\s+(?:orm|cli))?\\s+${number}(?![0-9])`, "i").test(text);
 }
 
 /**
- * `Supported databases` → `Supported databases (Prisma ORM v6)`.
+ * `Supported databases` → `Supported databases (Kumo ORM v6)`.
  * Left untouched on latest pages and on titles that already say the version.
  */
 export function withVersionTitle(title: string, pageVersion: PageVersion | null): string {

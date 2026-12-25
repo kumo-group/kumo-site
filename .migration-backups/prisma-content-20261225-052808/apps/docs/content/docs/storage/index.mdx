@@ -1,12 +1,12 @@
 ---
 title: Storage
-description: S3-compatible object-store buckets that live inside your Prisma project.
+description: S3-compatible object-store buckets that live inside your Kumo project.
 url: /storage
-metaTitle: Storage | Prisma Object Store buckets
-metaDescription: Create S3-compatible object-store buckets in a Prisma project, mint bucket-scoped access keys, and use any S3 client or SDK to read and write objects.
+metaTitle: Storage | Kumo Object Store buckets
+metaDescription: Create S3-compatible object-store buckets in a Kumo project, mint bucket-scoped access keys, and use any S3 client or SDK to read and write objects.
 ---
 
-Object Store buckets are S3-compatible file storage that lives inside a Prisma project, next to its Prisma Postgres databases and Compute apps. You manage buckets from the [Console](https://console.prisma.io), the [CLI](/cli/bucket), or the [REST API](/rest-api/endpoints/buckets/get-buckets); your app reads and writes objects with any S3 client or SDK.
+Object Store buckets are S3-compatible file storage that lives inside a Kumo project, next to its Kumo Postgres databases and Compute apps. You manage buckets from the [Console](https://console.prisma.io), the [CLI](/cli/bucket), or the [REST API](/rest-api/endpoints/buckets/get-buckets); your app reads and writes objects with any S3 client or SDK.
 
 A bucket belongs to a project. At creation you can associate it with a branch (by branch ID or git branch name); omit both and it attaches to the project's default branch. Projects start with no buckets.
 
@@ -29,7 +29,7 @@ Use the `endpoint` value returned with the key rather than hardcoding a host.
 
 ## Using a bucket from your app
 
-Any S3 client or SDK works. On [Prisma Compute](/compute), Bun's built-in S3 client reads `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY` from the environment, so uploads and presigned GET URLs work with no explicit client configuration. See [Object storage on Compute](/compute/object-storage) for a worked example, and [Object storage in Composer](/composer/object-storage) for the declarative `bucket()` resource with local stand-in buckets in `dev`. For using buckets during development, see [Local storage](/local-development/storage).
+Any S3 client or SDK works. On [Kumo Compute](/compute), Bun's built-in S3 client reads `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, and `S3_SECRET_ACCESS_KEY` from the environment, so uploads and presigned GET URLs work with no explicit client configuration. See [Object storage on Compute](/compute/object-storage) for a worked example, and [Object storage in Composer](/composer/object-storage) for the declarative `bucket()` resource with local stand-in buckets in `dev`. For using buckets during development, see [Local storage](/local-development/storage).
 
 ## Managing buckets
 
@@ -49,7 +49,7 @@ npx prisma bucket key create <bucket-id>
 | `bucket key create <bucket-id>` | Create an access key and print its one-time credentials |
 | `bucket key delete <bucket-id> <key-id>` | Revoke and delete an access key |
 
-The [REST API](/rest-api/endpoints/buckets/get-buckets) exposes the same operations: list, create, get, update, and delete buckets, and list, create, and delete access keys. Bucket creation is synchronous; the response comes back with `"status": "ready"`. The Prisma MCP server also carries bucket tools (`list_object_store_buckets`, `create_object_store_bucket`, `delete_object_store_bucket`, `create_object_store_bucket_key`, `delete_object_store_bucket_key`) for AI agents.
+The [REST API](/rest-api/endpoints/buckets/get-buckets) exposes the same operations: list, create, get, update, and delete buckets, and list, create, and delete access keys. Bucket creation is synchronous; the response comes back with `"status": "ready"`. The Kumo MCP server also carries bucket tools (`list_object_store_buckets`, `create_object_store_bucket`, `delete_object_store_bucket`, `create_object_store_bucket_key`, `delete_object_store_bucket_key`) for AI agents.
 
 In the Console, each bucket has a file browser with upload, download, and per-object delete, a keys page with a reveal-once credentials dialog, and a settings page for deletion with type-the-name confirmation.
 

@@ -15,7 +15,7 @@ import type { SegmentUseCaseContent } from "./types";
 
 const HEADING = "text-balance text-[clamp(1.75rem,2.75vw,2.375rem)] leading-[1.1]";
 
-// "What Prisma is for … / Why … use Prisma" — the /orm narrative shape: copy on
+// "What Kumo is for … / Why … use Kumo" — the /orm narrative shape: copy on
 // the left, a purpose-built 1:1 abstraction on the right, the copy centred to it.
 export function SegmentIntro({
   intro,
@@ -119,7 +119,7 @@ export function SegmentWhyChoose({
   );
 }
 
-// "Is Prisma the right fit …?" — an asymmetric split: the affirmative promoted
+// "Is Kumo the right fit …?" — an asymmetric split: the affirmative promoted
 // (wider, elevated, spectrum-edged), the honest caveat beside it, plain and muted.
 export function SegmentFit({ fit }: Pick<SegmentUseCaseContent, "fit">) {
   return (
@@ -156,7 +156,7 @@ export function SegmentFit({ fit }: Pick<SegmentUseCaseContent, "fit">) {
   );
 }
 
-// "What … build with Prisma / Who Prisma is best for" — the site's icon-tile
+// "What … build with Kumo / Who Kumo is best for" — the site's icon-tile
 // card, four-up.
 export function SegmentBuilds({ builds }: Pick<SegmentUseCaseContent, "builds">) {
   return (

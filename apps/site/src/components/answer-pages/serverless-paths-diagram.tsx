@@ -1,5 +1,5 @@
-// How apps reach Prisma Postgres: an architecture diagram from the "How apps
-// reach Prisma Postgres" design mockup. Built in HTML and CSS grid, as the
+// How apps reach Kumo Postgres: an architecture diagram from the "How apps
+// reach Kumo Postgres" design mockup. Built in HTML and CSS grid, as the
 // mockup is, so every box sizes to its text and nothing can run past an edge;
 // only connectors and logos are SVG. A container query switches between the
 // three-row grid and a stacked phone layout. Tokens follow the mockup:
@@ -18,7 +18,7 @@ const RED = "#F34A60";
 
 /** Text alternative, also used for the guide's Markdown rendition. */
 export const SERVERLESS_PATHS_DIAGRAM_TEXT =
-  "How apps reach Prisma Postgres. Serverless functions and Prisma Compute apps connect over TCP to the pooled host, pooled.db.prisma.io, where PgBouncer in transaction mode shares a few database connections. Edge runtimes use the serverless driver over HTTP and WebSockets. Migrations, Prisma Studio and pg_dump use the direct host, db.prisma.io. All three paths reach one PostgreSQL database in the region you chose.";
+  "How apps reach Kumo Postgres. Serverless functions and Kumo Compute apps connect over TCP to the pooled host, pooled.db.prisma.io, where PgBouncer in transaction mode shares a few database connections. Edge runtimes use the serverless driver over HTTP and WebSockets. Migrations, Kumo Studio and pg_dump use the direct host, db.prisma.io. All three paths reach one PostgreSQL database in the region you chose.";
 
 const ROUTES = [
   {
@@ -122,11 +122,11 @@ function Connector({
   );
 }
 
-function PrismaLabel() {
+function KumoLabel() {
   return (
     <span className="inline-flex items-center gap-2 text-[10.5px] font-semibold tracking-[0.1em] text-(--diagram-ink) uppercase">
       <Logo logo={PRISMA_LOGO} className="size-3.5" />
-      Prisma Postgres
+      Kumo Postgres
     </span>
   );
 }
@@ -215,7 +215,7 @@ function WideDiagram() {
         <span className={LABEL}>Your app</span>
       </div>
       <div className="col-span-3 col-start-3 row-start-1 flex items-center justify-between pt-5 pr-4">
-        <PrismaLabel />
+        <KumoLabel />
         <RegionPill />
       </div>
 
@@ -283,7 +283,7 @@ function NarrowDiagram() {
       </div>
       <div className="rounded-2xl border border-(--diagram-zone-edge) bg-(--diagram-zone) p-4">
         <div className="flex items-center justify-between">
-          <PrismaLabel />
+          <KumoLabel />
           <RegionPill />
         </div>
         <div className="mt-3 grid gap-2.5">
@@ -324,7 +324,7 @@ function LegendItem({ color, name, detail }: { color: string; name: string; deta
   );
 }
 
-/** How serverless functions, edge runtimes and admin tools reach Prisma Postgres. */
+/** How serverless functions, edge runtimes and admin tools reach Kumo Postgres. */
 export function ServerlessPathsDiagram() {
   return (
     <figure className={`${styles.palette} not-prose @container my-12 xl:-mr-[140px]`}>

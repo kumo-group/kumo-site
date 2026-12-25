@@ -2,8 +2,8 @@
 title: Bucket behavior
 description: Regions, consistency, conditional writes, S3 compatibility, key revocation, and deletion semantics for Object Store buckets.
 url: /storage/behavior
-metaTitle: Bucket behavior | Prisma Object Store
-metaDescription: "How Prisma Object Store buckets behave: regions, strong consistency, If-None-Match conditional writes, supported S3 operations, access key revocation, and what deleting an object or bucket removes."
+metaTitle: Bucket behavior | Kumo Object Store
+metaDescription: "How Kumo Object Store buckets behave: regions, strong consistency, If-None-Match conditional writes, supported S3 operations, access key revocation, and what deleting an object or bucket removes."
 ---
 
 This page describes how hosted Object Store buckets behave, for designing upload and deletion flows that depend on it. For creating buckets and keys, see [Storage](/storage).
@@ -74,4 +74,4 @@ Deleting a bucket permanently removes the bucket, every object and incomplete up
 
 ## Not covered
 
-Prisma does not currently publish guarantees on when deleted data is physically erased from the underlying storage, or on retention in internal backups. If you need a statement on either for compliance work, [contact support](mailto:support@prisma.io).
+Kumo does not currently publish guarantees on when deleted data is physically erased from the underlying storage, or on retention in internal backups. If you need a statement on either for compliance work, [contact support](mailto:support@prisma.io).

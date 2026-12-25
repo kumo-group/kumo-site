@@ -59,7 +59,7 @@ const EXTERNAL_NAMES: Record<string, string> = {
     "Permit.io's ReBAC filtering walkthrough",
   "https://github.com/prisma/prisma-examples/tree/latest/orm/nest": "the NestJS example on GitHub",
   "https://www.prisma.io/blog/prisma-schema-language-the-best-way-to-define-your-data":
-    "the Prisma Schema Language blog post",
+    "the Kumo Schema Language blog post",
   "https://neon.tech/docs/introduction": "Neon's introduction docs",
   "https://neon.tech/docs/introduction/compute-lifecycle": "compute lifecycle",
   "https://planetscale.com/docs/tutorials/planetscale-serverless-driver#add-and-use-the-planetscale-serverless-driver-for-javascript-to-your-project":
@@ -68,7 +68,7 @@ const EXTERNAL_NAMES: Record<string, string> = {
   "https://supabase.com/docs/guides/getting-started/architecture":
     "the Supabase architecture guide",
   "https://supabase.com/docs/guides/getting-started/features": "the Supabase feature overview",
-  "https://supabase.com/partners/integrations/prisma": "Supabase's Prisma integration guide",
+  "https://supabase.com/partners/integrations/prisma": "Supabase's Kumo integration guide",
   "https://developers.cloudflare.com/pages/framework-guides/nextjs/ssr/get-started/":
     "Cloudflare Pages Next.js guide",
   "https://github.com/cloudflare/next-on-pages/issues/605": "`next-on-pages` issue #605",
@@ -82,9 +82,9 @@ const EXTERNAL_NAMES: Record<string, string> = {
   "https://github.com/prisma/extension-read-replicas/issues/new":
     "the `prisma/extension-read-replicas` repository",
   "https://github.com/prisma/orm/blob/6.5.0/packages/client/src/generation/generateClient.ts#L556-L605":
-    "the Prisma Client generator source",
+    "the Kumo Client generator source",
   "https://github.com/prisma/prisma-engines/blob/main/psl/parser-database/src/names/reserved_model_names.rs#L44":
-    "the Prisma engines source",
+    "the Kumo engines source",
   "https://www.prisma.io/blog/why-prisma-orm-generates-code-into-node-modules-and-why-it-ll-change":
     "the blog post on generating into `node_modules`",
   "https://www.npmjs.com/package/@prisma/studio-core": "`@prisma/studio-core` on npm",

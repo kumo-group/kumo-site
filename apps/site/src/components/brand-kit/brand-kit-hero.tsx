@@ -1,6 +1,6 @@
 import { PrismButton, PrismButtonOutline } from "@/components/brand/prism-button";
 import { PrismRay } from "@/components/brand/prism-ray";
-import { PrismaLockup } from "@/components/brand/prisma-lockup";
+import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { Texture } from "@/components/brand/texture";
 import { MASTER_ZIP } from "@/components/brand-kit/content";
 
@@ -38,7 +38,7 @@ export function BrandKitHero() {
                 Brand &amp; press kit
               </p>
               <h1 className="mt-4 isolate max-w-[16ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
-                Everything you need to show Prisma.
+                Everything you need to show Kumo.
               </h1>
               <p className="mt-6 max-w-[48ch] text-pretty text-lg leading-relaxed text-muted-foreground">
                 Logos, colours, the mascot, and the rules that keep them consistent — for partners,
@@ -62,7 +62,7 @@ export function BrandKitHero() {
                 intensity="hero"
               />
               <div className="relative mx-auto flex aspect-[16/10] max-w-lg items-center justify-center rounded-2xl border border-contrast/[0.06] bg-card shadow-sm">
-                <PrismaLockup className="w-2/3" />
+                <KumoLockup className="w-2/3" />
               </div>
             </div>
           </div>

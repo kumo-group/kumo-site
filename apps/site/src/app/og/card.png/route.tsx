@@ -1,5 +1,5 @@
 import { parseOgCardParams } from "@/lib/og-card";
-import { OG_HEIGHT, OG_WIDTH, PrismaOgImage } from "@prisma-docs/ui/components/og-image";
+import { OG_HEIGHT, OG_WIDTH, KumoOgImage } from "@prisma-docs/ui/components/og-image";
 import { loadOgFonts } from "@prisma-docs/ui/lib/og-fonts";
 import { ImageResponse } from "next/og";
 
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
   );
 
   return new ImageResponse(
-    <PrismaOgImage
+    <KumoOgImage
       kicker={kicker}
       accent={accent}
       title={title}

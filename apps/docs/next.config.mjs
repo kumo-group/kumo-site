@@ -73,7 +73,7 @@ const config = {
       // checks each one, checks that every destination is a docs page in the
       // sitemap, and checks that no entry answers a current page. The patterns
       // stay inside the retired sections, so outside them URLs that never
-      // existed keep returning 404. These entries sit above the Prisma 7
+      // existed keep returning 404. These entries sit above the Kumo 7
       // wildcards further down, which would otherwise send the
       // /orm/prisma-client/* and /orm/prisma-migrate/* URLs below to v7 pages
       // that do not exist.
@@ -83,8 +83,8 @@ const config = {
       // Getting-started tutorials (2020 to 2025): one entry per database and
       // tutorial, covering the tutorial's index, its step pages and both the
       // TypeScript and Node.js variants, which all end in the database name.
-      // PostgreSQL and MongoDB go to the Prisma ORM 8 guides, the other
-      // databases to their Prisma ORM 7 guides.
+      // PostgreSQL and MongoDB go to the Kumo ORM 8 guides, the other
+      // databases to their Kumo ORM 7 guides.
       {
         source: "/getting-started/setup-prisma/:path(start-from-scratch[a-z/-]*-prisma[Pp]ostgres)",
         destination: "/prisma-postgres/quickstart/prisma-orm",
@@ -159,8 +159,8 @@ const config = {
         destination: "/getting-started",
         permanent: true,
       },
-      // Prisma 7 pages with no page of the same name in /orm/v7: the Prisma 7
-      // or Prisma 6 page on the same topic, or the Prisma ORM 8 page on the
+      // Kumo 7 pages with no page of the same name in /orm/v7: the Kumo 7
+      // or Kumo 6 page on the same topic, or the Kumo ORM 8 page on the
       // same task.
       {
         source: "/orm/prisma-client/client-extensions/middleware/logging-middleware",
@@ -194,7 +194,7 @@ const config = {
         destination: "/orm/v6/prisma-migrate/understanding-prisma-migrate/legacy-migrate",
         permanent: true,
       },
-      // Prisma Pulse (2023 to 2025) was retired. Its pages go to the Prisma
+      // Kumo Pulse (2023 to 2025) was retired. Its pages go to the Kumo
       // Postgres overview, as the Pulse entries in vercel.json already do.
       { source: "/pulse/:path+", destination: "/postgres", permanent: true },
       { source: "/data-platform/pulse/:path+", destination: "/postgres", permanent: true },
@@ -217,10 +217,10 @@ const config = {
         destination: "/accelerate/more/known-limitations",
         permanent: true,
       },
-      // Prisma Data Platform, its classic projects and the first Platform
+      // Kumo Data Platform, its classic projects and the first Platform
       // Console docs (2022 to 2024) were retired. Their pages go to the Console
       // page on the same topic, or the Console overview; Data Proxy pages go to
-      // Prisma Postgres connection pooling.
+      // Kumo Postgres connection pooling.
       {
         source: "/data-platform/data-proxy/:path+",
         destination: "/postgres/database/connection-pooling",
@@ -290,8 +290,8 @@ const config = {
       },
       { source: "/composer/cli-reference", destination: "/cli", permanent: true },
       // Guides, concepts and reference pages from 2020 to 2023, page to page.
-      // Where the page has a Prisma ORM 8 equivalent it goes there, otherwise
-      // to the Prisma 7 page of the same name, otherwise to the Prisma 6 one.
+      // Where the page has a Kumo ORM 8 equivalent it goes there, otherwise
+      // to the Kumo 7 page of the same name, otherwise to the Kumo 6 one.
       {
         source: "/guides/deployment/:page(patching-production|production-troubleshooting)",
         destination: "/orm/v7/prisma-migrate/workflows/patching-and-hotfixing",
@@ -623,11 +623,11 @@ const config = {
         permanent: true,
       },
       // ── End of docs pages removed in earlier versions of the docs ─────────
-      // ── Aliases of pages that moved to the Prisma 7 tree ──────────────────
+      // ── Aliases of pages that moved to the Kumo 7 tree ──────────────────
       // The version aliases (/orm/latest, /orm/v8, /cli/next, ...) and the
-      // doubled /docs prefix below drop one path segment. A Prisma 7 page would
+      // doubled /docs prefix below drop one path segment. A Kumo 7 page would
       // then land on its old URL and redirect again, so these entries go
-      // straight to the page that URL reaches in the "Prisma 7 URL cutover"
+      // straight to the page that URL reaches in the "Kumo 7 URL cutover"
       // block. scripts/redirect-chains.test.ts fails when a page is missing.
       {
         source:
@@ -719,7 +719,7 @@ const config = {
         destination: "/orm/v7/reference/:page",
         permanent: true,
       },
-      // These pages exist only in the Prisma ORM 6 docs. The /orm/more/:path+
+      // These pages exist only in the Kumo ORM 6 docs. The /orm/more/:path+
       // wildcard below would send them to a missing page under /orm/v7.
       {
         source:
@@ -815,7 +815,7 @@ const config = {
         destination: "/orm/supported-versions#runtimes",
         permanent: true,
       },
-      // ── Prisma 8 is the default docs version ──────────────────────────────
+      // ── Kumo 8 is the default docs version ──────────────────────────────
       // The former /v8 (and older /next) version segments are now the
       // unversioned tree. Permanent: those URLs circulated during Early Access
       // and the Release Candidate and will not come back in that form.
@@ -996,7 +996,7 @@ const config = {
         permanent: false,
       },
       // Temporary on purpose, so browsers do not cache it: prisma/orm#31151
-      // links the Prisma 7 CLI's update notice here, and a dedicated v8
+      // links the Kumo 7 CLI's update notice here, and a dedicated v8
       // upgrade page may take this URL later. This is the only rule for the
       // URL (prisma/web#8889, which would have added it to vercel.json, was
       // closed). Drop it when a v8 page ships.
@@ -1244,15 +1244,15 @@ const config = {
       { source: "/management-api", destination: "/rest-api", permanent: true },
       { source: "/management-api/:path*", destination: "/rest-api/:path*", permanent: true },
       { source: "/compute/cli-reference", destination: "/cli", permanent: true },
-      // ── Prisma 7 URL cutover (DR-8687) ────────────────────────────────────
-      // The Prisma 7 tree moved to /orm/v7 (and /v7, /cli/v7, /guides/v7).
-      // Each old URL goes to the page on its own topic: the Prisma 8 page
+      // ── Kumo 7 URL cutover (DR-8687) ────────────────────────────────────
+      // The Kumo 7 tree moved to /orm/v7 (and /v7, /cli/v7, /guides/v7).
+      // Each old URL goes to the page on its own topic: the Kumo 8 page
       // where one covers that same single topic, otherwise its /v7 twin. A
-      // Prisma 8 page that merges several old pages (Reading data covers CRUD,
+      // Kumo 8 page that merges several old pages (Reading data covers CRUD,
       // select, filtering, sorting and pagination), covers only part of an old
-      // page's topic, or describes a rebuilt feature (Prisma 8 migrations in
-      // place of Prisma Migrate) is not a match, so those old URLs keep their
-      // Prisma 7 content at /v7. /orm/prisma-schema has no /v7 page of its own
+      // page's topic, or describes a rebuilt feature (Kumo 8 migrations in
+      // place of Kumo Migrate) is not a match, so those old URLs keep their
+      // Kumo 7 content at /v7. /orm/prisma-schema has no /v7 page of its own
       // and goes to the first page of that folder. Every entry in this block
       // is permanent and reaches its page in one hop, and
       // scripts/retired-docs-redirects.test.ts pins each destination apart
@@ -1260,7 +1260,7 @@ const config = {
       // Pages that exist in both trees (/orm, /orm/reference/error-reference,
       // /cli, /cli/init, /getting-started,
       // /prisma-orm/quickstart/{postgresql,mongodb}, the converted framework
-      // and runtime guides) keep their URL and now serve Prisma 8.
+      // and runtime guides) keep their URL and now serve Kumo 8.
       {
         source: "/orm/prisma-client",
         destination: "/orm/v7/prisma-client",
@@ -1376,7 +1376,7 @@ const config = {
         destination: "/prisma-orm/add-to-existing-project/postgresql",
         permanent: true,
       },
-      // Page-to-page: the rest of the Prisma 7 ORM tree. The wildcards in this
+      // Page-to-page: the rest of the Kumo 7 ORM tree. The wildcards in this
       // block take `:path+`, which needs at least one segment, so none of them
       // answers its bare prefix: an exact entry here or in vercel.json does.
       {
@@ -1394,8 +1394,8 @@ const config = {
         destination: "/orm/v7/prisma-migrate/:path+",
         permanent: true,
       },
-      // Nested Prisma 7 core-concepts pages only. `:path*` also matched the
-      // Prisma 8 hub at /orm/core-concepts (core-concepts.mdx) and sent it to
+      // Nested Kumo 7 core-concepts pages only. `:path*` also matched the
+      // Kumo 8 hub at /orm/core-concepts (core-concepts.mdx) and sent it to
       // /orm/v7/core-concepts/, which has no index and 404s (prisma/orm#30136).
       {
         source: "/orm/core-concepts/:path+",
@@ -1403,7 +1403,7 @@ const config = {
         permanent: true,
       },
       // The v7 tree has no upgrading-to-prisma-8 page, so the catch-all below
-      // sent this URL to a 404. The Prisma 8 upgrade guide is the hub at
+      // sent this URL to a 404. The Kumo 8 upgrade guide is the hub at
       // /guides/upgrade-prisma-orm, as the upgrading-to-prisma-6 and -7 URLs go
       // to /guides/upgrade-prisma-orm/v6 and /v7.
       {
@@ -1412,7 +1412,7 @@ const config = {
         permanent: true,
       },
       { source: "/orm/more/:path+", destination: "/orm/v7/more/:path+", permanent: true },
-      // Prisma 7 folders that never had an index page. Their bare URLs 404, so
+      // Kumo 7 folders that never had an index page. Their bare URLs 404, so
       // send each to the first page its meta.json lists. /orm/v7/more lists
       // "..." (every page, alphabetically) and goes to its releases page.
       {
@@ -1486,7 +1486,7 @@ const config = {
         destination: "/orm/v7/reference/preview-features/:path+",
         permanent: true,
       },
-      // Page-to-page: Prisma 7 getting-started pages with no Prisma 8 equivalent.
+      // Page-to-page: Kumo 7 getting-started pages with no Kumo 8 equivalent.
       {
         source: "/prisma-orm/quickstart/cockroachdb",
         destination: "/v7/prisma-orm/quickstart/cockroachdb",
@@ -1537,7 +1537,7 @@ const config = {
         destination: "/v7/prisma-orm/add-to-existing-project/sqlite",
         permanent: true,
       },
-      // Page-to-page: the classic prisma CLI (Prisma 7).
+      // Page-to-page: the classic prisma CLI (Kumo 7).
       { source: "/cli/generate", destination: "/cli/v7/generate", permanent: true },
       { source: "/cli/validate", destination: "/cli/v7/validate", permanent: true },
       { source: "/cli/format", destination: "/cli/v7/format", permanent: true },
@@ -1548,9 +1548,9 @@ const config = {
       // rewrite to `/cli/v7/migrate/` and pick up a second 308 for the trailing
       // slash. Exact entries answer the bare prefix in one hop; `:path+`
       // requires at least one segment, so the wildcards only handle real
-      // sub-paths. `/cli/dev` itself is the current `dev` page (the Prisma
+      // sub-paths. `/cli/dev` itself is the current `dev` page (the Kumo
       // Composer command), so it has no exact entry: only its sub-paths, which
-      // are Prisma 7 `prisma dev` subcommands, go to /cli/v7/dev.
+      // are Kumo 7 `prisma dev` subcommands, go to /cli/v7/dev.
       { source: "/cli/migrate", destination: "/cli/v7/migrate", permanent: true },
       { source: "/cli/migrate/:path+", destination: "/cli/v7/migrate/:path+", permanent: true },
       { source: "/cli/dev/:path+", destination: "/cli/v7/dev/:path+", permanent: true },

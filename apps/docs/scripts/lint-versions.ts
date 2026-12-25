@@ -1,7 +1,7 @@
 #!/usr/bin/env npx tsx
 
 /**
- * Every pinned Prisma ORM 8 version in the current docs must be the package's
+ * Every pinned Kumo ORM 8 version in the current docs must be the package's
  * `latest` dist-tag on npm. `@prisma/cli-engine` is the exception: `prisma`
  * installs the exact engine version it depends on, so the expected version is
  * the one in the `dependencies` of `prisma@latest`. A version mentioned as history ("since 8.0.0-rc.10",

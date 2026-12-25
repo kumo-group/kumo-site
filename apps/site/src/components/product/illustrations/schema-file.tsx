@@ -3,7 +3,7 @@ import { ThreeDSlot } from "@/components/brand/three-d-slot";
 import { Bar, CardChrome, HeroPanel } from "./parts";
 
 // The hero's [schema code sample]: schema.prisma as the one file the whole
-// stack reads. Real Prisma syntax — model/relation keywords, scalar types and
+// stack reads. Real Kumo syntax — model/relation keywords, scalar types and
 // the attributes that carry the meaning — with field names and provider values
 // collapsed to skeleton lines. Calm on purpose; the hero copy leads.
 
@@ -21,7 +21,7 @@ function Type({ children }: { children: React.ReactNode }) {
 
 export function SchemaFile() {
   return (
-    <HeroPanel label="Illustration of a Prisma schema file: a User model and a Post model with typed fields and a relation between them">
+    <HeroPanel label="Illustration of a Kumo schema file: a User model and a Post model with typed fields and a relation between them">
       <CardChrome file="schema.prisma" />
 
       <div className="flex flex-1 flex-col justify-between gap-6 px-5 py-5 font-mono text-[0.6875rem] leading-none text-foreground sm:text-xs">

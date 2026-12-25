@@ -1,15 +1,15 @@
 ---
-title: Start a TypeScript app with Postgres on Prisma for free
+title: Start a TypeScript app with Postgres on Kumo for free
 sidebarTitle: "Full-stack tutorial"
-description: From an empty directory to a live TypeScript app with a Prisma Postgres database on Prisma Compute, with the Free plan limits listed.
+description: From an empty directory to a live TypeScript app with a Kumo Postgres database on Kumo Compute, with the Free plan limits listed.
 url: /full-stack-tutorial
-metaTitle: "Quickstart: TypeScript app + Postgres on Prisma, Free plan"
-metaDescription: Scaffold a TypeScript app with a Prisma Postgres database, run it locally, and deploy it to Prisma Compute. Lists what the Free plan includes.
+metaTitle: "Quickstart: TypeScript app + Postgres on Kumo, Free plan"
+metaDescription: Scaffold a TypeScript app with a Kumo Postgres database, run it locally, and deploy it to Kumo Compute. Lists what the Free plan includes.
 ---
 
-The fastest path to a TypeScript app with a Postgres database on Prisma is the CLI: it scaffolds the app, runs it on a local [Prisma Postgres](/postgres) database with no account, and, once you sign in, deploys it to [Prisma Compute](/compute) and creates its database there. Everything runs on the [Free plan](#what-the-free-plan-includes) with no credit card. The steps below do it by hand, and the prompt under [Use with your agent](#use-with-your-agent) runs the same journey end to end.
+The fastest path to a TypeScript app with a Postgres database on Kumo is the CLI: it scaffolds the app, runs it on a local [Kumo Postgres](/postgres) database with no account, and, once you sign in, deploys it to [Kumo Compute](/compute) and creates its database there. Everything runs on the [Free plan](#what-the-free-plan-includes) with no credit card. The steps below do it by hand, and the prompt under [Use with your agent](#use-with-your-agent) runs the same journey end to end.
 
-[Prisma Composer](/composer) declares your app: its services, its databases, and how they connect. [Prisma ORM](/orm) types your data. Prisma Postgres stores it, locally while you develop and on the platform when you deploy. One declaration drives everything: the same `module.ts` runs the app on your machine and deploys it to Prisma Compute. Plan on about 15 minutes.
+[Kumo Composer](/composer) declares your app: its services, its databases, and how they connect. [Kumo ORM](/orm) types your data. Kumo Postgres stores it, locally while you develop and on the platform when you deploy. One declaration drives everything: the same `module.ts` runs the app on your machine and deploys it to Kumo Compute. Plan on about 15 minutes.
 
 It uses the `hono` template so you get a small API you can verify with curl at every step. The same journey works for the other templates; the [framework guides](/guides) cover each one.
 
@@ -17,23 +17,23 @@ It uses the `hono` template so you get a small API you can verify with curl at e
 
 - Node.js 22.18 or newer on the 22 line, 24.11 or newer on the 24 line, or 26 or newer (24 recommended), or Bun
 - If you use npm, the npm that ships with your Node.js release (npm 10 on Node.js 22)
-- [Bun](https://bun.sh) on your `PATH`, even if you use Node.js: `prisma dev` runs your services under Bun, the runtime of Prisma Compute
-- A [Prisma Data Platform account](https://pris.ly/pdp) for the deploy step, free to create, with no credit card needed on the [Free plan](#what-the-free-plan-includes)
-- No database needed: local runs provision a local Prisma Postgres, and deploys provision a real one, both from your Composer declaration
+- [Bun](https://bun.sh) on your `PATH`, even if you use Node.js: `prisma dev` runs your services under Bun, the runtime of Kumo Compute
+- A [Kumo Data Platform account](https://pris.ly/pdp) for the deploy step, free to create, with no credit card needed on the [Free plan](#what-the-free-plan-includes)
+- No database needed: local runs provision a local Kumo Postgres, and deploys provision a real one, both from your Composer declaration
 
 :::note[Already have an app?]
 
-A single-service app deploys with `npx prisma deploy` and no Composer config: the CLI runs the repository's own install, build, and start scripts, and the server must listen on the port in `PORT`. See [Getting started with Compute](/compute/getting-started). To get the declared database and per-branch databases this tutorial shows, add a small Prisma Composer declaration next to your code instead: a `service.ts` for each server and one `module.ts`. The server reads its port from `service.port()` and binds `0.0.0.0`; [Port an existing app](/composer/porting-an-app) lists the other changes and has an agent prompt that makes them, and [Bring an app you already have](/prisma-compute/deploy#bring-an-app-you-already-have) is a worked example. A SvelteKit app needs `@sveltejs/adapter-node`, and its `service.ts` sets `build: node({ module: import.meta.url, dir: "./build", entry: "index.js", dependencies: "external" })`, with `node` imported from `@prisma/composer/node`; adapter-node's server reads the port from `PORT` itself, so it needs no `service.port()` call. Once `npm run build` and `npx prisma dev` run it, continue at [step 5](#5-deploy-app-and-database-to-prisma-compute).
+A single-service app deploys with `npx prisma deploy` and no Composer config: the CLI runs the repository's own install, build, and start scripts, and the server must listen on the port in `PORT`. See [Getting started with Compute](/compute/getting-started). To get the declared database and per-branch databases this tutorial shows, add a small Kumo Composer declaration next to your code instead: a `service.ts` for each server and one `module.ts`. The server reads its port from `service.port()` and binds `0.0.0.0`; [Port an existing app](/composer/porting-an-app) lists the other changes and has an agent prompt that makes them, and [Bring an app you already have](/prisma-compute/deploy#bring-an-app-you-already-have) is a worked example. A SvelteKit app needs `@sveltejs/adapter-node`, and its `service.ts` sets `build: node({ module: import.meta.url, dir: "./build", entry: "index.js", dependencies: "external" })`, with `node` imported from `@prisma/composer/node`; adapter-node's server reads the port from `PORT` itself, so it needs no `service.port()` call. Once `npm run build` and `npx prisma dev` run it, continue at [step 5](#5-deploy-app-and-database-to-prisma-compute).
 
 :::
 
 ## What the Free plan includes
 
-Everything in this tutorial runs on the Free plan: $0 a month, no credit card, no time limit, and no usage billing. The limits below are the ones on the [pricing page](https://www.prisma.io/pricing), which also lists the paid plans. Operations, storage, and the database count apply to your whole [workspace](/console/concepts#workspace), the billing unit of your Prisma account that holds all of your projects and databases, so each of those numbers is shared across everything in the workspace, not granted to each database. Connection limits are the exception: they apply per database, so every database gets them in full.
+Everything in this tutorial runs on the Free plan: $0 a month, no credit card, no time limit, and no usage billing. The limits below are the ones on the [pricing page](https://www.prisma.io/pricing), which also lists the paid plans. Operations, storage, and the database count apply to your whole [workspace](/console/concepts#workspace), the billing unit of your Kumo account that holds all of your projects and databases, so each of those numbers is shared across everything in the workspace, not granted to each database. Connection limits are the exception: they apply per database, so every database gets them in full.
 
-Prisma ORM is optional on both products: Prisma Postgres works with any PostgreSQL client, and Compute runs apps that do not use Prisma ORM. See [Do I need Prisma ORM to use Compute?](/compute/faq#do-i-need-prisma-orm-to-use-compute). The scaffold in this tutorial uses Prisma ORM 8.
+Kumo ORM is optional on both products: Kumo Postgres works with any PostgreSQL client, and Compute runs apps that do not use Kumo ORM. See [Do I need Kumo ORM to use Compute?](/compute/faq#do-i-need-prisma-orm-to-use-compute). The scaffold in this tutorial uses Kumo ORM 8.
 
-### Prisma Postgres
+### Kumo Postgres
 
 | Limit                            | Free plan                   |
 | -------------------------------- | --------------------------- |
@@ -45,9 +45,9 @@ Prisma ORM is optional on both products: Prisma Postgres works with any PostgreS
 | Direct connections, per database | 45                          |
 | Automated backups                | None                        |
 
-Each SQL statement your app sends is one operation, whether it reads or writes, and `BEGIN` and `COMMIT` count too. See [What is an operation?](/postgres/faq#what-is-an-operation). Direct connections are the ones PostgreSQL tools such as `pg_dump` open. On Free, each database allows up to 45 of them, plus 500 pooled connections: each database has 50 Postgres connections, 5 are reserved for Prisma's internal admin access, and the pooler's own connections to Postgres (up to 25) count against the 45, so a busy pooler leaves 20 for direct connections. Connection limits are per database, not shared across the workspace; see [Connection limits](/postgres/database/connection-pooling#connection-limits). The Free plan has no automated backups, and its [point-in-time recovery](/postgres/database/point-in-time-recovery) reaches back 12 hours, so on Free keep your own copies with `pg_dump`, the PostgreSQL command-line backup tool, over a direct connection. See [Backups](/postgres/database/backups).
+Each SQL statement your app sends is one operation, whether it reads or writes, and `BEGIN` and `COMMIT` count too. See [What is an operation?](/postgres/faq#what-is-an-operation). Direct connections are the ones PostgreSQL tools such as `pg_dump` open. On Free, each database allows up to 45 of them, plus 500 pooled connections: each database has 50 Postgres connections, 5 are reserved for Kumo's internal admin access, and the pooler's own connections to Postgres (up to 25) count against the 45, so a busy pooler leaves 20 for direct connections. Connection limits are per database, not shared across the workspace; see [Connection limits](/postgres/database/connection-pooling#connection-limits). The Free plan has no automated backups, and its [point-in-time recovery](/postgres/database/point-in-time-recovery) reaches back 12 hours, so on Free keep your own copies with `pg_dump`, the PostgreSQL command-line backup tool, over a direct connection. See [Backups](/postgres/database/backups).
 
-### Prisma Compute
+### Kumo Compute
 
 | Meter              | Free plan            |
 | ------------------ | -------------------- |
@@ -62,13 +62,13 @@ A GB-hour is one gigabyte of memory allocated for one hour, and a vCPU-hour is o
 
 The Free plan has no usage billing, so reaching a limit does not add a charge. Operations and the four Compute meters are monthly limits, while storage and the number of databases are not tied to a month.
 
-To see how much a database has used, run `npx prisma postgres usage <database>`, or track usage in the [Prisma Console](https://console.prisma.io); see [Billing and limits](/postgres#billing-and-limits). Usage reporting for Compute in the CLI and API is still being built.
+To see how much a database has used, run `npx prisma postgres usage <database>`, or track usage in the [Kumo Console](https://console.prisma.io); see [Billing and limits](/postgres#billing-and-limits). Usage reporting for Compute in the CLI and API is still being built.
 
 To go past a limit, move the workspace to a paid plan. Paid plans include more operations, storage, and requests, then bill usage beyond those amounts. Compute memory, CPU, and bandwidth are billed per use on paid plans, and a spend limit you set in the Console counts those charges and stops queries to the workspace's databases when it is reached. The [pricing page](https://www.prisma.io/pricing) has the rates.
 
 ## 1. Scaffold the app
 
-One command creates a Composer-declared app with Prisma ORM wired in:
+One command creates a Composer-declared app with Kumo ORM wired in:
 
 ```npm
 npm create prisma@latest -- my-app --template hono --provider postgres --no-deploy
@@ -80,11 +80,11 @@ Answer the prompts for contract authoring style, package manager, and agent skil
 cd my-app
 ```
 
-If you work with a coding agent, run [`npx prisma@latest init`](/cli/init) once. The scaffold ran it already, so on a fresh project `init` confirms the setup and reports each step as already done: the [Prisma agent skills](/ai/tools/skills) that ship inside the Prisma packages are synced, and `package.json` has a `postinstall` hook (`prisma skills sync || exit 0`) that resyncs them on every install, plus a `skills:sync` script for refreshing them by hand. Running `init` again is what repairs the setup after you upgrade a Prisma package. See [`skills`](/cli/skills).
+If you work with a coding agent, run [`npx prisma@latest init`](/cli/init) once. The scaffold ran it already, so on a fresh project `init` confirms the setup and reports each step as already done: the [Kumo agent skills](/ai/tools/skills) that ship inside the Kumo packages are synced, and `package.json` has a `postinstall` hook (`prisma skills sync || exit 0`) that resyncs them on every install, plus a `skills:sync` script for refreshing them by hand. Running `init` again is what repairs the setup after you upgrade a Kumo package. See [`skills`](/cli/skills).
 
 ## 2. The Composer app
 
-Start with the declaration, because it is what every later command operates on. The scaffold declares the whole app in two files, and `prisma.config.ts` holds the deploy config. `module.ts` is the app: it provisions a Prisma Postgres database and the service, and wires one to the other:
+Start with the declaration, because it is what every later command operates on. The scaffold declares the whole app in two files, and `prisma.config.ts` holds the deploy config. `module.ts` is the app: it provisions a Kumo Postgres database and the service, and wires one to the other:
 
 ```ts title="module.ts"
 import { appRoot, resolve } from "@prisma/composer";
@@ -130,18 +130,18 @@ export default compute({
 });
 ```
 
-`prisma.config.ts` is this project's Prisma config: the Prisma CLI reads it, and your app never imports it. Its `orm` section points Prisma ORM at your contract and database, its `skills` section lists the agents you chose at the prompt, and the deploy config is its `composer` section: the entry module, `./module.ts`, the extensions that deploy your app, and the store that keeps deploy state. The `composer` section already names the region the first deploy needs to create your project, `us-east-1`, so there is nothing to set before you deploy. To deploy somewhere else, change the region here before the first deploy; the region ids are listed under [Limitations](/compute/limitations).
+`prisma.config.ts` is this project's Kumo config: the Kumo CLI reads it, and your app never imports it. Its `orm` section points Kumo ORM at your contract and database, its `skills` section lists the agents you chose at the prompt, and the deploy config is its `composer` section: the entry module, `./module.ts`, the extensions that deploy your app, and the store that keeps deploy state. The `composer` section already names the region the first deploy needs to create your project, `us-east-1`, so there is nothing to set before you deploy. To deploy somewhere else, change the region here before the first deploy; the region ids are listed under [Limitations](/compute/limitations).
 
-The file below is shown for Prisma schema authoring with Claude Code picked for agent skills. Your `skills` list holds the agents you picked. The contract lists the database features it relies on in its `capabilities` block: those of PostgreSQL 17, which Prisma Postgres runs, `+postgres17`, and those of the PostgreSQL driver, `+postgresDriver`. So the config names only the contract's path. TypeScript authoring points `contract` at `contract.ts`, lists the same features in `defineContract`, and adds an `output` path.
+The file below is shown for Kumo schema authoring with Claude Code picked for agent skills. Your `skills` list holds the agents you picked. The contract lists the database features it relies on in its `capabilities` block: those of PostgreSQL 17, which Kumo Postgres runs, `+postgres17`, and those of the PostgreSQL driver, `+postgresDriver`. So the config names only the contract's path. TypeScript authoring points `contract` at `contract.ts`, lists the same features in `defineContract`, and adds an `output` path.
 
 ```ts title="prisma.config.ts"
-import { definePrismaConfig } from "prisma/config";
+import { defineKumoConfig } from "prisma/config";
 import { defineConfig as ormConfig } from "@prisma/orm-postgres/config";
 import { defineConfig as composer } from "@prisma/composer/config";
 import { nodeBuild } from "@prisma/composer/node/control";
 import { prismaCloud, prismaState } from "@prisma/composer-prisma-cloud/control";
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   skills: {
     agents: ["claude"],
   },
@@ -161,13 +161,13 @@ export default definePrismaConfig({
 
 Notice there is no connection string in the declaration. The database is a declared dependency, typed by your contract, and Composer injects the connection wherever the app runs. The `DATABASE_URL` in the `orm` section is used only by the ORM commands that connect to a database directly, such as the `db:*` scripts at the end of [step 4](#4-run-it-locally-on-prisma-postgres); `prisma dev` and `prisma deploy` do not need it. The declaration is ordinary TypeScript: `npx tsc --noEmit` checks the wiring, and mistakes fail the compile instead of a deploy. [Composer](/composer) covers the model in full: modules, services, dependencies, and the first-party building blocks.
 
-## 3. The Prisma ORM data model
+## 3. The Kumo ORM data model
 
-The data side lives under `src/prisma/`. Your schema is the starter contract in `src/prisma/contract.prisma`; `npm run contract:emit` compiles it into the contract artifacts your queries are type-checked against, and `src/prisma/db.ts` is the typed client the route handlers import. The `/users` route in `src/index.ts` is ordinary Hono code calling an ordinary Prisma ORM query.
+The data side lives under `src/prisma/`. Your schema is the starter contract in `src/prisma/contract.prisma`; `npm run contract:emit` compiles it into the contract artifacts your queries are type-checked against, and `src/prisma/db.ts` is the typed client the route handlers import. The `/users` route in `src/index.ts` is ordinary Hono code calling an ordinary Kumo ORM query.
 
 Change the contract when you are ready to model your own data, re-emit it, and the compiler walks you through every query the change touches. The [fundamentals](/orm/fundamentals/reading-data) cover the query patterns.
 
-## 4. Run it locally on Prisma Postgres
+## 4. Run it locally on Kumo Postgres
 
 Build the server, then bring the whole declaration up on your machine:
 
@@ -176,7 +176,7 @@ npm run build
 npx prisma dev
 ```
 
-`dev` provisions a local Prisma Postgres database, applies the contract to it, starts the service, and prints the app's local URL when everything is ready. No account, credentials, or connection string are involved; see [Local development](/local-development) for how the local platform works.
+`dev` provisions a local Kumo Postgres database, applies the contract to it, starts the service, and prints the app's local URL when everything is ready. No account, credentials, or connection string are involved; see [Local development](/local-development) for how the local platform works.
 
 Sample users are seeded automatically the first time the app queries the database. Confirm the API serves the seeded rows. `dev` keeps running until you press Ctrl-C, so run the curl in a second terminal in the same directory. `dev` picks a free port for the service, and `prisma dev url my-app.app` prints the URL of the service named `app`, whichever port it got:
 
@@ -202,7 +202,7 @@ npx prisma postgres create mydb
 
 `postgres create` prints the connection string once. Put it in `.env` as `DATABASE_URL`, and mint another later with `npx prisma postgres connection create mydb` if you need one. The `db:*` scripts in `package.json` initialize and verify that database. See [`postgres`](/cli/postgres).
 
-## 5. Deploy app and database to Prisma Compute
+## 5. Deploy app and database to Kumo Compute
 
 Sign in once (it opens your browser):
 
@@ -219,7 +219,7 @@ npm run build
 npx prisma deploy
 ```
 
-Composer creates a project named after your module, in the region from the `composer` section of `prisma.config.ts`, provisions the Prisma Postgres database declared in `module.ts`, connects it to the service, and starts the app. There is no environment file to pass, because the deployed database comes from the declaration exactly as the local one did. When everything is up, the deploy prints the service's `prisma.build` URL, then each part of your app next to the platform resource it became:
+Composer creates a project named after your module, in the region from the `composer` section of `prisma.config.ts`, provisions the Kumo Postgres database declared in `module.ts`, connects it to the service, and starts the app. There is no environment file to pass, because the deployed database comes from the declaration exactly as the local one did. When everything is up, the deploy prints the service's `prisma.build` URL, then each part of your app next to the platform resource it became:
 
 ```prisma-output no-copy
 my-app.app: https://xyz.ewr.prisma.build
@@ -293,7 +293,7 @@ Emitting also updated the query types, so include the new field in the route's t
 const users = await db.orm.public.User.select("id", "email", "username", "name", "role", "createdAt").limit(limit).all();
 ```
 
-This is the Prisma ORM loop: the contract is the source of truth, the emit step regenerates the types, and the compiler points at every query the change touches.
+This is the Kumo ORM loop: the contract is the source of truth, the emit step regenerates the types, and the compiler points at every query the change touches.
 
 A production deploy migrates the database only as far as the `production` ref, so point the ref at the new migration, using the directory name `migration plan` printed:
 
@@ -339,13 +339,13 @@ If you would rather hand the work to a coding agent, this prompt runs the same j
 <AgentPrompt>
 
 ```text
-Create a new Hono API composed with Prisma Composer and Prisma ORM, run it locally, and deploy it to Prisma Compute.
+Create a new Hono API composed with Kumo Composer and Kumo ORM, run it locally, and deploy it to Kumo Compute.
 
 Check the Node.js version first: `node --version` must print 22.18 or newer on the 22 line, 24.11 or newer on the 24 line, or 26 or newer. For the nuxt template, it must print 22.22.3 or newer on the 22 line, 24.15 or newer on the 24 line, or 26 or newer, because Nuxt requires it. The npm that ships with your Node.js release works; on Node.js 22 that is npm 10.
 
-1. Scaffold: `npm create prisma@latest -- my-app --template hono --provider postgres --yes`. Then run `npx prisma@latest init` in `my-app` to confirm the Prisma agent skills the scaffold installed are current, and use them.
+1. Scaffold: `npm create prisma@latest -- my-app --template hono --provider postgres --yes`. Then run `npx prisma@latest init` in `my-app` to confirm the Kumo agent skills the scaffold installed are current, and use them.
 2. Read `module.ts` and `service.ts` first: the Composer module provisions the database and the service, and it is what `dev` and `deploy` operate on.
-3. Build and run locally: `npm run build`, then `npx prisma dev --detach`, which returns once the app answers and leaves it running. This provisions a local Prisma Postgres database and applies the contract; no DATABASE_URL is needed. Sample users are seeded on the app's first query. Verify that `curl "$(npx prisma dev url my-app.app)/users"` returns the seeded users, then run `npx prisma dev stop`.
+3. Build and run locally: `npm run build`, then `npx prisma dev --detach`, which returns once the app answers and leaves it running. This provisions a local Kumo Postgres database and applies the contract; no DATABASE_URL is needed. Sample users are seeded on the app's first query. Verify that `curl "$(npx prisma dev url my-app.app)/users"` returns the seeded users, then run `npx prisma dev stop`.
 4. Deploy: check `npx prisma auth whoami`; if I am not signed in, stop and ask me to run `npx prisma auth login` (it opens a browser). The scaffold already wrote the baseline migration under `migrations/app/` and the `production` ref that points at it; commit `migrations/` with the code. The `composer` section of the scaffold's `prisma.config.ts` already sets the deploy region, so do not add one. Then run `npx prisma deploy` and verify the live URL's /users endpoint with curl. The deploy creates the project and provisions the database from the module declaration; do not pass a DATABASE_URL.
 5. Evolve the schema: add `role String @default("member")` to the User model in `src/prisma/contract.prisma`, run `npx prisma contract emit`, add `"role"` to the typed select and the returned object in `src/prisma/users.ts`, plan the migration with `npx prisma migration plan --name add-user-role --from production`, and point production at it with `npx prisma migration ref set production <the new migration directory>`. Commit the contract and the `migrations/` folder. Then run `npm run build` and `npx prisma deploy` again, and verify the live /users now returns `role: "member"` with the same createdAt values as before.
 ```
@@ -360,4 +360,4 @@ The prompt uses npm and Node.js. On Bun, replace `npm create prisma@latest --` w
 - [Pick your framework](/guides): the same journey for Next.js, Nuxt, Astro, NestJS, TanStack Start, and more.
 - [Environments](/compute/branching): how each branch gets its own isolated environment.
 - [Learn the fundamentals](/orm/fundamentals/reading-data): reading, writing, relations, and transactions.
-- [Deploy on push](/compute/deploy-on-push): connect the GitHub repository in the Console, and Prisma Builds deploys every push: the default branch deploys production and any other branch deploys a preview environment for it.
+- [Deploy on push](/compute/deploy-on-push): connect the GitHub repository in the Console, and Kumo Builds deploys every push: the default branch deploys production and any other branch deploys a preview environment for it.

@@ -49,7 +49,7 @@ test("a community byline uses the GitHub profile photo and leaves View source al
   assert.match(html, /class="[^"]*size-3\.5[^"]*"/);
 });
 
-test("a Prisma byline keeps the Prisma mark", () => {
+test("a Kumo byline keeps the Kumo mark", () => {
   const html = renderToStaticMarkup(
     <TemplateCard template={template({ id: "hono", name: "Hono API", author: PRISMA_AUTHOR })} />,
   );
@@ -57,11 +57,11 @@ test("a Prisma byline keeps the Prisma mark", () => {
   assert.match(html, /src="\/brand-kit\/logo-mark\/logo-mark\.svg"/);
   assert.doesNotMatch(html, /github\.com\/prisma\.png/);
   assert.match(html, /href="https:\/\/github\.com\/prisma"/);
-  assert.match(html, />Prisma</);
+  assert.match(html, />Kumo</);
   assert.match(html, /View source/);
 });
 
-test("a community author with no GitHub profile gets the GitHub mark, not Prisma", () => {
+test("a community author with no GitHub profile gets the GitHub mark, not Kumo", () => {
   const html = renderToStaticMarkup(
     <TemplateCard
       template={template({

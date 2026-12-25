@@ -28,7 +28,7 @@ const BRANCHES = [
 
 export function DatabasePanel() {
   return (
-    <HeroPanel label="Illustration of a Prisma Postgres database: the production database with its connection string and included connection pool, and a preview database for each feature branch beside it">
+    <HeroPanel label="Illustration of a Kumo Postgres database: the production database with its connection string and included connection pool, and a preview database for each feature branch beside it">
       <CardChrome file="database" right={<LiveStatus>ready</LiveStatus>} />
 
       <div className="flex flex-1 flex-col justify-between gap-5 px-5 py-5">

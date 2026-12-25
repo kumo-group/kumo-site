@@ -2,7 +2,7 @@ import {
   NewsletterServiceError,
   NEWSLETTER_UNSUBSCRIBE_COOKIE_NAME,
   isValidNewsletterUnsubscribeToken,
-  unsubscribeFromPrismaNewsletter,
+  unsubscribeFromKumoNewsletter,
 } from "@prisma-docs/ui/lib/newsletter-subscription";
 import { type NextRequest, NextResponse } from "next/server";
 
@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const result = await unsubscribeFromPrismaNewsletter({ apiKey, token });
+    const result = await unsubscribeFromKumoNewsletter({ apiKey, token });
     const status = result.status === "invalid_token" ? "invalid" : "success";
     return clearUnsubscribeCookie(NextResponse.redirect(unsubscribePageUrl(request, status), 303));
   } catch (error) {

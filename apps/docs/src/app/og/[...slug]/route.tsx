@@ -5,7 +5,7 @@ import {
   OG_COLORS,
   OG_HEIGHT,
   OG_WIDTH,
-  PrismaOgImage,
+  KumoOgImage,
   type OgAccent,
 } from "@prisma-docs/ui/components/og-image";
 import { loadOgFonts } from "@prisma-docs/ui/lib/og-fonts";
@@ -16,7 +16,7 @@ export const revalidate = false;
 
 const API_PATH_SEGMENT_REGEX = /(\{[^}]+\})/;
 
-/* Product accents from the redesigned site: ORM and Prisma 8 ride cyan,
+/* Product accents from the redesigned site: ORM and Kumo 8 ride cyan,
    Postgres yellow, Compute red. Everything else takes the platform cyan. */
 const SECTION_ACCENTS: Record<string, OgAccent> = {
   postgres: "yellow",
@@ -24,15 +24,15 @@ const SECTION_ACCENTS: Record<string, OgAccent> = {
 };
 
 const SECTION_LABELS: Record<string, string> = {
-  orm: "Prisma ORM",
-  postgres: "Prisma Postgres",
-  compute: "Prisma Compute",
-  accelerate: "Prisma Accelerate",
-  studio: "Prisma Studio",
-  console: "Prisma Console",
-  composer: "Prisma Composer",
-  cli: "Prisma CLI",
-  ai: "Prisma AI",
+  orm: "Kumo ORM",
+  postgres: "Kumo Postgres",
+  compute: "Kumo Compute",
+  accelerate: "Kumo Accelerate",
+  studio: "Kumo Studio",
+  console: "Kumo Console",
+  composer: "Kumo Composer",
+  cli: "Kumo CLI",
+  ai: "Kumo AI",
   "rest-api": "Management API",
   "query-insights": "Query Insights",
   "local-development": "Local development",
@@ -55,7 +55,7 @@ type PageFrontmatter = {
 };
 
 function getSectionLabel(section?: string) {
-  if (!section) return "Prisma";
+  if (!section) return "Kumo";
   return SECTION_LABELS[section] ?? capitalize(section.replace(/-/g, " "));
 }
 
@@ -134,12 +134,12 @@ export async function GET(_req: Request, { params }: RouteContext<"/og/[...slug]
 
   const openApiMetadata = (page.data as PageFrontmatter)._openapi;
   const fonts = await loadOgFonts();
-  const title = getPageTitleText(page.data.title, page.slugs.at(-1) ?? "Prisma Docs");
+  const title = getPageTitleText(page.data.title, page.slugs.at(-1) ?? "Kumo Docs");
   const section = page.slugs[0];
   const hasApiRow = Boolean(openApiMetadata?.method || openApiMetadata?.path);
 
   return new ImageResponse(
-    <PrismaOgImage
+    <KumoOgImage
       kicker={getSectionLabel(section)}
       kickerContext="Docs"
       accent={getSectionAccent(section)}

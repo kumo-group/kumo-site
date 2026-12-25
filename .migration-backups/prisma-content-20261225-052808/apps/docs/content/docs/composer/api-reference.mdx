@@ -2,7 +2,7 @@
 title: API reference
 description: Signatures, options, and return values of compute(), rawPostgres(), postgres(), dataContract(), and email() in @prisma/composer-prisma-cloud 0.47.0.
 url: /composer/api-reference
-metaTitle: API reference | Prisma Composer
+metaTitle: API reference | Kumo Composer
 metaDescription: Every option of compute(), rawPostgres(), postgres(), dataContract(), and email() from @prisma/composer-prisma-cloud, with its type, whether it is required, and what the call returns.
 ---
 
@@ -21,7 +21,7 @@ An app is a tree of modules. The root module, built with `appRoot()`, is the app
 
 ## `compute()`
 
-Declares a service that runs on Prisma Compute.
+Declares a service that runs on Kumo Compute.
 
 ```ts
 compute(def: {
@@ -67,7 +67,7 @@ The service's own code imports the same value and calls these methods on it:
 | `port()` | `number` | The port the service listens on. `3000` when the platform sets none. |
 | `origin()` | `string` | The origin the platform gives the service, such as `https://xyz.ewr.prisma.build`. |
 
-Call these methods in the code the service runs, under `prisma dev` or on Prisma Compute, such as the top level of its server file. In unit tests, `mockService` supplies what `load()` and `input()` return, and `bootstrapService` also sets the port; see [Testing](/composer/testing).
+Call these methods in the code the service runs, under `prisma dev` or on Kumo Compute, such as the top level of its server file. In unit tests, `mockService` supplies what `load()` and `input()` return, and `bootstrapService` also sets the port; see [Testing](/composer/testing).
 
 ### Example
 
@@ -101,11 +101,11 @@ Bun.serve({
 });
 ```
 
-`Bun.serve` listens on every network interface by default, which Prisma Compute needs because requests reach the service from outside its machine.
+`Bun.serve` listens on every network interface by default, which Kumo Compute needs because requests reach the service from outside its machine.
 
 ## `rawPostgres()`
 
-A Prisma Postgres database that gives the service only a connection string. Composer never creates or changes its tables itself, but it can run your own migration command.
+A Kumo Postgres database that gives the service only a connection string. Composer never creates or changes its tables itself, but it can run your own migration command.
 
 ### Declare the database
 
@@ -154,7 +154,7 @@ export default appRoot('my-app', ({ provision }) => {
 
 ## `postgres()`
 
-A Prisma Postgres database whose tables a Prisma ORM data contract describes. The data contract is your schema, written in `contract.prisma`, plus the `contract.json` and `contract.d.ts` that `npx prisma contract emit` writes from it; see [The data contract](/orm/contract-authoring/the-data-contract). You write migrations with `npx prisma migration plan`, and Composer migrates the database to its `targetRef` under `prisma dev` and on every deploy. The [database example](/composer/databases#example-an-http-api-that-reads-and-writes-a-table) goes through each step.
+A Kumo Postgres database whose tables a Kumo ORM data contract describes. The data contract is your schema, written in `contract.prisma`, plus the `contract.json` and `contract.d.ts` that `npx prisma contract emit` writes from it; see [The data contract](/orm/contract-authoring/the-data-contract). You write migrations with `npx prisma migration plan`, and Composer migrates the database to its `targetRef` under `prisma dev` and on every deploy. The [database example](/composer/databases#example-an-http-api-that-reads-and-writes-a-table) goes through each step.
 
 ### Declare the database
 
@@ -203,9 +203,9 @@ postgres(contract: PostgresContract): DependencyEnd<PostgresBinding>
 | Field | Type | Description |
 | --- | --- | --- |
 | `url` | `string` | The connection string. |
-| `client` | The typed Prisma ORM client | A client with default options. Query a model with `db.client.orm.public.<Model>`, where `public` is the PostgreSQL schema and `<Model>` is the model's name as `contract.prisma` writes it, such as `db.client.orm.public.Quote.all()`. |
-| `clientWith(options)` | A function that returns a typed Prisma ORM client | Creates a client with Prisma ORM options, such as `extensions` or `middleware`. Every option except `poolOptions` is accepted. Call it once, at the top level of your server file. |
-| `connection` | A connection pool | The pool, for a Prisma ORM client you create yourself: pass it as that client's `binding` option, which tells the client which database to use; see [Transactions and runtime](/orm/reference/transactions-and-runtime). |
+| `client` | The typed Kumo ORM client | A client with default options. Query a model with `db.client.orm.public.<Model>`, where `public` is the PostgreSQL schema and `<Model>` is the model's name as `contract.prisma` writes it, such as `db.client.orm.public.Quote.all()`. |
+| `clientWith(options)` | A function that returns a typed Kumo ORM client | Creates a client with Kumo ORM options, such as `extensions` or `middleware`. Every option except `poolOptions` is accepted. Call it once, at the top level of your server file. |
+| `connection` | A connection pool | The pool, for a Kumo ORM client you create yourself: pass it as that client's `binding` option, which tells the client which database to use; see [Transactions and runtime](/orm/reference/transactions-and-runtime). |
 
 `client`, `clientWith()`, and `connection` share one connection pool.
 
@@ -236,7 +236,7 @@ The [database example](/composer/databases#example-an-http-api-that-reads-and-wr
 
 ## `dataContract()`
 
-Wraps a Prisma ORM data contract so `postgres()` can use it.
+Wraps a Kumo ORM data contract so `postgres()` can use it.
 
 ```ts
 dataContract<Contract>(contractJson: unknown): PostgresContract
@@ -261,7 +261,7 @@ export const quotesData = dataContract<Contract>(contractJson);
 
 ## `email()`
 
-A Module that sends transactional email and stores every message it sends. It runs as its own service, on its own Prisma Postgres database. It comes from `@prisma/composer-prisma-cloud/email`, and [Building blocks](/composer/building-blocks#email) shows it wired into an app.
+A Module that sends transactional email and stores every message it sends. It runs as its own service, on its own Kumo Postgres database. It comes from `@prisma/composer-prisma-cloud/email`, and [Building blocks](/composer/building-blocks#email) shows it wired into an app.
 
 ```ts
 email(opts?: {

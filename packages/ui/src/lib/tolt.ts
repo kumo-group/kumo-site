@@ -1,5 +1,5 @@
 /**
- * Tolt affiliate tracking (the Prisma Affiliate Program).
+ * Tolt affiliate tracking (the Kumo Affiliate Program).
  *
  * tolt.js reads the affiliate code from the landing URL (`?via=`, which is
  * where `tolt.link/<name>` short links send visitors), reports the click to
@@ -29,7 +29,7 @@ export const TOLT_SCRIPT_SRC = "https://cdn.tolt.io/tolt.js";
 /** Public program id; tolt.js reads it from the script tag's `data-tolt`. */
 export const TOLT_PUBLIC_ID = "fda67739-7ed0-42d2-b716-6da0edbec191";
 
-/** The query parameter Prisma affiliate links use. */
+/** The query parameter Kumo affiliate links use. */
 export const TOLT_REFERRAL_PARAM = "via";
 
 /** The affiliate code seen on this page session's URLs, held in memory only. */

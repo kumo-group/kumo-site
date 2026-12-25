@@ -10,7 +10,7 @@ import { OpenRoles } from "@/components/sections/open-roles";
 export const metadata = createPageMetadata({
   title: "Careers",
   description:
-    "See open positions at Prisma. Join us to empower developers to build data-driven applications.",
+    "See open positions at Kumo. Join us to empower developers to build data-driven applications.",
   path: "/company/careers",
   ogKicker: "Careers",
 });

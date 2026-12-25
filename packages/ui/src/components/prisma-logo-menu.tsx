@@ -83,7 +83,7 @@ async function copyLogo({ svg, png }: CopyTile) {
  * itself, so its links stay relative. Docs uses the default, the prisma.io
  * origin; the blog passes its configured one (apps/blog/src/lib/site-url.ts).
  */
-export function PrismaLogoMenu({
+export function KumoLogoMenu({
   children,
   section,
   siteUrl = "https://www.prisma.io",
@@ -162,7 +162,7 @@ export function PrismaLogoMenu({
             className="z-50 outline-none"
           >
             <Menu.Popup
-              aria-label="Prisma brand assets"
+              aria-label="Kumo brand assets"
               // Return focus to the logo link, unless the visitor closed the
               // menu by clicking or tabbing somewhere else.
               finalFocus={() =>

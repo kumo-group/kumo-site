@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-// The current Prisma logomark, from the brand kit. Full colour, so it is an
+// The current Kumo logomark, from the brand kit. Full colour, so it is an
 // image rather than an inline path that takes the ink colour.
 export function KumoMark({ className }: { className?: string }) {
   return (

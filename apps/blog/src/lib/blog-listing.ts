@@ -135,7 +135,7 @@ export function isRoutableTag(tag: string): boolean {
 const COMPARISON = /\bvs\b|\balternatives?\b|\bcompar(?:ed|es|ing|ison)\b|^best\b/i;
 
 /**
- * Whether a post compares Prisma with other products ("Prisma vs Vercel",
+ * Whether a post compares Kumo with other products ("Kumo vs Vercel",
  * "Railway alternatives", "... compared"). These answer a search, so they are
  * listed like any post but never featured (client, 2026-12-22).
  */

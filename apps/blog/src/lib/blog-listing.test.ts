@@ -115,7 +115,7 @@ test("only slug-shaped tags become routes", () => {
   for (const tag of ["orm", "ai", "prisma-postgres", "case-study"]) {
     assert.ok(isRoutableTag(tag), tag);
   }
-  for (const tag of ["Prisma ORM", "orm/", "orm-", "-orm", "ORM", "a b", ""]) {
+  for (const tag of ["Kumo ORM", "orm/", "orm-", "-orm", "ORM", "a b", ""]) {
     assert.ok(!isRoutableTag(tag), tag);
   }
 });
@@ -127,8 +127,8 @@ test("comparison posts are recognised by slug or title", () => {
   assert.ok(compares("prisma-vs-vercel"));
   assert.ok(compares("x", "App hosting platforms with managed Postgres compared (2026)"));
   assert.ok(compares("x", "Best hosting and managed Postgres for a startup"));
-  assert.ok(!compares("prisma-compute-generally-available", "Prisma Compute is now GA"));
-  assert.ok(!compares("moving-prismas-control-plane", "How We Moved Prisma's Control Plane"));
+  assert.ok(!compares("prisma-compute-generally-available", "Kumo Compute is now GA"));
+  assert.ok(!compares("moving-prismas-control-plane", "How We Moved Kumo's Control Plane"));
 });
 
 test("four posts are featured, in order, and none is a comparison", () => {

@@ -9,7 +9,7 @@ import { ACCENT_CHIP_ON_PANEL, ACCENT_PANEL, CardChrome, SectionLabel, SurfaceCa
 
 export function CoLocated() {
   return (
-    <SurfaceCard label="Illustration comparing an app and a database at two separate vendors with Prisma Compute running the app next to Prisma Postgres on one platform and in one project">
+    <SurfaceCard label="Illustration comparing an app and a database at two separate vendors with Kumo Compute running the app next to Kumo Postgres on one platform and in one project">
       <CardChrome file="query path" />
       <div className="flex flex-1 flex-col justify-center gap-2.5 px-4 py-3 text-[0.625rem] leading-none">
         {/* two vendors: two dashboards, two bills, a network hop between them */}

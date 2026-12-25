@@ -2,9 +2,9 @@
   "title": "v7",
   "pages": [
     "getting-started",
-    "---Prisma ORM---",
+    "---Kumo ORM---",
     "...prisma-orm",
-    "---Prisma Postgres---",
+    "---Kumo Postgres---",
     "...prisma-postgres"
   ]
 }

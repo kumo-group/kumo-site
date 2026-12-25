@@ -81,7 +81,7 @@ export const severityLevels: SeverityLevel[] = [
   {
     level: "P1 - Urgent priority",
     definition:
-      "Critical issue. Defect resulting in full or partial system outage or a condition that makes the affected Prisma product unusable or unavailable in production for all of the customer's users.",
+      "Critical issue. Defect resulting in full or partial system outage or a condition that makes the affected Kumo product unusable or unavailable in production for all of the customer's users.",
   },
   {
     level: "P2 - High priority",
@@ -91,12 +91,12 @@ export const severityLevels: SeverityLevel[] = [
   {
     level: "P3 - Normal priority",
     definition:
-      "Minor feature or functional issue / general question. Issue resulting in a Prisma component not performing as expected or documented, or an inquiry regarding a general technical issue or general question.",
+      "Minor feature or functional issue / general question. Issue resulting in a Kumo component not performing as expected or documented, or an inquiry regarding a general technical issue or general question.",
   },
   {
     level: "P4 - Low priority",
     definition:
-      "Minor issue / feature request. An information request about Prisma or a feature request.",
+      "Minor issue / feature request. An information request about Kumo or a feature request.",
   },
 ];
 

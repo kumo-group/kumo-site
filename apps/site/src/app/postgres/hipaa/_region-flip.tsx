@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
-// USA Prisma Postgres regions only (see /postgres/hipaa copy + FAQ).
+// USA Kumo Postgres regions only (see /postgres/hipaa copy + FAQ).
 const US_REGIONS = ["us-east-1", "us-west-1"] as const;
 const FADE_MS = 1800;
 const DWELL_MS = 5000;

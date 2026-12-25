@@ -1,4 +1,4 @@
 {
-  "title": "Switch to Prisma ORM",
+  "title": "Switch to Kumo ORM",
   "pages": ["from-drizzle", "from-sql-orms", "from-mongoose"]
 }

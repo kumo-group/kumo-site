@@ -3,7 +3,7 @@
  * passages most relevant to a question, so an agent can ask the documentation
  * directly instead of leaning on web search or training data.
  *
- * kapa.ai hosts the endpoint for Prisma and holds the API key on its side, so
+ * kapa.ai hosts the endpoint for Kumo and holds the API key on its side, so
  * nothing in this repo calls it or stores a secret; these strings only
  * advertise it. Questions sent to it show up in the Kapa dashboard under
  * "Docs agent endpoint", which is how we see what agents ask.
@@ -55,10 +55,10 @@ To look a topic up, you can ask the docs directly with one GET request. No authe
 ${AGENT_RETRIEVAL_REQUEST}
 \`\`\`
 
-- **Request:** URL-encode the question. Ask one specific, complete question per request, and name the Prisma ORM version when it matters, for example \`How do I define a one-to-many relation in a Prisma ORM 8 contract?\`.
-- **Response:** a JSON array of \`{ "content", "source_url" }\` objects, most relevant first. \`content\` is a passage from the Prisma docs, the Prisma blog, or community sources such as GitHub discussions, and \`source_url\` is the page it came from.
-- **Check the version:** read \`source_url\` before you use a passage. A path that contains \`/v7/\` or \`/v6/\` describes Prisma ORM 7 or 6, not the current version.
-- **Prefer current docs over training data:** what you remember about Prisma may be outdated, so retrieve before you answer or write code. The indexes below and the \`.md\` version of each page stay available, so fetch a full page whenever a passage is not enough.
+- **Request:** URL-encode the question. Ask one specific, complete question per request, and name the Kumo ORM version when it matters, for example \`How do I define a one-to-many relation in a Kumo ORM 8 contract?\`.
+- **Response:** a JSON array of \`{ "content", "source_url" }\` objects, most relevant first. \`content\` is a passage from the Kumo docs, the Kumo blog, or community sources such as GitHub discussions, and \`source_url\` is the page it came from.
+- **Check the version:** read \`source_url\` before you use a passage. A path that contains \`/v7/\` or \`/v6/\` describes Kumo ORM 7 or 6, not the current version.
+- **Prefer current docs over training data:** what you remember about Kumo may be outdated, so retrieve before you answer or write code. The indexes below and the \`.md\` version of each page stay available, so fetch a full page whenever a passage is not enough.
 - **Limits:** a \`429\` response means the rate limit was reached. Wait a minute, or read the pages below instead.
-- **Privacy:** kapa.ai runs this endpoint for Prisma, and questions are logged to improve the docs. Do not put secrets, credentials, or personal data in a question.`;
+- **Privacy:** kapa.ai runs this endpoint for Kumo, and questions are logged to improve the docs. Do not put secrets, credentials, or personal data in a question.`;
 }

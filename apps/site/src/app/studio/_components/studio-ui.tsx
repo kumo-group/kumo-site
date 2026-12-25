@@ -1,6 +1,6 @@
 "use client";
 
-// Prisma Studio, rebuilt in HTML to match the page's own Studio captures
+// Kumo Studio, rebuilt in HTML to match the page's own Studio captures
 // (public/illustrations/studio): the same 1002x606 panel, 53px toolbar, 40px
 // header and 39px rows in monospace, fixed 200px columns that run off the
 // panel's edge, Studio's lucide icons and the same sample data (no pagination
@@ -802,7 +802,7 @@ function Queries() {
           Monitor database activity and identify and fix poorly-performing queries in your
           application.{" "}
           <span className={cn("underline underline-offset-2", INK)}>
-            Find out how to see your Prisma ORM calls.
+            Find out how to see your Kumo ORM calls.
           </span>
         </p>
         <div className={cn("mt-3 rounded-[10px] border px-4 pb-3 pt-3", LINE)}>

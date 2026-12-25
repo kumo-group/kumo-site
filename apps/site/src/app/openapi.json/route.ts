@@ -8,7 +8,7 @@ import { openApiSpecResponse } from "@/lib/openapi-spec";
 export const revalidate = 86400;
 
 /**
- * Serves the Prisma Postgres Management API OpenAPI spec at
+ * Serves the Kumo Postgres Management API OpenAPI spec at
  * https://www.prisma.io/openapi.json, the conventional path scanners, agents,
  * and API tooling probe. The document is proxied from api.prisma.io/v1/doc.
  */

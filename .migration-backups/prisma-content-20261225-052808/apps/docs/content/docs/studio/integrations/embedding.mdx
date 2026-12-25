@@ -1,16 +1,16 @@
 ---
 title: Embed Studio
-description: Learn how to embed Prisma Studio in your own applications so your users can view and edit data.
+description: Learn how to embed Kumo Studio in your own applications so your users can view and edit data.
 url: /studio/integrations/embedding
-metaTitle: Embed Prisma Studio in your own application
-metaDescription: Learn how to embed Prisma Studio in your own applications so your users can view and edit data.
+metaTitle: Embed Kumo Studio in your own application
+metaDescription: Learn how to embed Kumo Studio in your own applications so your users can view and edit data.
 ---
 
-## Embed Prisma Studio in your own application
+## Embed Kumo Studio in your own application
 
-Prisma Studio can be embedded in your own application via the [`@prisma/studio-core`](https://www.npmjs.com/package/@prisma/studio-core) package.
+Kumo Studio can be embedded in your own application via the [`@prisma/studio-core`](https://www.npmjs.com/package/@prisma/studio-core) package.
 
-It provides `Studio`, a React component which renders Prisma Studio for your database. The `Studio` component takes an adapter for your database type, and the adapter sends Studio's SQL queries to a `/studio` endpoint in your backend. The backend uses your `DATABASE_URL` (connection string) to connect to the correct database instance (PostgreSQL, SQLite, or MySQL) and run the queries.
+It provides `Studio`, a React component which renders Kumo Studio for your database. The `Studio` component takes an adapter for your database type, and the adapter sends Studio's SQL queries to a `/studio` endpoint in your backend. The backend uses your `DATABASE_URL` (connection string) to connect to the correct database instance (PostgreSQL, SQLite, or MySQL) and run the queries.
 
 :::tip
 If you want to see what embedded Studio looks like, **[check out the demo](https://github.com/prisma/studio-core-demo) on GitHub**!
@@ -18,7 +18,7 @@ If you want to see what embedded Studio looks like, **[check out the demo](https
 
 ## Use cases
 
-You can embed Prisma Studio in your own app in various scenarios:
+You can embed Kumo Studio in your own app in various scenarios:
 
 - Create an admin dashboard for editing data
 - Multi-tenant application where every user has their own DB
@@ -33,7 +33,7 @@ You can embed Prisma Studio in your own app in various scenarios:
 
 ## Database support
 
-Embedded Prisma Studio supports the following databases:
+Embedded Kumo Studio supports the following databases:
 
 - **PostgreSQL**
 - **SQLite**
@@ -65,7 +65,7 @@ npm install mysql2
 
 ## Frontend setup
 
-In your React app, you can use the `Studio` component to render the tables in your database via Prisma Studio. It receives an _adapter_ for your database type. The adapter is built on an _executor_, created with `createStudioBFFClient` (BFF stands for "backend for frontend": your `/studio` endpoint), which packages Studio's SQL queries in HTTP requests (also allowing for custom headers/payloads) and sends them to the `/studio` endpoint in your backend. Your backend creates an executor of its own, for its database driver, to run those queries.
+In your React app, you can use the `Studio` component to render the tables in your database via Kumo Studio. It receives an _adapter_ for your database type. The adapter is built on an _executor_, created with `createStudioBFFClient` (BFF stands for "backend for frontend": your `/studio` endpoint), which packages Studio's SQL queries in HTTP requests (also allowing for custom headers/payloads) and sends them to the `/studio` endpoint in your backend. Your backend creates an executor of its own, for its database driver, to run those queries.
 
 The implementation varies slightly depending on your database type. Choose the appropriate section below:
 
@@ -189,7 +189,7 @@ function App() {
 
 ### Custom styling
 
-You can customize the look and feel of Prisma Studio so that it matches your application's design. This is done by passing a custom theme to the `Studio` component. A theme is a set of CSS variables that define colors, spacing, and other style properties for both light and dark modes.
+You can customize the look and feel of Kumo Studio so that it matches your application's design. This is done by passing a custom theme to the `Studio` component. A theme is a set of CSS variables that define colors, spacing, and other style properties for both light and dark modes.
 
 Here's an example of applying a custom theme:
 
@@ -322,7 +322,7 @@ Each backend below creates an executor for its database and passes every request
 
 ### PostgreSQL backend implementation
 
-The PostgreSQL implementation uses `createPostgresJSExecutor` from `@prisma/studio-core/data/postgresjs` and requires the [`postgres`](https://github.com/porsager/postgres) package. This works with Prisma Postgres or any PostgreSQL instance.
+The PostgreSQL implementation uses `createPostgresJSExecutor` from `@prisma/studio-core/data/postgresjs` and requires the [`postgres`](https://github.com/porsager/postgres) package. This works with Kumo Postgres or any PostgreSQL instance.
 
 Pass the connection string through `createPostgresJSConnectionConfig` from the same package before you create the client. It reads TLS options such as `sslrootcert`, `sslcert` and `sslkey` on your server, and it removes `uselibpqcompat`, which node-postgres connection strings often carry and which the database would reject as an unknown setting. `require` encrypts the connection without checking the server's certificate (with `sslrootcert`, it checks the certificate chain, as `verify-ca` does), and `verify-full` checks the certificate and the host name. To verify the server, use `verify-full`, with `sslrootcert` for a private certificate authority. `verify-ca` checks only the certificate chain when `sslrootcert` is given; without it, the host name is checked too. These meanings also apply with `uselibpqcompat=true`. When `uselibpqcompat` is set to anything else, every `sslmode` except `disable`, and certificate files without `sslmode`, check the certificate and the host name, as in node-postgres. Other query parameters, such as `application_name`, are sent to the database as settings. Write every parameter before any `#`: TLS parameters and `uselibpqcompat` after a `#` are refused with an error, and a `#` inside a value must be written as `%23`.
 
@@ -463,13 +463,13 @@ app.post("/studio", async (c) => {
 
 ## Execution flow
 
-The execution flow in your embedded Prisma Studio version:
+The execution flow in your embedded Kumo Studio version:
 
-![Diagram showing the execution flow of embedded Prisma Studio: user, Studio UI, React app, backend API, and database.](/img/studio/embedded-flow.png)
+![Diagram showing the execution flow of embedded Kumo Studio: user, Studio UI, React app, backend API, and database.](/img/studio/embedded-flow.png)
 
 ## Adding user authentication
 
-When you want to authenticate the users of your app against Prisma Studio, you can do that by adding custom logic around your embedded Prisma Studio version.
+When you want to authenticate the users of your app against Kumo Studio, you can do that by adding custom logic around your embedded Kumo Studio version.
 
 On the frontend, you can ensure to pass the `Authorization` header and other data (e.g. a user ID) when creating the executor:
 
@@ -483,7 +483,7 @@ const executor = createStudioBFFClient({
 });
 ```
 
-In your server-side implementation, you can then retrieve these values from the incoming request and extract the Prisma Postgres API key that's needed for this user's query:
+In your server-side implementation, you can then retrieve these values from the incoming request and extract the Kumo Postgres API key that's needed for this user's query:
 
 ```typescript
 const userId = c.req.header("X-User-ID");
@@ -494,16 +494,16 @@ const userApiKey = await getUserApiKey(userId, token);
 
 ## Licensing
 
-Embeddable Prisma Studio is licensed under the [Apache License 2.0](https://github.com/prisma/studio/blob/main/LICENSE).
+Embeddable Kumo Studio is licensed under the [Apache License 2.0](https://github.com/prisma/studio/blob/main/LICENSE).
 
 ✔️ Free for production use, including in commercial products  
-✔️ You can remove or replace the Prisma branding without a separate license
+✔️ You can remove or replace the Kumo branding without a separate license
 
-The `Studio` component has no prop that hides the Prisma logo, so removing it means patching the package or building from your own fork of [`prisma/studio`](https://github.com/prisma/studio).
+The `Studio` component has no prop that hides the Kumo logo, so removing it means patching the package or building from your own fork of [`prisma/studio`](https://github.com/prisma/studio).
 
-Apache 2.0 does not grant rights to the Prisma name or logos, so do not present a modified build, or one that carries your own branding, as an official Prisma product. If you redistribute Studio, include a copy of the license and the attribution from its [`NOTICE`](https://github.com/prisma/studio/blob/main/NOTICE) file.
+Apache 2.0 does not grant rights to the Kumo name or logos, so do not present a modified build, or one that carries your own branding, as an official Kumo product. If you redistribute Studio, include a copy of the license and the attribution from its [`NOTICE`](https://github.com/prisma/studio/blob/main/NOTICE) file.
 
 ## Telemetry
 
-This package includes anonymized telemetry to help us improve Prisma Studio.  
+This package includes anonymized telemetry to help us improve Kumo Studio.
 Use implies consent. Learn more in our [Privacy Policy](https://www.prisma.io/legal/privacy).

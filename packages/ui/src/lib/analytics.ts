@@ -11,7 +11,7 @@
 export type SiteSection = "website" | "blog" | "docs";
 
 export type CtaClickPayload = {
-  /** Visible label of the CTA, e.g. "Try Prisma". */
+  /** Visible label of the CTA, e.g. "Try Kumo". */
   cta_text: string;
   /** Where the CTA lives, e.g. "blog_post_footer", "navbar", "hero". */
   cta_location: string;

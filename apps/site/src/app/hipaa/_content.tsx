@@ -34,7 +34,7 @@ export const hero = {
   headline: "HIPAA Compliant Postgres Database With a Signed BAA",
   headlineEmphasis: "Signed BAA",
   subheadline:
-    "Prisma Postgres is $129 a month on the Business plan, with a signed BAA included. No enterprise contract and no HIPAA add-on fee. Works with any Postgres client; Prisma ORM optional.",
+    "Kumo Postgres is $129 a month on the Business plan, with a signed BAA included. No enterprise contract and no HIPAA add-on fee. Works with any Postgres client; Kumo ORM optional.",
   primaryCta: SIGN_UP,
   secondaryCta: READ_BAA,
   microline:
@@ -61,7 +61,7 @@ export type HipaaPlanCard = {
 export const plan = {
   headline: "HIPAA on one plan, at one price",
   intro:
-    "Business is the Prisma Postgres plan for teams with compliance needs. HIPAA support and a signed BAA come with it.",
+    "Business is the Kumo Postgres plan for teams with compliance needs. HIPAA support and a signed BAA come with it.",
   card: {
     name: "Business",
     price: "$129",
@@ -86,7 +86,7 @@ export const plan = {
 
 export const providers = {
   headline: "HIPAA without an enterprise budget",
-  columns: ["Prisma Postgres", "Supabase", "Render"],
+  columns: ["Kumo Postgres", "Supabase", "Render"],
   rows: [
     { label: "Signed BAA", values: ["Included", "Yes", "Yes"] },
     { label: "Plan required", values: ["Business", "Team plus HIPAA add-on", "Scale"] },
@@ -160,7 +160,7 @@ export const steps = {
     {
       step: "4",
       name: "Sign electronically",
-      body: <p>Prisma sends the BAA to your signatory for e-signature.</p>,
+      body: <p>Kumo sends the BAA to your signatory for e-signature.</p>,
     },
   ],
   cta: SIGN_UP,
@@ -198,11 +198,11 @@ export const security = {
     {
       icon: "layers" as const,
       title: "Covered entities",
-      body: "Prisma signs directly with clinics and practices, with custom terms when needed.",
+      body: "Kumo signs directly with clinics and practices, with custom terms when needed.",
     },
   ],
   prismaHandles: {
-    title: "Prisma handles",
+    title: "Kumo handles",
     items: [
       "Database encryption at rest and in transit",
       "Isolation between customers' databases",
@@ -229,9 +229,9 @@ export const security = {
 
 export const migrate = {
   headline: "Already running Postgres somewhere else?",
-  lede: "Prisma Postgres is standard PostgreSQL, so moving doesn't mean rebuilding.",
+  lede: "Kumo Postgres is standard PostgreSQL, so moving doesn't mean rebuilding.",
   points: [
-    "Works with any Postgres client or driver. Prisma ORM is optional.",
+    "Works with any Postgres client or driver. Kumo ORM is optional.",
     "Bring your data in with pg_dump and pg_restore.",
     "Your data leaves the same way, whenever you want.",
   ],
@@ -245,11 +245,11 @@ const Email = () => (
 
 export const faqs: FaqItem[] = [
   {
-    question: "Can Prisma sign a BAA directly with our clinic or practice?",
+    question: "Can Kumo sign a BAA directly with our clinic or practice?",
     answer: (
       <>
-        Yes. Prisma signs BAAs directly with covered entities as well as business associates.
-        Covered entities often need custom terms, and Prisma works through those with you. Email{" "}
+        Yes. Kumo signs BAAs directly with covered entities as well as business associates.
+        Covered entities often need custom terms, and Kumo works through those with you. Email{" "}
         <Email /> to start.
       </>
     ),
@@ -258,20 +258,20 @@ export const faqs: FaqItem[] = [
     question: "Do you provide audit logs?",
     answer: (
       <>
-        Yes, on request. Prisma can provide Prisma Postgres logs in cooperation with you when
+        Yes, on request. Kumo can provide Kumo Postgres logs in cooperation with you when
         needed. They aren&apos;t self-serve. Email <Email />.
       </>
     ),
   },
   {
-    question: "Can I use Prisma ORM with PHI?",
+    question: "Can I use Kumo ORM with PHI?",
     answer:
-      "Yes. Prisma ORM is a library that runs inside your application, so it doesn't receive your data. Keep PHI out of logs, error reports and query logging tools that the BAA doesn't cover.",
+      "Yes. Kumo ORM is a library that runs inside your application, so it doesn't receive your data. Keep PHI out of logs, error reports and query logging tools that the BAA doesn't cover.",
   },
   {
-    question: "My app isn't written in TypeScript. Can I still use Prisma Postgres?",
+    question: "My app isn't written in TypeScript. Can I still use Kumo Postgres?",
     answer:
-      "Yes. Prisma Postgres is standard PostgreSQL, so apps in Python, Ruby, PHP, Java or Go can connect with any Postgres driver. If your app runs on a third-party host, that host also needs to sign a BAA with you.",
+      "Yes. Kumo Postgres is standard PostgreSQL, so apps in Python, Ruby, PHP, Java or Go can connect with any Postgres driver. If your app runs on a third-party host, that host also needs to sign a BAA with you.",
   },
   {
     question: "What if we use more than the plan includes?",
@@ -293,7 +293,7 @@ export const closer = {
 };
 
 export const footer = {
-  copyright: "© Prisma",
+  copyright: "© Kumo",
   links: [
     { label: "Privacy", href: LINKS.privacy },
     { label: "Terms", href: LINKS.terms },

@@ -58,7 +58,7 @@ export const CONCEPT_PRESETS = {
           "├─ branch: main           ← git: main\n" +
           "└─ branch: feature/login  ← git: feature/login  [[deploys]]",
         caption:
-          "Connect the repo once and you stop deploying by hand: Prisma Builds builds and deploys every push, with no workflow file in the repository. Each Git branch maps to a branch by name, so pushing feature/login deploys just that preview automatically.",
+          "Connect the repo once and you stop deploying by hand: Kumo Builds builds and deploys every push, with no workflow file in the repository. Each Git branch maps to a branch by name, so pushing feature/login deploys just that preview automatically.",
       },
       {
         title: "4. Ship to production",
@@ -83,9 +83,9 @@ export const CONCEPT_PRESETS = {
           "  │\n" +
           "  ▼\n" +
           "workspace\n" +
-          "└─ Prisma GitHub App installed",
+          "└─ Kumo GitHub App installed",
         caption:
-          "The first time you run git connect, the workspace installs the Prisma GitHub App. That installation is what lets Prisma see your repositories.",
+          "The first time you run git connect, the workspace installs the Kumo GitHub App. That installation is what lets Kumo see your repositories.",
       },
       {
         title: "2. Connect a repo",
@@ -94,10 +94,10 @@ export const CONCEPT_PRESETS = {
           "  │\n" +
           "  ▼\n" +
           "workspace\n" +
-          "└─ Prisma GitHub App installed\n" +
+          "└─ Kumo GitHub App installed\n" +
           "project: my-app  →  github.com/acme/shop",
         caption:
-          "The same command connects this project to a single repository, so Prisma knows that github.com/acme/shop belongs to my-app.",
+          "The same command connects this project to a single repository, so Kumo knows that github.com/acme/shop belongs to my-app.",
       },
       {
         title: "3. Push to deploy",
@@ -107,7 +107,7 @@ export const CONCEPT_PRESETS = {
           "  ▼\n" +
           "project: my-app  →  deploys branch [[feature/x]]",
         caption:
-          "After that, Prisma Builds builds every push and deploys the matching branch, so your previews always track your Git branches. No workflow file is needed; a prisma/cloud-deploy-action workflow is an option for custom build steps.",
+          "After that, Kumo Builds builds every push and deploys the matching branch, so your previews always track your Git branches. No workflow file is needed; a prisma/cloud-deploy-action workflow is an option for custom build steps.",
       },
     ],
   },

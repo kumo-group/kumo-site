@@ -4,7 +4,7 @@
 //   - Price never appears in the title, meta description, H1 or closing CTA.
 //   - The title tag is taken verbatim from the brief. The meta description
 //     stays under 160 characters (search engines cut longer ones); on
-//     10 Dec 2026 it gained the daily pace and app hosting on Prisma Compute. Its facts are the
+//     10 Dec 2026 it gained the daily pace and app hosting on Kumo Compute. Its facts are the
 //     page's own.
 //   - All FAQ answers are rendered in the server HTML (the shared Faq
 //     accordion already does that with Radix's `forceMount`).
@@ -19,26 +19,26 @@
 
 export const FREE_POSTGRES_PATH = "/postgres/free-postgresql-hosting";
 
-export const FREE_POSTGRES_TITLE = "Free PostgreSQL Hosting | Prisma Postgres";
+export const FREE_POSTGRES_TITLE = "Free PostgreSQL Hosting | Kumo Postgres";
 
 export const FREE_POSTGRES_DESCRIPTION =
-  "Free PostgreSQL hosting: PostgreSQL 17, 2 GB, 200,000 operations a month (about 6,600 a day), 50 databases, and app hosting on Prisma Compute. No credit card.";
+  "Free PostgreSQL hosting: PostgreSQL 17, 2 GB, 200,000 operations a month (about 6,600 a day), 50 databases, and app hosting on Kumo Compute. No credit card.";
 
 export const FREE_POSTGRES_H1 = "Free PostgreSQL hosting";
 
 // The last sentence names the command the hero window runs (23 Dec 2026). The
 // 72 hour deletion rule stays in the check lines under the buttons.
 export const FREE_POSTGRES_SUBHEADLINE =
-  "A free PostgreSQL database with 2 GB of storage, 200,000 operations a month (one SQL statement each), and 50 databases, with no cold starts. Prisma Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Prisma Compute, in one project, with no credit card. To start with one command and no account, run npx create-db, then claim the database to keep it.";
+  "A free PostgreSQL database with 2 GB of storage, 200,000 operations a month (one SQL statement each), and 50 databases, with no cold starts. Kumo Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Kumo Compute, in one project, with no credit card. To start with one command and no account, run npx create-db, then claim the database to keep it.";
 
 /** Same copy as the hero subtitle, with the three allowances in bold and the command as code. */
 export const FREE_POSTGRES_MARKDOWN_SUBHEADLINE =
-  "A **free PostgreSQL database** with **2 GB** of storage, **200,000 operations** a month (one SQL statement each), and **50 databases**, with no cold starts. Prisma Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Prisma Compute, in one project, with no credit card. To start with one command and no account, run `npx create-db`, then claim the database to keep it.";
+  "A **free PostgreSQL database** with **2 GB** of storage, **200,000 operations** a month (one SQL statement each), and **50 databases**, with no cold starts. Kumo Postgres works with any Postgres client. Free includes app hosting too: deploy a Node.js, Bun or Next.js app next to the database on Kumo Compute, in one project, with no credit card. To start with one command and no account, run `npx create-db`, then claim the database to keep it.";
 
 /** Check lines under the buttons. Cyan, then yellow. */
 export const FREE_POSTGRES_HERO_CHECKS = [
   "Without an account: instant databases are deleted after 72 hours unless claimed.",
-  "With a free account: no time limit, for claimed databases and databases created in the Prisma Console.",
+  "With a free account: no time limit, for claimed databases and databases created in the Kumo Console.",
 ] as const;
 
 export const FREE_POSTGRES_LAST_MODIFIED = "2026-12-23";
@@ -73,14 +73,14 @@ export const FREE_POSTGRES_FAQ: FreeFaqItem[] = [
     answer: `There are two ways, and neither needs a credit card. [Sign up](${CONSOLE_SIGN_UP_URL}) for the Free plan and create a database in the Console: it has no time limit. Or run [\`npx create-db\`](/docs/postgres/npx-create-db), or create one in the browser, to get a database and its connection string in seconds with no account: it is deleted after 72 hours unless you claim it into a Free workspace. A Free workspace includes 200,000 operations a month, 2 GB of storage and up to 50 databases.`,
   },
   {
-    question: "Is Prisma Postgres really free?",
+    question: "Is Kumo Postgres really free?",
     answer:
       "Yes. The Free plan costs $0 a month, needs no credit card and has no time limit. It includes 200,000 operations a month, 2 GB of storage and up to 50 databases per workspace. Usage resets at the start of each calendar month. You only pay if you choose to upgrade.",
   },
   {
     question: "What does the free Postgres plan include?",
     answer:
-      "Each Free workspace gets managed [PostgreSQL 17](/docs/postgres) with 200,000 operations a month, 2 GB of storage, up to 50 databases, 500 pooled and 45 direct connections per database (each database has 50 Postgres connections, 5 are reserved for Prisma's internal admin access, and the pooler's own connections count against the 45), unlimited data transfer, [pgvector](/docs/postgres/database/postgres-extensions) and the other supported extensions, and a choice of [six regions](/docs/postgres/faq#what-regions-is-prisma-postgres-available-in). Free has no daily backups, but [point-in-time recovery](/docs/postgres/database/point-in-time-recovery) reaches back 12 hours. Daily backups and spend limits start on the Starter plan at $10 a month.",
+      "Each Free workspace gets managed [PostgreSQL 17](/docs/postgres) with 200,000 operations a month, 2 GB of storage, up to 50 databases, 500 pooled and 45 direct connections per database (each database has 50 Postgres connections, 5 are reserved for Kumo's internal admin access, and the pooler's own connections count against the 45), unlimited data transfer, [pgvector](/docs/postgres/database/postgres-extensions) and the other supported extensions, and a choice of [six regions](/docs/postgres/faq#what-regions-is-prisma-postgres-available-in). Free has no daily backups, but [point-in-time recovery](/docs/postgres/database/point-in-time-recovery) reaches back 12 hours. Daily backups and spend limits start on the Starter plan at $10 a month.",
   },
   {
     question: "What counts as an operation?",
@@ -115,23 +115,23 @@ export const FREE_POSTGRES_FAQ: FreeFaqItem[] = [
   {
     question: "Can I host my app for free as well?",
     answer:
-      "Yes. The same Free plan includes [Prisma Compute](/compute), which hosts Node.js, Bun and Next.js apps next to your database. Each month you get 1 million requests, 360 GB-hours of memory, 4 active vCPU-hours and 10 GB of outbound bandwidth. An idle app scales to zero and costs nothing.",
+      "Yes. The same Free plan includes [Kumo Compute](/compute), which hosts Node.js, Bun and Next.js apps next to your database. Each month you get 1 million requests, 360 GB-hours of memory, 4 active vCPU-hours and 10 GB of outbound bandwidth. An idle app scales to zero and costs nothing.",
   },
   {
     question: "How does it compare with other free Postgres tiers?",
     answer:
-      "Free tiers differ in storage, how many databases you get, whether you need a credit card and what happens when you go idle or reach a limit. Largest free storage for one database first, as checked on 2026-12-09 on each provider's own page: Prisma Postgres has 2 GB per workspace, shared by up to 50 databases, with no credit card and no time limit, and `npx create-db` needs no account at all. [Neon](https://neon.com/pricing) has 1 GB per project and 20 GB across projects, and says its Free plan is permanent and needs no credit card; its computes scale to zero after 5 minutes idle. [Render](https://render.com/docs/free) has 1 GB, and the database expires 30 days after it is created. [Supabase](https://supabase.com/pricing) has a 500 MB database size per project and 2 active projects, and a Free project pauses after a week without activity. The Prisma Free plan also includes app hosting on [Prisma Compute](/compute). For a side by side look at more providers, see our [comparison of free Postgres hosting](/blog/serverless-postgres).",
+      "Free tiers differ in storage, how many databases you get, whether you need a credit card and what happens when you go idle or reach a limit. Largest free storage for one database first, as checked on 2026-12-09 on each provider's own page: Kumo Postgres has 2 GB per workspace, shared by up to 50 databases, with no credit card and no time limit, and `npx create-db` needs no account at all. [Neon](https://neon.com/pricing) has 1 GB per project and 20 GB across projects, and says its Free plan is permanent and needs no credit card; its computes scale to zero after 5 minutes idle. [Render](https://render.com/docs/free) has 1 GB, and the database expires 30 days after it is created. [Supabase](https://supabase.com/pricing) has a 500 MB database size per project and 2 active projects, and a Free project pauses after a week without activity. The Kumo Free plan also includes app hosting on [Kumo Compute](/compute). For a side by side look at more providers, see our [comparison of free Postgres hosting](/blog/serverless-postgres).",
   },
   {
     question:
       "Where can I host a Postgres database for free, then upgrade when I have paying customers?",
     answer:
-      "On Prisma Postgres, start on the Free plan with no credit card and no time limit, and change plans at any time. Free has no daily backups, and its [point-in-time recovery](/docs/postgres/database/point-in-time-recovery) reaches back 12 hours, so move to [Starter](/pricing) at $10 a month before customers depend on the data: it adds daily backups kept for 7 days, 24 hours of point-in-time recovery and 1 million operations.",
+      "On Kumo Postgres, start on the Free plan with no credit card and no time limit, and change plans at any time. Free has no daily backups, and its [point-in-time recovery](/docs/postgres/database/point-in-time-recovery) reaches back 12 hours, so move to [Starter](/pricing) at $10 a month before customers depend on the data: it adds daily backups kept for 7 days, 24 hours of point-in-time recovery and 1 million operations.",
   },
   {
     question: "Is PostgreSQL itself free?",
     answer:
-      "Yes. PostgreSQL is open source under the PostgreSQL License, so it is free to use, including commercially. What you pay a provider for is hosting it: running the server, backups, connection pooling and upgrades. Prisma Postgres hosts it for free within the Free plan limits.",
+      "Yes. PostgreSQL is open source under the PostgreSQL License, so it is free to use, including commercially. What you pay a provider for is hosting it: running the server, backups, connection pooling and upgrades. Kumo Postgres hosts it for free within the Free plan limits.",
   },
 ];
 
@@ -151,7 +151,7 @@ export const FREE_PLAN_FACTS = [
   {
     label: "Connections",
     value:
-      "500 pooled and 45 direct per database (50 Postgres connections, 5 reserved for Prisma admin access)",
+      "500 pooled and 45 direct per database (50 Postgres connections, 5 reserved for Kumo admin access)",
   },
   {
     label: "Data transfer",
@@ -171,7 +171,7 @@ export const FREE_PLAN_FACTS = [
   },
   {
     label: "Tools",
-    value: "Query Insights and Prisma Studio",
+    value: "Query Insights and Kumo Studio",
   },
   {
     label: "Payment",
@@ -342,7 +342,7 @@ export const FREE_POSTGRES_LIMIT = {
 
 // Three setups under the limit panel. Counts are approximate. The blog is the
 // lightest. The feedback board is a small SaaS that still fits Free. The team
-// chat is a common product type, not a named Prisma customer: about 200 people
+// chat is a common product type, not a named Kumo customer: about 200 people
 // checking in through the day is past 200,000 operations a month, and Starter
 // is the $10 plan that includes a million.
 export const FREE_POSTGRES_CASES = [
@@ -420,7 +420,7 @@ export const FREE_POSTGRES_INCLUDED_ROWS: readonly FreePostgresIncludedRow[] = [
   {
     label: "Connections",
     value:
-      "500 pooled for the app, and 45 direct for migrations, [Studio](/studio), and pg_dump, per database. Each database has 50 Postgres connections, and 5 are reserved for Prisma's internal admin access, so 45 are available to you. The pooler's own connections (up to 25) count against those 45.",
+      "500 pooled for the app, and 45 direct for migrations, [Studio](/studio), and pg_dump, per database. Each database has 50 Postgres connections, and 5 are reserved for Kumo's internal admin access, so 45 are available to you. The pooler's own connections (up to 25) count against those 45.",
   },
   { label: "Data transfer", value: "No meter on what the database sends or receives." },
   {
@@ -441,15 +441,15 @@ export const FREE_POSTGRES_INCLUDED_ROWS: readonly FreePostgresIncludedRow[] = [
     value: `Put the database near the app, in [one of six](${DOCS_REGIONS}).`,
   },
   { label: "Query Insights", value: "Shows which queries are slow and why." },
-  { label: "Prisma Studio", value: "A data browser for viewing and editing rows." },
+  { label: "Kumo Studio", value: "A data browser for viewing and editing rows." },
   {
-    label: "Prisma Compute",
+    label: "Kumo Compute",
     value:
       "Host a Node.js, Bun, or Next.js app next to this database: 1 million requests, 360 GB-hours of memory (1 GB for 15 days), and 4 active vCPU-hours (4 hours of one CPU while the app is working) a month.",
   },
   { label: "App outbound", value: "10 GB a month. Separate from the database." },
   {
-    label: "Prisma ORM",
+    label: "Kumo ORM",
     value: "Any Postgres client works. The typed client, on this same database.",
   },
 ];
@@ -477,7 +477,7 @@ export const FREE_POSTGRES_FEATURE_ITEMS = [
   },
 ] as const;
 
-export const FREE_POSTGRES_PLATFORM_BODY = "Free includes [Prisma Compute](/compute).";
+export const FREE_POSTGRES_PLATFORM_BODY = "Free includes [Kumo Compute](/compute).";
 
 // Short lines under the platform heading. The swap line under them is the
 // shared "layers can be swapped" sentence. Nothing else from the old paragraph.
@@ -503,18 +503,18 @@ export const FREE_POSTGRES_COMPARE_INTRO =
 // /postgres stays as it is.
 export const FREE_POSTGRES_COMPARE_LINKS = [
   {
-    label: "Prisma Postgres vs Neon",
+    label: "Kumo Postgres vs Neon",
     href: "/compare/neon",
-    description: "Postgres and Prisma in one project, or Neon on its own.",
+    description: "Postgres and Kumo in one project, or Neon on its own.",
   },
   {
-    label: "Prisma Postgres vs Supabase",
+    label: "Kumo Postgres vs Supabase",
     href: "/compare/supabase",
-    description: "Postgres with Prisma, or Supabase with Auth and Storage.",
+    description: "Postgres with Kumo, or Supabase with Auth and Storage.",
   },
   {
     label:
-      "Serverless Postgres compared (2026): Neon, Supabase, Amazon RDS/Aurora and Prisma Postgres",
+      "Serverless Postgres compared (2026): Neon, Supabase, Amazon RDS/Aurora and Kumo Postgres",
     href: COMPARE_SERVERLESS,
     description: "Idle, the cap, and what each free tier includes.",
   },

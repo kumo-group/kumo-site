@@ -20,7 +20,7 @@ export type ChangelogEntry = {
   /** One or two sentences, shown when an entry has fewer than two highlights. */
   description: string;
   /** Every product area the entry's tags name. An entry about a Compute feature
-   *  backed by Prisma Postgres is in both, so both filters list it. */
+   *  backed by Kumo Postgres is in both, so both filters list it. */
   categories: ChangelogCategory[];
   /** The entry's headline changes, each linking to its section. */
   highlights: ChangelogHighlight[];
@@ -76,7 +76,7 @@ export function isFilterCategory(value: string | null | undefined): value is Cha
 }
 
 // Derive product areas from an entry's tags. Entries carry free-form tags
-// (e.g. "Prisma ORM", "Prisma Postgres", "Pulse"), not a single category, and
+// (e.g. "Kumo ORM", "Kumo Postgres", "Pulse"), not a single category, and
 // one entry often spans several products, so every area a tag names is kept.
 // Pulse/Accelerate are data-platform products, grouped under Postgres. The
 // result is ordered most specific first, and the index lists them in that order.
@@ -95,12 +95,12 @@ export function categoriesForTags(tags: string[] = []): ChangelogCategory[] {
   return areas.length > 0 ? areas : ["platform"];
 }
 
-// Older ORM entries are titled "Prisma ORM v6.15.0: AI guardrails prevent
+// Older ORM entries are titled "Kumo ORM v6.15.0: AI guardrails prevent
 // database resets". In a compact list the product already shows beside the
 // title, so the prefix is split off: the version joins the product label
 // ("ORM 6.15.0") and the rest becomes the title, sentence-cased unless it opens
 // with a command or API name ("prisma init ...", "omit API ...").
-const ORM_RELEASE_TITLE = /^Prisma ORM v(\d+\.\d+\.\d+):\s*(.+)$/;
+const ORM_RELEASE_TITLE = /^Kumo ORM v(\d+\.\d+\.\d+):\s*(.+)$/;
 
 export function splitReleaseTitle(title: string): { title: string; ormVersion?: string } {
   const match = ORM_RELEASE_TITLE.exec(title);

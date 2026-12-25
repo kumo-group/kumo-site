@@ -1,6 +1,6 @@
-# Prisma Blog
+# Kumo Blog
 
-The **Prisma blog** site. A Next.js app that hosts Prisma’s product updates, announcements, tutorials, and technical posts.
+The **Kumo blog** site. A Next.js app that hosts Kumo’s product updates, announcements, tutorials, and technical posts.
 
 ## What it does
 
@@ -32,5 +32,5 @@ Look at every picture you add to a post in both themes; the theme button is in t
 
 ## Related
 
-- **Docs**: `apps/docs` — Prisma documentation
+- **Docs**: `apps/docs` — Kumo documentation
 - **Design system**: `apps/eclipse` — Eclipse design system docs

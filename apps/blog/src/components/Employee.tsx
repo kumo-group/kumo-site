@@ -28,7 +28,7 @@ interface EmployeeProps {
   joinDate: string;
   imgURL: string;
   funFact: string;
-  whyPrisma: string;
+  whyKumo: string;
   socialURL?: string;
   socialGithub?: string;
   socialLinkedIn?: string;
@@ -71,8 +71,8 @@ const Employee: React.FC<EmployeeProps> = (props) => {
       </div>
       <strong>😆 Fun Fact</strong>
       <p>{props.funFact}</p>
-      <strong>❓ Why are you joining Prisma?</strong>
-      <p>{props.whyPrisma}</p>
+      <strong>❓ Why are you joining Kumo?</strong>
+      <p>{props.whyKumo}</p>
     </div>
   );
 };

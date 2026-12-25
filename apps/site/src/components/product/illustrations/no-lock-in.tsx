@@ -4,7 +4,7 @@ import { CardChrome, SectionLabel, SurfaceCard } from "./parts";
 // "Standard Postgres, no lock-in" — the door out is shown as plainly as the
 // things that plug in. Every name here is one the copy names; none are invented.
 
-const ORMS = ["Prisma ORM", "Drizzle", "Kysely", "TypeORM"];
+const ORMS = ["Kumo ORM", "Drizzle", "Kysely", "TypeORM"];
 const AUTH = ["BetterAuth", "Clerk", "NextAuth"];
 
 function Chip({ children }: { children: React.ReactNode }) {

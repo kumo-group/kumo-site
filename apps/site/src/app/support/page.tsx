@@ -18,9 +18,9 @@ import {
 import "./support.css";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Support | Get Help, Report Bugs, and Request Features",
+  title: "Kumo Support | Get Help, Report Bugs, and Request Features",
   description:
-    "Get help with Prisma. Search for answers, report bugs, request features, or contact the Prisma support team.",
+    "Get help with Kumo. Search for answers, report bugs, request features, or contact the Kumo support team.",
   path: "/support",
   ogKicker: "Support",
 });
@@ -105,7 +105,7 @@ const SUPPORT_CARDS = [
 const RESOURCES = [
   {
     title: "Documentation",
-    description: "Guides, references, and API docs for every part of Prisma.",
+    description: "Guides, references, and API docs for every part of Kumo.",
     url: "/docs",
     cta: "Read the docs",
     icon: <DocWindow className="size-5 text-foreground" />,

@@ -5,14 +5,14 @@
     "package": "@prisma/orm-postgres",
     "source": "official",
     "level": "ga",
-    "tldr": "PostgreSQL support for Prisma ORM: config, runtime, contract authoring, and migrations in one package.",
+    "tldr": "PostgreSQL support for Kumo ORM: config, runtime, contract authoring, and migrations in one package.",
     "description": "The one package a PostgreSQL application installs. It wires the SQL family, the PostgreSQL target, adapter, and driver into `defineConfig` and the `postgres()` runtime, and ships a `serverless` entrypoint for per-request runtimes such as Cloudflare Workers and AWS Lambda. Every other PostgreSQL extension plugs into this one.",
     "databases": ["postgresql"],
     "tags": ["database"],
     "repo": "https://github.com/prisma/orm/tree/main/packages/3-extensions/postgres",
     "docs": "https://www.prisma.io/docs/prisma-orm/quickstart/postgresql",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"
@@ -23,14 +23,14 @@
     "package": "@prisma/orm-mongo",
     "source": "official",
     "level": "early-access",
-    "tldr": "MongoDB support for Prisma ORM: config, runtime, contract authoring, BSON values, and migrations in one package.",
+    "tldr": "MongoDB support for Kumo ORM: config, runtime, contract authoring, BSON values, and migrations in one package.",
     "description": "The one package a MongoDB application installs. It provides `defineConfig`, the `mongo()` runtime with the ORM client and the typed pipeline builder, contract authoring, control-plane access, and BSON value constructors under `@prisma/orm-mongo/bson`.",
     "databases": ["mongodb"],
     "tags": ["database"],
     "repo": "https://github.com/prisma/orm/tree/main/packages/3-extensions/mongo",
     "docs": "https://www.prisma.io/docs/prisma-orm/quickstart/mongodb",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"
@@ -41,14 +41,14 @@
     "package": "@prisma/orm-sqlite",
     "source": "official",
     "level": "early-access",
-    "tldr": "SQLite support for Prisma ORM: config, runtime, contract authoring, and migrations in one package.",
+    "tldr": "SQLite support for Kumo ORM: config, runtime, contract authoring, and migrations in one package.",
     "description": "The one package a SQLite application installs. It wires the SQL family, the SQLite target, adapter, and driver into `defineConfig` and the `sqlite()` runtime, which opens the database file at the `path` you pass. Same contract, query builder, and migration model as PostgreSQL, so a project can start on a local file and move later.",
     "databases": ["sqlite"],
     "tags": ["database"],
     "repo": "https://github.com/prisma/orm/tree/main/packages/3-extensions/sqlite",
     "example": "https://github.com/prisma/orm/tree/main/examples/prisma-8-demo-sqlite",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-11"
@@ -67,7 +67,7 @@
     "docs": "https://www.prisma.io/docs/orm/extensions/using-extensions",
     "example": "https://github.com/prisma/orm/tree/main/examples/prisma-8-demo",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"
@@ -86,7 +86,7 @@
     "docs": "https://www.prisma.io/docs/orm/extensions/using-extensions",
     "example": "https://github.com/prisma/orm/tree/main/examples/prisma-8-postgis-demo",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"
@@ -106,7 +106,7 @@
     "docs": "https://www.prisma.io/docs/orm/extensions/paradedb",
     "example": "https://github.com/prisma/orm/tree/main/examples/paradedb-demo",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"
@@ -125,7 +125,7 @@
     "docs": "https://www.prisma.io/docs/orm/extensions/using-extensions",
     "example": "https://github.com/prisma/orm/tree/main/examples/supabase",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"
@@ -143,7 +143,7 @@
     "repo": "https://github.com/prisma/orm/tree/main/packages/3-extensions/arktype-json",
     "docs": "https://www.prisma.io/docs/orm/extensions/using-extensions",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"
@@ -161,7 +161,7 @@
     "repo": "https://github.com/prisma/orm/tree/main/packages/3-extensions/middleware-cache",
     "docs": "https://www.prisma.io/docs/orm/middleware/built-in-cache",
     "author": {
-      "name": "Prisma",
+      "name": "Kumo",
       "url": "https://github.com/prisma"
     },
     "addedAt": "2026-09-09"

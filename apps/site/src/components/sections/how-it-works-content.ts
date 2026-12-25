@@ -20,7 +20,7 @@ export const STEPS: Step[] = [
     number: "2",
     title: "Deploy",
     body:
-      "Add Prisma Postgres and Compute when you're ready to ship. Your app and database deploy " +
+      "Add Kumo Postgres and Compute when you're ready to ship. Your app and database deploy " +
       "together on one platform, in the same region, in one project.",
   },
   {

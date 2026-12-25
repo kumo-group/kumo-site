@@ -59,7 +59,7 @@ export function PartnersTable() {
         </TableRow>
         <TableRow>
           <TableCell className="font-semibold border-r">Studio White-labeling</TableCell>
-          <TableCell className="border-r">Prisma branding</TableCell>
+          <TableCell className="border-r">Kumo branding</TableCell>
           <TableCell className="border-r">Your branding</TableCell>
           <TableCell className="border-r">Your branding</TableCell>
           <TableCell>Your branding</TableCell>

@@ -4,7 +4,7 @@ import { slaEffectiveDate, slaSections } from "@/lib/legal/sla";
 
 export const metadata = createPageMetadata({
   title: "Service Level Agreement",
-  description: "Read the Prisma Service Level Agreement.",
+  description: "Read the Kumo Service Level Agreement.",
   path: "/legal/sla",
   ogKicker: "Legal",
 });

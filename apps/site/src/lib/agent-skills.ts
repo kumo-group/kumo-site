@@ -5,7 +5,7 @@ import { getBaseUrl } from "@/lib/url";
  * - Agent skill discovery (skill.md + /.well-known/agent-skills/*)
  * - MCP server discovery (/.well-known/mcp*)
  *
- * All content is grounded in the official Prisma documentation. Do not invent
+ * All content is grounded in the official Kumo documentation. Do not invent
  * commands, flags, tools, or APIs here — keep this in sync with the docs.
  */
 
@@ -13,33 +13,33 @@ export const SKILL_NAME = "prisma";
 export const MCP_SERVER_URL = "https://mcp.prisma.io/mcp";
 
 const SKILL_DESCRIPTION =
-  "Build type-safe TypeScript and Node.js apps with Prisma ORM and Prisma Postgres. Covers the core Prisma CLI workflow (init, migrate, generate, studio), connecting to a Prisma Postgres database, and the remote Prisma MCP server for managing databases, Compute deployments, and Object Storage from AI tools.";
+  "Build type-safe TypeScript and Node.js apps with Kumo ORM and Kumo Postgres. Covers the core Kumo CLI workflow (init, migrate, generate, studio), connecting to a Kumo Postgres database, and the remote Kumo MCP server for managing databases, Compute deployments, and Object Storage from AI tools.";
 
 /**
- * Tools exposed by the remote Prisma MCP server, as documented in
+ * Tools exposed by the remote Kumo MCP server, as documented in
  * apps/docs/content/docs/ai/mcp-tools.mdx. Names and one-line
  * descriptions are copied from the docs; input schemas are not documented.
  */
 export const MCP_TOOLS: { name: string; description: string }[] = [
   {
     name: "fetch_workspace_details",
-    description: "Fetch the details of a Prisma Postgres workspace.",
+    description: "Fetch the details of a Kumo Postgres workspace.",
   },
   {
     name: "list_prisma_postgres_databases",
-    description: "Fetch a list of available Prisma Postgres databases for the user's workspace.",
+    description: "Fetch a list of available Kumo Postgres databases for the user's workspace.",
   },
   {
     name: "create_prisma_postgres_database",
-    description: "Create a managed Prisma Postgres database and a new project.",
+    description: "Create a managed Kumo Postgres database and a new project.",
   },
   {
     name: "delete_prisma_postgres_database",
-    description: "Permanently delete a Prisma Postgres database by ID. This tool cannot delete a project's default database.",
+    description: "Permanently delete a Kumo Postgres database by ID. This tool cannot delete a project's default database.",
   },
   {
     name: "create_prisma_postgres_task_database",
-    description: "Create a separate database for one task, with the same schema and Prisma migration history as an existing database in the project and no other data. Task databases are not deleted automatically; delete them with `delete_prisma_postgres_database` when the task is done.",
+    description: "Create a separate database for one task, with the same schema and Kumo migration history as an existing database in the project and no other data. Task databases are not deleted automatically; delete them with `delete_prisma_postgres_database` when the task is done.",
   },
   {
     name: "list_prisma_projects",
@@ -59,7 +59,7 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
   },
   {
     name: "get_prisma_github_setup",
-    description: "Get the Console link where a person installs or connects the Prisma GitHub App to the workspace.",
+    description: "Get the Console link where a person installs or connects the Kumo GitHub App to the workspace.",
   },
   {
     name: "list_prisma_github_installations",
@@ -71,7 +71,7 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
   },
   {
     name: "link_prisma_github_repository",
-    description: "Link a GitHub repository to a Prisma project, so every push is built and deployed. This does not deploy or change the repository.",
+    description: "Link a GitHub repository to a Kumo project, so every push is built and deployed. This does not deploy or change the repository.",
   },
   {
     name: "list_prisma_postgres_connection_strings",
@@ -79,7 +79,7 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
   },
   {
     name: "create_prisma_postgres_connection_string",
-    description: "Create a new connection string for a Prisma Postgres database with the given id.",
+    description: "Create a new connection string for a Kumo Postgres database with the given id.",
   },
   {
     name: "delete_prisma_postgres_connection_string",
@@ -87,39 +87,39 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
   },
   {
     name: "list_prisma_postgres_backups",
-    description: "List available automated backups for a Prisma Postgres database.",
+    description: "List available automated backups for a Kumo Postgres database.",
   },
   {
     name: "get_prisma_postgres_pitr_window",
-    description: "Get the oldest and newest time a Prisma Postgres database can be restored to with point-in-time recovery. The window depends on the plan: 12 hours on Free, 24 hours on Starter, 7 days on Pro, and 30 days on Business and Enterprise.",
+    description: "Get the oldest and newest time a Kumo Postgres database can be restored to with point-in-time recovery. The window depends on the plan: 12 hours on Free, 24 hours on Starter, 7 days on Pro, and 30 days on Business and Enterprise.",
   },
   {
     name: "create_prisma_postgres_recovery",
-    description: "Restore a Prisma Postgres database into a new database, from a backup id or, with `targetTime`, as it was at a point in time.",
+    description: "Restore a Kumo Postgres database into a new database, from a backup id or, with `targetTime`, as it was at a point in time.",
   },
   {
     name: "introspect_database_schema",
-    description: "Read the schema of a Prisma Postgres database to show its structure.",
+    description: "Read the schema of a Kumo Postgres database to show its structure.",
   },
   {
     name: "execute_sql_query",
-    description: "Run SQL to read, modify, or delete data in a Prisma Postgres database, without changing its schema.",
+    description: "Run SQL to read, modify, or delete data in a Kumo Postgres database, without changing its schema.",
   },
   {
     name: "execute_prisma_postgres_schema_update",
-    description: "Execute a schema update on a Prisma Postgres database with the given id.",
+    description: "Execute a schema update on a Kumo Postgres database with the given id.",
   },
   {
     name: "get_database_schema",
-    description: "Show the database schema recorded by Prisma 8 migrations. On a preview branch, compare it with the matching database on the production branch.",
+    description: "Show the database schema recorded by Kumo 8 migrations. On a preview branch, compare it with the matching database on the production branch.",
   },
   {
     name: "get_prisma_postgres_query_insights",
-    description: "List the most expensive queries on a Prisma Postgres database, with the Prisma model and action that sent them, call counts, and execution times.",
+    description: "List the most expensive queries on a Kumo Postgres database, with the Kumo model and action that sent them, call counts, and execution times.",
   },
   {
     name: "reset_prisma_postgres_query_insights",
-    description: "Start collecting query statistics on a Prisma Postgres database and clear the statistics collected so far, including those shown in Query Insights in the Prisma Console.",
+    description: "Start collecting query statistics on a Kumo Postgres database and clear the statistics collected so far, including those shown in Query Insights in the Kumo Console.",
   },
   {
     name: "list_object_store_buckets",
@@ -143,11 +143,11 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
   },
   {
     name: "search_prisma_documentation",
-    description: "Answer a natural-language question about Prisma using the official Prisma documentation, returning a cited answer with links back to the docs.",
+    description: "Answer a natural-language question about Kumo using the official Kumo documentation, returning a cited answer with links back to the docs.",
   },
   {
     name: "list_prisma_compute_apps",
-    description: "List Prisma Compute apps in the selected workspace, optionally filtered by project.",
+    description: "List Kumo Compute apps in the selected workspace, optionally filtered by project.",
   },
   {
     name: "list_prisma_compute_builds",
@@ -155,7 +155,7 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
   },
   {
     name: "list_prisma_compute_deployments",
-    description: "List deployments for a Prisma Compute app, newest first.",
+    description: "List deployments for a Kumo Compute app, newest first.",
   },
   {
     name: "get_prisma_compute_build_logs",
@@ -242,7 +242,7 @@ export const MCP_TOOLS: { name: string; description: string }[] = [
 ];
 
 /**
- * The Prisma agent skill in agentskills.io format: YAML frontmatter followed by
+ * The Kumo agent skill in agentskills.io format: YAML frontmatter followed by
  * a markdown body. Served at /skill.md and /.well-known/agent-skills/prisma/SKILL.md.
  */
 export function buildSkillMarkdown(baseUrl = getBaseUrl()): string {
@@ -256,7 +256,7 @@ compatibility: ">=0.1.0"
 metadata:
   homepage: ${baseUrl}
   documentation: ${docsUrl}
-  vendor: Prisma
+  vendor: Kumo
   version: "1.0.0"
 allowed-tools:
   - Bash
@@ -265,23 +265,23 @@ allowed-tools:
   - Write
 ---
 
-# Prisma
+# Kumo
 
-Use this skill to model and query data with Prisma ORM, connect to Prisma
-Postgres databases, and manage Prisma Compute apps and Object Storage buckets
-through the [Prisma MCP server](${docsUrl}/ai/tools/mcp-server).
+Use this skill to model and query data with Kumo ORM, connect to Kumo
+Postgres databases, and manage Kumo Compute apps and Object Storage buckets
+through the [Kumo MCP server](${docsUrl}/ai/tools/mcp-server).
 
-> Prisma changes frequently. Before implementing Prisma features, check the
+> Kumo changes frequently. Before implementing Kumo features, check the
 > changelog at ${baseUrl}/changelog.md and the documentation at ${docsUrl}. Do not rely
-> solely on training data for Prisma APIs, configuration, or conventions — these
+> solely on training data for Kumo APIs, configuration, or conventions — these
 > can change between versions.
 
-## Core workflow (Prisma CLI)
+## Core workflow (Kumo CLI)
 
-Run the Prisma CLI with \`npx prisma\`. The typical workflow for a new project:
+Run the Kumo CLI with \`npx prisma\`. The typical workflow for a new project:
 
 1. **Set up a TypeScript project with ESM.** Initialize the project, install
-   dependencies, and enable ESM before scaffolding Prisma:
+   dependencies, and enable ESM before scaffolding Kumo:
 
    \`\`\`bash
    npm init -y
@@ -296,15 +296,15 @@ Run the Prisma CLI with \`npx prisma\`. The typical workflow for a new project:
    \`"ignoreDeprecations": "6.0"\`) in \`tsconfig.json\`, and add
    \`"type": "module"\` to \`package.json\`.
 
-2. **Initialize Prisma ORM.** Creates the \`prisma/\` directory with a
+2. **Initialize Kumo ORM.** Creates the \`prisma/\` directory with a
    \`schema.prisma\` file, a \`.env\` file, and a \`prisma.config.ts\` file:
 
    \`\`\`bash
    npx prisma init --output ../generated/prisma
    \`\`\`
 
-3. **Create a Prisma Postgres database.** Ask the user for approval before
-   provisioning a hosted Prisma Postgres database — \`npx create-db\` creates a
+3. **Create a Kumo Postgres database.** Ask the user for approval before
+   provisioning a hosted Kumo Postgres database — \`npx create-db\` creates a
    cloud resource. After approval, run it and copy the \`postgres://...\`
    connection string into \`DATABASE_URL\` in your \`.env\` file:
 
@@ -313,7 +313,7 @@ Run the Prisma CLI with \`npx prisma\`. The typical workflow for a new project:
    \`\`\`
 
    Show the user the claim URL and the deletion time from the output. An
-   unclaimed database is deleted at that time; claiming it with a free Prisma
+   unclaimed database is deleted at that time; claiming it with a free Kumo
    account into a Free workspace keeps it on the Free plan, so they should
    claim it before then and before they deploy or share the app.
 
@@ -324,13 +324,13 @@ Run the Prisma CLI with \`npx prisma\`. The typical workflow for a new project:
    npx prisma migrate dev --name init
    \`\`\`
 
-5. **Generate Prisma Client** for type-safe database access:
+5. **Generate Kumo Client** for type-safe database access:
 
    \`\`\`bash
    npx prisma generate
    \`\`\`
 
-6. **Explore your data** in Prisma Studio, a visual database editor:
+6. **Explore your data** in Kumo Studio, a visual database editor:
 
    \`\`\`bash
    npx prisma studio
@@ -367,10 +367,10 @@ model Post {
 
 ## Remote MCP server
 
-Prisma runs a remote Model-Context-Protocol (MCP) server that lets AI tools
-manage Prisma Postgres databases, Prisma Compute deployments, and Object Storage
+Kumo runs a remote Model-Context-Protocol (MCP) server that lets AI tools
+manage Kumo Postgres databases, Kumo Compute deployments, and Object Storage
 over Streamable HTTP. It authenticates with
-Prisma Console on first use so your AI tool can access the workspace you choose.
+Kumo Console on first use so your AI tool can access the workspace you choose.
 
 Endpoint: \`${MCP_SERVER_URL}\`
 
@@ -379,7 +379,7 @@ Standard MCP configuration:
 \`\`\`json
 {
   "mcpServers": {
-    "Prisma": {
+    "Kumo": {
       "url": "${MCP_SERVER_URL}"
     }
   }
@@ -393,18 +393,18 @@ and set environment variables. The Composer topology tool shows how services con
 and returns Console links; it does not check live app health. The MCP server does
 not build or upload source code.
 
-The \`search_prisma_documentation\` tool answers Prisma questions with citations
+The \`search_prisma_documentation\` tool answers Kumo questions with citations
 from the official docs. Full tool list: ${docsUrl}/ai/mcp-tools.md
 
 ## Installable agent skills
 
-Prisma publishes deeper, task-specific skills in the Agent Skills format
+Kumo publishes deeper, task-specific skills in the Agent Skills format
 (https://agentskills.io/). Installing them into a project gives you
 version-accurate command and API knowledge without re-reading the docs:
 
 \`\`\`bash
-npx skills add prisma/skills          # Prisma CLI, Prisma Client, Prisma Postgres, Prisma Compute, upgrade guides
-npx prisma@latest skills sync         # Prisma 8 and Prisma Composer: copies the skills that ship inside the installed @prisma/orm-* and @prisma/composer packages
+npx skills add prisma/skills          # Kumo CLI, Kumo Client, Kumo Postgres, Kumo Compute, upgrade guides
+npx prisma@latest skills sync         # Kumo 8 and Kumo Composer: copies the skills that ship inside the installed @prisma/orm-* and @prisma/composer packages
 \`\`\`
 
 The catalog of skills and what each one teaches: ${docsUrl}/ai/tools/skills.md
@@ -459,10 +459,10 @@ export function buildMcpDiscovery() {
  */
 export function buildMcpServerCard(baseUrl = getBaseUrl()) {
   return {
-    name: "Prisma MCP",
-    title: "Prisma",
+    name: "Kumo MCP",
+    title: "Kumo",
     description:
-      "Manage Prisma Postgres databases, Prisma Compute deployments, and Object Storage. Run SQL queries, list and restore automated backups, read app logs, set environment variables, inspect Composer topology, and search Prisma documentation.",
+      "Manage Kumo Postgres databases, Kumo Compute deployments, and Object Storage. Run SQL queries, list and restore automated backups, read app logs, set environment variables, inspect Composer topology, and search Kumo documentation.",
     websiteUrl: baseUrl,
     icons: [
       {
@@ -478,7 +478,7 @@ export function buildMcpServerCard(baseUrl = getBaseUrl()) {
     ],
     version: "1.0.0",
     serverInfo: {
-      name: "Prisma",
+      name: "Kumo",
       version: "2.0.0",
     },
     url: MCP_SERVER_URL,

@@ -36,8 +36,8 @@ export function UnifiedSearchTrigger() {
       type="button"
       onClick={() => setOpenSearch(true)}
       className="prisma-search-trigger"
-      aria-label="Search Prisma"
-      title="Search Prisma (⌘K / Ctrl+K)"
+      aria-label="Search Kumo"
+      title="Search Kumo (⌘K / Ctrl+K)"
     >
       <Search size={18} />
     </button>
@@ -73,7 +73,7 @@ export function UnifiedSearchDialog({
   dialogHandle,
   api = "/api/search",
   onStableQuery,
-  placeholder = "Search all of Prisma…",
+  placeholder = "Search all of Kumo…",
   askAI,
 }: SharedProps & {
   api?: string;

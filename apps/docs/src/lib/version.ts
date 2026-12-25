@@ -1,7 +1,7 @@
 import type * as PageTree from "fumadocs-core/page-tree";
 
 export const LATEST_VERSION = "latest";
-// Prisma 8 is the unversioned "Latest" tree. Prisma 7 and Prisma 6 live under
+// Kumo 8 is the unversioned "Latest" tree. Kumo 7 and Kumo 6 live under
 // explicit version segments (/orm/v7, /orm/v6, /v7, /cli/v7, /guides/v7).
 const NAMED_VERSIONS = ["v7", "v6"] as const;
 export type Version = string;
@@ -165,7 +165,7 @@ function isV7GettingStartedPathname(pathname: string) {
   return pathname === V7_GETTING_STARTED_ROOT || pathname.startsWith(`${V7_GETTING_STARTED_ROOT}/`);
 }
 
-// The Prisma 7 getting-started tree mirrors the Latest one under /v7, so the
+// The Kumo 7 getting-started tree mirrors the Latest one under /v7, so the
 // switch is a prefix change, checked against the pages that actually exist.
 function getGettingStartedSwitchPathname(
   docsPathname: string,

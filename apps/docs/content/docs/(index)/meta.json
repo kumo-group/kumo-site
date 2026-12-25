@@ -10,8 +10,8 @@
     "prisma-compute/agent-enrollment",
     "---Policies---",
     "versioning-and-support",
-    "---Prisma ORM---",
-    "---Prisma Postgres---",
-    "---Prisma ORM 7---"
+    "---Kumo ORM---",
+    "---Kumo Postgres---",
+    "---Kumo ORM 7---"
   ]
 }

@@ -1,10 +1,10 @@
-# Prisma ORM extension registry
+# Kumo ORM extension registry
 
-Everything that plugs into Prisma ORM is an extension: database packages, column types and query operations, indexes, and middleware. This folder is the single source of truth for the extension directory at
+Everything that plugs into Kumo ORM is an extension: database packages, column types and query operations, indexes, and middleware. This folder is the single source of truth for the extension directory at
 [prisma.io/extensions](https://www.prisma.io/extensions) and the catalog table in
-the [Prisma ORM extensions docs](https://www.prisma.io/docs/orm/extensions).
+the [Kumo ORM extensions docs](https://www.prisma.io/docs/orm/extensions).
 
-- `official.json`: packages maintained by Prisma.
+- `official.json`: packages maintained by Kumo.
 - `community.json`: packages maintained by the community. This is the file the
   submission form at [prisma.io/extensions/submit](https://www.prisma.io/extensions/submit)
   appends to when it opens a pull request.
@@ -28,7 +28,7 @@ the build instead of shipping. The validation lives in `../extensions.ts`.
   "repo": "https://github.com/prisma/orm/tree/main/packages/3-extensions/pgvector",
   "docs": "https://www.prisma.io/docs/orm/extensions/using-extensions",
   "example": "https://github.com/prisma/orm/tree/main/examples/prisma-8-demo",
-  "author": { "name": "Prisma", "url": "https://github.com/prisma" },
+  "author": { "name": "Kumo", "url": "https://github.com/prisma" },
   "addedAt": "2026-09-09"
 }
 ```

@@ -1,5 +1,5 @@
 {
-  "title": "Prisma Schema",
+  "title": "Kumo Schema",
   "defaultOpen": true,
   "pages": ["overview", "data-model", "introspection", "postgresql-extensions"]
 }

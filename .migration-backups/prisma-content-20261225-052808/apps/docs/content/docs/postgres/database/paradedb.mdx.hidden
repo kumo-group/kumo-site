@@ -1,20 +1,20 @@
 ---
 title: Full-text search with ParadeDB
-description: Rank search results by relevance in Prisma Postgres with ParadeDB's pg_search extension and a BM25 index, from SQL or Prisma ORM.
+description: Rank search results by relevance in Kumo Postgres with ParadeDB's pg_search extension and a BM25 index, from SQL or Kumo ORM.
 url: /postgres/database/paradedb
-metaTitle: ParadeDB full-text search on Prisma Postgres
-metaDescription: 'Enable ParadeDB pg_search on Prisma Postgres, create a BM25 index, and run ranked, phrase, and fuzzy searches from SQL, Prisma ORM 8, or Prisma ORM 7.'
+metaTitle: ParadeDB full-text search on Kumo Postgres
+metaDescription: 'Enable ParadeDB pg_search on Kumo Postgres, create a BM25 index, and run ranked, phrase, and fuzzy searches from SQL, Kumo ORM 8, or Kumo ORM 7.'
 ---
 
-Prisma Postgres includes `pg_search`, the PostgreSQL extension from [ParadeDB](https://www.paradedb.com). It adds a BM25 index, which ranks matching rows by how well they match a search query, the way a search engine orders its results. On this page you enable the extension, index the text columns you want to search, and run ranked searches from SQL or from Prisma ORM.
+Kumo Postgres includes `pg_search`, the PostgreSQL extension from [ParadeDB](https://www.paradedb.com). It adds a BM25 index, which ranks matching rows by how well they match a search query, the way a search engine orders its results. On this page you enable the extension, index the text columns you want to search, and run ranked searches from SQL or from Kumo ORM.
 
 ## Check the `pg_search` version first
 
 {/* cspell:ignore migratoin */}
 
-ParadeDB's current documentation and its `paradedb/paradedb:latest` Docker image describe `pg_search` 0.20 and later, but Prisma Postgres runs 0.17. An example copied from ParadeDB's documentation may fail on Prisma Postgres, so use the `@@@` operator and the `paradedb.*` functions shown on this page.
+ParadeDB's current documentation and its `paradedb/paradedb:latest` Docker image describe `pg_search` 0.20 and later, but Kumo Postgres runs 0.17. An example copied from ParadeDB's documentation may fail on Kumo Postgres, so use the `@@@` operator and the `paradedb.*` functions shown on this page.
 
-The newer releases added search operators (`|||`, `&&&`, `###`, `===`) and functions in a `pdb` schema, such as `pdb.score`, which are not available on Prisma Postgres yet. A query that uses them fails with `operator does not exist: text ||| unknown` or `schema "pdb" does not exist`.
+The newer releases added search operators (`|||`, `&&&`, `###`, `===`) and functions in a `pdb` schema, such as `pdb.score`, which are not available on Kumo Postgres yet. A query that uses them fails with `operator does not exist: text ||| unknown` or `schema "pdb" does not exist`.
 
 To see which version your database offers, run:
 
@@ -34,7 +34,7 @@ WHERE name = 'pg_search';
 
 ## Prerequisites
 
-- A Prisma Postgres database and its connection string. To get one without an account, run `npx create-db@latest`; see [`npx create-db`](/postgres/npx-create-db).
+- A Kumo Postgres database and its connection string. To get one without an account, run `npx create-db@latest`; see [`npx create-db`](/postgres/npx-create-db).
 - A way to run SQL against it, such as `psql`, a GUI client like TablePlus, or a migration file.
 
 ## Search with SQL
@@ -61,7 +61,7 @@ CREATE TABLE "Article" (
 );
 
 INSERT INTO "Article" (title, body) VALUES
-  ('Prisma ORM 8 is here', 'A new query builder and a migration graph'),
+  ('Kumo ORM 8 is here', 'A new query builder and a migration graph'),
   ('Migrations explained', 'How the migration graph tracks every migration you apply'),
   ('Running shoes', 'Lightweight running shoes for the road');
 
@@ -83,7 +83,7 @@ SELECT id, title FROM "Article" WHERE body @@@ 'migration graph';
 ```text no-copy
  id |        title
 ----+----------------------
-  1 | Prisma ORM 8 is here
+  1 | Kumo ORM 8 is here
   2 | Migrations explained
 ```
 
@@ -120,7 +120,7 @@ LIMIT 10;
  id |        title         |   score
 ----+----------------------+------------
   2 | Migrations explained |  1.0549045
-  1 | Prisma ORM 8 is here | 0.92357993
+  1 | Kumo ORM 8 is here | 0.92357993
 ```
 
 The second article ranks first because its body mentions `migration` twice.
@@ -155,20 +155,20 @@ SELECT id, paradedb.snippet(body) FROM "Article" WHERE body @@@ 'shoes';
   3 | Lightweight running <b>shoes</b> for the road
 ```
 
-## Use ParadeDB with Prisma ORM 8
+## Use ParadeDB with Kumo ORM 8
 
-With the experimental `@prisma/orm-extension-paradedb` package, Prisma ORM 8 declares the BM25 index in your contract, the TypeScript file that describes your tables, and installs `pg_search` through a migration. First set up the project as the [ParadeDB extension page](/orm/extensions/paradedb) describes: it covers installing the package and declaring the index. Then make the two Prisma Postgres changes below.
+With the experimental `@prisma/orm-extension-paradedb` package, Kumo ORM 8 declares the BM25 index in your contract, the TypeScript file that describes your tables, and installs `pg_search` through a migration. First set up the project as the [ParadeDB extension page](/orm/extensions/paradedb) describes: it covers installing the package and declaring the index. Then make the two Kumo Postgres changes below.
 
 ### Add the `paradedb` schema to the search path
 
-Without this change, `npx prisma db init` installs the extension and creates the index, but `npx prisma db verify`, which checks that the database matches your contract, fails afterwards, and so does `npx prisma db sign`. The reason is that `pg_search` 0.17 always installs into a schema called `paradedb`, while `db verify` expects the extension in a schema on the connection's search path, the list of schemas PostgreSQL looks in. On Prisma Postgres that list holds only `public` and the system schema `pg_catalog`:
+Without this change, `npx prisma db init` installs the extension and creates the index, but `npx prisma db verify`, which checks that the database matches your contract, fails afterwards, and so does `npx prisma db sign`. The reason is that `pg_search` 0.17 always installs into a schema called `paradedb`, while `db verify` expects the extension in a schema on the connection's search path, the list of schemas PostgreSQL looks in. On Kumo Postgres that list holds only `public` and the system schema `pg_catalog`:
 
 ```text no-copy
 ✘ mismatch: database/pg_search. extension "pg_search" is installed in schema "paradedb",
   which is not on the search path (pg_catalog, public).
 ```
 
-Add the schema to the database's search path once, from any SQL client. A Prisma Postgres database is named `postgres`, as the end of its connection string shows:
+Add the schema to the database's search path once, from any SQL client. A Kumo Postgres database is named `postgres`, as the end of its connection string shows:
 
 ```sql
 ALTER DATABASE postgres SET search_path = "$user", public, paradedb;
@@ -184,11 +184,11 @@ npx prisma db verify
 ✔ The database's contract signature and schema match the contract
 ```
 
-### Search with the operations Prisma Postgres supports
+### Search with the operations Kumo Postgres supports
 
 On `pg_search` 0.17, `paradeDbMatch` works as the [ParadeDB extension page](/orm/extensions/paradedb#search) describes. The other operations fail, and this table lists what to use instead:
 
-| Operation | On Prisma Postgres | Instead |
+| Operation | On Kumo Postgres | Instead |
 | --- | --- | --- |
 | `paradeDbMatch(query)` | Works | |
 | `paradeDbMatchAny(query)` | Fails | `paradeDbMatch(query)`, which also matches any word |
@@ -222,13 +222,13 @@ const ranked = await db.query(plan).toArray();
 ```js no-copy
 [
   { id: 2, title: 'Migrations explained', score: 1.0549045 },
-  { id: 1, title: 'Prisma ORM 8 is here', score: 0.92357993 },
+  { id: 1, title: 'Kumo ORM 8 is here', score: 0.92357993 },
 ]
 ```
 
-`.returns('pg/float4@1')` tells Prisma ORM that the fragment returns a floating-point number. The score expression appears in both `select` and `orderBy` because each call builds its own fragment.
+`.returns('pg/float4@1')` tells Kumo ORM that the fragment returns a floating-point number. The score expression appears in both `select` and `orderBy` because each call builds its own fragment.
 
-Fuzzy and exact-word searches use the `paradedb.match` and `paradedb.term` functions from step 5 the same way, inside `where`. Interpolate the search text with `${...}` so Prisma ORM sends it as a query parameter:
+Fuzzy and exact-word searches use the `paradedb.match` and `paradedb.term` functions from step 5 the same way, inside `where`. Interpolate the search text with `${...}` so Kumo ORM sends it as a query parameter:
 
 ```ts
 const fuzzy = db.sql.public.Article.select('id', 'title')
@@ -242,9 +242,9 @@ const exact = db.sql.public.Article.select('id', 'title')
 const rows = await db.query(fuzzy).toArray();
 ```
 
-## Use ParadeDB with Prisma ORM 7
+## Use ParadeDB with Kumo ORM 7
 
-Prisma ORM 7 has no BM25 index type, so you create the index in SQL and search with [raw queries](/orm/v7/prisma-client/using-raw-sql). Generate the migration for your `Article` model with `npx prisma migrate dev --create-only`, add the `CREATE EXTENSION` and `CREATE INDEX` statements from steps 1 and 2 to the end of its `migration.sql`, and apply it with `npx prisma migrate dev`. [Customizing migrations](/orm/v7/prisma-migrate/workflows/customizing-migrations) walks through the same flow.
+Kumo ORM 7 has no BM25 index type, so you create the index in SQL and search with [raw queries](/orm/v7/prisma-client/using-raw-sql). Generate the migration for your `Article` model with `npx prisma migrate dev --create-only`, add the `CREATE EXTENSION` and `CREATE INDEX` statements from steps 1 and 2 to the end of its `migration.sql`, and apply it with `npx prisma migrate dev`. [Customizing migrations](/orm/v7/prisma-migrate/workflows/customizing-migrations) walks through the same flow.
 
 Search with `$queryRaw`:
 
@@ -259,19 +259,19 @@ const articles = await prisma.$queryRaw`
 `;
 ```
 
-Prisma Migrate does not know about BM25 indexes, so when it compares your schema with the database, it plans `DROP INDEX "article_search";` next to your real changes. Create each later migration with `--create-only` as well, and delete that statement from its `migration.sql` before you apply it.
+Kumo Migrate does not know about BM25 indexes, so when it compares your schema with the database, it plans `DROP INDEX "article_search";` next to your real changes. Create each later migration with `--create-only` as well, and delete that statement from its `migration.sql` before you apply it.
 
 ## Develop locally
 
-The local Prisma Postgres database that `npx prisma dev` starts does not include `pg_search`. To search on your machine, run ParadeDB's Docker image at the version Prisma Postgres runs, so a query that works locally also works in production:
+The local Kumo Postgres database that `npx prisma dev` starts does not include `pg_search`. To search on your machine, run ParadeDB's Docker image at the version Kumo Postgres runs, so a query that works locally also works in production:
 
 ```bash
 docker run --name paradedb -e POSTGRES_PASSWORD=postgres -p 127.0.0.1:5432:5432 -d paradedb/paradedb:0.17.12-pg17
 ```
 
-Connect to it with `postgresql://postgres:postgres@localhost:5432/postgres`, then run the same setup as on Prisma Postgres: the `CREATE EXTENSION` statement or your migrations, plus the search path change if you use Prisma ORM 8. Avoid the `latest` tag, because it runs a newer `pg_search` that accepts syntax Prisma Postgres rejects; see [Check the `pg_search` version first](#check-the-pg_search-version-first).
+Connect to it with `postgresql://postgres:postgres@localhost:5432/postgres`, then run the same setup as on Kumo Postgres: the `CREATE EXTENSION` statement or your migrations, plus the search path change if you use Kumo ORM 8. Avoid the `latest` tag, because it runs a newer `pg_search` that accepts syntax Kumo Postgres rejects; see [Check the `pg_search` version first](#check-the-pg_search-version-first).
 
 ## Next steps
 
-- [Extensions](/postgres/database/postgres-extensions) lists every extension Prisma Postgres supports.
-- [ParadeDB](/orm/extensions/paradedb) covers the Prisma ORM 8 extension's setup and contract declaration.
+- [Extensions](/postgres/database/postgres-extensions) lists every extension Kumo Postgres supports.
+- [ParadeDB](/orm/extensions/paradedb) covers the Kumo ORM 8 extension's setup and contract declaration.

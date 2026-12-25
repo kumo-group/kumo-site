@@ -42,7 +42,7 @@
  * ── Chains that end at the homepage ────────────────────────────────────────
  * Nine retired URLs (/accelerate, /optimize, /data-platform/*, /serverless,
  * /day*, /enterprise-event-2021) redirect all the way to `/`. Following those
- * would turn "[Prisma Accelerate](...)" into a link to the homepage: it removes
+ * would turn "[Kumo Accelerate](...)" into a link to the homepage: it removes
  * a hop but points ~40 descriptive anchors at a page that answers none of them,
  * and it destroys the record of what each link meant. Those links keep their
  * single (already permanent) redirect and are listed in the report so a human
@@ -568,7 +568,7 @@ async function main(): Promise<void> {
   const dryRun = args.includes("--dry-run");
   let offline = args.includes("--offline");
   // A chain that ends at the bare homepage is a special case: following it
-  // would point an anchor like "Prisma Accelerate" at "/", which loses the
+  // would point an anchor like "Kumo Accelerate" at "/", which loses the
   // record of what the link meant and dilutes the site's anchor text. Those
   // links keep their (permanent, already-live) single redirect and are listed
   // in the report so a human can map them to a real page.

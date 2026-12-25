@@ -7,7 +7,7 @@
     "index",
     "getting-started",
     "---Migrating off Accelerate---",
-    "[Migrate to Prisma Postgres](/prisma-postgres/import-from-existing-database-postgresql)",
+    "[Migrate to Kumo Postgres](/prisma-postgres/import-from-existing-database-postgresql)",
     "[Switch from Accelerate](/postgres/database/switch-from-accelerate)",
     "keep-your-database",
     "---Features---",

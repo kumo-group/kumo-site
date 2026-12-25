@@ -15,7 +15,7 @@ async function fetchWithRetry(url: string, retries = 3, timeout = 30000): Promis
       const response = await fetch(url, {
         signal: controller.signal,
         headers: {
-          "User-Agent": "Prisma-Docs-Build",
+          "User-Agent": "Kumo-Docs-Build",
         },
       });
 

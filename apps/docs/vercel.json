@@ -7973,7 +7973,7 @@
       "permanent": true
     },
     {
-      "source": "/docs/orm/Prisma-schema/data-model/models:md(\\.md|)",
+      "source": "/docs/orm/Kumo-schema/data-model/models:md(\\.md|)",
       "destination": "/docs/orm/v7/prisma-schema/data-model/models:md",
       "permanent": true
     },

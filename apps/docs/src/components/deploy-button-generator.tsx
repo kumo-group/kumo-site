@@ -7,7 +7,7 @@ import { withDocsBasePath } from "@/lib/urls";
 const CONSOLE_CLONE_URL = "https://console.prisma.io/new/clone";
 const BUTTON_IMAGE_PATH = "/img/deploy-button.svg";
 const BUTTON_IMAGE_URL = `https://www.prisma.io/docs${BUTTON_IMAGE_PATH}`;
-const BUTTON_ALT = "Deploy with Prisma";
+const BUTTON_ALT = "Deploy with Kumo";
 const BUTTON_WIDTH = 172;
 const BUTTON_HEIGHT = 36;
 

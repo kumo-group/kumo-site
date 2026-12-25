@@ -1,7 +1,7 @@
 ---
 title: "TypeScript AI chat app times out before the answer appears: how do I stream the response and choose hosting?"
 description: "Stream model tokens as they arrive, set the host's duration limit, turn off proxy buffering and move long agent runs out of the request."
-summary: "The request is waiting for the whole model answer, and a duration limit or a buffering proxy ends it first. Stream the answer: return a streaming response right away and forward tokens as the model produces them, with the AI SDK's `streamText` or your provider's streaming API. Then check the host's limit for a streamed response. Vercel counts the whole stream against `maxDuration` (with fluid compute, the default for projects created since April 23, 2025: 300 seconds by default, up to 800 on Pro and Enterprise), Google Cloud Run's request timeout defaults to 5 minutes and goes up to 60, Netlify stops synchronous and streaming functions at 60 seconds, Railway allows 15 minutes while data keeps flowing, and Cloudflare Workers have no wall-clock limit while the client stays connected. Turn off proxy buffering, and move agent runs that take longer than your host allows into a background job. On [Prisma Compute](/docs/compute), a service has 60 seconds to send its first bytes, and a response that has started streaming is not cut off when it passes 60 seconds."
+summary: "The request is waiting for the whole model answer, and a duration limit or a buffering proxy ends it first. Stream the answer: return a streaming response right away and forward tokens as the model produces them, with the AI SDK's `streamText` or your provider's streaming API. Then check the host's limit for a streamed response. Vercel counts the whole stream against `maxDuration` (with fluid compute, the default for projects created since April 23, 2025: 300 seconds by default, up to 800 on Pro and Enterprise), Google Cloud Run's request timeout defaults to 5 minutes and goes up to 60, Netlify stops synchronous and streaming functions at 60 seconds, Railway allows 15 minutes while data keeps flowing, and Cloudflare Workers have no wall-clock limit while the client stays connected. Turn off proxy buffering, and move agent runs that take longer than your host allows into a background job. On [Kumo Compute](/docs/compute), a service has 60 seconds to send its first bytes, and a response that has started streaming is not cut off when it passes 60 seconds."
 author: "Gregory Boch"
 authorUrl: "https://github.com/gregory-boch-prisma"
 date: "2026-10-22"
@@ -9,7 +9,7 @@ updatedAt: "2026-12-19"
 readingTime: "11 min read"
 faq:
   - question: "Should an AI chat app use server-sent events or WebSockets?"
-    answer: "For streaming a model's answer, server-sent events or a plain streamed HTTP response are enough: the browser sends each message as a new request, and the server streams the answer back on that request. WebSockets fit when the server has to push messages between requests, for example presence or multi-user rooms, and they need a host that runs a WebSocket server. [Railway](https://docs.railway.com/networking/public-networking/specs-and-limits), [Render](https://render.com/docs/websocket) and [Fly.io](https://fly.io/docs/networking/websockets/) run WebSocket servers. [Vercel Functions](https://vercel.com/docs/functions/websockets) also serve WebSocket connections, and a connection closes when the function reaches its maximum duration. Prisma Compute runs [WebSocket servers](/docs/compute/request-timeout#run-a-websocket-server) and closes connections after 60 seconds without traffic. Send a ping every 25 seconds."
+    answer: "For streaming a model's answer, server-sent events or a plain streamed HTTP response are enough: the browser sends each message as a new request, and the server streams the answer back on that request. WebSockets fit when the server has to push messages between requests, for example presence or multi-user rooms, and they need a host that runs a WebSocket server. [Railway](https://docs.railway.com/networking/public-networking/specs-and-limits), [Render](https://render.com/docs/websocket) and [Fly.io](https://fly.io/docs/networking/websockets/) run WebSocket servers. [Vercel Functions](https://vercel.com/docs/functions/websockets) also serve WebSocket connections, and a connection closes when the function reaches its maximum duration. Kumo Compute runs [WebSocket servers](/docs/compute/request-timeout#run-a-websocket-server) and closes connections after 60 seconds without traffic. Send a ping every 25 seconds."
   - question: "What happens when the user refreshes the page while the answer is streaming?"
     answer: "The browser closes the connection. If the route passes the request's abort signal to the model call, generation stops and the partial answer is lost unless you saved it. To keep it, save the user's message before you call the model, leave out the abort signal and call `result.consumeStream()` without awaiting it, so the answer finishes and is saved after a disconnect, as the AI SDK's [message persistence docs](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-message-persistence#handling-client-disconnects) show. The AI SDK's [resumable streams](https://ai-sdk.dev/docs/ai-sdk-ui/chatbot-resume-streams) (`resume` in `useChat`) reconnect to a running generation, and its docs list Redis and a store for active stream IDs as requirements. If you use resumable streams, don't pass the request's abort signal to the model call, because a disconnect would then cancel the generation the client wants to reconnect to. Add a separate stop endpoint for user cancellation, as the [AI SDK docs](https://ai-sdk.dev/docs/troubleshooting/abort-breaks-resumable-streams) describe. The [conversation history guide](/compute/ai-assistant-conversation-history) covers the Postgres side."
   - question: "Do I need the Vercel AI SDK to stream a chat response?"
@@ -21,18 +21,18 @@ related:
     href: "/compute/ai-assistant-conversation-history"
   - title: "AI tool calls that use business APIs"
     href: "/compute/ai-business-api-tool-calls"
-  - title: "Prisma Compute request timeout"
+  - title: "Kumo Compute request timeout"
     href: "/docs/compute/request-timeout"
 cta:
-  title: "Stream a TypeScript chat endpoint on Prisma Compute"
-  description: "Deploy the chat server next to its Prisma Postgres database in one project. The first bytes have 60 seconds; a started stream keeps going."
+  title: "Stream a TypeScript chat endpoint on Kumo Compute"
+  description: "Deploy the chat server next to its Kumo Postgres database in one project. The first bytes have 60 seconds; a started stream keeps going."
   label: "Read the request timeout guide"
   href: "/docs/compute/request-timeout"
 ---
 
 A chat request that waits for the full model answer fails in one of two ways. Either nothing appears until the whole answer has been generated, or the request ends with a timeout before any of it arrives. Long answers, reasoning models and tool calls make both worse, because the time until the last token grows while the user sees nothing. The fix is to stream the answer as the model produces it and to give the whole stream enough time on your host.
 
-We make Prisma Compute and Prisma Postgres. The fix below works on any host. The host and library limits on this page link to their documentation, checked on October 22, 2026.
+We make Kumo Compute and Kumo Postgres. The fix below works on any host. The host and library limits on this page link to their documentation, checked on October 22, 2026.
 
 ## Which timeout are you hitting?
 
@@ -44,7 +44,7 @@ What the user sees, and when, points to the cause.
 | A `504` with `FUNCTION_INVOCATION_TIMEOUT` on Vercel | The invocation ran past its maximum duration, which includes streaming | `maxDuration` for the route and your plan's maximum |
 | The function stops after 10 to 60 seconds on Vercel | The project runs without fluid compute, so the limits in Vercel's current tables don't apply to it | Whether fluid compute is on in the project's Functions settings, then `maxDuration` |
 | The answer stops partway at the same time on every long reply | A limit on the total request time | The host's limit for a streamed response, in the table below |
-| A `504 Gateway Time-out` from `openresty` after about 60 seconds on Prisma Compute | No bytes were sent within 60 seconds | Whether the route sends something before the model's first token |
+| A `504 Gateway Time-out` from `openresty` after about 60 seconds on Kumo Compute | No bytes were sent within 60 seconds | Whether the route sends something before the model's first token |
 | A Cloudflare `524` page | Cloudflare's proxy got no response from your server within its read timeout | Whether the response starts within 125 seconds |
 | The stream dies during a long tool call | An idle timeout between two chunks | Proxy read timeouts, such as nginx's 60-second default |
 
@@ -175,7 +175,7 @@ Compare your longest answer, including tool calls, with the limit for a streamed
 | Cloudflare Workers | No separate limit | [No wall-clock limit](https://developers.cloudflare.com/workers/platform/limits/#duration) while the client stays connected. CPU time is limited separately: 10 ms on Free, 30 seconds by default and up to 5 minutes on Paid; waiting on `fetch()` doesn't count. |
 | Google Cloud Run | Part of the request timeout | The [request timeout](https://cloud.google.com/run/docs/configuring/request-timeout) is 5 minutes by default and can be raised to 60 minutes; long-running requests, [WebSocket streams](https://cloud.google.com/run/docs/triggering/websockets) included, are subject to it. For more than 15 minutes, Google recommends retries and clients that can reconnect. |
 | Netlify Functions | Part of the function's limit | 60 seconds for [synchronous](https://docs.netlify.com/build/functions/configuration/) (not configurable) and [streaming](https://docs.netlify.com/build/functions/api/) functions. Background functions run for 15 minutes but answer the client with a `202` at once. |
-| Prisma Compute | [60 seconds](/docs/compute/request-timeout) | Not cut off when it passes 60 seconds. The docs advise keeping data flowing and having the client reconnect for anything long-lived. |
+| Kumo Compute | [60 seconds](/docs/compute/request-timeout) | Not cut off when it passes 60 seconds. The docs advise keeping data flowing and having the client reconnect for anything long-lived. |
 | Railway | 5 minutes with no data | [15 minutes](https://docs.railway.com/networking/public-networking/specs-and-limits) if data keeps transferring; closed after 5 minutes with no data. |
 | Vercel Functions | Part of the function's limit | [`maxDuration`](https://vercel.com/docs/functions/limitations#max-duration) covers the whole invocation. With [fluid compute](https://vercel.com/docs/fluid-compute) (the default for projects created since April 23, 2025): 300 seconds on Hobby; 300 seconds by default and up to 800 on Pro and Enterprise (1,800 in beta). The Edge runtime must start responding within 25 seconds and can stream for up to 300. |
 
@@ -205,18 +205,18 @@ Pick the host by the longest answer you need to deliver and by the connections y
 
 - **Answers finish in a few minutes, and the app already runs on Vercel:** stream, and set `maxDuration` to cover the longest answer.
 - **Answers or agent runs can take longer than a serverless limit:** a host with a longer request limit, such as Google Cloud Run (up to 60 minutes per request) or Railway (15 minutes per request while data flows), a long-running server on Render, Fly.io or a VM you run, or a background job that the browser follows.
-- **The app needs WebSocket connections:** [Prisma Compute](/docs/compute/request-timeout#run-a-websocket-server) closes idle connections after 60 seconds. Other options include [Railway](https://docs.railway.com/networking/public-networking/specs-and-limits), where WebSocket connections are exempt from the duration limits, [Render](https://render.com/docs/websocket), which doesn't enforce a maximum duration for them, or [Fly.io](https://fly.io/docs/networking/websockets/), whose proxy doesn't close idle WebSocket connections. On [Vercel](https://vercel.com/docs/functions/websockets), a WebSocket connection closes when the function reaches its maximum duration.
-- **Answers start streaming within 60 seconds but can run longer, and you want the server and its Postgres database in one project:** Prisma Compute with Prisma Postgres, covered next.
+- **The app needs WebSocket connections:** [Kumo Compute](/docs/compute/request-timeout#run-a-websocket-server) closes idle connections after 60 seconds. Other options include [Railway](https://docs.railway.com/networking/public-networking/specs-and-limits), where WebSocket connections are exempt from the duration limits, [Render](https://render.com/docs/websocket), which doesn't enforce a maximum duration for them, or [Fly.io](https://fly.io/docs/networking/websockets/), whose proxy doesn't close idle WebSocket connections. On [Vercel](https://vercel.com/docs/functions/websockets), a WebSocket connection closes when the function reaches its maximum duration.
+- **Answers start streaming within 60 seconds but can run longer, and you want the server and its Postgres database in one project:** Kumo Compute with Kumo Postgres, covered next.
 
-## Where does Prisma Compute fit?
+## Where does Kumo Compute fit?
 
-Prisma Compute fits a TypeScript chat endpoint that starts streaming within 60 seconds: its [request timeout](/docs/compute/request-timeout) applies only to the wait for the first bytes, so a streamed answer that runs longer is not cut off when it passes 60 seconds. [Prisma Compute](/docs/compute) hosts TypeScript apps built for Node.js, Bun or Next.js, and deployed apps run on Bun. It doesn't require Prisma ORM or Prisma Postgres.
+Kumo Compute fits a TypeScript chat endpoint that starts streaming within 60 seconds: its [request timeout](/docs/compute/request-timeout) applies only to the wait for the first bytes, so a streamed answer that runs longer is not cut off when it passes 60 seconds. [Kumo Compute](/docs/compute) hosts TypeScript apps built for Node.js, Bun or Next.js, and deployed apps run on Bun. It doesn't require Kumo ORM or Kumo Postgres.
 
 A Next.js app deploys with `npx prisma deploy`: when its `start` script is `next start`, the deploy uploads its standalone output ([deploy docs](/docs/cli/deploy)), so the chat route stays a route handler. Keep the model's API key in the project's environment variables, as the [secrets guide](/compute/typescript-app-secrets) describes. The 60 seconds are counted by Compute's ingress, so `maxDuration` and timeouts inside the route don't change them.
 
 When the 60 seconds pass with nothing sent, the client gets a `504` and Compute cancels the request. Your code sees that as an aborted `req.signal`, not as an error in the logs. While a stream waits on the model, the instance uses little CPU but stays running, and the [pricing docs](/docs/compute/pricing) bill provisioned memory for that time and active CPU only while code runs. The Free plan includes 1M requests, 360 GB-hours of memory and 4 active vCPU-hours per month, with no credit card.
 
-Conversations can live in [Prisma Postgres](/docs/postgres) in the same project. The [conversation history guide](/compute/ai-assistant-conversation-history) covers the schema and ownership checks, and the [AI SDK guide](/docs/guides/integrations/ai-sdk) saves each chat from the stream's `onEnd` callback with Prisma ORM. Any Postgres client works.
+Conversations can live in [Kumo Postgres](/docs/postgres) in the same project. The [conversation history guide](/compute/ai-assistant-conversation-history) covers the schema and ownership checks, and the [AI SDK guide](/docs/guides/integrations/ai-sdk) saves each chat from the stream's `onEnd` callback with Kumo ORM. Any Postgres client works.
 
 Know the limits before you rely on it:
 
@@ -229,7 +229,7 @@ Know the limits before you rely on it:
 
 ## How to prevent it
 
-Stream from the first version of the chat route, even when answers are short, so a slower model delays the first token instead of the whole answer. Set an explicit limit on the model call below the host's limit, with the AI SDK's [`timeout` option](https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text) or an [`AbortSignal.timeout()`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static), so your code returns an error the client can show instead of a gateway page. On Prisma Compute, keep a timeout on work before the first byte under 60 seconds, for example 50, as the [request timeout docs](/docs/compute/request-timeout#what-your-service-sees) advise. Log how long the first token and the full answer take, and compare the slowest answers with your host's limit before you add tools or switch to a slower model.
+Stream from the first version of the chat route, even when answers are short, so a slower model delays the first token instead of the whole answer. Set an explicit limit on the model call below the host's limit, with the AI SDK's [`timeout` option](https://ai-sdk.dev/docs/reference/ai-sdk-core/stream-text) or an [`AbortSignal.timeout()`](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static), so your code returns an error the client can show instead of a gateway page. On Kumo Compute, keep a timeout on work before the first byte under 60 seconds, for example 50, as the [request timeout docs](/docs/compute/request-timeout#what-your-service-sees) advise. Log how long the first token and the full answer take, and compare the slowest answers with your host's limit before you add tools or switch to a slower model.
 
 ## When this fix doesn't apply
 

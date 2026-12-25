@@ -11,17 +11,17 @@ import type { McpAgent } from "./_components/mcp-agents-section";
 import type { McpCapability } from "./_components/mcp-capabilities-section";
 import type { McpHeroFeature } from "./_components/mcp-hero-section";
 
-export const PAGE_TITLE = "Prisma MCP Server | Manage Databases and Compute with AI";
+export const PAGE_TITLE = "Kumo MCP Server | Manage Databases and Compute with AI";
 export const PAGE_DESCRIPTION =
-  "Manage Prisma Postgres databases, Prisma Compute deployments, and Object Storage from your AI tools with the Prisma MCP server.";
+  "Manage Kumo Postgres databases, Kumo Compute deployments, and Object Storage from your AI tools with the Kumo MCP server.";
 
 export const DOCS_MCP = "https://www.prisma.io/docs/ai/tools/mcp-server";
 
 export const heroFeatures: McpHeroFeature[] = [
-  { text: "Prisma Postgres and Compute" },
+  { text: "Kumo Postgres and Compute" },
   { text: "Object Storage" },
   { text: "Composer topology" },
-  { text: "Sign in with your Prisma account" },
+  { text: "Sign in with your Kumo account" },
 ];
 
 export const agents: McpAgent[] = [
@@ -29,13 +29,13 @@ export const agents: McpAgent[] = [
     name: "Cursor",
     logo: "/mcp/logos/cursor.svg",
     alt: "Add to Cursor",
-    href: "cursor://anysphere.cursor-deeplink/mcp/install?name=Prisma&config=eyJ1cmwiOiJodHRwczovL21jcC5wcmlzbWEuaW8vbWNwIn0%3D",
+    href: "cursor://anysphere.cursor-deeplink/mcp/install?name=Kumo&config=eyJ1cmwiOiJodHRwczovL21jcC5wcmlzbWEuaW8vbWNwIn0%3D",
   },
   {
     name: "VS Code",
     logo: "/mcp/logos/vscode.svg",
     alt: "Install in VS Code",
-    href: "vscode:mcp/install?%7B%22name%22%3A%22Prisma%22%2C%22gallery%22%3Atrue%2C%22url%22%3A%22https%3A%2F%2Fmcp.prisma.io%2Fmcp%22%7D",
+    href: "vscode:mcp/install?%7B%22name%22%3A%22Kumo%22%2C%22gallery%22%3Atrue%2C%22url%22%3A%22https%3A%2F%2Fmcp.prisma.io%2Fmcp%22%7D",
   },
   {
     name: "Warp",
@@ -44,7 +44,7 @@ export const agents: McpAgent[] = [
     copyText: JSON.stringify(
       {
         mcpServers: {
-          Prisma: {
+          Kumo: {
             url: "https://mcp.prisma.io/mcp",
           },
         },
@@ -56,7 +56,7 @@ export const agents: McpAgent[] = [
   {
     name: "ChatGPT",
     logo: "/mcp/logos/chatgpt.svg",
-    alt: "See how to add the Prisma MCP server to ChatGPT",
+    alt: "See how to add the Kumo MCP server to ChatGPT",
     href: "https://pris.ly/gpt-prisma-mcp",
   },
   {
@@ -75,7 +75,7 @@ export const agents: McpAgent[] = [
     name: "Gemini CLI",
     logo: "/mcp/logos/gemini.svg",
     alt: "Copy command to add to Gemini CLI",
-    copyText: "gemini mcp add --transport http Prisma https://mcp.prisma.io/mcp --scope user",
+    copyText: "gemini mcp add --transport http Kumo https://mcp.prisma.io/mcp --scope user",
   },
   {
     name: "Any AI agent",
@@ -90,7 +90,7 @@ export const capabilities: McpCapability[] = [
     icon: "database",
     title: "Database management",
     description: "Create databases, manage connection strings, and restore automated backups",
-    prompt: "Create a Prisma Postgres database in US East",
+    prompt: "Create a Kumo Postgres database in US East",
   },
   {
     icon: "settings",
@@ -108,7 +108,7 @@ export const capabilities: McpCapability[] = [
     icon: "search",
     title: "Composer topology",
     description:
-      "See how your services connect, with links to the project and apps in Prisma Console",
+      "See how your services connect, with links to the project and apps in Kumo Console",
     prompt: "Show how this project's Composer services connect and give me the Console links",
   },
   {
@@ -131,7 +131,7 @@ export const TALLY_HREF = "https://tally.so/r/wA1R1N";
 export const MANUAL_CONFIG = JSON.stringify(
   {
     mcpServers: {
-      Prisma: {
+      Kumo: {
         url: "https://mcp.prisma.io/mcp",
       },
     },

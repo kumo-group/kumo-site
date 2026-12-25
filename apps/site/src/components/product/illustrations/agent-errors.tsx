@@ -1,7 +1,7 @@
 import { Bar, CardChrome, SurfaceCard } from "./parts";
 
 // "Built for agents, not just humans" — a structured error as the agent
-// receives it. The real parts stay: the `--json` flag, Prisma's stable error
+// receives it. The real parts stay: the `--json` flag, Kumo's stable error
 // code (P2002 is the unique-constraint failure) and the field names an agent
 // keys off. The human-readable strings are what collapse to skeletons, since
 // the point is that the agent doesn't need to parse them.
@@ -14,7 +14,7 @@ function Key({ children }: { children: React.ReactNode }) {
 
 export function AgentErrors() {
   return (
-    <SurfaceCard label="Illustration of a structured Prisma error returned as JSON, carrying a stable error code, structured details and a remediation hint">
+    <SurfaceCard label="Illustration of a structured Kumo error returned as JSON, carrying a stable error code, structured details and a remediation hint">
       <CardChrome file="terminal" />
       <div className="flex flex-1 flex-col justify-center gap-2 px-4 py-3 font-mono text-[0.625rem] leading-none text-foreground">
         <p className="flex items-center gap-1.5">

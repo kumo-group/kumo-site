@@ -55,7 +55,7 @@ export async function generateMetadata({
     description: page.data.description,
     alternates: { canonical: withHandbookBasePath(page.url) },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       title: page.data.title,
       description: page.data.description,
       url: withHandbookBasePath(page.url),

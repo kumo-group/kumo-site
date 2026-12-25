@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 // Figures are the Free column of prisma.io/pricing.
 const GROUPS = [
   {
-    product: "Prisma Postgres",
+    product: "Kumo Postgres",
     Icon: Database,
     tone: {
       text: "text-prism-yellow-800 dark:text-prism-yellow-400",
@@ -18,7 +18,7 @@ const GROUPS = [
     lines: ["200k operations a month", "2 GB storage", "50 databases"],
   },
   {
-    product: "Prisma Compute",
+    product: "Kumo Compute",
     Icon: Server,
     tone: {
       text: "text-prism-red-800 dark:text-prism-red-400",
@@ -33,7 +33,7 @@ const GROUPS = [
     ],
   },
   {
-    product: "Prisma ORM 8",
+    product: "Kumo ORM 8",
     Icon: Code,
     tone: {
       text: "text-prism-cyan-800 dark:text-prism-cyan-400",

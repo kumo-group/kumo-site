@@ -1,5 +1,5 @@
 import type { LanguageRegistration, ShikiTransformer } from "shiki";
-import { colorizePrismaOutput } from "@prisma-docs/ui/mdx/prisma-output-colors";
+import { colorizeKumoOutput } from "@prisma-docs/ui/mdx/prisma-output-colors";
 
 type Element = Parameters<NonNullable<ShikiTransformer["code"]>>[0];
 type ElementContent = Element["children"][number];
@@ -44,13 +44,13 @@ function isLine(node: ElementContent): node is Element {
  * literal, while a line that starts with `#`, `//` or `--` loses its `[!code …]`
  * and applies it to the next line, exactly as in a `text` block.
  */
-export function transformerPrismaOutputColors(): ShikiTransformer {
+export function transformerKumoOutputColors(): ShikiTransformer {
   return {
     name: "prisma:prisma-output-colors",
     code(node) {
       if (this.options.lang !== PRISMA_OUTPUT_LANGUAGE) return;
       const lines = node.children.filter(isLine);
-      const styled = colorizePrismaOutput(lines.map(textOf).join("\n"));
+      const styled = colorizeKumoOutput(lines.map(textOf).join("\n"));
       lines.forEach((line, index) => {
         line.children = (styled[index] ?? []).map((run): ElementContent =>
           run.tone === undefined

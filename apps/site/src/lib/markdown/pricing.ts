@@ -68,7 +68,7 @@ export const PRICING_SUBHEADLINE = PRICING_FLOW_LEDE;
 
 // The plans table (components/sections/pricing-plans.tsx) is read from the
 // component's own data, so the figures cannot drift. On the page it is one
-// table in two sections, Prisma Compute and Prisma Postgres, each opening with
+// table in two sections, Kumo Compute and Kumo Postgres, each opening with
 // its rule. Here: the plans with their prices, then one table per section.
 // Compute's usage rates are one merged cell across the paid plans in the HTML;
 // Markdown has no merged cells, so they are a list under the section's rule.
@@ -193,7 +193,7 @@ const SPEC_GROUPS: {
   footnote?: string;
 }[] = [
   {
-    label: "Prisma Postgres",
+    label: "Kumo Postgres",
     rows: [
       ["Operations included", "200k", "1M", "10M", "50M"],
       [
@@ -211,7 +211,7 @@ const SPEC_GROUPS: {
     ],
   },
   {
-    label: "Prisma Compute",
+    label: "Kumo Compute",
     rows: [
       ["Requests included", "1M", "5M", "20M", "100M"],
       ["Request price", "No usage billing", "$1 per million", "$1 per million", "$1 per million"],
@@ -307,7 +307,7 @@ const SPEC_GROUPS: {
     rows: [
       ["Support", "Community", "Community", "Standard", "Premium"],
       ["Compliance", "GDPR", "GDPR", "GDPR", "GDPR, [HIPAA](/postgres/hipaa), SOC 2, ISO 27001"],
-      ["Prisma ORM", "Free", "Free", "Free", "Free"],
+      ["Kumo ORM", "Free", "Free", "Free", "Free"],
     ],
   },
 ];
@@ -384,9 +384,9 @@ export function renderPricingMarkdown(): string {
       "Set a hard spend limit on any paid plan in the Console. It caps usage charges, not the plan fee, and database queries stop when it's reached.",
     ),
 
-    heading(2, "See how Prisma compares at scale"),
+    heading(2, "See how Kumo compares at scale"),
     paragraphs([
-      "At around 50K monthly active users, Prisma Pro can cost less than half as much as Netlify " +
+      "At around 50K monthly active users, Kumo Pro can cost less than half as much as Netlify " +
         "Pro, with database data transfer included and a hard spend limit you set.",
     ]),
     table(COMPARISON_HEADERS, COMPARISON_ROWS),
@@ -399,7 +399,7 @@ export function renderPricingMarkdown(): string {
 
     heading(2, "Compare plans"),
     paragraphs([
-      "Everything below is included with your plan, across Prisma Postgres and Prisma Compute.",
+      "Everything below is included with your plan, across Kumo Postgres and Kumo Compute.",
       // The table's sr-only <caption>.
       "Feature and limit comparison across the Free, Starter, Pro and Business plans.",
     ]),
@@ -416,9 +416,9 @@ export function renderPricingMarkdown(): string {
     renderTestimonialsMarkdown(),
 
     // CtaBurst, with the literal props passed by src/app/pricing/page.tsx.
-    heading(2, "Start building on Prisma today"),
+    heading(2, "Start building on Kumo today"),
     paragraphs(
-      "Prisma ORM is free and always will be. Spin up a Prisma Postgres database and deploy your " +
+      "Kumo ORM is free and always will be. Spin up a Kumo Postgres database and deploy your " +
         "first app in minutes.",
     ),
     bulletList([

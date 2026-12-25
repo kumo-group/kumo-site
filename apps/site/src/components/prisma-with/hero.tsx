@@ -22,7 +22,7 @@ type HeroData = {
   }>;
 };
 
-// Prisma-with hero, restyled to the 2026 brand: wrapped paper panel, kicker
+// Kumo-with hero, restyled to the 2026 brand: wrapped paper panel, kicker
 // dot, Sora headline, tech mark on the right. One logo file serves both
 // themes: imageUrlLight when it is set, otherwise imageUrl.
 export function Hero({ data }: { data: HeroData }) {

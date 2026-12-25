@@ -87,17 +87,17 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma Postgres, Prisma ORM, and Prisma Compute",
+    product: "Kumo Postgres, Kumo ORM, and Kumo Compute",
     links: [
-      { label: "Prisma Postgres", href: "/docs/postgres" },
+      { label: "Kumo Postgres", href: "/docs/postgres" },
       {
-        label: "No cold starts on Prisma Postgres",
+        label: "No cold starts on Kumo Postgres",
         href: "/blog/prisma-postgres-the-future-of-serverless-databases",
       },
       { label: "Object Store buckets", href: "/docs/storage" },
-      { label: "Object storage on Prisma Compute", href: "/docs/compute/object-storage" },
-      { label: "Prisma ORM docs", href: "/docs/orm" },
-      { label: "Prisma Compute", href: "/docs/compute" },
+      { label: "Object storage on Kumo Compute", href: "/docs/compute/object-storage" },
+      { label: "Kumo ORM docs", href: "/docs/orm" },
+      { label: "Kumo Compute", href: "/docs/compute" },
       { label: "Compute limitations", href: "/docs/compute/limitations" },
       { label: "Compute branching", href: "/docs/compute/branching" },
       { label: "Migrate from Neon", href: "/docs/guides/switch-to-prisma-postgres/from-neon" },
@@ -106,7 +106,7 @@ const SOURCES = [
         href: "/docs/prisma-orm/add-to-existing-project/postgresql",
       },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
-      { label: "Prisma Postgres pricing", href: "/pricing" },
+      { label: "Kumo Postgres pricing", href: "/pricing" },
     ],
   },
 ] as const;
@@ -133,17 +133,17 @@ function buildNeonPage(minutes: number) {
       <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-foreground">
         Pick{" "}
         <Link href="/docs/postgres" className={INLINE}>
-          Prisma Postgres
+          Kumo Postgres
         </Link>{" "}
         when you want managed PostgreSQL that works with any Postgres client (pg, Drizzle, Kysely or{" "}
         <Link href="/docs/orm" className={INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>
         ), and{" "}
         <Link href="/docs/compute" className={INLINE}>
-          Prisma Compute
+          Kumo Compute
         </Link>{" "}
-        hosting the TypeScript app as HTTP services in the same Prisma project. Prisma Postgres has
+        hosting the TypeScript app as HTTP services in the same Kumo project. Kumo Postgres has
         no cold starts, and a Next.js app on Vercel can add it from the{" "}
         <Link href="/docs/guides/postgres/vercel" className={INLINE}>
           Vercel Marketplace
@@ -160,10 +160,10 @@ function buildNeonPage(minutes: number) {
       {comparisonDisclosure({
         competitor: "Neon",
         checked: CHECKED,
-        prismaProduct: "Prisma Postgres",
+        prismaProduct: "Kumo Postgres",
       })}
       <p className="mt-4 max-w-3xl text-pretty text-base leading-relaxed text-foreground">
-        <strong>Short answer for a Next.js app with Prisma ORM: Prisma Postgres.</strong> Users
+        <strong>Short answer for a Next.js app with Kumo ORM: Kumo Postgres.</strong> Users
         never wait on a database wake-up, idle time costs nothing extra because billing is per
         operation, it is in the Vercel Marketplace, the Free plan has 2 GB of storage (Neon Free: 1
         GB per project), and paid plans have a hard spend limit you set in the Console. Neon is the
@@ -174,11 +174,11 @@ function buildNeonPage(minutes: number) {
     <div key="body" className={BODY}>
       <section className={SECTION}>
         <AnchorHeading level={2} id="choose">
-          When should I choose Neon or Prisma Postgres?
+          When should I choose Neon or Kumo Postgres?
         </AnchorHeading>
         {comparisonChooseTable({
           competitor: "Neon",
-          prisma: "Prisma Postgres",
+          prisma: "Kumo Postgres",
           competitorItems: CHOOSE_NEON,
           prismaItems: CHOOSE_PRISMA,
         })}
@@ -197,18 +197,18 @@ function buildNeonPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="feature-table">
-          How do Neon and Prisma Postgres compare?
+          How do Neon and Kumo Postgres compare?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Neon and Prisma Postgres are both managed PostgreSQL. Neon adds backend primitives next to
-          the database and keeps full-app hosting on a separate platform. Prisma Postgres works with
-          any Postgres client, Prisma ORM included, and adds Prisma Compute. Columns are in
+          Neon and Kumo Postgres are both managed PostgreSQL. Neon adds backend primitives next to
+          the database and keeps full-app hosting on a separate platform. Kumo Postgres works with
+          any Postgres client, Kumo ORM included, and adds Kumo Compute. Columns are in
           alphabetical order.
         </p>
         <CompareTable
           labelledBy="feature-table"
           corner="Feature"
-          columns={["Neon", "Prisma Postgres"]}
+          columns={["Neon", "Kumo Postgres"]}
           minWidth="40rem"
           rows={COMPARE_ROWS.map((row) => ({
             label: row.feature,
@@ -239,17 +239,17 @@ function buildNeonPage(minutes: number) {
             </ul>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className={CHOOSE_LABEL}>Prisma Postgres</h3>
+            <h3 className={CHOOSE_LABEL}>Kumo Postgres</h3>
             <p>
-              Prisma Postgres fits a team that wants PostgreSQL next to the TypeScript app.{" "}
+              Kumo Postgres fits a team that wants PostgreSQL next to the TypeScript app.{" "}
               <Link href="/docs/orm" className={INLINE}>
-                Prisma ORM
+                Kumo ORM
               </Link>{" "}
               is optional.{" "}
               <Link href="/docs/compute" className={INLINE}>
-                Prisma Compute
+                Kumo Compute
               </Link>{" "}
-              is separate app hosting in the same Prisma project.
+              is separate app hosting in the same Kumo project.
             </p>
             <ul className={LIST}>
               {PRISMA_FITS.map((item) => (
@@ -262,7 +262,7 @@ function buildNeonPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="apart">
-          {"What does Prisma Postgres do that Neon doesn't?"}
+          {"What does Kumo Postgres do that Neon doesn't?"}
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {APART.map((item) => (
@@ -282,14 +282,14 @@ function buildNeonPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do Neon and Prisma Postgres cost?
+          How much do Neon and Kumo Postgres cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
           corner="Cost"
           columns={[
             { label: "Neon", id: "pricing-neon" },
-            { label: "Prisma Postgres", id: "pricing-prisma" },
+            { label: "Kumo Postgres", id: "pricing-prisma" },
           ]}
           rows={PRICING.map((row) => ({
             label: row.label,
@@ -297,7 +297,7 @@ function buildNeonPage(minutes: number) {
           }))}
           note={
             <>
-              Prisma Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
+              Kumo Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
               and 50 databases. No credit card required. The{" "}
               <Link href="/pricing" className={QUIET_LINK}>
                 pricing page
@@ -319,7 +319,7 @@ function buildNeonPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma Postgres the wrong choice?
+          When is Kumo Postgres the wrong choice?
         </AnchorHeading>
         <ul className={LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -330,11 +330,11 @@ function buildNeonPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate">
-          How do I switch from Neon to Prisma Postgres?
+          How do I switch from Neon to Kumo Postgres?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create an empty Prisma Postgres database. Prisma ORM is optional. The{" "}
+            Create an empty Kumo Postgres database. Kumo ORM is optional. The{" "}
             <Link href="/docs/guides/switch-to-prisma-postgres/from-neon" className={INLINE}>
               migrate from Neon
             </Link>{" "}
@@ -342,12 +342,12 @@ function buildNeonPage(minutes: number) {
           </li>
           <li>
             Dump the selected Neon branch and database with a direct (non-pooler) connection string,
-            then restore into Prisma Postgres. The dump copies PostgreSQL schemas and data. It does
+            then restore into Kumo Postgres. The dump copies PostgreSQL schemas and data. It does
             not reproduce Neon branch history, Functions, Auth, Object Storage, or other Neon
             backend services.
           </li>
           <li>
-            Point the app at the Prisma Postgres connection string. Host the HTTP app on Prisma
+            Point the app at the Kumo Postgres connection string. Host the HTTP app on Kumo
             Compute, or keep the frontend host you already use.
           </li>
         </ol>
@@ -355,11 +355,11 @@ function buildNeonPage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Prisma Postgres to Neon?
+          How do I switch from Kumo Postgres to Neon?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create a Neon project and dump Prisma Postgres with <code>pg_dump</code> over the direct
+            Create a Neon project and dump Kumo Postgres with <code>pg_dump</code> over the direct
             connection, then restore into Neon. Both sides are PostgreSQL.
           </li>
           <li>
@@ -372,17 +372,17 @@ function buildNeonPage(minutes: number) {
               full-backend guide
             </a>{" "}
             describes. Add Functions, Auth, Object Storage, or AI Gateway in <code>neon.ts</code> if
-            you need those primitives. Prisma Postgres stays in place until you stop using it.
+            you need those primitives. Kumo Postgres stays in place until you stop using it.
           </li>
         </ol>
       </section>
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma Postgres?
+          What do teams say about Kumo Postgres?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Two teams on what Prisma ORM and Prisma Postgres do for them.
+          Two teams on what Kumo ORM and Kumo Postgres do for them.
         </p>
         {comparisonProofCards(
           PROOF.map((item) => ({

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove Prisma documentation content and retain the Kumo Docs structure."""
+"""Remove Kumo documentation content and retain the Kumo Docs structure."""
 
 from __future__ import annotations
 
@@ -319,7 +319,7 @@ def main() -> int:
 
     changes, directories = build_changes()
 
-    log("===== Prisma Docs content cleanup =====")
+    log("===== Kumo Docs content cleanup =====")
     log(f"Repository: {ROOT}")
     log("Files to update:")
     for path in changes:

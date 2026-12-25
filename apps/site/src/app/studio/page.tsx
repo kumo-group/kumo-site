@@ -25,7 +25,7 @@ import {
 } from "./studio-content";
 
 // Rebuilt in the 2026 redesign language: the shared ProductHero, paper surfaces,
-// hairline borders, one accent (yellow: Studio ships with Prisma Postgres).
+// hairline borders, one accent (yellow: Studio ships with Kumo Postgres).
 // Every screenshot is captured from one local instance of the latest Studio
 // at the same size: the hero in a light browser frame, the feature tour
 // cropped to Studio's panel and flat on the page. The released CLI can trail that build by a version, so small UI
@@ -34,15 +34,15 @@ import {
 const studioFaqStructuredData = createFaqStructuredData(
   "/studio",
   [...STUDIO_FAQ],
-  "Prisma Studio FAQ",
+  "Kumo Studio FAQ",
 );
 
 export const metadata = createPageMetadata({
-  title: "Prisma Studio | Free Postgres GUI to View and Edit Data",
+  title: "Kumo Studio | Free Postgres GUI to View and Edit Data",
   description:
-    "Prisma Studio is a PostgreSQL GUI that opens in your browser. Browse and edit rows, run SQL, map your schema and find slow queries, locally or in Prisma Console.",
+    "Kumo Studio is a PostgreSQL GUI that opens in your browser. Browse and edit rows, run SQL, map your schema and find slow queries, locally or in Kumo Console.",
   path: "/studio",
-  ogKicker: "Prisma Studio",
+  ogKicker: "Kumo Studio",
 });
 
 // The structured data reads the meta description, so search engines, AI tools
@@ -50,7 +50,7 @@ export const metadata = createPageMetadata({
 // literal: scripts/seo-page-metadata.test.ts reads it from this file.)
 const studioStructuredData = createSoftwareApplicationStructuredData({
   path: "/studio",
-  name: "Prisma Studio",
+  name: "Kumo Studio",
   description: String(metadata.description),
 });
 
@@ -84,7 +84,7 @@ export default function StudioPage() {
           name="Database GUI"
           accent="postgres"
           hero={STUDIO_HERO}
-          // The h1 opens with "Prisma Studio", so the "Database GUI" tagline and
+          // The h1 opens with "Kumo Studio", so the "Database GUI" tagline and
           // its dot would only repeat it.
           hideKicker
           visualAspect={false}
@@ -95,7 +95,7 @@ export default function StudioPage() {
           visual={
             <div className="w-full">
               <p className="sr-only">
-                Prisma Studio showing the team_members table: names, on-call status, skills and job
+                Kumo Studio showing the team_members table: names, on-call status, skills and job
                 titles across 400 rows, with one title cell open for editing.
               </p>
               {/* Studio at the column's width, running off the bottom of a
@@ -340,7 +340,7 @@ export default function StudioPage() {
       </section>
 
       <div className="bg-background">
-        <Faq heading="Prisma Studio FAQ" items={STUDIO_FAQ} id="faq" />
+        <Faq heading="Kumo Studio FAQ" items={STUDIO_FAQ} id="faq" />
       </div>
     </>
   );

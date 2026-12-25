@@ -36,5 +36,5 @@ jobs:
       - name: Validate the Guides overview lists every Latest guide
         run: pnpm --filter docs lint:guides-overview
 
-      - name: Validate pinned Prisma versions
+      - name: Validate pinned Kumo versions
         run: pnpm --filter docs lint:versions

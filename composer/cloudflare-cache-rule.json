@@ -1,5 +1,5 @@
 {
-  "description": "Prisma preview — defer caching to origin",
+  "description": "Kumo preview — defer caching to origin",
   "expression": "(http.host eq \"prisma.sorenbs.com\")",
   "action": "set_cache_settings",
   "action_parameters": {

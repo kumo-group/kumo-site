@@ -7,5 +7,5 @@ export const BADGE_PATH = "/badges/prisma-extension.svg";
  * on GitHub and npm, not on prisma.io.
  */
 export function badgeMarkdown(slug: string, origin = "https://www.prisma.io"): string {
-  return `[![Prisma extension](${origin}${BADGE_PATH})](${origin}/extensions/${slug})`;
+  return `[![Kumo extension](${origin}${BADGE_PATH})](${origin}/extensions/${slug})`;
 }

@@ -15,7 +15,7 @@ import { CompareLinks } from "@/components/sections/compare-links";
 import { Faq } from "@/components/sections/faq";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Compute | Host TypeScript apps (Node.js, Bun or Next.js) next to Postgres",
+  title: "Kumo Compute | Host TypeScript apps (Node.js, Bun or Next.js) next to Postgres",
   // The entity wording shared with the homepage, /postgres and the docs, except
   // that the first sentence defines Compute as a platform-as-a-service (PaaS)
   // and leaves out "in one project". It dropped "on one plan" on 2026-10-07,
@@ -23,16 +23,16 @@ export const metadata = createPageMetadata({
   // metered on top. lib/markdown-pages.ts repeats it verbatim for the .md
   // rendition.
   description:
-    "Prisma Compute is a platform-as-a-service (PaaS) for TypeScript apps (Node.js, Bun or Next.js) that runs them next to Prisma Postgres. Generally available since August 2026. Free plan, no credit card. Any Postgres client works; Prisma ORM is optional.",
+    "Kumo Compute is a platform-as-a-service (PaaS) for TypeScript apps (Node.js, Bun or Next.js) that runs them next to Kumo Postgres. Generally available since August 2026. Free plan, no credit card. Any Postgres client works; Kumo ORM is optional.",
   path: "/compute",
-  ogKicker: "Prisma Compute",
+  ogKicker: "Kumo Compute",
   ogAccent: "red",
 });
 
 // /compute composes the product sections directly, like /orm: V4 gives this page
 // no testimonial section, so it can't go through ProductPage. Apart from that
 // it is the template's shape, including the two optional sections ProductPage
-// renders for /postgres: the shared "Compare Prisma" list and a visible FAQ,
+// renders for /postgres: the shared "Compare Kumo" list and a visible FAQ,
 // both read from computeContent so lib/markdown/product.ts prints them in the
 // same order.
 // Structured data from the copy this page shows: the product name and hero
@@ -48,7 +48,7 @@ const computeStructuredData = [
     offers: null,
   }),
   createBreadcrumbStructuredData([
-    { name: "Prisma", path: "/" },
+    { name: "Kumo", path: "/" },
     { name: computeContent.name, path: "/compute" },
   ]),
   ...(computeContent.faq
@@ -56,7 +56,7 @@ const computeStructuredData = [
         createFaqStructuredData(
           "/compute",
           computeContent.faq.map(({ question, answer }) => ({ question, answer })),
-          "Prisma Compute FAQ",
+          "Kumo Compute FAQ",
         ),
       ]
     : []),

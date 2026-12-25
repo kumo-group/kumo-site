@@ -18,7 +18,7 @@ import {
 
 const mcpStructuredData = createSoftwareApplicationStructuredData({
   path: "/mcp",
-  name: "Prisma MCP Server",
+  name: "Kumo MCP Server",
   description: PAGE_DESCRIPTION,
 });
 
@@ -26,7 +26,7 @@ export const metadata = createPageMetadata({
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   path: "/mcp",
-  ogKicker: "Prisma MCP Server",
+  ogKicker: "Kumo MCP Server",
 });
 
 export default function McpPage() {

@@ -3,10 +3,10 @@ import { COMPUTE_HOSTING_DETAILS, COMPUTE_HOSTING_SUMMARY } from "../_content";
 export const PLANETSCALE_VS_SUPABASE_PATH = "/compare/planetscale-vs-supabase";
 
 export const PLANETSCALE_VS_SUPABASE_TITLE =
-  "PlanetScale vs Supabase: which database should you pick, and where does Prisma Postgres fit?";
+  "PlanetScale vs Supabase: which database should you pick, and where does Kumo Postgres fit?";
 
 export const PLANETSCALE_VS_SUPABASE_DESCRIPTION =
-  "PlanetScale sells sized Postgres, Metal, and sharded Vitess and Neki clusters. Supabase is Postgres with Auth, Storage, Realtime, and Edge Functions. Prisma Postgres is a third option. Checked 2026-12-09.";
+  "PlanetScale sells sized Postgres, Metal, and sharded Vitess and Neki clusters. Supabase is Postgres with Auth, Storage, Realtime, and Edge Functions. Kumo Postgres is a third option. Checked 2026-12-09.";
 
 /** The day every PlanetScale and Supabase figure below was read on the vendor's own page. */
 export const CHECKED = "2026-12-09";
@@ -20,8 +20,8 @@ export const PLANETSCALE_VS_SUPABASE_UPDATED = {
   label: "December 2026",
 } as const;
 
-/** Columns run PlanetScale, Prisma Postgres, Supabase: alphabetical by product. */
-export const COLUMNS = ["PlanetScale", "Prisma Postgres", "Supabase"] as const;
+/** Columns run PlanetScale, Kumo Postgres, Supabase: alphabetical by product. */
+export const COLUMNS = ["PlanetScale", "Kumo Postgres", "Supabase"] as const;
 
 export type ChooseRow = { planetscale: string; prisma: string; supabase: string };
 
@@ -38,7 +38,7 @@ export const CHOOSE: readonly ChooseRow[] = [
     planetscale:
       "You need horizontal sharding: Vitess for MySQL-compatible databases, or Neki for Postgres, which is in platform preview.",
     prisma:
-      "You want [Prisma Compute](/docs/compute) to host the TypeScript app as HTTP services next to [Prisma Postgres](/docs/postgres), in one project.",
+      "You want [Kumo Compute](/docs/compute) to host the TypeScript app as HTTP services next to [Kumo Postgres](/docs/postgres), in one project.",
     supabase:
       "You want a preview environment per pull request that starts without production data, filled from a seed file.",
   },
@@ -46,7 +46,7 @@ export const CHOOSE: readonly ChooseRow[] = [
     planetscale:
       "You want the database deployed in your own AWS or GCP account, which PlanetScale Managed offers on Enterprise.",
     prisma:
-      "You want [Prisma ORM](/docs/orm) on the same platform, as an option: any Postgres client (pg, Drizzle, Kysely, psql) works.",
+      "You want [Kumo ORM](/docs/orm) on the same platform, as an option: any Postgres client (pg, Drizzle, Kysely, psql) works.",
     supabase:
       "You want a $0 plan for a small project, or a Pro plan from $25 a month that includes $10 of compute credits.",
   },
@@ -73,7 +73,7 @@ export const COMPARE_ROWS: readonly CompareRow[] = [
     planetscale:
       "PlanetScale Postgres runs as a single node, or as High Availability with 1 primary and 2 replicas across 3 availability zones, on network-attached storage or on Metal with local NVMe. PlanetScale also sells Vitess (MySQL-compatible) and Neki (sharded Postgres).",
     prisma:
-      "[Prisma Postgres](/docs/postgres) is managed PostgreSQL that autoscales, with no instance to size or upgrade. Any Postgres client works with it, so Prisma ORM is optional.",
+      "[Kumo Postgres](/docs/postgres) is managed PostgreSQL that autoscales, with no instance to size or upgrade. Any Postgres client works with it, so Kumo ORM is optional.",
     supabase:
       "Every project gets a full Postgres database. Auth, Storage, Realtime, and Edge Functions are built on it.",
     sources: {
@@ -114,7 +114,7 @@ export const COMPARE_ROWS: readonly CompareRow[] = [
     planetscale:
       "Vitess shards MySQL-compatible databases horizontally. Neki shards Postgres horizontally and is in platform preview; PlanetScale says not to run production workloads on Neki during the preview.",
     prisma:
-      "No instance to size or upgrade: Prisma scales the database for you. There is no sharding; Prisma Postgres is standard PostgreSQL.",
+      "No instance to size or upgrade: Kumo scales the database for you. There is no sharding; Kumo Postgres is standard PostgreSQL.",
     supabase:
       "Compute instances from Micro upward, billed hourly per project; you can scale up or down at any time. Supabase also offers read replicas.",
     sources: {
@@ -128,7 +128,7 @@ export const COMPARE_ROWS: readonly CompareRow[] = [
     planetscale:
       "Each branch is its own isolated database. A branch created from the Branches page has no schema or data and starts on PS-DEV from $5 a month; a branch restored from a backup includes schema and data.",
     prisma:
-      "A Prisma [preview branch](/docs/compute/branching) can own its Compute services and databases. A `postgres()` database the Composer module declares is created new for the preview, with your committed migrations applied. Production data is not copied.",
+      "A Kumo [preview branch](/docs/compute/branching) can own its Compute services and databases. A `postgres()` database the Composer module declares is created new for the preview, with your committed migrations applied. Production data is not copied.",
     supabase:
       "Each branch is a separate environment with its own instance and API credentials. Branches start without data by default; a seed file or the Include data option adds it. Preview branches are deleted when the pull request is merged or closed.",
     sources: {
@@ -182,8 +182,8 @@ export const SUPABASE_FITS = [
 ];
 
 export const PRISMA_FITS = [
-  "The database should be PostgreSQL that any client can use, with Prisma ORM available as an option.",
-  "The TypeScript app should deploy as HTTP services on Prisma Compute, in the same Prisma project as the database.",
+  "The database should be PostgreSQL that any client can use, with Kumo ORM available as an option.",
+  "The TypeScript app should deploy as HTTP services on Kumo Compute, in the same Kumo project as the database.",
   "Database usage should be billed by operations and storage, with unlimited data transfer and a spend limit on paid plans.",
   "A coding agent should be able to create a working database with one command and no account.",
 ];
@@ -192,17 +192,17 @@ export const PRISMA_OPTION = [
   {
     id: "operation-pricing",
     title: "Billed per operation, not per instance",
-    body: "Prisma Postgres bills database usage by operations and storage, not by instance size or compute hours. Free includes 200,000 operations, 2 GB of storage, and 50 databases with no credit card. Every paid plan includes a hard spend limit you set in the Console, and data transfer is unlimited on every plan. [What idle time costs on serverless Postgres](/postgres/serverless-postgres-scale-to-zero) compares this with scale to zero.",
+    body: "Kumo Postgres bills database usage by operations and storage, not by instance size or compute hours. Free includes 200,000 operations, 2 GB of storage, and 50 databases with no credit card. Every paid plan includes a hard spend limit you set in the Console, and data transfer is unlimited on every plan. [What idle time costs on serverless Postgres](/postgres/serverless-postgres-scale-to-zero) compares this with scale to zero.",
   },
   {
     id: "any-client",
-    title: "Any Postgres client, Prisma ORM optional",
-    body: "Prisma Postgres is PostgreSQL behind a connection string. pg, Drizzle, Kysely, and psql work with it, and [Prisma ORM](/docs/orm) is there if you want a type-safe ORM from the same team.",
+    title: "Any Postgres client, Kumo ORM optional",
+    body: "Kumo Postgres is PostgreSQL behind a connection string. pg, Drizzle, Kysely, and psql work with it, and [Kumo ORM](/docs/orm) is there if you want a type-safe ORM from the same team.",
   },
   {
     id: "create-db",
     title: "A database before you sign up",
-    body: "`npx create-db@latest` creates a Prisma Postgres database with no account and no credit card, and prints a connection string any Postgres client can use. It is deleted at the time its output shows unless you claim it; claiming is free and needs a Prisma account. See [create-db](/docs/postgres/npx-create-db).",
+    body: "`npx create-db@latest` creates a Kumo Postgres database with no account and no credit card, and prints a connection string any Postgres client can use. It is deleted at the time its output shows unless you claim it; claiming is free and needs a Kumo account. See [create-db](/docs/postgres/npx-create-db).",
   },
   {
     id: "app-hosting",
@@ -276,26 +276,26 @@ export const PRICING: readonly PricingRow[] = [
 ];
 
 export const WRONG_CHOICE = [
-  "You want Auth, Storage, Realtime, or Edge Functions from the same vendor as the database. Prisma Postgres does not include them; Supabase does.",
-  "You need horizontal sharding or read replicas today. Prisma Postgres has neither; read replicas are planned for early 2027. PlanetScale sells sharded Vitess clusters and Neki in platform preview, and Supabase lists read replicas.",
-  "You run a MySQL application and want to keep MySQL. Prisma Postgres and Supabase are PostgreSQL; PlanetScale Vitess is MySQL-compatible.",
+  "You want Auth, Storage, Realtime, or Edge Functions from the same vendor as the database. Kumo Postgres does not include them; Supabase does.",
+  "You need horizontal sharding or read replicas today. Kumo Postgres has neither; read replicas are planned for early 2027. PlanetScale sells sharded Vitess clusters and Neki in platform preview, and Supabase lists read replicas.",
+  "You run a MySQL application and want to keep MySQL. Kumo Postgres and Supabase are PostgreSQL; PlanetScale Vitess is MySQL-compatible.",
 ];
 
 export const FAQ: readonly { question: string; answer: string }[] = [
   {
     question: "Should I use PlanetScale or Supabase?",
     answer:
-      "Pick PlanetScale when the database is the job: you want to choose the instance, run High Availability across 3 availability zones, use Metal with local NVMe, or shard. Pick Supabase when you want Postgres plus Auth, Storage, Realtime, and auto-generated APIs from one vendor. Prisma Postgres is a third option when you want the database billed per operation, Prisma ORM optional, and the app hosted on Prisma Compute in the same project. Source: [PlanetScale pricing](https://planetscale.com/pricing), [Supabase features](https://supabase.com/features) and [Prisma Postgres](/docs/postgres), checked 2026-12-09.",
+      "Pick PlanetScale when the database is the job: you want to choose the instance, run High Availability across 3 availability zones, use Metal with local NVMe, or shard. Pick Supabase when you want Postgres plus Auth, Storage, Realtime, and auto-generated APIs from one vendor. Kumo Postgres is a third option when you want the database billed per operation, Kumo ORM optional, and the app hosted on Kumo Compute in the same project. Source: [PlanetScale pricing](https://planetscale.com/pricing), [Supabase features](https://supabase.com/features) and [Kumo Postgres](/docs/postgres), checked 2026-12-09.",
   },
   {
     question: "Does PlanetScale have a free plan like Supabase?",
     answer:
-      "No free plan is listed on PlanetScale's pricing page; the smallest single-node Postgres instance is $5 a month on AWS us-east-1. Supabase Free is $0 with 2 active projects, a 500 MB database size each, and pausing after 1 week of inactivity. Prisma Postgres Free is $0 with 200,000 operations a month, 2 GB of storage, and no credit card. Source: [PlanetScale pricing](https://planetscale.com/pricing), [Supabase pricing](https://supabase.com/pricing) and [Prisma pricing](/pricing), checked 2026-12-09.",
+      "No free plan is listed on PlanetScale's pricing page; the smallest single-node Postgres instance is $5 a month on AWS us-east-1. Supabase Free is $0 with 2 active projects, a 500 MB database size each, and pausing after 1 week of inactivity. Kumo Postgres Free is $0 with 200,000 operations a month, 2 GB of storage, and no credit card. Source: [PlanetScale pricing](https://planetscale.com/pricing), [Supabase pricing](https://supabase.com/pricing) and [Kumo pricing](/pricing), checked 2026-12-09.",
   },
   {
     question: "Is PlanetScale MySQL or Postgres?",
     answer:
-      "Both. PlanetScale sells Vitess, which is MySQL-compatible with horizontal sharding, PlanetScale Postgres as single-node, High Availability, or Metal clusters, and Neki, sharded Postgres in platform preview. Supabase and Prisma Postgres are PostgreSQL only. Source: [PlanetScale pricing](https://planetscale.com/pricing) and [Introducing Neki](https://planetscale.com/blog/introducing-neki), checked 2026-12-09.",
+      "Both. PlanetScale sells Vitess, which is MySQL-compatible with horizontal sharding, PlanetScale Postgres as single-node, High Availability, or Metal clusters, and Neki, sharded Postgres in platform preview. Supabase and Kumo Postgres are PostgreSQL only. Source: [PlanetScale pricing](https://planetscale.com/pricing) and [Introducing Neki](https://planetscale.com/blog/introducing-neki), checked 2026-12-09.",
   },
   {
     question: "How do I move a database from Supabase to PlanetScale?",
@@ -303,9 +303,9 @@ export const FAQ: readonly { question: string; answer: string }[] = [
       "Copy the data with `pg_dump` and `pg_restore`, or with logical replication from the Supabase database. PlanetScale's Postgres imports guide covers both. Supabase Auth, Storage, and Edge Functions do not move with the data. Source: [PlanetScale Postgres imports](https://planetscale.com/docs/postgres/imports/postgres-imports), checked 2026-12-09.",
   },
   {
-    question: "Do I need Prisma ORM to use Prisma Postgres?",
+    question: "Do I need Kumo ORM to use Kumo Postgres?",
     answer:
-      "No. Prisma Postgres is PostgreSQL, so pg, Drizzle, Kysely, psql, and any other Postgres client work with it. Prisma ORM is optional. Source: [Prisma Postgres](/docs/postgres), checked 2026-12-09.",
+      "No. Kumo Postgres is PostgreSQL, so pg, Drizzle, Kysely, psql, and any other Postgres client work with it. Kumo ORM is optional. Source: [Kumo Postgres](/docs/postgres), checked 2026-12-09.",
   },
 ];
 
@@ -316,7 +316,7 @@ export const TOOLS = {
     url: "https://planetscale.com",
   },
   prisma: {
-    name: "Prisma Postgres",
+    name: "Kumo Postgres",
     softwareVersion: "current",
     url: "https://www.prisma.io/docs/postgres",
   },

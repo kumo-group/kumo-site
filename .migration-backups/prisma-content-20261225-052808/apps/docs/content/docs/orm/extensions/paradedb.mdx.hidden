@@ -1,18 +1,18 @@
 ---
 title: ParadeDB
-description: Add full-text search ranked by relevance to a Prisma ORM 8 app with the ParadeDB extension, a BM25 index, and its match, phrase, and score operations.
+description: Add full-text search ranked by relevance to a Kumo ORM 8 app with the ParadeDB extension, a BM25 index, and its match, phrase, and score operations.
 url: /orm/extensions/paradedb
-metaTitle: ParadeDB full-text search | Prisma ORM
-metaDescription: 'Add the ParadeDB extension to a Prisma ORM 8 project: declare a BM25 index in a TypeScript contract, then search with paradeDbMatch, paradeDbPhrase, and paradeDbTerm and rank results with paradeDbScore.'
+metaTitle: ParadeDB full-text search | Kumo ORM
+metaDescription: 'Add the ParadeDB extension to a Kumo ORM 8 project: declare a BM25 index in a TypeScript contract, then search with paradeDbMatch, paradeDbPhrase, and paradeDbTerm and rank results with paradeDbScore.'
 ---
 
-The ParadeDB extension adds full-text search to Prisma ORM 8, with results ranked by how well they match. It uses `pg_search`, a PostgreSQL extension from [ParadeDB](https://paradedb.com). `pg_search` adds a BM25 index, which ranks results the way most search engines do. You declare one index over the text columns to search, and then filter and rank rows by a search query.
+The ParadeDB extension adds full-text search to Kumo ORM 8, with results ranked by how well they match. It uses `pg_search`, a PostgreSQL extension from [ParadeDB](https://paradedb.com). `pg_search` adds a BM25 index, which ranks results the way most search engines do. You declare one index over the text columns to search, and then filter and rank rows by a search query.
 
-`@prisma/orm-extension-paradedb` is experimental: what it offers may change in a later Prisma ORM release, so check its release notes before you upgrade.
+`@prisma/orm-extension-paradedb` is experimental: what it offers may change in a later Kumo ORM release, so check its release notes before you upgrade.
 
-This page assumes a Prisma ORM 8 project on PostgreSQL, such as one from [Create a new app with PostgreSQL](/prisma-orm/quickstart/postgresql), where `src/prisma/db.ts` creates the client your code queries with.
+This page assumes a Kumo ORM 8 project on PostgreSQL, such as one from [Create a new app with PostgreSQL](/prisma-orm/quickstart/postgresql), where `src/prisma/db.ts` creates the client your code queries with.
 
-`pg_search` has to be installed on your PostgreSQL server. Check that your provider offers it; [ParadeDB's documentation](https://www.paradedb.com/docs) lists where it runs. Prisma Postgres includes `pg_search` 0.17, which supports `paradeDbMatch` but not the other search operations or `paradeDbScore`, and needs one change to its search path; see [Full-text search with ParadeDB](/postgres/database/paradedb#use-paradedb-with-prisma-orm-8) for the workarounds. To run it on your machine, use the `paradedb/paradedb` Docker image: [A database on your machine](/prisma-orm/local-database#postgresql-in-docker) shows the Compose file, and you change its `image:` to `paradedb/paradedb`.
+`pg_search` has to be installed on your PostgreSQL server. Check that your provider offers it; [ParadeDB's documentation](https://www.paradedb.com/docs) lists where it runs. Kumo Postgres includes `pg_search` 0.17, which supports `paradeDbMatch` but not the other search operations or `paradeDbScore`, and needs one change to its search path; see [Full-text search with ParadeDB](/postgres/database/paradedb#use-paradedb-with-prisma-orm-8) for the workarounds. To run it on your machine, use the `paradedb/paradedb` Docker image: [A database on your machine](/prisma-orm/local-database#postgresql-in-docker) shows the Compose file, and you change its `image:` to `paradedb/paradedb`.
 
 ## Your contract must be TypeScript
 
@@ -26,21 +26,21 @@ Install the package next to `@prisma/orm-postgres`:
 npm install @prisma/orm-extension-paradedb
 ```
 
-In a project that `npm create prisma` generated, that command fails with `ERESOLVE`, because the project's Prisma Composer packages require the exact version of `@prisma/orm-postgres` that it installed, and the extension's latest version requires a newer one. Install the extension at the version of `@prisma/orm-postgres` in your `package.json` instead:
+In a project that `npm create prisma` generated, that command fails with `ERESOLVE`, because the project's Kumo Composer packages require the exact version of `@prisma/orm-postgres` that it installed, and the extension's latest version requires a newer one. Install the extension at the version of `@prisma/orm-postgres` in your `package.json` instead:
 
 ```bash
 npm install --save-exact "@prisma/orm-extension-paradedb@$(npm pkg get 'dependencies.@prisma/orm-postgres' | tr -d '"')"
 ```
 
-A Prisma ORM 8 extension is a package that both the `prisma` command-line tool and your app's client load, not a Prisma ORM 7 client extension made with `$extends`. Add it in three places: in `prisma.config.ts` from `/control`, in `src/prisma/db.ts` from `/runtime`, and in the contract from `/pack`, the part `defineContract` uses. If `npm create prisma` generated your project, do not replace these files. In `prisma.config.ts`, add the `/control` import and `extensions: [paradedb]` inside the `ormConfig({ ... })` call. The generated file also has an `extensions` array inside `composer({ ... })`, which is for Prisma Composer and is the wrong place. In `src/prisma/db.ts`, add the `/runtime` import and `extensions: [paradedb]` to every `postgres(...)` call. `npm run dev:composer` cannot run this extension: the local database it starts is PGlite, which does not include `pg_search`, so the extension's migration fails with `MIGRATION.EXECUTION_FAILED`. Start the app with `npm run dev` instead, with `DATABASE_URL` set to a PostgreSQL server that has `pg_search`, such as the `paradedb/paradedb` Docker image above. The smallest files that work look like this:
+A Kumo ORM 8 extension is a package that both the `prisma` command-line tool and your app's client load, not a Kumo ORM 7 client extension made with `$extends`. Add it in three places: in `prisma.config.ts` from `/control`, in `src/prisma/db.ts` from `/runtime`, and in the contract from `/pack`, the part `defineContract` uses. If `npm create prisma` generated your project, do not replace these files. In `prisma.config.ts`, add the `/control` import and `extensions: [paradedb]` inside the `ormConfig({ ... })` call. The generated file also has an `extensions` array inside `composer({ ... })`, which is for Kumo Composer and is the wrong place. In `src/prisma/db.ts`, add the `/runtime` import and `extensions: [paradedb]` to every `postgres(...)` call. `npm run dev:composer` cannot run this extension: the local database it starts is PGlite, which does not include `pg_search`, so the extension's migration fails with `MIGRATION.EXECUTION_FAILED`. Start the app with `npm run dev` instead, with `DATABASE_URL` set to a PostgreSQL server that has `pg_search`, such as the `paradedb/paradedb` Docker image above. The smallest files that work look like this:
 
 ```ts title="prisma.config.ts"
 import 'dotenv/config';
-import { definePrismaConfig } from 'prisma/config';
+import { defineKumoConfig } from 'prisma/config';
 import paradedb from '@prisma/orm-extension-paradedb/control';
 import { defineConfig as ormConfig } from '@prisma/orm-postgres/config';
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   orm: ormConfig({
     contract: './src/prisma/contract.ts',
     extensions: [paradedb],
@@ -150,7 +150,7 @@ const plan = db.sql.public.Article.select('id', 'title')
   .build();
 
 const ranked = await db.query(plan).toArray();
-// [{ id: 3, title: 'Migrations explained', score: 1.478 }, { id: 1, title: 'Prisma ORM 8 is here', score: 0.43 }]
+// [{ id: 3, title: 'Migrations explained', score: 1.478 }, { id: 1, title: 'Kumo ORM 8 is here', score: 0.43 }]
 ```
 
 In the SQL query builder, `fns` also has operations that change how a query matches. Each one takes your query text and returns a new query, which you pass to a search operation in place of the text:

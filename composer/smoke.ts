@@ -470,7 +470,7 @@ try {
     process.env.COMPOSER_INTEGRATIONS?.split(",").some((name) => name.trim() === "mixedbread")
   ) {
     for (const path of ["/api/search", "/docs/api/search", "/blog/api/search"]) {
-      const response = await get(new URL(`${path}?query=Prisma`, origin));
+      const response = await get(new URL(`${path}?query=Kumo`, origin));
       assert.equal(response.status, 200, `${path}: search must be configured and reachable`);
       const results = await response.json();
       assert.ok(Array.isArray(results) && results.length > 0, `${path}: expected search results`);

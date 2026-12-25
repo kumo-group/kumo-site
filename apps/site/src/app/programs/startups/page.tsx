@@ -5,9 +5,9 @@ import { Texture } from "@/components/brand/texture";
 import { PrismButton, PrismButtonOutline } from "@/components/brand/prism-button";
 
 export const metadata = createPageMetadata({
-  title: "Prisma Startup Program",
+  title: "Kumo Startup Program",
   description:
-    "The Prisma Startup Program is designed to help early-stage founders focus on scaling their businesses, and not managing databases.",
+    "The Kumo Startup Program is designed to help early-stage founders focus on scaling their businesses, and not managing databases.",
   path: "/programs/startups",
   ogKicker: "Programs",
 });
@@ -19,7 +19,7 @@ const APPLY_URL = "https://tally.so/r/mBDxkQ";
 const BENEFITS = [
   { title: "$10k credits", description: "to fuel your database operations." },
   {
-    title: "1:1 guidance from Prisma experts",
+    title: "1:1 guidance from Kumo experts",
     description: "to help you build smarter and faster.",
   },
   { title: "Direct support in Slack", description: "so help is just a quick message away." },
@@ -40,19 +40,19 @@ const BOOTSTRAPPED = [
 const TESTIMONIALS = [
   {
     quote:
-      "We adopted Prisma conventions as our standard, and it saves lots of time from having to reinvent things ourselves.",
+      "We adopted Kumo conventions as our standard, and it saves lots of time from having to reinvent things ourselves.",
     author: "Yuval Hazaz",
     role: "CEO, Amplication",
   },
   {
     quote:
-      "Thanks to Prisma, we can seamlessly scale our applications without concerns about data layer performance.",
+      "Thanks to Kumo, we can seamlessly scale our applications without concerns about data layer performance.",
     author: "Matti Nannt",
     role: "Co-Founder, Formbricks",
   },
   {
     quote:
-      "Entire SaaS businesses have been built on top of the Prisma ecosystem, including OSS ones like Dub.co. Have been loving the recent performance improvements as well.",
+      "Entire SaaS businesses have been built on top of the Kumo ecosystem, including OSS ones like Dub.co. Have been loving the recent performance improvements as well.",
     author: "Steven Tey",
     role: "Founder, Dub.co",
   },
@@ -67,13 +67,13 @@ export default function StartupsProgramPage() {
           <div className="relative px-4 sm:px-8">
             <div className="mx-auto flex max-w-site flex-col items-center pb-14 pt-32 text-center md:pb-16 md:pt-44">
               <RoleKicker color="bg-prism-cyan-400" className="justify-center">
-                Prisma for Startups
+                Kumo for Startups
               </RoleKicker>
               <h1 className="isolate mt-4 max-w-[20ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
-                Fuel your startup&apos;s success with Prisma
+                Fuel your startup&apos;s success with Kumo
               </h1>
               <p className="mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-                Get exclusive 1:1 guidance from Prisma&apos;s database experts, and have your
+                Get exclusive 1:1 guidance from Kumo&apos;s database experts, and have your
                 database bill covered for a year, up to $10,000.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -91,7 +91,7 @@ export default function StartupsProgramPage() {
         <div className="mx-auto grid max-w-5xl gap-12 md:grid-cols-2 md:gap-20">
           <div>
             <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">
-              Why join Prisma for Startups?
+              Why join Kumo for Startups?
             </h2>
             <p className="mt-5 text-[0.9375rem] leading-relaxed text-muted-foreground">
               Building a startup is hard. Your tools shouldn&apos;t be. You need infrastructure that
@@ -154,7 +154,7 @@ export default function StartupsProgramPage() {
 
         <div className="mx-auto mt-16 max-w-2xl rounded-2xl bg-card-wash p-8 text-center sm:p-10">
           <p className="text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
-            Prisma gives you developer-friendly database infrastructure so you can build and scale
+            Kumo gives you developer-friendly database infrastructure so you can build and scale
             your product while staying focused on what matters: shipping to your users.
           </p>
           <div className="mt-6 flex justify-center">
@@ -166,7 +166,7 @@ export default function StartupsProgramPage() {
       <section className="bg-background px-4 pb-24 sm:px-8 sm:pb-32">
         <div className="mx-auto max-w-site">
           <h2 className="mx-auto max-w-[24ch] text-balance text-center text-[clamp(1.75rem,2.75vw,2.375rem)] leading-[1.1]">
-            Startups building with Prisma
+            Startups building with Kumo
           </h2>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {TESTIMONIALS.map((t) => (

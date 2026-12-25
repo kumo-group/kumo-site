@@ -1,16 +1,16 @@
 // The same Compute claims feed comparison tables, Markdown and JSON facts.
 export const COMPUTE_HOSTING_SUMMARY =
-  "[Prisma Compute](/docs/compute) runs TypeScript HTTP services and [WebSocket servers](/docs/compute/request-timeout#run-a-websocket-server) next to Prisma Postgres in the same project. " +
+  "[Kumo Compute](/docs/compute) runs TypeScript HTTP services and [WebSocket servers](/docs/compute/request-timeout#run-a-websocket-server) next to Kumo Postgres in the same project. " +
   "Native cron is planned for early 2027.";
 
 export const COMPUTE_HOSTING_DETAILS =
-  "Prisma Compute hosts HTTP services and WebSocket servers next to Prisma Postgres. " +
+  "Kumo Compute hosts HTTP services and WebSocket servers next to Kumo Postgres. " +
   "WebSocket connections close after 60 seconds without traffic, so send a ping every 25 seconds. " +
   "While any connection is open, the instance stays awake and is billed for memory. " +
   "Have clients reconnect after a redeploy. Native cron is planned for early 2027.";
 
 export const COMPARISON_CTA = {
-  headline: "Ready to build with Prisma?",
+  headline: "Ready to build with Kumo?",
   headlineMaxWidth: "max-w-[22ch]",
   body: "Free to start, no credit card required.",
   bodyMaxWidth: "max-w-[44ch]",
@@ -24,16 +24,16 @@ export const COMPARISON_CTA = {
 } as const;
 
 /**
- * Closing action on ORM comparisons (Kysely, Mongoose). Prisma ORM is free and
+ * Closing action on ORM comparisons (Kysely, Mongoose). Kumo ORM is free and
  * open source, not a trial. The 500K+ line is how many people use it; it stays.
- * The buttons go to the ORM quickstart and Prisma Postgres rather than a
+ * The buttons go to the ORM quickstart and Kumo Postgres rather than a
  * generic console pitch. Do not reuse COMPARISON_CTA.body here: that dek is
- * for hosted Prisma Postgres (free plan, credit card).
+ * for hosted Kumo Postgres (free plan, credit card).
  */
 export const ORM_COMPARISON_CTA = {
-  headline: "Add Prisma ORM to an existing project",
+  headline: "Add Kumo ORM to an existing project",
   headlineMaxWidth: "max-w-[28ch]",
-  body: "Prisma ORM is free and open source, and always will be.",
+  body: "Kumo ORM is free and open source, and always will be.",
   bodyMaxWidth: "max-w-[52ch]",
   checks: [
     { label: "Add the library", color: "text-prism-cyan-500" },
@@ -41,16 +41,16 @@ export const ORM_COMPARISON_CTA = {
     { label: "Trusted by 500K+ developers globally", color: "text-prism-red-500" },
   ],
   primaryCta: {
-    label: "Get started with Prisma ORM",
+    label: "Get started with Kumo ORM",
     href: "/docs/prisma-orm/quickstart/postgresql",
   },
   secondaryCta: {
-    label: "Get started with Prisma Postgres",
+    label: "Get started with Kumo Postgres",
     href: "https://console.prisma.io",
   },
 } as const;
 
-/** Temporary Prisma Postgres in the browser, no account. */
+/** Temporary Kumo Postgres in the browser, no account. */
 export const CREATE_DB_WEB = "https://create-db.prisma.io/web";
 
 /** Open create-db off the comparison so the reader does not lose the page. */
@@ -61,7 +61,7 @@ export const CREATE_DB_NEW_TAB = {
 
 export const ORM_HERO_CTAS = {
   primary: {
-    label: "Get started with Prisma ORM",
+    label: "Get started with Kumo ORM",
     href: "/docs/prisma-orm/quickstart/postgresql",
   },
   secondary: {
@@ -73,7 +73,7 @@ export const ORM_HERO_CTAS = {
 /** Hero buttons on Postgres/platform comparisons (Convex). */
 export const POSTGRES_HERO_CTAS = {
   primary: {
-    label: "Get started with Prisma Postgres",
+    label: "Get started with Kumo Postgres",
     href: "https://console.prisma.io",
   },
   secondary: {

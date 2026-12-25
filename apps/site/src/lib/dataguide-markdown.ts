@@ -1,5 +1,5 @@
 /**
- * Markdown for Prisma's Data Guide at `/dataguide/*`.
+ * Markdown for Kumo's Data Guide at `/dataguide/*`.
  *
  * The Data Guide is its own deployment (the prisma/dataguide repo, a static
  * Gatsby build). www.prisma.io forwards `/dataguide/*` to it from the

@@ -94,7 +94,7 @@ function Footnote({ className }: { className?: string }) {
 }
 
 /**
- * The provider table: Prisma Postgres lit with the spectrum cap, a mobile pivot
+ * The provider table: Kumo Postgres lit with the spectrum cap, a mobile pivot
  * below md.
  */
 function ProviderTable({

@@ -1,18 +1,18 @@
 ---
 title: Concepts
-description: 'Understand the core concepts of the Prisma Console: user accounts, workspaces, projects, and resources'
-metaTitle: Prisma Console Concepts | Workspaces, Projects & Resources
-metaDescription: 'Learn Prisma Console hierarchy: user accounts, workspaces (billing level), projects (apps), and resources (databases, environments). Connection strings scoped per resource.'
+description: 'Understand the core concepts of the Kumo Console: user accounts, workspaces, projects, and resources'
+metaTitle: Kumo Console Concepts | Workspaces, Projects & Resources
+metaDescription: 'Learn Kumo Console hierarchy: user accounts, workspaces (billing level), projects (apps), and resources (databases, environments). Connection strings scoped per resource.'
 url: /console/concepts
 ---
 
 The Console workflows are based on five main concepts:
 
-- [**User account**](#user-account): In order to use Prisma products, you need to have a Console user account. A _user_ will typically create one user account to manage all their workspaces, projects and resources. The _user_ can also be invited to join other workspaces to collaborate on the projects in that workspace.
+- [**User account**](#user-account): In order to use Kumo products, you need to have a Console user account. A _user_ will typically create one user account to manage all their workspaces, projects and resources. The _user_ can also be invited to join other workspaces to collaborate on the projects in that workspace.
 - [**Workspaces**](#workspace): A user account can belong to multiple workspaces. A workspace typically represents a _team_ of individuals working together on one or more projects. **Billing is on a workspace level**, i.e. the invoice for a workspace at the end of the month captures all costs associated with the projects in that workspace.
 - [**Projects**](#project): A project belongs to a workspace. It typically represents the _application_ or _service_ a team is working on.
-- [**Branches**](#branch): For projects that use [Prisma Compute](/compute), resources are grouped into branches. A branch is an isolated infrastructure boundary for one line of work, usually mapping to a Git branch.
-- [**Resources**](#resources): Resources represent the actual services or databases within a project. For example, in Prisma Postgres, each project can contain multiple databases. For Prisma Compute, each branch contains apps, listed under **Apps** in the project sidebar, and each app has a list of **Deployments**. The Compute docs and the CLI call these services and versions. **Each database has its own connection strings**.
+- [**Branches**](#branch): For projects that use [Kumo Compute](/compute), resources are grouped into branches. A branch is an isolated infrastructure boundary for one line of work, usually mapping to a Git branch.
+- [**Resources**](#resources): Resources represent the actual services or databases within a project. For example, in Kumo Postgres, each project can contain multiple databases. For Kumo Compute, each branch contains apps, listed under **Apps** in the project sidebar, and each app has a list of **Deployments**. The Compute docs and the CLI call these services and versions. **Each database has its own connection strings**.
 
 Here is a visual illustration of how these concepts relate to each other:
 
@@ -20,7 +20,7 @@ Here is a visual illustration of how these concepts relate to each other:
 
 ## User account
 
-A user account is the prerequisite for any interactions with Prisma products. You can use it to manage your workspaces (and their projects). A user account can be invited to collaborate on workspaces created by other users as well.
+A user account is the prerequisite for any interactions with Kumo products. You can use it to manage your workspaces (and their projects). A user account can be invited to collaborate on workspaces created by other users as well.
 
 If you need to delete your user account, go to [Deleting your PDP account](/console/more/support#deleting-your-pdp-account).
 
@@ -32,13 +32,13 @@ In each workspace, you can:
 
 - view and manage all projects (and their resources) in that workspace.
 - manage billing, i.e. select a [subscription plan](https://www.prisma.io/pricing?utm_source=docs&utm_medium=platform-docs), configure payment methods, or view the invoice history.
-- view the usage of your enabled Prisma products across all projects in that workspace.
+- view the usage of your enabled Kumo products across all projects in that workspace.
 - invite other users to collaborate in the workspace. See [Members and deletion](/console/more/workspaces).
-- access [Query Insights](/query-insights) to measure query performance and receive AI-powered recommendations (available with Prisma Postgres).
+- access [Query Insights](/query-insights) to measure query performance and receive AI-powered recommendations (available with Kumo Postgres).
 
 ## Project
 
-In each workspace, you can create several projects. A project typically represents an application (a product or service). You typically have one [Prisma schema](/orm/v7/prisma-schema/overview) per project.
+In each workspace, you can create several projects. A project typically represents an application (a product or service). You typically have one [Kumo schema](/orm/v7/prisma-schema/overview) per project.
 
 In each project, you can:
 
@@ -49,7 +49,7 @@ The number of projects you can create in a workspace depends on the [subscriptio
 
 ## Branch
 
-For projects that use [Prisma Compute](/compute), a branch groups the resources for one line of work:
+For projects that use [Kumo Compute](/compute), a branch groups the resources for one line of work:
 
 ```text
 workspace → project → branch → { apps, databases }
@@ -65,19 +65,19 @@ Learn more in [Environments](/compute/branching).
 
 ## Resources
 
-Resources represent the actual services or databases within a project. The type of resources available depends on the Prisma products you're using:
+Resources represent the actual services or databases within a project. The type of resources available depends on the Kumo products you're using:
 
-- **For Prisma Postgres**: Each project can contain multiple databases. These databases are the primary resources you'll manage.
-- **For Prisma Compute**: Each branch contains apps. An app is an HTTP service, and each built version of an app is a deployment. See [Prisma Compute](/compute).
+- **For Kumo Postgres**: Each project can contain multiple databases. These databases are the primary resources you'll manage.
+- **For Kumo Compute**: Each branch contains apps. An app is an HTTP service, and each built version of an app is a deployment. See [Kumo Compute](/compute).
 
 In each project, you can:
 
 - Create and manage multiple resources (databases, apps, and buckets)
 - Generate connection strings specific to each database
-- For each Prisma Postgres database:
+- For each Kumo Postgres database:
   - View database metrics on its **Dashboard**
   - Inspect queries with [Query Insights](/query-insights)
-  - Browse and edit data in Prisma Studio
+  - Browse and edit data in Kumo Studio
   - Manage backups and point-in-time recovery
 
 The number of resources you can create in a project depends on your [subscription plan](https://www.prisma.io/pricing?utm_source=docs&utm_medium=platform-docs).

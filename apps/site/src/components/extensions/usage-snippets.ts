@@ -25,10 +25,10 @@ const HAND_WRITTEN: Record<string, UsageSnippet[]> = {
     {
       title: "Configure the database",
       file: "prisma.config.ts",
-      code: `import { definePrismaConfig } from 'prisma/config';
+      code: `import { defineKumoConfig } from 'prisma/config';
 import { defineConfig as ormConfig } from '@prisma/orm-postgres/config';
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   orm: ormConfig({
     contract: './src/prisma/contract.prisma',
     db: {
@@ -55,10 +55,10 @@ export const db = postgres({
     {
       title: "Configure the database",
       file: "prisma.config.ts",
-      code: `import { definePrismaConfig } from 'prisma/config';
+      code: `import { defineKumoConfig } from 'prisma/config';
 import { defineConfig as ormConfig } from '@prisma/orm-mongo/config';
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   orm: ormConfig({
     contract: './src/prisma/contract.prisma',
     db: {
@@ -86,10 +86,10 @@ export const db = mongo({
     {
       title: "Configure the database",
       file: "prisma.config.ts",
-      code: `import { definePrismaConfig } from 'prisma/config';
+      code: `import { defineKumoConfig } from 'prisma/config';
 import { defineConfig as ormConfig } from '@prisma/orm-sqlite/config';
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   orm: ormConfig({
     contract: './src/prisma/contract.prisma',
     db: {
@@ -162,11 +162,11 @@ model Place {
     {
       title: "Register it in the config",
       file: "prisma.config.ts",
-      code: `import { definePrismaConfig } from 'prisma/config';
+      code: `import { defineKumoConfig } from 'prisma/config';
 import supabasePack from '@prisma/orm-extension-supabase/pack';
 import { defineConfig as ormConfig } from '@prisma/orm-postgres/config';
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   orm: ormConfig({
     contract: './src/prisma/contract.prisma',
     extensions: [supabasePack],
@@ -221,11 +221,11 @@ export function getUsageSnippets(entry: ExtensionEntry): UsageSnippet[] {
     {
       title: "Register it in the config",
       file: "prisma.config.ts",
-      code: `import { definePrismaConfig } from 'prisma/config';
+      code: `import { defineKumoConfig } from 'prisma/config';
 import ${identifier} from '${entry.package}/control';
 import { defineConfig as ormConfig } from '@prisma/orm-postgres/config';
 
-export default definePrismaConfig({
+export default defineKumoConfig({
   orm: ormConfig({
     contract: './src/prisma/contract.prisma',
     extensions: [${identifier}],

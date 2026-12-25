@@ -30,7 +30,7 @@ const LINKS: FeedLink[] = [
   { href: "/changelog.md", label: "Markdown for agents", Icon: Markdown },
   {
     href: "https://github.com/prisma/prisma/releases",
-    label: "Prisma ORM releases on GitHub",
+    label: "Kumo ORM releases on GitHub",
     Icon: Github,
   },
 ];

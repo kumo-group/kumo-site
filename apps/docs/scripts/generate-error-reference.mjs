@@ -44,27 +44,27 @@ const DOTTED_CODE = /[A-Z0-9_]+(?:\.[A-Z0-9_]+)+/;
 const UNDOTTED_CODE = /[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+/;
 const CODE_HEADING = new RegExp(`^### (${DOTTED_CODE.source}|${UNDOTTED_CODE.source})$`);
 
-// The site names the product "Prisma ORM" and adds a version number only
-// when two versions are contrasted, so a source that says "Prisma 8" means
-// "Prisma ORM" and one that says "Prisma 7" means "Prisma ORM 7". A release
-// number such as "Prisma 8.0" keeps its version. Prose only: a version
+// The site names the product "Kumo ORM" and adds a version number only
+// when two versions are contrasted, so a source that says "Kumo 8" means
+// "Kumo ORM" and one that says "Kumo 7" means "Kumo ORM 7". A release
+// number such as "Kumo 8.0" keeps its version. Prose only: a version
 // string inside a code span or fence is left as written.
 function applyVersionNamingStandard(body) {
-  body = replaceInProse(body, /\bPrisma 8 ORM\b/g, "Prisma ORM");
-  body = replaceInProse(body, /\bPrisma 8\b(?!\.\d)/g, "Prisma ORM");
-  return replaceInProse(body, /\bPrisma 7\b/g, "Prisma ORM 7");
+  body = replaceInProse(body, /\bKumo 8 ORM\b/g, "Kumo ORM");
+  body = replaceInProse(body, /\bKumo 8\b(?!\.\d)/g, "Kumo ORM");
+  return replaceInProse(body, /\bKumo 7\b/g, "Kumo ORM 7");
 }
 
 // The canonical ORM source still uses the product's internal conventions.
 // Until upstream adopts the published names, rewrite them to the site
-// standard: the working name "Prisma Next" is now "Prisma ORM" (ADR 242
+// standard: the working name "Kumo Next" is now "Kumo ORM" (ADR 242
 // rebrand), and app developers import from a facade package, not the
 // unpublished @internal scope. Each rule is a narrow literal so it no-ops
 // once upstream catches up.
 function applyOrmNamingStandard(body) {
   return (
     applyVersionNamingStandard(body)
-      .replace(/Prisma Next\b/g, "Prisma ORM")
+      .replace(/Kumo Next\b/g, "Kumo ORM")
       .replace(
         /`@internal\/utils\/structured-error`/g,
         "your facade package's `utils/structured-error` subpath (for example `@prisma/orm-postgres/utils/structured-error`)",
@@ -105,7 +105,7 @@ function applyCliNamingStandard(body) {
   return replaceInProse(applyVersionNamingStandard(body), /\bManagement API\b/g, "REST API");
 }
 
-const ORM_PAGE = "[Prisma ORM error reference](/orm/reference/error-reference)";
+const ORM_PAGE = "[Kumo ORM error reference](/orm/reference/error-reference)";
 const CLI_PAGE = "[CLI error reference](/cli/error-reference)";
 
 export const TARGETS = {
@@ -119,24 +119,24 @@ export const TARGETS = {
       "some `CLI.*` codes, which the next paragraph describes. " +
       "This page is generated from the `prisma/orm` repository.",
     scope:
-      "This page lists the codes from the Prisma ORM commands, which start with `prisma contract`, " +
+      "This page lists the codes from the Kumo ORM commands, which start with `prisma contract`, " +
       "`prisma db`, `prisma migration`, and `prisma orm`, and the codes your app can raise at runtime, " +
       `including from extensions. Every other \`prisma\` command has its codes on the ${CLI_PAGE}.`,
     sharedCliNamespace:
       "One exception: some `CLI.*` codes come from the command-line layer that every `prisma` command " +
       "runs through, for its arguments, for loading `prisma.config.ts`, for prompts, and for consent. " +
-      `Those are on the ${CLI_PAGE} even when you ran a Prisma ORM command. ` +
+      `Those are on the ${CLI_PAGE} even when you ran a Kumo ORM command. ` +
       "`CLI.CONFIG_SECTION_INVALID` from `prisma contract emit` is one of them. " +
-      "When a Prisma ORM command raises one of these codes, its `docsUrl` still points to this page, " +
+      "When a Kumo ORM command raises one of these codes, its `docsUrl` still points to this page, " +
       "which has no entry for it, so the page opens at the top. " +
-      "The `CLI.*` codes on this page are the ones the Prisma ORM commands raise themselves. " +
+      "The `CLI.*` codes on this page are the ones the Kumo ORM commands raise themselves. " +
       "If a `CLI.*` code is not on this page, it is on the other.",
     frontmatter: `---
 title: Error reference
-description: The structured error codes of the Prisma ORM commands, runtime, and extensions, by namespace, with the condition that raises each one.
+description: The structured error codes of the Kumo ORM commands, runtime, and extensions, by namespace, with the condition that raises each one.
 url: /orm/reference/error-reference
-metaTitle: Prisma ORM error reference
-metaDescription: The structured error codes of the Prisma ORM commands, runtime, and extensions, by namespace, with the condition that raises each one.
+metaTitle: Kumo ORM error reference
+metaDescription: The structured error codes of the Kumo ORM commands, runtime, and extensions, by namespace, with the condition that raises each one.
 ---
 `,
   },
@@ -149,23 +149,23 @@ metaDescription: The structured error codes of the Prisma ORM commands, runtime,
       "When an error prints a `docsUrl`, that link opens the code's entry on this page. " +
       "This page is generated from the `prisma/prisma-cli` repository.",
     scope:
-      "This page lists the codes from every `prisma` command except the Prisma ORM ones. The codes " +
+      "This page lists the codes from every `prisma` command except the Kumo ORM ones. The codes " +
       "from `prisma contract`, `prisma db`, `prisma migration`, and `prisma orm`, and the codes your " +
       `app can raise at runtime, are on the ${ORM_PAGE}.`,
     sharedCliNamespace:
       "One exception: the `CLI.*` codes on this page come from the command-line layer that every " +
       "`prisma` command runs through, for its arguments, for loading `prisma.config.ts`, for prompts, " +
-      "and for consent. They are on this page even when you ran a Prisma ORM command. " +
+      "and for consent. They are on this page even when you ran a Kumo ORM command. " +
       "`CLI.CONFIG_SECTION_INVALID` from `prisma contract emit` is one of them. " +
-      `When a Prisma ORM command raises one of them, its \`docsUrl\` points to the ${ORM_PAGE} instead of this page. ` +
-      `The Prisma ORM commands also raise \`CLI.*\` codes of their own, and those are on the ${ORM_PAGE}. ` +
+      `When a Kumo ORM command raises one of them, its \`docsUrl\` points to the ${ORM_PAGE} instead of this page. ` +
+      `The Kumo ORM commands also raise \`CLI.*\` codes of their own, and those are on the ${ORM_PAGE}. ` +
       "If a `CLI.*` code is not on this page, it is on the other.",
     frontmatter: `---
 title: Error reference
-description: The structured error codes of the Prisma CLI platform commands, by namespace, with the condition that raises each one.
+description: The structured error codes of the Kumo CLI platform commands, by namespace, with the condition that raises each one.
 url: /cli/error-reference
-metaTitle: Error reference | Prisma CLI
-metaDescription: The structured error codes of the Prisma CLI platform commands, by namespace, with the condition that raises each one.
+metaTitle: Error reference | Kumo CLI
+metaDescription: The structured error codes of the Kumo CLI platform commands, by namespace, with the condition that raises each one.
 ---
 `,
   },

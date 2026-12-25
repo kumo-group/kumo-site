@@ -12,7 +12,7 @@ import {
 import { TableScrollRegion } from "./table-scroll-region";
 
 export type CompareTableRow = {
-  /** Omit on choose tables: those are competitor | Prisma columns only. */
+  /** Omit on choose tables: those are competitor | Kumo columns only. */
   label?: string;
   cells: readonly ReactNode[];
 };

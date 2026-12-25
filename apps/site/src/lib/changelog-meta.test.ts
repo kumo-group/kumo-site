@@ -9,11 +9,11 @@ import {
 } from "./changelog-meta";
 
 test("an entry belongs to every product area its tags name", () => {
-  assert.deepEqual(categoriesForTags(["Prisma", "Prisma Compute", "Prisma Postgres"]), [
+  assert.deepEqual(categoriesForTags(["Kumo", "Kumo Compute", "Kumo Postgres"]), [
     "compute",
     "postgres",
   ]);
-  assert.deepEqual(categoriesForTags(["Prisma ORM", "Prisma Postgres", "Prisma Studio"]), [
+  assert.deepEqual(categoriesForTags(["Kumo ORM", "Kumo Postgres", "Kumo Studio"]), [
     "studio",
     "postgres",
     "orm",
@@ -21,15 +21,15 @@ test("an entry belongs to every product area its tags name", () => {
 });
 
 test("the most specific area comes first", () => {
-  assert.equal(categoriesForTags(["Prisma ORM", "Prisma Postgres"])[0], "postgres");
-  assert.equal(categoriesForTags(["Prisma Postgres", "Prisma Compute"])[0], "compute");
+  assert.equal(categoriesForTags(["Kumo ORM", "Kumo Postgres"])[0], "postgres");
+  assert.equal(categoriesForTags(["Kumo Postgres", "Kumo Compute"])[0], "compute");
   assert.equal(categoriesForTags(["Accelerate", "Pulse"])[0], "postgres");
 });
 
 test("tags that name no product are platform-wide", () => {
-  assert.deepEqual(categoriesForTags(["Prisma", "REST API"]), ["platform"]);
+  assert.deepEqual(categoriesForTags(["Kumo", "REST API"]), ["platform"]);
   // "Platform" contains "orm"; it must not read as an ORM tag.
-  assert.deepEqual(categoriesForTags(["Prisma Compute", "Platform"]), ["compute"]);
+  assert.deepEqual(categoriesForTags(["Kumo Compute", "Platform"]), ["compute"]);
   assert.deepEqual(categoriesForTags(["Platform"]), ["platform"]);
   assert.deepEqual(categoriesForTags(), ["platform"]);
   assert.deepEqual(categoriesForTags(["MCP"]), ["platform"]);
@@ -47,20 +47,20 @@ test("products always display as Compute, Postgres, ORM, Studio", () => {
 });
 
 test("ORM release titles split into a title and a version", () => {
-  assert.deepEqual(splitReleaseTitle("Prisma ORM v6.15.0: AI guardrails prevent database resets"), {
+  assert.deepEqual(splitReleaseTitle("Kumo ORM v6.15.0: AI guardrails prevent database resets"), {
     title: "AI guardrails prevent database resets",
     ormVersion: "6.15.0",
   });
-  assert.deepEqual(splitReleaseTitle("Prisma ORM v7.3.0: fast and small query compilers"), {
+  assert.deepEqual(splitReleaseTitle("Kumo ORM v7.3.0: fast and small query compilers"), {
     title: "Fast and small query compilers",
     ormVersion: "7.3.0",
   });
   assert.equal(
-    splitReleaseTitle("Prisma ORM v6.18.0: prisma init now creates prisma.config.ts").title,
+    splitReleaseTitle("Kumo ORM v6.18.0: prisma init now creates prisma.config.ts").title,
     "prisma init now creates prisma.config.ts",
   );
-  assert.deepEqual(splitReleaseTitle("Prisma Compute is now generally available"), {
-    title: "Prisma Compute is now generally available",
+  assert.deepEqual(splitReleaseTitle("Kumo Compute is now generally available"), {
+    title: "Kumo Compute is now generally available",
   });
 });
 

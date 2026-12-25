@@ -19,11 +19,11 @@ import {
 
 export const metadata = {
   ...createPageMetadata({
-    title: "HIPAA compliant database and app hosting for healthcare | Prisma",
+    title: "HIPAA compliant database and app hosting for healthcare | Kumo",
     description:
       "Managed Postgres and app hosting for clinics and healthcare apps, from $129 a month. We sign a BAA with you on the Business plan to keep patient data safe.",
     path: HIPAA_PATH,
-    ogKicker: "Prisma Postgres and Compute",
+    ogKicker: "Kumo Postgres and Compute",
     ogAccent: "yellow" as const,
   }),
 };
@@ -34,7 +34,7 @@ export const metadata = {
 const faqStructuredData = createFaqStructuredData(
   HIPAA_PATH,
   HIPAA_FAQ.map(({ question, answer }) => ({ question, answer })),
-  "Prisma Postgres HIPAA FAQ",
+  "Kumo Postgres HIPAA FAQ",
 );
 
 // WebPage + BreadcrumbList, Product (Business offer) and Organization — the
@@ -51,7 +51,7 @@ function buildStructuredData() {
       "@type": "WebPage",
       "@id": url,
       url,
-      name: "HIPAA compliant database and app hosting | Prisma",
+      name: "HIPAA compliant database and app hosting | Kumo",
       dateModified: HIPAA_LAST_MODIFIED,
       about: { "@id": `${base}/postgres#product` },
       publisher: { "@id": `${base}/#organization` },
@@ -61,7 +61,7 @@ function buildStructuredData() {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Prisma Postgres",
+            name: "Kumo Postgres",
             item: `${base}/postgres`,
           },
           {
@@ -77,7 +77,7 @@ function buildStructuredData() {
       "@context": "https://schema.org",
       "@type": "Product",
       "@id": `${base}/postgres#product`,
-      name: "Prisma Postgres",
+      name: "Kumo Postgres",
       category: "Managed PostgreSQL database",
       // Google's Product rich result needs an image and an Offer-level price
       // (Search Console, 16 to 22 Nov 2026). The listing image is the one the
@@ -86,7 +86,7 @@ function buildStructuredData() {
       image: `${base}/listings/postgres.png`,
       brand: { "@id": `${base}/#organization` },
       description:
-        "Managed Postgres with HIPAA support and a signed Business Associate Agreement on the Business plan, covering databases and apps hosted on Prisma Compute.",
+        "Managed Postgres with HIPAA support and a signed Business Associate Agreement on the Business plan, covering databases and apps hosted on Kumo Compute.",
       offers: {
         "@type": "Offer",
         name: "Business plan",
@@ -106,7 +106,7 @@ function buildStructuredData() {
       "@context": "https://schema.org",
       "@type": "Organization",
       "@id": `${base}/#organization`,
-      name: "Prisma",
+      name: "Kumo",
       url: base,
       logo: `@prisma-docs/ui/assets/brand/logo/full-color.svg`,
       sameAs: ["https://github.com/prisma", "https://x.com/prisma"],

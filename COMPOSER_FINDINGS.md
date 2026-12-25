@@ -1,4 +1,4 @@
-# Composer and Compute findings from porting Prisma Web
+# Composer and Compute findings from porting Kumo Web
 
 Latest verified status, 25 October: code source `40a69269a` passed all checks,
 five Vercel previews, Compute deployment and live cache/smoke validation with
@@ -17,8 +17,8 @@ Compute/Cloudflare, with overlapping run ranges. The large earlier advantage
 over the live production homepage includes application changes that benefit
 both hosts; it must not be interpreted as a hosting-only advantage.
 
-Recorded on 12 October 2026. Tested with Composer and the Prisma Cloud target
-0.29.1, Prisma CLI 8.0.0-rc.22, Next.js 16.3.4, pnpm 12.3.4, and Bun 1.4.3.
+Recorded on 12 October 2026. Tested with Composer and the Kumo Cloud target
+0.29.1, Kumo CLI 8.0.0-rc.22, Next.js 16.3.4, pnpm 12.3.4, and Bun 1.4.3.
 The target constraints are 1 GB memory and 1 GB files per Compute service.
 These observations describe local tests; production workspace deployment is a
 separate follow-up. The setup and reproduction commands are in [COMPOSER.md](COMPOSER.md).
@@ -337,7 +337,7 @@ Vercel's OSS dev router is useful reference material, but is coupled to its dev
 server and filesystem orchestration; it is not a drop-in Fetch/Compute gateway.
 
 The library replaces the former handwritten gateway router/proxy in this PR.
-Its core and Vercel adapter are independent of Prisma website names, Composer,
+Its core and Vercel adapter are independent of Kumo website names, Composer,
 and Next.js. `composer/gateway/config.ts` supplies the five website definitions;
 `composer/gateway/server.ts` is a 22-line runtime that binds their origins.
 The published-style package has JS/declaration exports, a standalone build,
@@ -459,7 +459,7 @@ The Console project-create screenshot showed the `prisma` GitHub account but
 only nine loaded repositories, with no match for `web`. Inspection of the
 Console picker source (`RepoPickerBody` in the control-plane repository) showed
 that its search filters loaded repositories by name; it does not search all of
-GitHub. The likely first check is repository access in the workspace's Prisma
+GitHub. The likely first check is repository access in the workspace's Kumo
 GitHub App installation: use **Add account**, choose the organization, and
 include `prisma/web` in its selected repositories, then refresh the picker.
 If more pages are available, **Load more** is also needed because the search
@@ -468,7 +468,7 @@ access was not changed during this investigation; the CLI token could not list
 organization installations without the `admin:org` scope.
 
 Connecting the repository enables GitHub OIDC authentication, but deploys still
-require the Prisma deploy workflow. The Console can propose that workflow in a
+require the Kumo deploy workflow. The Console can propose that workflow in a
 PR. Its build command must be `pnpm composer:build`, with the repo's pinned pnpm,
 Node, and Bun available; the existing root `build` script retains Vercel mode.
 The Composer setup was still on `codex/web-composer` in open PR #8458, so a first
@@ -484,7 +484,7 @@ access from an empty search, and offer an existing Composer build-command
 choice when proposing the deployment workflow.
 
 References: [GitHub App repository access](https://docs.github.com/en/apps/using-github-apps/reviewing-and-modifying-installed-github-apps)
-and [Prisma deploy on push](https://www.prisma.io/docs/compute/deploy-on-push).
+and [Kumo deploy on push](https://www.prisma.io/docs/compute/deploy-on-push).
 
 ## Connected GitHub deployment setup — 13 October 2026
 
@@ -557,9 +557,9 @@ not excluded.
 
 The [second cloud attempt](https://github.com/prisma/web/actions/runs/38430380305)
 passed OIDC, build and credential preflight. Five services deployed, but blog
-failed in Alchemy before upload: `Prisma deployment artifact exceeds the
+failed in Alchemy before upload: `Kumo deployment artifact exceeds the
 268435456 byte upload safety limit`. This is a separate hard 256 MiB archive
-limit in `alchemy` 2.0.0-beta.78's `Prisma/Deployment.ts`; its validation does not
+limit in `alchemy` 2.0.0-beta.78's `Kumo/Deployment.ts`; its validation does not
 permit raising the limit. The 1 GB expanded filesystem guard alone therefore
 did not establish deployability.
 
@@ -678,15 +678,15 @@ unchanged services because these two guides are excluded from push triggers.
 
 ## Ownership of the upload cap — 14 October 2026
 
-The 256 MiB cap belongs to the **Prisma-specific provider inside Alchemy**,
+The 256 MiB cap belongs to the **Kumo-specific provider inside Alchemy**,
 not to a generic Alchemy engine limit. In the installed 2.0.0-beta.78 release,
-`Prisma/Deployment.ts` defines `MAX_DEPLOYMENT_ARTIFACT_BYTES` as
+`Kumo/Deployment.ts` defines `MAX_DEPLOYMENT_ARTIFACT_BYTES` as
 `256 * 1024 * 1024`. The same constant remains in
-[current upstream source](https://github.com/alchemy-run/alchemy/blob/1c1461cb8dad6c24a4824f36cb58b10cc3c5b7d1/packages/alchemy/src/Prisma/Deployment.ts#L46).
+[current upstream source](https://github.com/alchemy-run/alchemy/blob/1c1461cb8dad6c24a4824f36cb58b10cc3c5b7d1/packages/alchemy/src/Kumo/Deployment.ts#L46).
 It governs file inspection, byte-array validation and the final upload guard.
 The validation helper's `maxBytes` argument can lower the limit, but explicitly
 rejects a higher value; deployment properties expose no override. An upstream
-[regression test](https://github.com/alchemy-run/alchemy/blob/1c1461cb8dad6c24a4824f36cb58b10cc3c5b7d1/packages/alchemy/test/Prisma/Deployment.test.ts#L140)
+[regression test](https://github.com/alchemy-run/alchemy/blob/1c1461cb8dad6c24a4824f36cb58b10cc3c5b7d1/packages/alchemy/test/Kumo/Deployment.test.ts#L140)
 also enforces that restriction. Updating Alchemy alone does not currently
 remove it.
 
@@ -698,14 +698,14 @@ not receive the artifact bytes or apply this 256 MiB check. Foundry's actual
 upload/extraction limits still need confirmation or a live test.
 
 The provider's file-backed hash and upload already stream in 64 KiB chunks.
-The separate Composer Prisma Cloud packager remains memory-proportional to the
+The separate Composer Kumo Cloud packager remains memory-proportional to the
 artifact: it reads every file into a buffer, concatenates the tar and calls
 `gzipSync`. This is present in both the installed release and
 [current Composer source](https://github.com/prisma/composer/blob/90a30381fb37bc204bcd003358c8bec28bec8d69/packages/1-prisma-cloud/0-lowering/lowering/src/compute/artifact.ts#L199).
 Raising the provider cap does not solve that deployment-machine memory peak.
 
 **Path to removing the workaround:** establish the platform's compressed and
-expanded limits; align the Prisma provider's cap with the supported upload
+expanded limits; align the Kumo provider's cap with the supported upload
 limit; stream Composer's deterministic tar/gzip packaging to a temporary file;
 then deploy a real artifact above 256 MiB and verify extraction, readiness,
 original media bytes and memory. Preserve the Compute filesystem guard
@@ -765,12 +765,12 @@ The constant was introduced by **Aman Varshney (`AmanVarshney01`)** in
 dated 10 July 2026 and titled `feat(prisma): harden management api provider`.
 This is a pre-squash commit in
 [Alchemy PR #416](https://github.com/alchemy-run/alchemy/pull/416), the original
-Prisma provider PR, merged by Sam Goodwin on 29 July 2026. The squash commit
+Kumo provider PR, merged by Sam Goodwin on 29 July 2026. The squash commit
 `92f9b3a` shows the same constant, but the earlier commit identifies when it
 was actually added.
 
 The original addition is at
-[Deployment.ts line 49](https://github.com/alchemy-run/alchemy/blob/74ff76499f4e64d7241d6aa5f6ef040d57378949/packages/alchemy/src/Prisma/Deployment.ts#L49).
+[Deployment.ts line 49](https://github.com/alchemy-run/alchemy/blob/74ff76499f4e64d7241d6aa5f6ef040d57378949/packages/alchemy/src/Kumo/Deployment.ts#L49).
 It also adds the validation that refuses a higher `maxBytes` and the final
 upload guard. The immediately preceding `ComputeVersion.ts` upload code reads
 the artifact into memory and has no equivalent size guard. This was therefore
@@ -792,7 +792,7 @@ authenticated origin bridge, preserving headers, redirects, streaming and media
 ranges. Its runtime entrypoint is 27 lines. No routing-plan file is generated.
 
 The actual `module.ts` graph has ten services, eighteen HTTP ports and nine
-authored connections. The published Prisma Cloud topology exporter produces
+authored connections. The published Kumo Cloud topology exporter produces
 nine `communication` edges with no style. Passing that payload to Console's
 actual `publicServices()` selects only `gateway`, so the intended map is
 Internet → gateway → five websites / four media shards. The committed regression
@@ -802,10 +802,10 @@ communication edge. This changes the declared topology, not direct reachability.
 
 The stable Composer release `0.30.0` was published on 15 October, before the HTTP
 merge. The feature is available in the published **`0.30.0-dev.9`** build from
-16 October. Both SDK dependencies and Prisma's transitive Composer CLI are
+16 October. Both SDK dependencies and Kumo's transitive Composer CLI are
 pinned to that exact build. A pnpm override is necessary because the existing
-Prisma CLI `8.0.0-rc.22` otherwise installs Composer CLI `0.29.1`. Both CLI builds
-use CLI engine `0.7.0`; the Prisma CLI version itself is unchanged. Exact
+Kumo CLI `8.0.0-rc.22` otherwise installs Composer CLI `0.29.1`. Both CLI builds
+use CLI engine `0.7.0`; the Kumo CLI version itself is unchanged. Exact
 minimum-release-age exclusions cover the three deliberately selected Composer
 packages. Move these pins together to a stable release once it contains HTTP.
 The existing `capnp-es` TypeScript 7 peer warning is unchanged by this upgrade.
@@ -827,7 +827,7 @@ layout, limits its memory samples to this checkout's Web services, and requires
 all ten processes to be present. A public process-inspection API would avoid
 coupling memory checks to internal state files. Also, although the selected
 Composer CLI advertises `dev url` and `dev stop`, `prisma dev url gateway --json`
-through Prisma CLI `8.0.0-rc.22` was parsed as the parent `dev` command and failed
+through Kumo CLI `8.0.0-rc.22` was parsed as the parent `dev` command and failed
 with `CLI.INVALID_ARGUMENTS` (too many arguments). The main `dev` command works;
 the public SDK's `devStop()` successfully stopped the detached stack. Improve
 CLI-family compatibility checks or ship a documented version matrix so matching
@@ -1097,7 +1097,7 @@ from Cloudflare caching; the precise service replacement cause is not establishe
 
 An attempt to reattach the existing hostname through
 `POST /v1/services/{serviceId}/domains` was rejected with HTTP 400 because the
-Prisma DNS verifier cannot see a CNAME behind Cloudflare's proxied DNS. No domain
+Kumo DNS verifier cannot see a CNAME behind Cloudflare's proxied DNS. No domain
 was created by that attempt, and no Cloudflare settings were changed. The user
 must temporarily expose the CNAME using DNS-only mode so it can be reattached,
 then restore proxying. The local CLI also rejects preview-domain commands before

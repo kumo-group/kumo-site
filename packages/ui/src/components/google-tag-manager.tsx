@@ -2,7 +2,7 @@ import * as React from "react";
 import type { SiteSection } from "../lib/analytics";
 import { STORED_CONSENT_STATUS_JS } from "../lib/consent";
 
-// Public, client-side container ID (Prisma Main › prisma.io).
+// Public, client-side container ID (Kumo Main › prisma.io).
 const GTM_CONTAINER_ID = "GTM-KRTRXXQ6";
 
 type GoogleTagManagerProps = {

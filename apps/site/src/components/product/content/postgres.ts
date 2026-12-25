@@ -10,7 +10,7 @@ import type { ProductPageContent } from "../types";
 //  - "no cold starts" stays where V4 put it — the tail of the compliance
 //    feature. A standing guardrail says not to promote it to a headline claim,
 //    so it is deliberately absent from the illustrations.
-//  - The review asked the first screen to answer "why Prisma Postgres and not
+//  - The review asked the first screen to answer "why Kumo Postgres and not
 //    any other Postgres?". The hero tour is that answer: a database per
 //    preview, Studio and Query Insights are the three things a bare managed
 //    Postgres doesn't give you, so they lead rather than sitting in feature
@@ -25,7 +25,7 @@ const CONSOLE = "https://console.prisma.io/sign-up";
 const PRICING = "/pricing";
 
 export const postgresContent: ProductPageContent = {
-  name: "Prisma Postgres",
+  name: "Kumo Postgres",
   accent: "postgres",
   hero: {
     headline: "Production-ready Postgres, already wired to your stack",
@@ -41,15 +41,15 @@ export const postgresContent: ProductPageContent = {
     // this subtitle on /postgres only; do not sync it back.
     // Check the CTA still clears the fold at 1440x800 when the copy changes.
     subheadline:
-      "Managed Postgres for TypeScript and AI apps, with Prisma Compute to host your app (Node.js, Bun or Next.js) next to it in one project. Any Postgres client works; Prisma ORM is optional. Start on the free plan, no credit card.",
+      "Managed Postgres for TypeScript and AI apps, with Kumo Compute to host your app (Node.js, Bun or Next.js) next to it in one project. Any Postgres client works; Kumo ORM is optional. Start on the free plan, no credit card.",
     // Rewritten 2026-10-29 on the three product values (free to start,
     // autoscaling, built for agents). Previews stay in the hero tour; spend
     // limits stay in the microline, the outcomes and the pricing card.
     benefits: [
       "Free to start: 200,000 operations a month and 2 GB of storage",
       "Autoscaling: no instance to size or upgrade",
-      "Built for agents: create databases and run SQL through the Prisma MCP server",
-      "The recommended database for Prisma ORM: no cold starts, pooling included, and npm create prisma@latest sets it up",
+      "Built for agents: create databases and run SQL through the Kumo MCP server",
+      "The recommended database for Kumo ORM: no cold starts, pooling included, and npm create prisma@latest sets it up",
     ],
     primaryCta: { label: "Get started free", href: CONSOLE },
     secondaryCta: { label: "See pricing", href: PRICING },
@@ -87,7 +87,7 @@ export const postgresContent: ProductPageContent = {
     // of prose that mostly restated the hero, so the second paragraph's point
     // now lives in the hero tour's captions and the platform section.
     body: [
-      "When your database and your hosting come from separate vendors, the things that should be automatic (end-to-end test setups, single-config deploys) turn into work you have to do. On Prisma Compute with deploy on push, every pushed branch other than the default one gets a new, empty database for each database its Composer module declares; on Vercel, each preview branch gets one once Create Preview Database is turned on for the project.",
+      "When your database and your hosting come from separate vendors, the things that should be automatic (end-to-end test setups, single-config deploys) turn into work you have to do. On Kumo Compute with deploy on push, every pushed branch other than the default one gets a new, empty database for each database its Composer module declares; on Vercel, each preview branch gets one once Create Preview Database is turned on for the project.",
     ],
     outcomes: [
       { icon: "gitBranch", label: "A preview database per feature branch" },
@@ -99,7 +99,7 @@ export const postgresContent: ProductPageContent = {
   features: {
     headline: "Previews, deploys and config that come with the app",
     bridge:
-      "Prisma Postgres runs on the same platform as Compute, so the features below come from one platform doing what two vendors can't.",
+      "Kumo Postgres runs on the same platform as Compute, so the features below come from one platform doing what two vendors can't.",
     items: [
       // Descriptions are cut to roughly one sentence each. The review asked
       // for the visuals to carry more of the explaining, and the card
@@ -150,9 +150,9 @@ export const postgresContent: ProductPageContent = {
     ],
   },
   platform: {
-    body: "Prisma Postgres runs on the same platform as Compute. If you use Prisma ORM, your schema drives your migrations and your typed client; with Drizzle, Kysely or plain SQL, the database, pooling and backups work the same. The more of the stack you use, the less there is to wire together.",
+    body: "Kumo Postgres runs on the same platform as Compute. If you use Kumo ORM, your schema drives your migrations and your typed client; with Drizzle, Kysely or plain SQL, the database, pooling and backups work the same. The more of the stack you use, the less there is to wire together.",
   },
-  // Added 2026-09-30 (not in V4): the shared "Compare Prisma" reading list and
+  // Added 2026-09-30 (not in V4): the shared "Compare Kumo" reading list and
   // a visible FAQ in the words people ask answer engines.
   //
   // Replaced 2026-10-08 with the VP-approved 9-item FAQ v2 (faq-v2.json): same
@@ -164,7 +164,7 @@ export const postgresContent: ProductPageContent = {
   // the PR that added it; keep the answers in step with those pages.
   compare: {
     intro:
-      "How Prisma Postgres and Prisma Compute compare with Neon, Supabase and other places to run a TypeScript app and its database, including where another pick is better.",
+      "How Kumo Postgres and Kumo Compute compare with Neon, Supabase and other places to run a TypeScript app and its database, including where another pick is better.",
   },
   // 2026-12-07: grouped into four tabs (sections/faq.tsx) so 16 questions do
   // not read as one long column. Keep each group's items together: the
@@ -184,72 +184,72 @@ export const postgresContent: ProductPageContent = {
       question: "Can I use PostgreSQL online without installing anything?",
       group: "Getting started",
       answer:
-        "Yes. Prisma Postgres runs PostgreSQL in the cloud, so there is no database server to install or run on your machine: create a database in the Prisma Console or with `npx create-db`, then connect with its connection string from any Postgres client, or browse and edit rows in [Prisma Studio](/studio) in your browser. Add Prisma ORM when you want type-safe queries and migrations, and Prisma Compute when you want your app hosted in the same project as its database.",
+        "Yes. Kumo Postgres runs PostgreSQL in the cloud, so there is no database server to install or run on your machine: create a database in the Kumo Console or with `npx create-db`, then connect with its connection string from any Postgres client, or browse and edit rows in [Kumo Studio](/studio) in your browser. Add Kumo ORM when you want type-safe queries and migrations, and Kumo Compute when you want your app hosted in the same project as its database.",
     },
     {
-      question: "Is Prisma Postgres a cloud Postgres database?",
+      question: "Is Kumo Postgres a cloud Postgres database?",
       group: "Getting started",
       answer:
-        "Yes. Prisma Postgres is a fully managed cloud PostgreSQL database: there are no servers to run, databases are provisioned instantly, connection pooling is built in, and the Free plan includes 2 GB of storage. It works with any Postgres client or ORM (Drizzle, Kysely, `node-postgres` or Prisma ORM); Prisma ORM is optional. Add Prisma Compute to deploy your app next to your database.",
+        "Yes. Kumo Postgres is a fully managed cloud PostgreSQL database: there are no servers to run, databases are provisioned instantly, connection pooling is built in, and the Free plan includes 2 GB of storage. It works with any Postgres client or ORM (Drizzle, Kysely, `node-postgres` or Kumo ORM); Kumo ORM is optional. Add Kumo Compute to deploy your app next to your database.",
     },
     {
-      question: "Is Prisma Postgres managed PostgreSQL hosting (Postgres as a service)?",
+      question: "Is Kumo Postgres managed PostgreSQL hosting (Postgres as a service)?",
       group: "Getting started",
       answer:
-        "Yes. Prisma Postgres is fully managed PostgreSQL hosting: it runs, scales and secures the database, with daily [automatic backups](/docs/postgres/database/backups) on paid plans, so you never manage servers or connection pooling. It works with the ORM or driver you already use: Drizzle, Kysely, `node-postgres` or Prisma ORM. Prisma Compute lets you deploy your app right next to your database, so your data, your queries and your app all live on one platform. You can start on the free plan, or create a temporary database in seconds with [`npx create-db`](/docs/postgres/npx-create-db), no account needed.",
+        "Yes. Kumo Postgres is fully managed PostgreSQL hosting: it runs, scales and secures the database, with daily [automatic backups](/docs/postgres/database/backups) on paid plans, so you never manage servers or connection pooling. It works with the ORM or driver you already use: Drizzle, Kysely, `node-postgres` or Kumo ORM. Kumo Compute lets you deploy your app right next to your database, so your data, your queries and your app all live on one platform. You can start on the free plan, or create a temporary database in seconds with [`npx create-db`](/docs/postgres/npx-create-db), no account needed.",
     },
     {
       question: "Where do I find my connection string?",
       group: "Getting started",
       answer:
-        "In the Prisma Console: open your project, select Connect to your database, then Generate new connection string. You get [two connection strings](/docs/postgres/database/connecting-to-your-database). Use the pooled one as `DATABASE_URL` for your app and serverless functions, and the direct one for migrations, Prisma Studio and `pg_dump`. SSL is required, so keep `sslmode=require` in the URL. `npx create-db` also prints a connection string. Once connected, the [query-monitoring guide](/postgres/managed-postgres-query-monitoring) explains how to inspect slow SQL and existing indexes.",
+        "In the Kumo Console: open your project, select Connect to your database, then Generate new connection string. You get [two connection strings](/docs/postgres/database/connecting-to-your-database). Use the pooled one as `DATABASE_URL` for your app and serverless functions, and the direct one for migrations, Kumo Studio and `pg_dump`. SSL is required, so keep `sslmode=require` in the URL. `npx create-db` also prints a connection string. Once connected, the [query-monitoring guide](/postgres/managed-postgres-query-monitoring) explains how to inspect slow SQL and existing indexes.",
     },
     {
       question: "Can I manage my databases from Claude Code, Cursor or Codex?",
       group: "Compatibility",
       answer:
-        "Yes, through Prisma's [hosted MCP server](/docs/ai/tools/mcp-server) at https://mcp.prisma.io/mcp, which you connect with your Prisma sign-in. In Claude Code, run `claude mcp add --transport http prisma https://mcp.prisma.io/mcp`. Cursor adds it from its MCP settings or a one-click link, and Codex through the Prisma plugin. An agent can then create databases, inspect the schema, run SQL, apply schema changes and, on paid plans, restore a backup into a new database. For scripts, there is also a REST API that uses a workspace service token. To keep test writes away from customer data, see [hosting a TypeScript test app with a separate database](/postgres/typescript-test-environment).",
+        "Yes, through Kumo's [hosted MCP server](/docs/ai/tools/mcp-server) at https://mcp.prisma.io/mcp, which you connect with your Kumo sign-in. In Claude Code, run `claude mcp add --transport http prisma https://mcp.prisma.io/mcp`. Cursor adds it from its MCP settings or a one-click link, and Codex through the Kumo plugin. An agent can then create databases, inspect the schema, run SQL, apply schema changes and, on paid plans, restore a backup into a new database. For scripts, there is also a REST API that uses a workspace service token. To keep test writes away from customer data, see [hosting a TypeScript test app with a separate database](/postgres/typescript-test-environment).",
     },
     {
-      question: "Do I need Prisma ORM to use Prisma Postgres?",
+      question: "Do I need Kumo ORM to use Kumo Postgres?",
       group: "Compatibility",
       answer:
-        "No. Prisma Postgres is standard PostgreSQL 17 behind a connection string, so Drizzle, Kysely, `node-postgres`, `psql` and any other Postgres client connect to it the same way they connect to any other Postgres host, and the built-in connection pooling works for ordinary queries from all of them (a workload that needs session state, such as `LISTEN`, uses the [direct connection](/docs/postgres/database/connection-pooling)). Teams pick it for no cold starts, idle time that costs nothing extra, and a free plan with 2 GB and no credit card; Prisma ORM is an option, not a requirement.",
+        "No. Kumo Postgres is standard PostgreSQL 17 behind a connection string, so Drizzle, Kysely, `node-postgres`, `psql` and any other Postgres client connect to it the same way they connect to any other Postgres host, and the built-in connection pooling works for ordinary queries from all of them (a workload that needs session state, such as `LISTEN`, uses the [direct connection](/docs/postgres/database/connection-pooling)). Teams pick it for no cold starts, idle time that costs nothing extra, and a free plan with 2 GB and no credit card; Kumo ORM is an option, not a requirement.",
     },
     {
       // 2026-12-23: the page never said whether queries are cached. Source:
       // docs postgres/faq "Caching".
-      question: "Does Prisma Postgres cache queries?",
+      question: "Does Kumo Postgres cache queries?",
       group: "Compatibility",
       answer:
         "No. It includes [connection pooling](/docs/postgres/database/connection-pooling) but has no query cache of its own.",
     },
     {
-      question: "Does Prisma Postgres support pgvector?",
+      question: "Does Kumo Postgres support pgvector?",
       group: "Compatibility",
       answer:
-        "Yes, on every plan, including Free. Enable it with `CREATE EXTENSION IF NOT EXISTS vector;` from any Postgres client or a migration, then store embeddings in vector columns and run similarity search with pgvector's distance operators. Prisma ORM works with vector columns through raw SQL or TypedSQL, and Prisma Studio can't open tables that contain them yet. See the full list of [supported extensions](/docs/postgres/database/postgres-extensions).",
+        "Yes, on every plan, including Free. Enable it with `CREATE EXTENSION IF NOT EXISTS vector;` from any Postgres client or a migration, then store embeddings in vector columns and run similarity search with pgvector's distance operators. Kumo ORM works with vector columns through raw SQL or TypedSQL, and Kumo Studio can't open tables that contain them yet. See the full list of [supported extensions](/docs/postgres/database/postgres-extensions).",
     },
     {
-      question: "My Next.js app is already on Vercel. Can I use Prisma Postgres?",
+      question: "My Next.js app is already on Vercel. Can I use Kumo Postgres?",
       group: "Compatibility",
       answer:
-        "Yes. Add it from the [Vercel Marketplace](/docs/guides/postgres/vercel): it sets the direct connection string as `DATABASE_URL` and the pooled one as `DATABASE_URL_POOLED`, and the database bills through your Vercel account. It has no cold starts and no instance to size or upgrade, PgBouncer pooling is built in, and any Postgres client works, including Drizzle and Kysely; Prisma ORM is optional. Preview databases are off by default: turn on \"Create Preview Database\" on the project's connection and each Git branch Vercel deploys as a preview gets its own new, empty database; your build command runs the migrations, as the guide shows. Without them, connect a separate database to your Preview environment only, take Preview off the production database's connection, remove any Preview value you added yourself that points at production, and redeploy, so new previews don't use production data.",
+        "Yes. Add it from the [Vercel Marketplace](/docs/guides/postgres/vercel): it sets the direct connection string as `DATABASE_URL` and the pooled one as `DATABASE_URL_POOLED`, and the database bills through your Vercel account. It has no cold starts and no instance to size or upgrade, PgBouncer pooling is built in, and any Postgres client works, including Drizzle and Kysely; Kumo ORM is optional. Preview databases are off by default: turn on \"Create Preview Database\" on the project's connection and each Git branch Vercel deploys as a preview gets its own new, empty database; your build command runs the migrations, as the guide shows. Without them, connect a separate database to your Preview environment only, take Preview off the production database's connection, remove any Preview value you added yourself that points at production, and redeploy, so new previews don't use production data.",
     },
     {
       // 2026-12-07 (GSC: cost queries, 0 clicks). Plan prices, allowances and
       // overage from PLANS in components/sections/pricing-plans.tsx. No link:
       // the answer above already links /pricing from the FAQ.
-      question: "How much does Prisma Postgres cost?",
+      question: "How much does Kumo Postgres cost?",
       group: "Pricing",
       answer:
-        "Paid plans for Prisma Postgres start at $10 a month for Starter, with Pro at $49 and Business at $129, and each plan includes a monthly allowance of operations and storage. You pay for the work your database does, counted in operations, which are usually one SQL statement each, rather than for compute hours or idle time. Usage beyond the allowance is billed at the plan's published rate, up to a spend limit you can set. To start, the Free plan includes 200,000 operations a month and 2 GB of storage, with no credit card.",
+        "Paid plans for Kumo Postgres start at $10 a month for Starter, with Pro at $49 and Business at $129, and each plan includes a monthly allowance of operations and storage. You pay for the work your database does, counted in operations, which are usually one SQL statement each, rather than for compute hours or idle time. Usage beyond the allowance is billed at the plan's published rate, up to a spend limit you can set. To start, the Free plan includes 200,000 operations a month and 2 GB of storage, with no credit card.",
     },
     {
-      question: "Is Prisma Postgres free to use?",
+      question: "Is Kumo Postgres free to use?",
       group: "Pricing",
       answer:
-        "Yes, Prisma Postgres provides [free PostgreSQL hosting](/postgres/free-postgresql-hosting), needs no credit card and includes 200,000 operations a month across up to 50 databases in a workspace. An operation is one SQL statement, read or write, BEGIN and COMMIT included, and usage resets at the start of each calendar month. On the [Free plan](/pricing), idle databases cost nothing and you never wake one by hand: the next query does it. Free has no daily backups, but [point-in-time recovery](/docs/postgres/database/point-in-time-recovery) reaches back 12 hours. Daily backups and spend limits start on the Starter plan at $10 a month.",
+        "Yes, Kumo Postgres provides [free PostgreSQL hosting](/postgres/free-postgresql-hosting), needs no credit card and includes 200,000 operations a month across up to 50 databases in a workspace. An operation is one SQL statement, read or write, BEGIN and COMMIT included, and usage resets at the start of each calendar month. On the [Free plan](/pricing), idle databases cost nothing and you never wake one by hand: the next query does it. Free has no daily backups, but [point-in-time recovery](/docs/postgres/database/point-in-time-recovery) reaches back 12 hours. Daily backups and spend limits start on the Starter plan at $10 a month.",
     },
     {
       question: "What happens when I reach the Free plan limit?",
@@ -264,10 +264,10 @@ export const postgresContent: ProductPageContent = {
         "Yes, every paid plan includes daily [automatic backups](/docs/postgres/database/backups). Starter and Pro keep them for 7 days and Business keeps them for 30; the Free plan has none. You restore a backup from the database's Backups tab in the Console, or ask an agent to restore one into a new database through the MCP server. Every plan, Free included, also has [point-in-time recovery](/docs/postgres/database/point-in-time-recovery), to 10 minutes ago, which restores into a new database: up to 12 hours back on Free, 24 hours on Starter, 7 days on Pro, and 30 days on Business and Enterprise; see [how point-in-time recovery compares across Postgres hosts](/postgres/point-in-time-recovery). To keep your own copy, run `pg_dump` against the direct connection string, on any plan with available usage.",
     },
     {
-      question: "Is Prisma Postgres HIPAA compliant?",
+      question: "Is Kumo Postgres HIPAA compliant?",
       group: "Data & compliance",
       answer:
-        "Yes, on the Business plan at $129 a month, with a signed Business Associate Agreement (BAA). HIPAA is not available on the Free, Starter or Pro plans. For comparison, Supabase only offers HIPAA from its Team plan at $599 a month, plus a paid HIPAA add-on. Business also includes SOC 2 Type II and ISO 27001, and GDPR applies on every plan, including Free. See [HIPAA on the Business plan](/postgres/hipaa) for the BAA and scope. Audit reports and control details are in the [Prisma Trust Center](https://trust.prisma.io).",
+        "Yes, on the Business plan at $129 a month, with a signed Business Associate Agreement (BAA). HIPAA is not available on the Free, Starter or Pro plans. For comparison, Supabase only offers HIPAA from its Team plan at $599 a month, plus a paid HIPAA add-on. Business also includes SOC 2 Type II and ISO 27001, and GDPR applies on every plan, including Free. See [HIPAA on the Business plan](/postgres/hipaa) for the BAA and scope. Audit reports and control details are in the [Kumo Trust Center](https://trust.prisma.io).",
     },
     {
       question: "Which regions can I choose?",
@@ -278,7 +278,7 @@ export const postgresContent: ProductPageContent = {
   ],
   cta: {
     headline: "Start with the database. Add the rest when you need it.",
-    body: "Prisma Postgres is the data half of a TypeScript platform. Use it on its own with any ORM and any host, or pair it with Compute and your app and database become one deploy and one config, with a preview and its own declared databases for each feature branch.",
+    body: "Kumo Postgres is the data half of a TypeScript platform. Use it on its own with any ORM and any host, or pair it with Compute and your app and database become one deploy and one config, with a preview and its own declared databases for each feature branch.",
     benefits: [
       "Free preview databases that come with your app's previews",
       "Predictable pricing with spend limits",

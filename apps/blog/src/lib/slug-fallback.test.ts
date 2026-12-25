@@ -18,7 +18,7 @@ test("recovers the canonical slug for an all-lowercase legacy link", () => {
 
 test("recovers the canonical slug for an arbitrarily mis-cased link", () => {
   assert.equal(
-    findCanonicalSlug("NestJS-Prisma-Authentication-7D056S1S0K3L", SLUGS),
+    findCanonicalSlug("NestJS-Kumo-Authentication-7D056S1S0K3L", SLUGS),
     "nestjs-prisma-authentication-7D056s1s0k3l",
   );
 });

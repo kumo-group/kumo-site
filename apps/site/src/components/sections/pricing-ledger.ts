@@ -7,7 +7,7 @@
 // of six items) sat between the plan cards and the calculator from
 // 2026-11-21. Once the cards existed it repeated their message at 539px tall,
 // so on 2026-11-22 the client agreed to fold it into one line under the
-// cards, then into the third card. Prisma ORM, Studio, CLI and API left with it: they are product facts,
+// cards, then into the third card. Kumo ORM, Studio, CLI and API left with it: they are product facts,
 // not cost, and the "Compare plans" table still lists them.
 
 /** What usage-based billing meters, in one paragraph. The Markdown page's
@@ -15,8 +15,8 @@
  *  rates panel under the plan cards. */
 export const PRICING_FLOW_LEDE =
   "On paid plans, usage-based billing covers the work itself: requests beyond your plan, " +
-  "provisioned memory, active CPU and outbound bandwidth on Prisma Compute, and operations (one " +
-  "per query) and storage beyond your plan on Prisma Postgres. Free has monthly limits and no " +
+  "provisioned memory, active CPU and outbound bandwidth on Kumo Compute, and operations (one " +
+  "per query) and storage beyond your plan on Kumo Postgres. Free has monthly limits and no " +
   "usage billing.";
 
 // "Free on every plan", the third cost-control card (client, 2026-11-22: "three
@@ -30,11 +30,11 @@ export const PRICING_FLOW_LEDE =
 //   - Database data transfer: the former "Every plan includes" list
 //     ("Unlimited, no egress fees"). Database only: Compute's outbound
 //     bandwidth is billed.
-//   - Connection pooling, query insights, Prisma Studio, Prisma ORM (client,
+//   - Connection pooling, query insights, Kumo Studio, Kumo ORM (client,
 //     2026-11-24: "maybe add some more stuff here", after asking about query
 //     insights): the "Compare plans" table marks each one on every plan
 //     (Managed connection pool, Query insights, View and edit your data,
-//     Prisma ORM "Free"). Pool limits differ by plan, so the detail says
+//     Kumo ORM "Free"). Pool limits differ by plan, so the detail says
 //     "sized by plan" and names no number. This reverses the 2026-11-22 call
 //     above that ORM and Studio were product facts, not cost.
 // Idle apps aren't repeated here: the first card says it.
@@ -76,11 +76,11 @@ export const NEVER_BILLED: NeverBilledItem[] = [
   },
   {
     icon: "studio",
-    short: "Prisma Studio",
-    label: "Prisma Studio",
+    short: "Kumo Studio",
+    label: "Kumo Studio",
     detail: "view and edit your data",
   },
-  { icon: "orm", short: "Prisma ORM", label: "Prisma ORM", detail: "free and open source" },
+  { icon: "orm", short: "Kumo ORM", label: "Kumo ORM", detail: "free and open source" },
 ];
 
 // "Keep your bill in check": three cards under the plan cards
@@ -139,8 +139,8 @@ export const COST_CONTROLS: [CostControl, CostControl, CostControl] = [
     title: "Free on every plan",
     body:
       "Deployments, creating preview branches, team seats and database data transfer cost " +
-      "nothing. Every plan also includes connection pooling, query insights, Prisma Studio and " +
-      "Prisma ORM.",
+      "nothing. Every plan also includes connection pooling, query insights, Kumo Studio and " +
+      "Kumo ORM.",
     link: { label: "Compare what each plan includes", href: "/pricing#compare-plans" },
   },
 ];

@@ -40,7 +40,7 @@ export default function DemoThankYouPage() {
                 href="/orm"
                 className="text-sm text-muted-foreground underline-offset-4 hover:underline"
               >
-                Explore Prisma ORM
+                Explore Kumo ORM
               </Link>
               <Link
                 href="/customers"

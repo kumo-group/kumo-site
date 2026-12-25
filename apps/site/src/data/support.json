@@ -33,7 +33,7 @@
       ]
     },
     {
-      "title": "Prisma Support",
+      "title": "Kumo Support",
       "description": "Support for customers on our Pro or Business plan is provided through the Platform Console.",
       "color": "ppg",
       "icon": "fa-regular fa-headset",
@@ -63,7 +63,7 @@
           "icon": "fa-regular fa-book"
         },
         {
-          "label": "Prisma examples",
+          "label": "Kumo examples",
           "url": "https://github.com/prisma/prisma-examples",
           "icon": "fa-regular fa-code"
         },

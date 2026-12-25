@@ -2,7 +2,7 @@ import { XCircle } from "@/components/icons/forma";
 import { cn } from "@/lib/utils";
 import { CardChrome, HeroPanel, StatRow } from "./parts";
 
-// The /orm tour's second stop, after schema-file: the client Prisma generates
+// The /orm tour's second stop, after schema-file: the client Kumo generates
 // from that schema, doing the thing it exists to do. Review feedback was that
 // the page reached for agents before it established the core ORM value, so this
 // panel is deliberately unglamorous — a real editor, a real query, the model's
@@ -27,7 +27,7 @@ const FIELDS = [
 
 export function ClientAutocomplete() {
   return (
-    <HeroPanel label="Illustration of the generated Prisma Client in an editor: an autocomplete menu listing the User model's own fields and their types over a findMany query, a mistyped field underlined as a type error, and the inferred return type shown below">
+    <HeroPanel label="Illustration of the generated Kumo Client in an editor: an autocomplete menu listing the User model's own fields and their types over a findMany query, a mistyped field underlined as a type error, and the inferred return type shown below">
       <CardChrome
         file="app.ts"
         right={

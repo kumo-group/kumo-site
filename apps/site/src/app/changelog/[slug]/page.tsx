@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = entry.frontmatter.headline ?? entry.frontmatter.title;
   const description =
     entry.frontmatter.metaDescription ??
-    `${title}. New features, improvements, and fixes across Prisma Compute, Prisma Postgres, Prisma ORM, and Prisma Studio.`;
+    `${title}. New features, improvements, and fixes across Kumo Compute, Kumo Postgres, Kumo ORM, and Kumo Studio.`;
   return createPageMetadata({
     title: `${title} | Changelog`,
     description,

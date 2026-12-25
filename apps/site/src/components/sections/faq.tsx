@@ -93,12 +93,12 @@ const faqs: FaqItem[] = [
   {
     question: "Do I have to use all three products?",
     answer:
-      "No. Prisma Postgres works with any ORM. Prisma Compute works with TypeScript services built for Node.js, Bun or Next.js. The ORM is free and works with any database. Use whichever pieces solve your problem, and add the rest when you're ready.",
+      "No. Kumo Postgres works with any ORM. Kumo Compute works with TypeScript services built for Node.js, Bun or Next.js. The ORM is free and works with any database. Use whichever pieces solve your problem, and add the rest when you're ready.",
   },
   {
     question: "What if I'm not using an AI coding agent?",
     answer:
-      "Everything works without one. The CLI and Management API are built so agents can drive them, but they're also just well-designed developer tools. Use Prisma the way you've always used Prisma.",
+      "Everything works without one. The CLI and Management API are built so agents can drive them, but they're also just well-designed developer tools. Use Kumo the way you've always used Kumo.",
   },
   {
     question: "Is my schema locked in?",
@@ -106,7 +106,7 @@ const faqs: FaqItem[] = [
       <>
         No. <code className="font-mono text-[0.9em]">contract.prisma</code> is yours, your data sits
         in standard Postgres, and you can migrate away whenever you want. Migration paths from
-        Prisma to other tools are documented.
+        Kumo to other tools are documented.
       </>
     ),
   },
@@ -116,14 +116,14 @@ const faqs: FaqItem[] = [
       "Every paid tier includes spend limits, so your bill stops at the cap you set. The pricing calculator on the pricing page gives you a usage estimate, and full operation definitions are in the docs.",
   },
   {
-    question: "Should I run production on Prisma Compute?",
+    question: "Should I run production on Kumo Compute?",
     answer:
-      "Compute is generally available: pricing is live, and every paid plan includes spend limits. The ORM and Prisma Postgres are production-ready and used by teams from solo developers to companies like Lush, Rapha, and Elsevier.",
+      "Compute is generally available: pricing is live, and every paid plan includes spend limits. The ORM and Kumo Postgres are production-ready and used by teams from solo developers to companies like Lush, Rapha, and Elsevier.",
   },
   {
-    question: "What about Prisma 7 / Prisma ORM users today?",
+    question: "What about Kumo 7 / Kumo ORM users today?",
     answer:
-      "Prisma 7 gets bug fixes and security updates for 18 months after the release of Prisma 8.0. Prisma 8, now the current version, is a separate, opinionated product built for agentic workflows, not a forced upgrade. When you are ready to move, the Prisma 8 docs include an upgrade guide from Prisma 7.",
+      "Kumo 7 gets bug fixes and security updates for 18 months after the release of Kumo 8.0. Kumo 8, now the current version, is a separate, opinionated product built for agentic workflows, not a forced upgrade. When you are ready to move, the Kumo 8 docs include an upgrade guide from Kumo 7.",
   },
 ];
 

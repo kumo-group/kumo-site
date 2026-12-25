@@ -18,7 +18,7 @@ type CompanyLogo = {
   height: number;
 };
 
-// Companies verified as Prisma users: customer stories on /blog and the
+// Companies verified as Kumo users: customer stories on /blog and the
 // showcase (Elsevier, Rapha), confirmed in Slack (Cursor, ClickHouse), and the
 // customer wall of the previous prisma.io homepage (Accenture, Reddit, Okta,
 // Lush). The eight biggest names, ordered so wide wordmarks alternate with

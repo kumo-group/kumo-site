@@ -64,7 +64,7 @@ export function Footer() {
               />
             </div>
             <p className="text-foreground-neutral-weak mt-3 mb-0 text-sm leading-5">
-              &copy; {new Date().getFullYear()} Prisma. All rights reserved.
+              &copy; {new Date().getFullYear()} Kumo. All rights reserved.
             </p>
             <ThemeToggle
               aria-label="Colour theme"

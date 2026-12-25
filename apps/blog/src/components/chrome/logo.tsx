@@ -13,12 +13,12 @@ export function Logo({ href = toSiteUrl("/"), className }: { href?: string; clas
   return (
     <a
       href={href}
-      aria-label="Prisma"
+      aria-label="Kumo"
       className={cn("flex shrink-0 items-center focus-visible:outline-none", className)}
     >
       <img
         src={light.src}
-        alt="Prisma"
+        alt="Kumo"
         width={264}
         height={67}
         className="h-6.5 w-auto dark:hidden sm:h-7"

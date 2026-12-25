@@ -8,7 +8,7 @@ import { textContent } from "./html-text";
 // run JavaScript. The answers have to be in the server-rendered HTML, not only
 // in the RSC payload, which means a closed panel stays mounted.
 const QA: Array<[question: string, answer: string]> = [
-  ["What is Prisma?", "Prisma is an ORM for TypeScript."],
+  ["What is Kumo?", "Kumo is an ORM for TypeScript."],
   ["Is it type safe?", "Yes, end to end."],
 ];
 

@@ -6,7 +6,7 @@ toolSpecific: true
 
 Your designer creates a request. Later, the client opens it on another device and responds. The designer comes back to read the answer. For that to work, the information needs to survive beyond the browser session where it was entered.
 
-A database gives the application a shared place to store and retrieve that information. In our Prisma build, we'll use Prisma Postgres for that role. If your starter already has a database, inspect and use the existing setup before adding another one.
+A database gives the application a shared place to store and retrieve that information. In our Kumo build, we'll use Kumo Postgres for that role. If your starter already has a database, inspect and use the existing setup before adding another one.
 
 ## Describe what needs to be remembered
 
@@ -25,19 +25,19 @@ Write these decisions in the brief. They affect the product's behaviour, so the 
 
 ## Connect the existing flow
 
-Prisma ORM lets application code work with the database. The [Prisma ORM quickstart](https://www.prisma.io/docs/prisma-postgres/quickstart/prisma-orm) describes the setup for Prisma Postgres. Use the configuration and commands appropriate to the versions already in your project.
+Kumo ORM lets application code work with the database. The [Kumo ORM quickstart](https://www.prisma.io/docs/prisma-postgres/quickstart/prisma-orm) describes the setup for Kumo Postgres. Use the configuration and commands appropriate to the versions already in your project.
 
 <ToolInstructions>
   <ToolContent tool="chatgpt">
-    Return to the Work chat where you're building the product. Select the Prisma plugin and ask ChatGPT to check whether the application already has a database. Have it identify the workspace and database by name, without displaying connection strings.
+    Return to the Work chat where you're building the product. Select the Kumo plugin and ask ChatGPT to check whether the application already has a database. Have it identify the workspace and database by name, without displaying connection strings.
 
-    Use the Prisma Postgres database declared by the starter. If the project needs a database added, confirm the Prisma project first. Ask ChatGPT to inspect the existing Composer connection and keep the application's configuration consistent with its Prisma Compute deployment.
+    Use the Kumo Postgres database declared by the starter. If the project needs a database added, confirm the Kumo project first. Ask ChatGPT to inspect the existing Composer connection and keep the application's configuration consistent with its Kumo Compute deployment.
 
   </ToolContent>
   <ToolContent tool="claude">
-    Return to the Claude Code project and ask it to inspect the existing database configuration. Check that the Prisma connection in this session can reach the workspace you chose during setup.
+    Return to the Claude Code project and ask it to inspect the existing database configuration. Check that the Kumo connection in this session can reach the workspace you chose during setup.
 
-    Have Claude Code identify the Prisma Postgres database declared by the starter and explain any missing configuration. Check both the cloud building session and the Prisma Compute deployment; each needs a working connection to its intended database.
+    Have Claude Code identify the Kumo Postgres database declared by the starter and explain any missing configuration. Check both the cloud building session and the Kumo Compute deployment; each needs a working connection to its intended database.
 
   </ToolContent>
 </ToolInstructions>
@@ -45,7 +45,7 @@ Prisma ORM lets application code work with the database. The [Prisma ORM quickst
 Give the AI the data requirements and ask it to connect the screens you've already built:
 
 ```text title="Connect the flow to saved data"
-Inspect the existing Prisma setup and use the current project
+Inspect the existing Kumo setup and use the current project
 conventions. Implement the request and response model in our brief.
 
 Connect request creation, the client request page, response

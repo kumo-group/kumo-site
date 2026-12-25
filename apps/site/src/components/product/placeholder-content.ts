@@ -31,7 +31,7 @@ export const placeholderContent: ProductPageContent = {
   },
   features: {
     headline: "[H2 — state the outcome]",
-    bridge: "[1–2 sentence bridge connecting to the Prisma platform.]",
+    bridge: "[1–2 sentence bridge connecting to the Kumo platform.]",
     items: [
       { name: "[Feature name]", description: "[Description]", href: "/docs" },
       { name: "[Feature name]", description: "[Description]", href: "/docs" },
@@ -40,7 +40,7 @@ export const placeholderContent: ProductPageContent = {
     ],
   },
   platform: {
-    body: "[1–2 sentences. Explain how this product shares a common layer with the other Prisma products. The value is that adopting this product makes the rest of the platform more useful.]",
+    body: "[1–2 sentences. Explain how this product shares a common layer with the other Kumo products. The value is that adopting this product makes the rest of the platform more useful.]",
   },
   cta: {
     headline: "[Closing headline — specific to this product, not shared]",

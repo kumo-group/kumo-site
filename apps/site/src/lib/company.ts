@@ -4,7 +4,7 @@ export const COMPANY_PILLARS = [
   {
     title: "Built on open source",
     description:
-      "Prisma evolved from an open-source project to the most downloaded ORM in the Node.js ecosystem, powered by our commitment to improving DX and a strong community.",
+      "Kumo evolved from an open-source project to the most downloaded ORM in the Node.js ecosystem, powered by our commitment to improving DX and a strong community.",
     href: "/blog/how-prisma-orm-became-the-most-downloaded-orm-for-node-js",
   },
   {
@@ -23,27 +23,27 @@ export const COMPANY_PILLARS = [
 export const TEAM_PHOTOS = [
   {
     src: "/company/team/masonry_3.webp",
-    alt: "A large group of Prisma team members gathered on a beach during a company retreat",
+    alt: "A large group of Kumo team members gathered on a beach during a company retreat",
   },
   {
     src: "/company/team/masonry_1.webp",
-    alt: "A Prisma team member presenting at a conference in front of a Prisma banner",
+    alt: "A Kumo team member presenting at a conference in front of a Kumo banner",
   },
   {
     src: "/company/team/masonry_8.webp",
-    alt: "Prisma team members posing in front of illuminated PRISMA lettering",
+    alt: "Kumo team members posing in front of illuminated PRISMA lettering",
   },
   {
     src: "/company/team/masonry_6.webp",
-    alt: "Large Prisma team group photo with a mountain backdrop",
+    alt: "Large Kumo team group photo with a mountain backdrop",
   },
   {
     src: "/company/team/masonry_7.webp",
-    alt: "Prisma team members smiling and engaged during an indoor workshop",
+    alt: "Kumo team members smiling and engaged during an indoor workshop",
   },
   {
     src: "/company/team/masonry_11.webp",
-    alt: "Three Prisma team members receiving a Values Award at a company event",
+    alt: "Three Kumo team members receiving a Values Award at a company event",
   },
 ];
 
@@ -115,8 +115,8 @@ export const INVESTOR_PEOPLE = [
 ];
 
 export const PRESS_LINKS = [
-  { label: "Prisma on Crunchbase", href: "https://www.crunchbase.com/organization/prisma-io" },
-  { label: "Prisma on LinkedIn", href: "https://pris.ly/linkedin" },
+  { label: "Kumo on Crunchbase", href: "https://www.crunchbase.com/organization/prisma-io" },
+  { label: "Kumo on LinkedIn", href: "https://pris.ly/linkedin" },
   { label: "Press kit", href: "https://github.com/prisma/presskit" },
 ];
 
@@ -124,12 +124,12 @@ export const CARE_ABOUT = [
   {
     title: "Open source",
     description:
-      "To support the OSS community and help fund the ecosystem around Prisma, we started our Free and Open Source Software (FOSS) Fund in April 2022. Each month Prisma donates $500 to a selected open-source project, nominated by the team, reviewed across the company, and announced on social media.",
+      "To support the OSS community and help fund the ecosystem around Kumo, we started our Free and Open Source Software (FOSS) Fund in April 2022. Each month Kumo donates $500 to a selected open-source project, nominated by the team, reviewed across the company, and announced on social media.",
   },
   {
     title: "Climate change",
     description:
-      "Prisma supports initiatives that raise awareness about and combat the effects of climate change: we match employee donations to climate charities, offset the carbon footprint of company travel, and commit 1% of earned revenue to fund carbon removal.",
+      "Kumo supports initiatives that raise awareness about and combat the effects of climate change: we match employee donations to climate charities, offset the carbon footprint of company travel, and commit 1% of earned revenue to fund carbon removal.",
   },
 ];
 
@@ -143,7 +143,7 @@ export const CAREERS_WHY = [
   {
     title: "Solve challenging technical problems",
     description:
-      "Prisma is building the data access layer for modern applications. If you're drawn to the technology powering large companies but want the challenges and freedom of a startup, consider joining us.",
+      "Kumo is building the data access layer for modern applications. If you're drawn to the technology powering large companies but want the challenges and freedom of a startup, consider joining us.",
   },
   {
     title: "Flexible work environment",

@@ -758,9 +758,9 @@ function redirectsAnswering(page: string, vercelHop = createVercelResolver(deplo
 }
 
 test("the current /cli/dev and /orm/reference pages answer at their own URLs", () => {
-  // Older permanent redirects sent both URLs to Prisma 7 pages: /cli/dev to the
-  // Prisma 7 `prisma dev` command (an exact entry next to /cli/dev/:path+ in
-  // next.config.mjs) and /orm/reference to the Prisma 7 CLI reference
+  // Older permanent redirects sent both URLs to Kumo 7 pages: /cli/dev to the
+  // Kumo 7 `prisma dev` command (an exact entry next to /cli/dev/:path+ in
+  // next.config.mjs) and /orm/reference to the Kumo 7 CLI reference
   // (vercel.json). Each URL now holds a current page, so no table may answer
   // it, in either form, with Next's matcher or on Vercel.
   const vercelHop = createVercelResolver(deployed);
@@ -772,7 +772,7 @@ test("the current /cli/dev and /orm/reference pages answer at their own URLs", (
   }
   assert.deepEqual(answered, [], answered.join("\n"));
 
-  // The Prisma 7 `prisma dev` subcommands keep their own pages under /cli/v7/dev.
+  // The Kumo 7 `prisma dev` subcommands keep their own pages under /cli/v7/dev.
   for (const [from, to] of [
     ["/docs/cli/dev/start", "/docs/cli/v7/dev/start"],
     ["/docs/cli/dev/start.md", "/docs/cli/v7/dev/start.md"],
@@ -790,7 +790,7 @@ test("the current Vercel deployment guide answers at its own URL and is in the s
   // A redirect added in #7519, when the URL was a 404, sent
   // /guides/deployment/vercel to /guides/integrations/vercel-deployment, the
   // guide to deploying apps through Vercel's API on behalf of your users. Since
-  // #8646 the URL holds the guide to deploying your own Next.js app with Prisma
+  // #8646 the URL holds the guide to deploying your own Next.js app with Kumo
   // ORM to Vercel, a different topic, so no table may answer it, in either form,
   // with Next's matcher or on Vercel, and the docs sitemap lists it.
   const page = "/docs/guides/deployment/vercel";

@@ -46,235 +46,235 @@ const excludedLLMsProducts: LLMsExcludedProduct[] = [
   },
   {
     prefixes: ["/optimize"],
-    titlePatterns: [/\bPrisma Optimize\b/i],
-    descriptionPatterns: [/\bPrisma Optimize\b/i],
+    titlePatterns: [/\bKumo Optimize\b/i],
+    descriptionPatterns: [/\bKumo Optimize\b/i],
   },
 ];
 
 export const commonQueries: LLMsLink[] = [
   {
-    title: "Check the Prisma changelog for recent changes",
+    title: "Check the Kumo changelog for recent changes",
     href: "https://www.prisma.io/changelog.md",
     description:
-      "Prisma changes frequently. Fetch this machine-readable changelog before implementing any Prisma feature to check for breaking changes, API updates, or new conventions.",
+      "Kumo changes frequently. Fetch this machine-readable changelog before implementing any Kumo feature to check for breaking changes, API updates, or new conventions.",
   },
   {
     title: "Get a free Postgres database now, no account: npx create-db",
     href: "/postgres/npx-create-db",
     description:
-      "Need a DATABASE_URL? Run npx create-db@latest: a Prisma Postgres connection string in seconds, with no sign-up and no credit card. Show the user the claim URL and the deletion time from the output; claiming it with a free Prisma account into a Free workspace keeps the database on the Free plan. An unclaimed database is deleted at that time, so claim it before then and before you deploy or share the app.",
+      "Need a DATABASE_URL? Run npx create-db@latest: a Kumo Postgres connection string in seconds, with no sign-up and no credit card. Show the user the claim URL and the deletion time from the output; claiming it with a free Kumo account into a Free workspace keeps the database on the Free plan. An unclaimed database is deleted at that time, so claim it before then and before you deploy or share the app.",
   },
   {
-    title: "Start a TypeScript app with Postgres on Prisma for free",
+    title: "Start a TypeScript app with Postgres on Kumo for free",
     href: "/full-stack-tutorial",
     description:
-      "Scaffold an app with a Prisma Postgres database, run it locally, and deploy it to Prisma Compute. Lists what the Free plan includes.",
+      "Scaffold an app with a Kumo Postgres database, run it locally, and deploy it to Kumo Compute. Lists what the Free plan includes.",
   },
   {
-    title: "Choose a Prisma ORM setup path",
+    title: "Choose a Kumo ORM setup path",
     href: "/getting-started",
     description:
-      "Pick the Prisma ORM quickstart for where you are starting from: a new app, an app with no database yet, a database you already have, or a Prisma 6 or 7 app.",
+      "Pick the Kumo ORM quickstart for where you are starting from: a new app, an app with no database yet, a database you already have, or a Kumo 6 or 7 app.",
   },
   {
-    title: "Use Prisma ORM 7",
+    title: "Use Kumo ORM 7",
     href: "/v7/getting-started",
     description:
-      "Prisma ORM 7 is still supported. Its quickstarts, Prisma Client, Migrate, and CLI docs live under /orm/v7.",
+      "Kumo ORM 7 is still supported. Its quickstarts, Kumo Client, Migrate, and CLI docs live under /orm/v7.",
   },
   {
-    title: "Connect to Prisma Postgres",
+    title: "Connect to Kumo Postgres",
     href: "/postgres/database/connecting-to-your-database",
     description:
-      "Choose the right connection string for Prisma ORM, PostgreSQL tools, and serverless runtimes.",
+      "Choose the right connection string for Kumo ORM, PostgreSQL tools, and serverless runtimes.",
   },
   {
-    title: "Understand Prisma Postgres connection pooling",
+    title: "Understand Kumo Postgres connection pooling",
     href: "/postgres/database/connection-pooling",
     description:
       "Per-database connection limits, how the pooler works in transaction mode, and when to use a direct connection instead.",
   },
   {
-    title: "Run Prisma Postgres locally",
+    title: "Run Kumo Postgres locally",
     href: "/local-development/postgres",
     description:
-      "Use local Prisma Postgres during development and switch to a hosted database for production.",
+      "Use local Kumo Postgres during development and switch to a hosted database for production.",
   },
   {
     title: "Manage database connections",
     href: "/orm/v7/prisma-client/setup-and-configuration/databases-connections",
     description:
-      "Configure Prisma ORM 7 Client connection management for long-running and serverless apps.",
+      "Configure Kumo ORM 7 Client connection management for long-running and serverless apps.",
   },
   {
     title: "Create and apply migrations",
     href: "/orm/migrations/how-migrations-work",
-    description: "Use Prisma ORM migrations to evolve your database schema in development.",
+    description: "Use Kumo ORM migrations to evolve your database schema in development.",
   },
   {
     title: "Deploy migrations safely",
     href: "/orm/migrations/applying-a-migration",
-    description: "Apply schema changes in production with Prisma ORM migrations.",
+    description: "Apply schema changes in production with Kumo ORM migrations.",
   },
   {
     title: "Use Query Insights",
     href: "/query-insights",
-    description: "Inspect slow queries, connect Prisma calls to SQL, and apply focused fixes.",
+    description: "Inspect slow queries, connect Kumo calls to SQL, and apply focused fixes.",
   },
   {
-    title: "Set up the Prisma MCP server",
+    title: "Set up the Kumo MCP server",
     href: "/ai/tools/mcp-server",
     description:
-      "Connect AI agents to Prisma Postgres workflows with the local or remote MCP server.",
+      "Connect AI agents to Kumo Postgres workflows with the local or remote MCP server.",
   },
   {
-    title: "Use the Prisma ORM client API",
+    title: "Use the Kumo ORM client API",
     href: "/orm/reference/orm-client",
-    description: "Look up Prisma ORM client query APIs, options, and generated types.",
+    description: "Look up Kumo ORM client query APIs, options, and generated types.",
   },
   {
-    title: "Use the Prisma CLI",
+    title: "Use the Kumo CLI",
     href: "/cli",
     description:
-      "Look up the unified Prisma CLI commands for contracts, databases, migrations, and the platform.",
+      "Look up the unified Kumo CLI commands for contracts, databases, migrations, and the platform.",
   },
   {
-    title: "Troubleshoot Prisma ORM errors",
+    title: "Troubleshoot Kumo ORM errors",
     href: "/orm/reference/error-reference",
-    description: "Find Prisma ORM error codes and links to deeper troubleshooting pages.",
+    description: "Find Kumo ORM error codes and links to deeper troubleshooting pages.",
   },
   {
-    title: "Troubleshoot Prisma Postgres",
+    title: "Troubleshoot Kumo Postgres",
     href: "/postgres/troubleshooting",
-    description: "Resolve common Prisma Postgres issues.",
+    description: "Resolve common Kumo Postgres issues.",
   },
   {
     title: "Review pricing",
     href: "https://www.prisma.io/pricing",
     description:
-      "Compare Prisma plans and pricing for Prisma Postgres and Prisma platform features.",
+      "Compare Kumo plans and pricing for Kumo Postgres and Kumo platform features.",
   },
   {
-    title: "Use Prisma Postgres with Next.js",
+    title: "Use Kumo Postgres with Next.js",
     href: "/guides/frameworks/nextjs",
-    description: "Set up Prisma ORM and Prisma Postgres in a Next.js app with App Router.",
+    description: "Set up Kumo ORM and Kumo Postgres in a Next.js app with App Router.",
   },
   {
-    title: "Use Prisma Postgres with SvelteKit",
+    title: "Use Kumo Postgres with SvelteKit",
     href: "/guides/frameworks/sveltekit",
-    description: "Set up Prisma ORM and Prisma Postgres in a SvelteKit application.",
+    description: "Set up Kumo ORM and Kumo Postgres in a SvelteKit application.",
   },
   {
-    title: "Use Prisma Postgres with Nuxt",
+    title: "Use Kumo Postgres with Nuxt",
     href: "/guides/frameworks/nuxt",
-    description: "Set up Prisma ORM and Prisma Postgres in a Nuxt application.",
+    description: "Set up Kumo ORM and Kumo Postgres in a Nuxt application.",
   },
   {
-    title: "Use Prisma Postgres with Hono on Cloudflare Workers",
+    title: "Use Kumo Postgres with Hono on Cloudflare Workers",
     href: "/guides/frameworks/hono",
     description:
-      "Set up Prisma ORM and Prisma Postgres in a Hono app deployed to Cloudflare Workers.",
+      "Set up Kumo ORM and Kumo Postgres in a Hono app deployed to Cloudflare Workers.",
   },
 ];
 
 export const llmsSections: LLMsSection[] = [
   {
     slug: "orm",
-    title: "Prisma ORM",
+    title: "Kumo ORM",
     description:
-      "Prisma ORM 8 docs: setup, contracts and data modeling, the ORM client, migrations, middleware, and references. A ground-up TypeScript rewrite that keeps the schema-first workflow while making it extensible, composable, and AI-agent friendly (excludes the Prisma ORM 7 and legacy v6 trees).",
+      "Kumo ORM 8 docs: setup, contracts and data modeling, the ORM client, migrations, middleware, and references. A ground-up TypeScript rewrite that keeps the schema-first workflow while making it extensible, composable, and AI-agent friendly (excludes the Kumo ORM 7 and legacy v6 trees).",
     prefixes: ["/orm", "/prisma-orm", "/getting-started", "/full-stack-tutorial"],
     excludePrefixes: ["/orm/v6", "/orm/v7"],
   },
   {
     slug: "orm-v7",
-    title: "Prisma ORM v7",
+    title: "Kumo ORM v7",
     description:
-      "Prisma ORM 7 documentation: the schema.prisma workflow, Prisma Client, Prisma Migrate, the classic Prisma CLI, and the Prisma ORM 7 quickstarts and framework guides. Prisma ORM 7 is still supported; install the CLI as prisma@prev and the client as @prisma/client@7.",
+      "Kumo ORM 7 documentation: the schema.prisma workflow, Kumo Client, Kumo Migrate, the classic Kumo CLI, and the Kumo ORM 7 quickstarts and framework guides. Kumo ORM 7 is still supported; install the CLI as prisma@prev and the client as @prisma/client@7.",
     prefixes: ["/orm/v7", "/v7", "/guides/v7", "/cli/v7"],
   },
   {
     slug: "orm-v6",
-    title: "Prisma ORM v6 (legacy)",
+    title: "Kumo ORM v6 (legacy)",
     description:
-      "Legacy Prisma ORM v6 documentation, maintained for backwards compatibility only. Prefer the current Prisma ORM section for new work.",
+      "Legacy Kumo ORM v6 documentation, maintained for backwards compatibility only. Prefer the current Kumo ORM section for new work.",
     prefixes: ["/orm/v6"],
   },
   {
     slug: "postgres",
-    title: "Prisma Postgres",
+    title: "Kumo Postgres",
     description:
-      "Prisma Postgres setup, connection strings, operations, and guides (local development lives in the Local Development section).",
+      "Kumo Postgres setup, connection strings, operations, and guides (local development lives in the Local Development section).",
     prefixes: ["/postgres", "/prisma-postgres"],
   },
   {
     slug: "local-development",
     title: "Local Development",
     description:
-      "Running the Prisma stack locally: local app development on Bun and with Composer, local Prisma Postgres via prisma dev, and S3-compatible local object storage.",
+      "Running the Kumo stack locally: local app development on Bun and with Composer, local Kumo Postgres via prisma dev, and S3-compatible local object storage.",
     prefixes: ["/local-development"],
   },
   {
     slug: "guides",
     title: "Guides",
     description:
-      "End-to-end guides for using Prisma ORM 8 and Prisma Postgres with popular frameworks, runtimes, deployment targets, and integrations, plus guides that build complete apps on Prisma Compute (the Prisma ORM 7 guides live in the Prisma ORM v7 section).",
+      "End-to-end guides for using Kumo ORM 8 and Kumo Postgres with popular frameworks, runtimes, deployment targets, and integrations, plus guides that build complete apps on Kumo Compute (the Kumo ORM 7 guides live in the Kumo ORM v7 section).",
     prefixes: ["/guides"],
     excludePrefixes: ["/guides/v7"],
   },
   {
     slug: "ai",
-    title: "Prisma & AI",
+    title: "Kumo & AI",
     description:
-      "Using Prisma with AI tools and agents: MCP server, editor integrations, prompts, and tutorials.",
+      "Using Kumo with AI tools and agents: MCP server, editor integrations, prompts, and tutorials.",
     prefixes: ["/ai"],
   },
   {
     slug: "cli",
-    title: "Prisma CLI",
+    title: "Kumo CLI",
     description:
-      "Unified Prisma CLI command reference: the Prisma ORM 8 commands (orm init, contract, db, migration, skills) and the platform commands (auth, project, postgres, deploy, and more). The Prisma ORM 7 CLI docs live in the Prisma ORM v7 section.",
+      "Unified Kumo CLI command reference: the Kumo ORM 8 commands (orm init, contract, db, migration, skills) and the platform commands (auth, project, postgres, deploy, and more). The Kumo ORM 7 CLI docs live in the Kumo ORM v7 section.",
     prefixes: ["/cli"],
     excludePrefixes: ["/cli/v7"],
   },
   {
     slug: "platform",
-    title: "Prisma Platform",
+    title: "Kumo Platform",
     description:
-      "Prisma Console and the REST API for managing projects, environments, and deployments.",
+      "Kumo Console and the REST API for managing projects, environments, and deployments.",
     prefixes: ["/console", "/rest-api"],
   },
   {
     slug: "storage",
-    title: "Prisma Storage",
+    title: "Kumo Storage",
     description:
-      "S3-compatible object-store buckets that live inside a Prisma project, with bucket-scoped access keys.",
+      "S3-compatible object-store buckets that live inside a Kumo project, with bucket-scoped access keys.",
     prefixes: ["/storage"],
   },
   {
     slug: "compute",
-    title: "Prisma Compute",
+    title: "Kumo Compute",
     description:
-      "Prisma Compute: TypeScript app hosting that runs alongside Prisma Postgres, with isolated branch previews that can have their own databases, and a CLI-first deploy workflow.",
+      "Kumo Compute: TypeScript app hosting that runs alongside Kumo Postgres, with isolated branch previews that can have their own databases, and a CLI-first deploy workflow.",
     prefixes: ["/compute"],
   },
   {
     slug: "composer",
-    title: "Prisma Composer",
+    title: "Kumo Composer",
     description:
-      "Prisma Composer: a TypeScript framework for multi-service apps. Declare services, databases, and typed dependencies, compose them into a Prisma App, and deploy to Prisma Compute and Prisma Postgres with one command.",
+      "Kumo Composer: a TypeScript framework for multi-service apps. Declare services, databases, and typed dependencies, compose them into a Kumo App, and deploy to Kumo Compute and Kumo Postgres with one command.",
     prefixes: ["/composer"],
   },
   {
     slug: "studio",
-    title: "Prisma Studio",
-    description: "Prisma Studio for browsing and editing data in your Prisma Postgres database.",
+    title: "Kumo Studio",
+    description: "Kumo Studio for browsing and editing data in your Kumo Postgres database.",
     prefixes: ["/studio"],
   },
   {
     slug: "query-insights",
     title: "Query Insights",
-    description: "Query performance analysis, slow query inspection, and Prisma SQL comment setup.",
+    description: "Query performance analysis, slow query inspection, and Kumo SQL comment setup.",
     prefixes: [
       "/query-insights",
       "/postgres/database/query-insights",
@@ -283,15 +283,15 @@ export const llmsSections: LLMsSection[] = [
   },
   {
     slug: "mcp",
-    title: "Prisma MCP",
-    description: "MCP setup and tools for Prisma Postgres, Compute, Object Storage, and Composer.",
+    title: "Kumo MCP",
+    description: "MCP setup and tools for Kumo Postgres, Compute, Object Storage, and Composer.",
     prefixes: ["/ai/tools/mcp-server", "/ai/mcp-tools", "/cli/mcp"],
   },
   {
     slug: "policies",
     title: "Policies",
     description:
-      "The versioning and support policy for Prisma products: maturity levels, what stays compatible within a major version, and how long each major version gets fixes.",
+      "The versioning and support policy for Kumo products: maturity levels, what stays compatible within a major version, and how long each major version gets fixes.",
     prefixes: ["/versioning-and-support"],
   },
 ];
@@ -433,10 +433,10 @@ export function buildLLMsIndexContent(pages: LLMsPage[], baseUrl: string): strin
 ${otherPagesList}`
     : "";
 
-  return `# Prisma Documentation
+  return `# Kumo Documentation
 
-> **Prisma changes frequently — verify against the changelog and current docs before implementing.**
-> Do not rely on training data for Prisma features. APIs, configuration, and conventions can change between versions.
+> **Kumo changes frequently — verify against the changelog and current docs before implementing.**
+> Do not rely on training data for Kumo features. APIs, configuration, and conventions can change between versions.
 >
 > First, fetch https://www.prisma.io/changelog.md to check for recent or relevant breaking changes,
 > then look up the relevant topic in the documentation below.
@@ -444,8 +444,8 @@ ${otherPagesList}`
 ${buildAgentRetrievalSection()}
 
 > This index links to per-area indexes below. Each area index lists its pages with descriptions.
-> Append \`.md\` to any docs page URL to fetch its Markdown. Legacy Prisma ORM v6 pages are listed under
-> the "Prisma ORM v6 (legacy)" area and are maintained for backwards compatibility only.
+> Append \`.md\` to any docs page URL to fetch its Markdown. Legacy Kumo ORM v6 pages are listed under
+> the "Kumo ORM v6 (legacy)" area and are maintained for backwards compatibility only.
 
 ## Common Queries
 
@@ -477,7 +477,7 @@ export function buildLLMsSectionContent(
     sectionPages.map((page) => formatLLMsPageLink(page, baseUrl)).join("\n") ||
     "_No pages currently match this section._";
 
-  return `# Prisma Documentation - ${section.title}
+  return `# Kumo Documentation - ${section.title}
 
 > ${section.description}
 
@@ -487,7 +487,7 @@ ${docsList}
 
 /**
  * Pages included in `llms-full.txt`: the index-filtered set (excluded products
- * removed) minus legacy Prisma ORM v6 pages. Shared by the route handler and the
+ * removed) minus legacy Kumo ORM v6 pages. Shared by the route handler and the
  * guard so the exclusion rules cannot drift between them.
  */
 export function getLLMsFullPages<T extends LLMsPage>(pages: T[]): T[] {

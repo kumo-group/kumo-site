@@ -1,5 +1,5 @@
 /**
- * The Prisma Postgres Management API publishes its OpenAPI spec at
+ * The Kumo Postgres Management API publishes its OpenAPI spec at
  * `https://api.prisma.io/v1/doc`. Scanners, agents, and API tooling look for it
  * at the conventional root filenames `/openapi.json` and `/swagger.json`, so we
  * re-serve the same document at those paths on www.prisma.io.

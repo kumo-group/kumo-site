@@ -9,12 +9,12 @@ export async function getRSS() {
 
   return generateRSS(
     {
-      title: "Prisma Documentation",
+      title: "Kumo Documentation",
       baseUrl: baseUrl,
-      description: "Latest updates to Prisma documentation",
-      copyright: `All rights reserved ${new Date().getFullYear()}, Prisma Data, Inc.`,
+      description: "Latest updates to Kumo documentation",
+      copyright: `All rights reserved ${new Date().getFullYear()}, Kumo Data, Inc.`,
       author: {
-        name: "Prisma Data, Inc.",
+        name: "Kumo Data, Inc.",
       },
     },
     await Promise.all(

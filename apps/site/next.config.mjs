@@ -244,7 +244,7 @@ const config = {
         destination: "/docs/postgres/npx-create-db",
         permanent: true,
       },
-      // Prisma ORM 7 pages that moved to /docs/orm/v7. The general rule below would
+      // Kumo ORM 7 pages that moved to /docs/orm/v7. The general rule below would
       // send them to the old docs URL, which redirects again. Each destination is
       // the one the docs app gives that old URL; scripts/redirect-chains.test.ts
       // fails when a moved page is missing here.
@@ -334,7 +334,7 @@ const config = {
         destination: "/docs/orm/v7/reference/:page",
         permanent: true,
       },
-      // Prisma ORM 6 pages that were later moved, merged or kept under /docs/orm/v6.
+      // Kumo ORM 6 pages that were later moved, merged or kept under /docs/orm/v6.
       {
         source:
           "/orm/prisma-client/:page((?:setup-and-configuration/no-rust-engine|deployment/traditional|debugging-and-troubleshooting/troubleshooting-binary-size-issues|queries/computed-fields|queries/custom-models|queries/custom-validation|queries/case-sensitivity)(?:[.]md)?)",
@@ -488,7 +488,7 @@ const config = {
         destination: "/legal/terms#23.-affiliate-program",
         permanent: true,
       },
-      // The partner page became the Prisma Affiliate Program at /affiliates.
+      // The partner page became the Kumo Affiliate Program at /affiliates.
       { source: "/programs/partners", destination: "/affiliates", permanent: true },
       { source: "/oss-friends", destination: "/programs/oss-friends", permanent: true },
       // Template gallery renamed to /apps.
@@ -1019,7 +1019,7 @@ const config = {
           destination: "/llms.mdx/:path*",
         },
         // MCP protocol traffic on the conventional /mcp endpoint goes to the
-        // real Prisma MCP server (OAuth-gated); plain browser GETs fall
+        // real Kumo MCP server (OAuth-gated); plain browser GETs fall
         // through to the /mcp marketing page. The three header conditions
         // cover the MCP Streamable HTTP transport: POST messages send
         // `Accept: application/json, text/event-stream`, the server event

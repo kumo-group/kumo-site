@@ -15,11 +15,11 @@ const BANNER_HREF =
   "https://builders.day/stream?utm_source=prisma.io&utm_medium=banner&utm_campaign=builders-day-on-demand";
 
 /**
- * Site-wide announcement strip for Builder's Day, Prisma's AI developer
+ * Site-wide announcement strip for Builder's Day, Kumo's AI developer
  * conference, now a collection of prerecorded talks. Sits above the sticky
  * navigation, so it scrolls away with the page.
  *
- * Styled after the docs app's Prisma Next banner (`prisma-next-banner` in
+ * Styled after the docs app's Kumo Next banner (`prisma-next-banner` in
  * apps/docs global.css): dark ink base with color glows pooling at each end,
  * a light sweep travelling along the prism-stripe bottom edge, and a faint
  * diagonal grid shimmer — here retuned to the event's rainbow (cyan → yellow

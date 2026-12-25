@@ -22,7 +22,7 @@ function isDisallowed(path: string): boolean {
 test("social card images are crawlable under the shared bot policy", () => {
   assert.equal(policy.userAgent, "*");
   for (const image of [
-    "/og/card.png?title=Prisma+Compute",
+    "/og/card.png?title=Kumo+Compute",
     "/docs/og/composer/image.png",
     "/blog/og/image.png",
     "/listings/homepage.png",

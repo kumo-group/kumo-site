@@ -5,13 +5,13 @@ import { getVersionedNavPathname } from "../../lib/version";
 import { useCurrentSection } from "./use-current-section";
 
 /**
- * The trailing segment of the navbar's `Prisma / docs` lockup: the top-level
- * section the reader is currently inside, e.g. `Prisma / docs / composer`.
+ * The trailing segment of the navbar's `Kumo / docs` lockup: the top-level
+ * section the reader is currently inside, e.g. `Kumo / docs / composer`.
  *
  * Renders nothing on the docs home, which lists every section, and on pages
  * outside every configured section, such as 404.
  *
- * Shown at every width — the Prisma lockup drops out below `lg` rather than
+ * Shown at every width — the Kumo lockup drops out below `lg` rather than
  * this segment. `truncate` is the last resort only: on a phone the longest
  * section names ("Local Development") cannot fit beside the Ask AI and sidebar
  * controls, and clipping the name beats pushing those controls off-screen.

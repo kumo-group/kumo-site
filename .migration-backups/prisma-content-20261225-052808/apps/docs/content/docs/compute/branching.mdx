@@ -1,17 +1,17 @@
 ---
 title: "Environments: production, staging and preview branches"
 sidebarTitle: "Environments and branches"
-description: "Host a test version next to production on Prisma Compute: once the GitHub repository is connected, every pushed branch other than the default one gets a preview with its own services and, for databases the Composer module declares, its own new database; production data is not copied, and a branch you keep works as staging. If the app reads DATABASE_URL instead, a preview is only as separate as the value that its variable group sets."
+description: "Host a test version next to production on Kumo Compute: once the GitHub repository is connected, every pushed branch other than the default one gets a preview with its own services and, for databases the Composer module declares, its own new database; production data is not copied, and a branch you keep works as staging. If the app reads DATABASE_URL instead, a preview is only as separate as the value that its variable group sets."
 url: /compute/branching
-metaTitle: "Environments: production, staging and preview branches | Prisma Compute"
-metaDescription: "Host a test version next to production on Prisma Compute: once the GitHub repository is connected, every pushed branch other than the default one gets a preview with its own services and, for databases the Composer module declares, its own new database; production data is not copied, and a branch you keep works as staging."
+metaTitle: "Environments: production, staging and preview branches | Kumo Compute"
+metaDescription: "Host a test version next to production on Kumo Compute: once the GitHub repository is connected, every pushed branch other than the default one gets a preview with its own services and, for databases the Composer module declares, its own new database; production data is not copied, and a branch you keep works as staging."
 ---
 
 A branch is an isolated environment for one line of work, such as a preview of a feature or a long-lived staging environment. Production is a branch too: the first one in the project. To test a new version without replacing production, see [Host a test version without replacing production](/compute/deploy-on-push#host-a-test-version-without-replacing-production).
 
 Every branch in a project owns its own services, deployments, and any databases created on it, so preview deploys never share Compute resources with production. One caveat: a database your app reaches through a `DATABASE_URL` environment variable is only as isolated as that variable's value. Give previews their own `DATABASE_URL` in the `preview` variable group, and in any custom group a preview branch receives. See [Environment variables](/compute/environment-variables) for details.
 
-A platform branch usually matches a Git branch name, but in Prisma it is a real resource that owns its own services and any databases created on it:
+A platform branch usually matches a Git branch name, but in Kumo it is a real resource that owns its own services and any databases created on it:
 
 <ConceptAnimation name="compute-model" />
 
@@ -32,7 +32,7 @@ With [deploy on push](/compute/deploy-on-push) set up, a staging environment is 
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------ |
 | **Git branch**       | Any pushed branch other than the default one                                                                                          | A branch you keep, such as `staging`                             | The default branch, usually `main`         |
 | **What a push does** | Deploys or updates that branch's preview                                                                                              | Updates the same environment in place                            | Deploys production                         |
-| **Database**         | For databases declared in the [Prisma Composer](/composer) module, its own new database; production data is not copied                | Same as a preview                                                | The production database                    |
+| **Database**         | For databases declared in the [Kumo Composer](/composer) module, its own new database; production data is not copied                | Same as a preview                                                | The production database                    |
 | **Variables**        | The `preview` group, or the custom group whose rule matches the branch name                                                          | A custom group for the branch, such as one with the rule `equals staging` | The `production` group                     |
 | **URL**              | Generated, printed in the deploy report                                                                                               | Generated, printed in the deploy report                          | Generated                                  |
 | **Teardown**         | Deleting the Git branch removes it, unless you pinned it                                                                              | Deleting the Git branch removes it, unless you pinned it or made it the default branch | Automated cleanup never touches it         |
@@ -61,7 +61,7 @@ Listing branches doesn't expand the services and databases inside them. Use the 
 
 You rarely create branches by hand, because they are created automatically:
 
-- **From GitHub**: when a repo is connected, creating a Git branch creates the matching platform branch, and Prisma [builds and deploys each push](/compute/deploy-on-push) to it as a preview. To set this up, see the [GitHub integration docs](/compute/github).
+- **From GitHub**: when a repo is connected, creating a Git branch creates the matching platform branch, and Kumo [builds and deploys each push](/compute/deploy-on-push) to it as a preview. To set this up, see the [GitHub integration docs](/compute/github).
 - **From the CLI**: commands that target a branch that doesn't exist yet, such as `service create --branch feature/search` or a [Composer deploy to another environment](/composer/deploying), create it.
 
 Connecting GitHub doesn't create branches retroactively. It aligns your default branch with the repo's default branch and sets up automation for future events.
@@ -70,7 +70,7 @@ Connecting GitHub doesn't create branches retroactively. It aligns your default 
 
 When GitHub is connected, deleting a Git branch tears down the matching platform branch, as long as it isn't your production or default branch, or a branch you pinned. Those are always left alone.
 
-To keep a preview branch, such as `staging`, open the project's **Git** page in the [Prisma Console](https://console.prisma.io), open the menu at the end of the branch's row, and choose **Pin**.
+To keep a preview branch, such as `staging`, open the project's **Git** page in the [Kumo Console](https://console.prisma.io), open the menu at the end of the branch's row, and choose **Pin**.
 
 Pinning stops automatic cleanup only. To also block people, scripts, and the CLI from deleting your production, default, and pinned branches and the resources on them, turn on both [Delete Protection](/console/delete-protection) settings. Data covers the branches, databases, and buckets; Availability covers the apps, their live deployments, and their URLs.
 

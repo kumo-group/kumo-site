@@ -2,7 +2,7 @@
 
 import { animate, motion, useMotionTemplate, useMotionValue, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import PrismaticBurst from "@/components/brand/prismatic-burst";
+import KumoticBurst from "@/components/brand/prismatic-burst";
 import { observeAnimationActivity } from "@/lib/animation-activity";
 
 // fixed-colour: light, not a surface
@@ -102,7 +102,7 @@ export function BurstFill({ on }: { on: boolean }) {
       transition={{ opacity: { duration: 0.12, ease: "easeOut" } }}
     >
       {present && (
-        <PrismaticBurst
+        <KumoticBurst
           animationType="rotate3d"
           intensity={3.2}
           speed={0.7}

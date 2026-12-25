@@ -52,13 +52,13 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   );
 }
 
-// Hand-built abstraction of the Prisma Console — the shape of the platform
+// Hand-built abstraction of the Kumo Console — the shape of the platform
 // (workspace, app, database, two ways to deploy), half real, half abstracted.
 export function ConsoleIllustration() {
   return (
     <div
       role="img"
-      aria-label="Illustration of the Prisma Console: a workspace with an app and a database, ready to deploy from a GitHub repo or straight from your coding agent"
+      aria-label="Illustration of the Kumo Console: a workspace with an app and a database, ready to deploy from a GitHub repo or straight from your coding agent"
       className="pointer-events-none relative mx-auto w-full max-w-4xl select-none text-left"
     >
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_1px_2px_rgba(21,21,21,0.04),0_8px_16px_-4px_rgba(21,21,21,0.06),0_32px_64px_-16px_rgba(21,21,21,0.14)]">
@@ -177,7 +177,7 @@ export function ConsoleIllustration() {
                 </div>
                 <span className="mt-3 flex h-7 items-center justify-center gap-1.5 rounded-md bg-primary text-[0.6875rem] font-semibold text-primary-foreground">
                   <Github className="size-3" />
-                  Install Prisma on GitHub
+                  Install Kumo on GitHub
                 </span>
               </div>
 

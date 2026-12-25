@@ -16,7 +16,7 @@ export const cocSections: CocSection[] = [
     content: (
       <>
         <p>
-          Prisma is dedicated to providing a harassment-free experience for everyone, regardless of
+          Kumo is dedicated to providing a harassment-free experience for everyone, regardless of
           gender, gender identity and expression, age, sexual orientation, disability, physical
           appearance, body size, race, ethnicity, nationality, immigration status, religion (or lack
           thereof), or technology choices. We do not tolerate harassment of event participants in
@@ -42,7 +42,7 @@ export const cocSections: CocSection[] = [
           conduct — even if it seems inconsequential.
         </p>
         <p>
-          We expect participants to follow these rules at all Prisma event venues and
+          We expect participants to follow these rules at all Kumo event venues and
           conference-related social gatherings.
         </p>
       </>
@@ -105,7 +105,7 @@ export const cocSections: CocSection[] = [
     content: (
       <>
         <p>
-          Weapons are not permitted at any Prisma event venue or event-related social gathering.
+          Weapons are not permitted at any Kumo event venue or event-related social gathering.
         </p>
         <p>
           Where alcohol is served, it is available only to participants of legal drinking age, and

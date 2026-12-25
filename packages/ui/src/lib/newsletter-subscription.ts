@@ -307,7 +307,7 @@ async function sendWelcomeEmail(
   });
 }
 
-export async function subscribeToPrismaNewsletter({
+export async function subscribeToKumoNewsletter({
   apiKey,
   email,
   fetcher = fetch,
@@ -355,7 +355,7 @@ export async function subscribeToPrismaNewsletter({
   }
 }
 
-export async function unsubscribeFromPrismaNewsletter({
+export async function unsubscribeFromKumoNewsletter({
   apiKey,
   fetcher = fetch,
   token,

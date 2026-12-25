@@ -65,7 +65,7 @@ function ChevronIcon({ direction }: { direction: "left" | "right" }) {
 /**
  * Eclipse's outline icon button: an `--input` edge and `--foreground` icon,
  * the neutral `--secondary` fill on hover, and colour only for keyboard focus
- * (the `--ring`, Prisma cyan at 50%). No coloured hover.
+ * (the `--ring`, Kumo cyan at 50%). No coloured hover.
  */
 const iconButton =
   "flex size-6 shrink-0 items-center justify-center rounded-full border border-(--eclipse-border) text-fd-foreground outline-none transition-colors duration-150 hover:bg-(--eclipse-secondary) focus-visible:ring-2 focus-visible:ring-fd-primary/50";

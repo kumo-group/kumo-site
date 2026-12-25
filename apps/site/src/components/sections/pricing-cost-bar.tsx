@@ -11,7 +11,7 @@ const SPECTRUM =
 type CostBarProps = {
   /** Share of the widest bar in the row, 0–1. Null renders an empty track. */
   fraction: number | null;
-  /** Spectrum fill for Prisma; flat graphite for the alternatives. */
+  /** Spectrum fill for Kumo; flat graphite for the alternatives. */
   spectrum?: boolean;
   /** Seconds, to stagger with the surrounding Reveals. */
   delay?: number;

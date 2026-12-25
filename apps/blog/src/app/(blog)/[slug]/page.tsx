@@ -130,7 +130,7 @@ function getBlogPostingJsonLd(page: ReturnType<typeof blog.getPage>): BlogPostin
     url: canonicalUrl,
     publisher: {
       "@type": "Organization",
-      name: "Prisma",
+      name: "Kumo",
       logo: {
         "@type": "ImageObject",
         url: "https://www.prisma.io/images/logo.svg",
@@ -482,7 +482,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       title,
       description,
       url: canonical,

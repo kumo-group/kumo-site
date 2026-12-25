@@ -15,7 +15,7 @@ export function createBlogStructuredData() {
       {
         "@type": "Organization",
         "@id": `${baseUrl}#organization`,
-        name: "Prisma",
+        name: "Kumo",
         url: baseUrl,
         sameAs: [
           "https://github.com/prisma",
@@ -31,7 +31,7 @@ export function createBlogStructuredData() {
         // apps/site for the site name Google shows.
         "@type": "Blog",
         "@id": `${blogUrl}#blog`,
-        name: "Prisma Blog",
+        name: "Kumo Blog",
         url: blogUrl,
         description: BLOG_HOME_DESCRIPTION,
         isPartOf: {

@@ -26,12 +26,12 @@ const footerItems = [
         _type: "footerLinkType",
       },
       {
-        title: "Prisma Postgres",
+        title: "Kumo Postgres",
         url: "/postgres",
         _type: "footerLinkType",
       },
       {
-        title: "Prisma Compute",
+        title: "Kumo Compute",
         url: "/compute",
         _type: "footerLinkType",
       },

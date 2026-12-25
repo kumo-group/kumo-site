@@ -1,12 +1,12 @@
 ---
 title: Apps and Modules
-description: How services, resources, and Modules compose into a Prisma App, and how provision() wires them together.
+description: How services, resources, and Modules compose into a Kumo App, and how provision() wires them together.
 url: /composer/apps-and-modules
-metaTitle: Apps and Modules | Prisma Composer
-metaDescription: Understand the Prisma App tree, how provision() wires services and resources together, and how to package a service and its database as a reusable Module.
+metaTitle: Apps and Modules | Kumo Composer
+metaDescription: Understand the Kumo App tree, how provision() wires services and resources together, and how to package a service and its database as a reusable Module.
 ---
 
-A **Prisma App** is a tree of Modules composed in TypeScript. At the leaves are **services**, the units that run your code, and **resources**, stateful things like a Postgres database. A parent Module wires them together; your code never participates in the wiring, it only receives the results.
+A **Kumo App** is a tree of Modules composed in TypeScript. At the leaves are **services**, the units that run your code, and **resources**, stateful things like a Postgres database. A parent Module wires them together; your code never participates in the wiring, it only receives the results.
 
 For example, a store app might be one root module containing a `catalog` Module (an API service plus its own database), an `orders` Module, and a `storefront` Next.js service that calls both. Each piece declares what it needs, and the root wires the pieces together.
 

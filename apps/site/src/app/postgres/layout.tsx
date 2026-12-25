@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Prisma Postgres project only. React hoists this async script into the
+// Kumo Postgres project only. React hoists this async script into the
 // document <head> and the browser runs it on page load. analytics.js reads
 // data-key from document.currentScript, so it has to be a native script tag.
 // Cookieless, and not consent-gated: Ahrefs' install check does not click

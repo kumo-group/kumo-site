@@ -1,16 +1,16 @@
-# Prisma Documentation
+# Kumo Documentation
 
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/prisma/docs/blob/main/CONTRIBUTING.md) [![Discord](https://img.shields.io/discord/937751382725886062)](https://discord.com/invite/prisma-937751382725886062?utm_source=twitter&utm_medium=bio&dub_id=0HxLEKaaOg6pL0OL)
 
-This repository is a **pnpm monorepo** containing the Prisma documentation, blog, design system docs, and shared packages.
+This repository is a **pnpm monorepo** containing the Kumo documentation, blog, design system docs, and shared packages.
 
 ## Repository structure
 
 | Path | Description |
 |------|--------------|
-| `apps/site` | Main Prisma website |
-| `apps/docs` | Prisma documentation site (Next.js + Fumadocs) |
-| `apps/blog` | Prisma blog |
+| `apps/site` | Main Kumo website |
+| `apps/docs` | Kumo documentation site (Next.js + Fumadocs) |
+| `apps/blog` | Kumo blog |
 | `apps/handbook` | Builders Handbook (Next.js + Fumadocs), chapters written by Shane, see `apps/handbook/AUTHORING.md` |
 | `apps/eclipse` | Eclipse design system documentation |
 | `packages/eclipse` | Eclipse design system component library (`@prisma/eclipse`) |

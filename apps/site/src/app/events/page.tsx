@@ -13,9 +13,9 @@ import {
   type SponsoredEvent,
 } from "./events-data";
 
-const PAGE_TITLE = "Prisma Events";
+const PAGE_TITLE = "Kumo Events";
 const PAGE_DESCRIPTION =
-  "Find upcoming Prisma events and Meetups, see where the team will be speaking, and explore recordings and resources from past events.";
+  "Find upcoming Kumo events and Meetups, see where the team will be speaking, and explore recordings and resources from past events.";
 
 export const metadata = createPageMetadata({
   title: PAGE_TITLE,
@@ -26,7 +26,7 @@ export const metadata = createPageMetadata({
 
 const eventsStructuredData = createCollectionPageStructuredData({
   path: "/events",
-  name: "Prisma Events",
+  name: "Kumo Events",
   description: PAGE_DESCRIPTION,
   items: [
     ...meetups.map((meetup) => ({
@@ -37,7 +37,7 @@ const eventsStructuredData = createCollectionPageStructuredData({
     ...sponsoredEvents.map((event) => ({
       name: event.name,
       url: event.link,
-      description: "Sponsored event supported by Prisma.",
+      description: "Sponsored event supported by Kumo.",
     })),
     // Retired event pages have no link left to point at.
     ...pastEvents
@@ -174,11 +174,11 @@ export default function EventsPage() {
                 Events
               </RoleKicker>
               <h1 className="isolate mt-4 max-w-[20ch] text-balance text-[clamp(2.5rem,4vw,3.5rem)] leading-[1.06]">
-                Prisma events
+                Kumo events
               </h1>
               <p className="mt-6 max-w-[52ch] text-pretty text-lg leading-relaxed text-muted-foreground">
                 Find out when the next event or Meetup is happening, at which conferences you can
-                see Prisma folks, and explore the content from previous events.
+                see Kumo folks, and explore the content from previous events.
               </p>
             </div>
           </div>
@@ -198,7 +198,7 @@ export default function EventsPage() {
 
       <section className="bg-background px-4 pt-16 sm:px-8">
         <div className="mx-auto max-w-site">
-          <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Prisma meetups</h2>
+          <h2 className="text-[clamp(1.5rem,2.25vw,2rem)] leading-[1.15]">Kumo meetups</h2>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {meetups.map((meetup) => (
               <MeetupCard key={meetup.title} meetup={meetup} />

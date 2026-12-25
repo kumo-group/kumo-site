@@ -45,7 +45,7 @@ function Pair({ accent }: { accent?: boolean }) {
 
 export function Deployments() {
   return (
-    <HeroPanel label="Illustration of Prisma Compute deployments: a production deploy and a preview deploy for a feature branch, each pairing an app with its own database, deployed with one command">
+    <HeroPanel label="Illustration of Kumo Compute deployments: a production deploy and a preview deploy for a feature branch, each pairing an app with its own database, deployed with one command">
       <CardChrome file="deployments" right={<LiveStatus>live</LiveStatus>} />
 
       <div className="flex flex-1 flex-col justify-between gap-5 px-5 py-5">

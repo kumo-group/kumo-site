@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AnimatedWordmark } from "@/components/brand/animated-wordmark";
 import { Pattern } from "@/components/brand/pattern";
 import { PrismButtonOutline } from "@/components/brand/prism-button";
-import { PrismaLockup } from "@/components/brand/prisma-lockup";
+import { KumoLockup } from "@/components/brand/prisma-lockup";
 import { CheckBold } from "@/components/icons/forma";
 import { Reveal } from "@/components/motion/reveal";
 import { footer, security } from "./_content";
@@ -10,8 +10,8 @@ import { footer, security } from "./_content";
 // The shared-responsibility split and the footer for /hipaa. The hero, plan
 // and steps sections have their own files.
 
-// "Prisma handles / You handle" — the shared-responsibility split under the
-// security cards. Prisma's side is lifted the way the homepage comparison lifts
+// "Kumo handles / You handle" — the shared-responsibility split under the
+// security cards. Kumo's side is lifted the way the homepage comparison lifts
 // its "after" column; the customer's side stays plain, since it isn't a
 // downside, just the other half of the list.
 export function HipaaResponsibilities() {
@@ -87,7 +87,7 @@ export function HipaaFooter() {
       <div className="mx-auto max-w-[96rem] px-6 sm:px-10">
         <div className="flex flex-col gap-6 border-t border-contrast/[0.06] pt-8 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
-            <PrismaLockup className="h-6 w-auto" />
+            <KumoLockup className="h-6 w-auto" />
             <span className="text-sm text-muted-foreground">{footer.copyright}</span>
           </div>
           <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-6 gap-y-2">

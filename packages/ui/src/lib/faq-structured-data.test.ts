@@ -19,7 +19,7 @@ Not part of the FAQ section.
 
 ## Frequently asked questions
 
-### Do I need Prisma ORM? [#need-orm]
+### Do I need Kumo ORM? [#need-orm]
 
 No. Any Postgres client works: \`pg\`, Drizzle or [Kysely](https://kysely.dev), and **psql**.
 
@@ -74,7 +74,7 @@ test("reads the questions under the FAQ heading only, in page order", () => {
 
   assert.deepEqual(entries, [
     {
-      question: "Do I need Prisma ORM?",
+      question: "Do I need Kumo ORM?",
       answer: "No. Any Postgres client works: pg, Drizzle or Kysely, and psql.",
     },
     { question: "Does a list survive?", answer: "Yes: first item second item" },
@@ -87,7 +87,7 @@ test("page scope reads every question heading", () => {
 
   assert.deepEqual(questions, [
     "Is this a question outside the FAQ?",
-    "Do I need Prisma ORM?",
+    "Do I need Kumo ORM?",
     "Is this one excluded?",
     "Does a list survive?",
     "Is this after the section?",

@@ -194,7 +194,7 @@ export async function generateMetadata({
 
   // Versioned pages share their frontmatter title and description with their
   // twin in every other version tree, so the version is folded into both. The
-  // `| Prisma Documentation` template lives in the root layout and is untouched.
+  // `| Kumo Documentation` template lives in the root layout and is untouched.
   const pageVersion = getPageVersion(page.url);
   const title = withVersionTitle(
     page.data.metaTitle ?? getPageTitleText(page.data.title, page.url),
@@ -220,7 +220,7 @@ export async function generateMetadata({
       },
     },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       title,
       description,
       url: withDocsBasePath(page.url),

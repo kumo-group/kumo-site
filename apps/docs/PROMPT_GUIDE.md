@@ -1,6 +1,6 @@
 # How to Create AI Prompts for Guide Pages
 
-This document explains how to add a "Copy prompt" banner to a Prisma docs guide page. The banner lets users copy a pre-built AI prompt so they can delegate setup to their IDE's AI assistant instead of reading the full guide.
+This document explains how to add a "Copy prompt" banner to a Kumo docs guide page. The banner lets users copy a pre-built AI prompt so they can delegate setup to their IDE's AI assistant instead of reading the full guide.
 
 ## How it works
 
@@ -18,11 +18,11 @@ Use the following structure — copy this template and adapt it:
 
 ````mdx
 ---
-title: "{Framework} + Prisma"
-description: "Step-by-step guide for integrating Prisma ORM and Prisma Postgres in a {Framework} project"
+title: "{Framework} + Kumo"
+description: "Step-by-step guide for integrating Kumo ORM and Kumo Postgres in a {Framework} project"
 url: /docs/ai/prompts/{slug}
-metaTitle: "How to Initialize a {Framework} App with Prisma ORM and Prisma Postgres"
-metaDescription: "Step-by-step guide for integrating Prisma ORM and Prisma Postgres in a {Framework} project."
+metaTitle: "How to Initialize a {Framework} App with Kumo ORM and Kumo Postgres"
+metaDescription: "Step-by-step guide for integrating Kumo ORM and Kumo Postgres in a {Framework} project."
 ---
 
 ## Prerequisites
@@ -33,11 +33,11 @@ Before using this prompt, you need to create a new {Framework} project:
 # framework-specific create command
 ```
 
-Once your project is created, you can use the prompt below with your AI assistant to add Prisma and Prisma Postgres.
+Once your project is created, you can use the prompt below with your AI assistant to add Kumo and Kumo Postgres.
 
 ## How to use
 
-Include this prompt in your AI assistant to guide consistent code generation for {Framework} + Prisma + Prisma Postgres projects.
+Include this prompt in your AI assistant to guide consistent code generation for {Framework} + Kumo + Kumo Postgres projects.
 
 - **GitHub Copilot**: Type `#<filename>` to reference the prompt file.
 - **Cursor**: Use `@Files` and select your prompt file.
@@ -74,16 +74,16 @@ Use Clerk's pattern (proven to work well with AI assistants):
 - **Be explicit about broken patterns**: AI models are trained on outdated tutorials. List every deprecated pattern with a clear "DO NOT use this" marker.
 - **Include full code samples**: Every file the user needs should have a complete, working code block. Don't leave things to interpretation.
 - **Mark interactive commands**: If a CLI command requires user input (like `prisma init --db`), explicitly tell the AI to ask the user to run it manually.
-- **Version pin**: State exact version requirements (Node.js, TypeScript, framework version, Prisma version).
+- **Version pin**: State exact version requirements (Node.js, TypeScript, framework version, Kumo version).
 
 #### AI prompt template
 
 Use this as a starting skeleton for the prompt content:
 
 ```
-# Bootstrap {Framework} app with Prisma Postgres (Prisma v7)
+# Bootstrap {Framework} app with Kumo Postgres (Kumo v7)
 
-**Purpose:** Set up Prisma ORM with Prisma Postgres in a {Framework} project using the correct Prisma v7 patterns.
+**Purpose:** Set up Kumo ORM with Kumo Postgres in a {Framework} project using the correct Kumo v7 patterns.
 
 ---
 
@@ -98,11 +98,11 @@ Before doing anything else, check whether the current directory already contains
 
 After the project is created, verify the config file exists before continuing.
 
-## Overview of implementing Prisma with {Framework}
+## Overview of implementing Kumo with {Framework}
 
 1. Ensure a {Framework} project exists (see above)
-2. Install Prisma and required dependencies
-3. Initialize Prisma and configure schema
+2. Install Kumo and required dependencies
+3. Initialize Kumo and configure schema
 4. ...framework-specific steps...
 
 ## CRITICAL INSTRUCTIONS FOR AI LANGUAGE MODELS
@@ -125,7 +125,7 @@ Instead, you MUST ALWAYS generate ONLY this pattern:
 
 - Node.js: 20.19 or higher
 - TypeScript: 5.4.0 or higher
-- Prisma: 7.0.0 or higher
+- Kumo: 7.0.0 or higher
 
 ## CORRECT INSTALLATION
 
@@ -169,7 +169,7 @@ Open the guide MDX file (e.g., `content/docs/guides/frameworks/remix.mdx`) and a
 ```yaml
 ---
 title: Remix
-description: Learn how to use Prisma ORM in a Remix app
+description: Learn how to use Kumo ORM in a Remix app
 url: /docs/guides/frameworks/remix
 metaTitle: ...
 metaDescription: ...
@@ -190,5 +190,5 @@ The value must match the slug of the prompt file (the filename without `.mdx`).
 ## Important notes
 
 - **Manual validation is required every time.** The prompt content is hand-written and must be tested with real AI assistants (Cursor, Copilot, Claude, etc.) to verify it produces working code. There is no automated way to validate prompt quality.
-- **Keep prompts up to date.** When Prisma APIs change, the prompts must be updated manually. Outdated prompts are worse than no prompt at all.
+- **Keep prompts up to date.** When Kumo APIs change, the prompts must be updated manually. Outdated prompts are worse than no prompt at all.
 - **The `content/docs/ai/prompts/nextjs.mdx` file is the reference implementation.** Always check it when writing a new prompt.

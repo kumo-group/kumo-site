@@ -42,7 +42,7 @@ export const FooterNewsletterForm = ({
     ? { text: error, className: "text-red-500" }
     : isSubmitted
       ? {
-          text: "You're subscribed. Welcome to the Prisma newsletter!",
+          text: "You're subscribed. Welcome to the Kumo newsletter!",
           className: "text-green-500",
         }
       : isAlreadySubscribed

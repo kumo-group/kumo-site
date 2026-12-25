@@ -106,7 +106,7 @@ const PAGE_SOURCES: Record<AgentMarkdownPath, string[]> = {
     "src/app/mcp/_components/mcp-cta-section.tsx",
   ],
   // Headings moved into the product sections (expressions), same as /postgres.
-  // The literal left in these files is the Compare Prisma h2. The Prisma
+  // The literal left in these files is the Compare Kumo h2. The Kumo
   // diagram stays off this page, so the platform heading is not rendered.
   "/postgres/free-postgresql-hosting": [
     "src/app/postgres/free-postgresql-hosting/_sections.tsx",

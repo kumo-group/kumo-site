@@ -6,7 +6,7 @@ import { ACCENT_CHIP, CardChrome, RayFrame } from "./parts";
 // production". The copy's claim is that migrations are "tracked as a graph, like
 // git", so this is a migration history read the way a git log is: newest at the
 // bottom, a branch peeling off the trunk, and named refs pointing at the two
-// environments they track. Migration names are real Prisma shape
+// environments they track. Migration names are real Kumo shape
 // (<timestamp>_<name>) and TypeScript, per the copy.
 
 // Lane centres inside the rail, in px.
@@ -49,7 +49,7 @@ export function MigrationGraph() {
     <RayFrame photo="brand-orm bg-[position:0%_65%]">
       <div
         role="img"
-        aria-label="Illustration of a Prisma migration history tracked as a graph: a trunk of migrations with production tagged on its head, a branch peeling off it carrying three more migrations, and preview tagged on the newest — driven by the plan, apply and inspect commands"
+        aria-label="Illustration of a Kumo migration history tracked as a graph: a trunk of migrations with production tagged on its head, a branch peeling off it carrying three more migrations, and preview tagged on the newest — driven by the plan, apply and inspect commands"
         className="pointer-events-none relative flex min-w-0 flex-1 select-none flex-col overflow-hidden rounded-xl border border-border bg-card text-left shadow-[0_12px_32px_-14px_rgba(21,21,21,0.18)]"
       >
         <CardChrome file="migrations" />

@@ -27,11 +27,11 @@ export type SponsoredEvent = {
 
 export const meetups: Meetup[] = [
   {
-    title: "Berlin Prisma Meetup",
+    title: "Berlin Kumo Meetup",
     description:
-      "Join with other local engineers to discuss the latest database and API developments and learn more about Prisma best practices.",
+      "Join with other local engineers to discuss the latest database and API developments and learn more about Kumo best practices.",
     image: "https://secure.meetupstatic.com/photos/event/9/9/b/2/clean_498279346.jpeg",
-    link: "https://www.meetup.com/Berlin-Prisma-Meetup/",
+    link: "https://www.meetup.com/Berlin-Kumo-Meetup/",
   },
   {
     title: "TypeScript Berlin Meetup",
@@ -74,10 +74,10 @@ export const sponsoredEvents: SponsoredEvent[] = [
 
 export const pastEvents: PastEvent[] = [
   {
-    name: "Prisma Day 2022",
+    name: "Kumo Day 2022",
     date: "June 15–16, 2022",
     description:
-      "Prisma Day was a two-day hybrid event of talks and workshops about modern application development and databases, featuring and led by members of our community.",
+      "Kumo Day was a two-day hybrid event of talks and workshops about modern application development and databases, featuring and led by members of our community.",
     virtual: false,
   },
   {
@@ -89,31 +89,31 @@ export const pastEvents: PastEvent[] = [
     virtual: true,
   },
   {
-    name: "Prisma Day 2021",
+    name: "Kumo Day 2021",
     date: "June 29–30, 2021",
     description:
-      "Prisma Day was a two day event of talks and workshops by members of the Prisma community, on modern application development.",
+      "Kumo Day was a two day event of talks and workshops by members of the Kumo community, on modern application development.",
     virtual: false,
   },
   {
-    name: "Prisma Enterprise Event",
+    name: "Kumo Enterprise Event",
     date: "March 25, 2021",
     description:
       "An online conference focused on the challenges large companies and enterprises face with the management of application data.",
     virtual: true,
   },
   {
-    name: "Prisma Day 2020",
+    name: "Kumo Day 2020",
     date: "June 25–26, 2020",
     description:
-      "Prisma Day 2020 was a two day, community-focused online conference on modern application development and databases.",
+      "Kumo Day 2020 was a two day, community-focused online conference on modern application development and databases.",
     virtual: true,
   },
   {
-    name: "Prisma Day 2019",
+    name: "Kumo Day 2019",
     date: "June 19, 2019",
     description:
-      "Prisma Day was a one day, single-track conference in Berlin focused on databases and application development.",
+      "Kumo Day was a one day, single-track conference in Berlin focused on databases and application development.",
     virtual: false,
   },
 ];

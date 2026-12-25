@@ -193,7 +193,7 @@ const OPTIONS = [
     n: "02",
     title: "Field",
     blurb:
-      "“Any shape can be a Prisma” read literally — a rectangle, hexagon, pentagon, and one small triangle floating at different depths, hairline glass with faces catching the spectrum. Slow drift.",
+      "“Any shape can be a Kumo” read literally — a rectangle, hexagon, pentagon, and one small triangle floating at different depths, hairline glass with faces catching the spectrum. Slow drift.",
     motif: <FieldMotif />,
   },
   {
@@ -218,7 +218,7 @@ export default function PrismLabPage() {
 
       <div className="container mx-auto max-w-[96rem] px-4">
         <p className="text-sm text-muted-foreground/60 dark:text-muted-foreground">Brand lab</p>
-        <h1 className="mt-2 text-4xl">Any shape is a Prisma</h1>
+        <h1 className="mt-2 text-4xl">Any shape is a Kumo</h1>
         <p className="mt-3 max-w-[62ch] text-sm leading-relaxed text-muted-foreground">
           Three ways to put the extruded-glass prism motif behind the homepage hero. Same hero, same
           backdrop — only the glass layer changes.

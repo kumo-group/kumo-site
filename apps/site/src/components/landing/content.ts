@@ -12,7 +12,7 @@ import type { PlanName } from "./landing-plans";
 // The pricing figures are checked against the live prisma.io/pricing and
 // vercel.com/pricing pages; the date of the last check is in price-compare.tsx.
 //
-// Copy follows the Prisma marketing strategy page (Notion, "Prisma: Marketing
+// Copy follows the Kumo marketing strategy page (Notion, "Kumo: Marketing
 // Strategy", 2026-10): start from the developer's problem in their own words,
 // then benefit, proof and one next step. Each hero is headline, supporting
 // line, offer (the real free-plan terms), then the demonstration; the section
@@ -24,8 +24,8 @@ import type { PlanName } from "./landing-plans";
 //    click id on it at click time, so nothing here touches the URL.
 //  - The headline repeats the ad's promise, in the ad's words. The words are
 //    the ones that performed in the first ChatGPT campaign (Ads Manager,
-//    "Prisma Compute: deploy for less", Oct 9 to 13): "1M free requests every
-//    month with Prisma Compute" took most of the impressions and every
+//    "Kumo Compute: deploy for less", Oct 9 to 13): "1M free requests every
+//    month with Kumo Compute" took most of the impressions and every
 //    conversion; "Host your app and Postgres database in one place" had the
 //    best click-through rate and the lowest cost per click; "free monthly
 //    usage allowances and pay as you grow" was the winning ad's supporting
@@ -114,7 +114,7 @@ export type LandingContent = {
 const DEPLOY_STOP: ProductTourStop = {
   label: "Deploy",
   caption:
-    "One command, npx prisma deploy, provisions the app and its Prisma Postgres database and applies your migrations.",
+    "One command, npx prisma deploy, provisions the app and its Kumo Postgres database and applies your migrations.",
   illustration: "deployLog",
 };
 
@@ -133,19 +133,19 @@ export const computeLanding: LandingContent = {
   hypothesis:
     "Simplicity converts: one command deploys the app and its database together, so the page leads with the deploy and shows the live URL before it mentions price.",
   meta: {
-    title: "Deploy your TypeScript app with 1M free requests every month | Prisma Compute",
+    title: "Deploy your TypeScript app with 1M free requests every month | Kumo Compute",
     description:
-      "One command deploys your Next.js, Hono or Bun app next to a Prisma Postgres database. 1M requests free every month, no credit card, pay as you grow.",
-    ogKicker: "Prisma Compute",
+      "One command deploys your Next.js, Hono or Bun app next to a Kumo Postgres database. 1M requests free every month, no credit card, pay as you grow.",
+    ogKicker: "Kumo Compute",
     ogAccent: "red",
   },
-  kicker: "Prisma Compute",
+  kicker: "Kumo Compute",
   accent: "compute",
   hero: {
     headline: "Deploy your TypeScript app with 1M free requests every month",
     headlineEmphasis: "1M free requests",
     subheadline:
-      "One command puts your Next.js, Hono or Bun app live next to a Prisma Postgres database. No connection strings to wire, no second vendor, and nothing to pay until the app outgrows the free allowance.",
+      "One command puts your Next.js, Hono or Bun app live next to a Kumo Postgres database. No connection strings to wire, no second vendor, and nothing to pay until the app outgrows the free allowance.",
     microline:
       "Free every month: 1M requests, 360 GB-hours of memory and a Postgres database. No credit card, no time limit.",
     tour: [
@@ -167,7 +167,7 @@ export const computeLanding: LandingContent = {
   },
   flow: {
     headline: "Two vendors means glue code. One platform means one deploy.",
-    body: "Prisma ORM 8 types your queries, Prisma Postgres stores the data, Prisma Compute runs the app next to it. Use all three or just one: any Postgres client connects, and the ORM is optional.",
+    body: "Kumo ORM 8 types your queries, Kumo Postgres stores the data, Kumo Compute runs the app next to it. Use all three or just one: any Postgres client connects, and the ORM is optional.",
   },
   benefits: {
     headline: "What you stop doing",
@@ -203,22 +203,22 @@ export const computeLanding: LandingContent = {
     {
       question: "Can I deploy an app I already have?",
       answer:
-        "Yes, if it is a TypeScript service for Node.js, Bun or Next.js. Run npx prisma deploy in the repository: it deploys the app as one service with its own install, build and start scripts, and the server must listen on the port in PORT. Connect the GitHub repo in the Prisma Console and every push deploys, with no workflow file. Prisma Composer is optional, for several services or databases declared in code.",
+        "Yes, if it is a TypeScript service for Node.js, Bun or Next.js. Run npx prisma deploy in the repository: it deploys the app as one service with its own install, build and start scripts, and the server must listen on the port in PORT. Connect the GitHub repo in the Kumo Console and every push deploys, with no workflow file. Kumo Composer is optional, for several services or databases declared in code.",
     },
     {
       question: "What does it cost?",
       answer:
-        "Nothing until you outgrow the Free plan: 1M requests, 360 GB-hours of memory, 4 active vCPU-hours and 10 GB of bandwidth a month for Compute, plus 200k operations, 2 GB and 50 databases for Prisma Postgres, with no credit card and no usage billing. Starter is $10 a month with 5M requests included, then $0.006 per GB-hour of memory and $0.064 per active vCPU-hour. Paid plans include a hard spend limit you set in the Console.",
+        "Nothing until you outgrow the Free plan: 1M requests, 360 GB-hours of memory, 4 active vCPU-hours and 10 GB of bandwidth a month for Compute, plus 200k operations, 2 GB and 50 databases for Kumo Postgres, with no credit card and no usage billing. Starter is $10 a month with 5M requests included, then $0.006 per GB-hour of memory and $0.064 per active vCPU-hour. Paid plans include a hard spend limit you set in the Console.",
     },
     {
-      question: "Do I have to use Prisma ORM?",
+      question: "Do I have to use Kumo ORM?",
       answer:
-        "No. Your app reaches Prisma Postgres through a standard connection string, so any Postgres client works. Prisma ORM 8 is optional; it adds a typed client, safe migrations and migrations applied for you on deploy.",
+        "No. Your app reaches Kumo Postgres through a standard connection string, so any Postgres client works. Kumo ORM 8 is optional; it adds a typed client, safe migrations and migrations applied for you on deploy.",
     },
   ],
   cta: {
     headline: "Deploy your first app in the next ten minutes",
-    body: "Sign up, run one deploy, and get a live URL with a Prisma Postgres database behind it. No credit card, no time limit, and paid plans from $10 a month with a spend limit you set.",
+    body: "Sign up, run one deploy, and get a live URL with a Kumo Postgres database behind it. No credit card, no time limit, and paid plans from $10 a month with a spend limit you set.",
     checks: [
       "1M free requests every month",
       "No credit card required",
@@ -235,19 +235,19 @@ export const postgresLanding: LandingContent = {
   hypothesis:
     "The database is the entry point: a developer who only needs Postgres today signs up for a free one in seconds and adds hosting later, so the page leads with the database and keeps Compute as the next step.",
   meta: {
-    title: "A production Postgres database, free every month | Prisma Postgres",
+    title: "A production Postgres database, free every month | Kumo Postgres",
     description:
-      "Managed Postgres in seconds: 200k operations, 2 GB of storage and 50 databases free every month. Any Postgres client connects, and your app can run next to it on Prisma Compute. No credit card.",
-    ogKicker: "Prisma Postgres",
+      "Managed Postgres in seconds: 200k operations, 2 GB of storage and 50 databases free every month. Any Postgres client connects, and your app can run next to it on Kumo Compute. No credit card.",
+    ogKicker: "Kumo Postgres",
     ogAccent: "yellow",
   },
-  kicker: "Prisma Postgres",
+  kicker: "Kumo Postgres",
   accent: "postgres",
   hero: {
     headline: "A production Postgres database, free every month",
     headlineEmphasis: "free every month",
     subheadline:
-      "Create it in seconds from the Console, your terminal or your coding agent, with pooling and backups built in. Connect any Postgres client, and when you want, run the app next to it on Prisma Compute.",
+      "Create it in seconds from the Console, your terminal or your coding agent, with pooling and backups built in. Connect any Postgres client, and when you want, run the app next to it on Kumo Compute.",
     microline:
       "Free every month: 200k operations, 2 GB of storage and 50 databases. No credit card, no time limit.",
     tour: [
@@ -273,7 +273,7 @@ export const postgresLanding: LandingContent = {
   },
   flow: {
     headline: "The database now, the rest of the stack when you want it",
-    body: "Prisma Postgres works on its own with any ORM and any host. Add Prisma ORM 8 for typed queries and Prisma Compute to run the app next to the database, and the wiring between them disappears.",
+    body: "Kumo Postgres works on its own with any ORM and any host. Add Kumo ORM 8 for typed queries and Kumo Compute to run the app next to the database, and the wiring between them disappears.",
   },
   benefits: {
     headline: "Why this Postgres",
@@ -290,7 +290,7 @@ export const postgresLanding: LandingContent = {
         icon: "gitBranch",
         name: "A database per preview",
         description:
-          "With Prisma Compute, every feature branch gets a preview with its own new database, torn down with the branch.",
+          "With Kumo Compute, every feature branch gets a preview with its own new database, torn down with the branch.",
       },
       {
         icon: "shield",
@@ -308,7 +308,7 @@ export const postgresLanding: LandingContent = {
   },
   faq: [
     {
-      question: "Is Prisma Postgres free to use?",
+      question: "Is Kumo Postgres free to use?",
       answer:
         "Yes. The Free plan costs $0, needs no credit card and includes 200,000 operations a month across up to 50 databases. An operation is one SQL statement, read or write, BEGIN and COMMIT included, and usage resets at the start of each calendar month. Idle databases cost nothing, and the next query wakes one. Backups and spend limits start on the Starter plan at $10 a month.",
     },
@@ -318,9 +318,9 @@ export const postgresLanding: LandingContent = {
         "Nothing is charged. Your databases stop accepting queries until the allowance resets next month or you upgrade, which usually restores access within a minute. If you need time to export your data first, you can lift the limit for 24 hours from the Console, once per workspace.",
     },
     {
-      question: "Do I need Prisma ORM?",
+      question: "Do I need Kumo ORM?",
       answer:
-        "No. Prisma Postgres is standard Postgres, so any ORM, query builder or raw SQL client connects with the connection string. Prisma ORM 8 is optional; with it, your schema drives a typed client and migrations that are applied for you when you deploy on Prisma Compute.",
+        "No. Kumo Postgres is standard Postgres, so any ORM, query builder or raw SQL client connects with the connection string. Kumo ORM 8 is optional; with it, your schema drives a typed client and migrations that are applied for you when you deploy on Kumo Compute.",
     },
   ],
   cta: {
@@ -342,9 +342,9 @@ export const freeLanding: LandingContent = {
   hypothesis:
     "Price converts: a free plan with no card and no expiry removes the reason to put it off, so the page leads with the allowances, shows them on the plan card, and proves it stays cheap after the free plan.",
   meta: {
-    title: "Deploy your app and its Postgres database for free | Prisma",
+    title: "Deploy your app and its Postgres database for free | Kumo",
     description:
-      "Prisma's Free plan: 1M requests, 200k database operations, 2 GB of storage and 50 databases every month, with no credit card and no time limit. Deploy a real TypeScript app and its Postgres database in one place.",
+      "Kumo's Free plan: 1M requests, 200k database operations, 2 GB of storage and 50 databases every month, with no credit card and no time limit. Deploy a real TypeScript app and its Postgres database in one place.",
     ogKicker: "Free plan",
     ogAccent: "yellow",
   },
@@ -354,12 +354,12 @@ export const freeLanding: LandingContent = {
     headline: "Deploy your app and its Postgres database for free",
     headlineEmphasis: "for free",
     subheadline:
-      "Sign up, run one deploy, and your TypeScript app is live on Prisma Compute with a Prisma Postgres database next to it. 1M requests and 200k database operations every month, and nothing is billed until you choose a paid plan.",
+      "Sign up, run one deploy, and your TypeScript app is live on Kumo Compute with a Kumo Postgres database next to it. 1M requests and 200k database operations every month, and nothing is billed until you choose a paid plan.",
     microline: "$0 a month. No credit card, no expiry, no usage billing.",
   },
   flow: {
     headline: "Everything the app needs, on the Free plan",
-    body: "Prisma ORM 8 is free and open source. The Free plan adds a hosted Prisma Postgres database and Prisma Compute deploys, so the path from first query to live URL costs nothing.",
+    body: "Kumo ORM 8 is free and open source. The Free plan adds a hosted Kumo Postgres database and Kumo Compute deploys, so the path from first query to live URL costs nothing.",
   },
   benefits: {
     headline: "What the Free plan is enough for",
@@ -442,20 +442,20 @@ export const starterDatabasesLanding: LandingContent = {
   hypothesis:
     "A paid-plan promise brings builders, not browsers: a developer whose agents and previews are starved for databases recognises the problem in the headline, and is more likely to activate and pay than a visitor sent by a free-tier promise.",
   meta: {
-    title: "1,000 databases for your agents | Prisma Starter",
+    title: "1,000 databases for your agents | Kumo Starter",
     description:
-      "The Prisma Starter plan includes 1,000 Prisma Postgres databases, 10 GB of storage and 5M app requests a month for $10. One database per agent task, preview and experiment.",
-    ogKicker: "Prisma Starter",
+      "The Kumo Starter plan includes 1,000 Kumo Postgres databases, 10 GB of storage and 5M app requests a month for $10. One database per agent task, preview and experiment.",
+    ogKicker: "Kumo Starter",
     ogAccent: "yellow",
   },
-  kicker: "Prisma Starter",
+  kicker: "Kumo Starter",
   accent: "postgres",
   ctaLabel: "Start on Starter",
   hero: {
     headline: "1,000 databases for your agents",
     headlineEmphasis: "1,000 databases",
     subheadline:
-      "Coding agents, preview branches and experiments each want a database of their own. The Starter plan includes 1,000 Prisma Postgres databases for $10 a month, so you build, test and ship without rationing them.",
+      "Coding agents, preview branches and experiments each want a database of their own. The Starter plan includes 1,000 Kumo Postgres databases for $10 a month, so you build, test and ship without rationing them.",
     microline: "$10 a month. Sign up free, choose Starter in the Console, cancel any time.",
   },
   plans: {
@@ -504,7 +504,7 @@ export const starterDatabasesLanding: LandingContent = {
     {
       question: "How do my agents create databases?",
       answer:
-        "From the Console, with npx create-db in a terminal, through the Management API, or through the Prisma MCP server from Claude Code, Cursor or Codex. Every database is standard Postgres with a pooled connection string, ready in seconds.",
+        "From the Console, with npx create-db in a terminal, through the Management API, or through the Kumo MCP server from Claude Code, Cursor or Codex. Every database is standard Postgres with a pooled connection string, ready in seconds.",
     },
     {
       question: "What happens when I reach an allowance?",
@@ -529,22 +529,22 @@ export const providersLanding: LandingContent = {
   campaign: STARTER_PRO_CAMPAIGN,
   variant: "lp-providers",
   hypothesis:
-    "Price at scale converts the developer who already pays for a stack: showing what the same app costs on Prisma next to Neon + Vercel and Supabase, on list prices, brings visitors who are ready to pay rather than to try.",
+    "Price at scale converts the developer who already pays for a stack: showing what the same app costs on Kumo next to Neon + Vercel and Supabase, on list prices, brings visitors who are ready to pay rather than to try.",
   meta: {
-    title: "See how Prisma compares at scale | Prisma Starter and Pro",
+    title: "See how Kumo compares at scale | Kumo Starter and Pro",
     description:
-      "Prisma Starter ($10 a month) and Pro ($49 a month) put your app and its Postgres database on one bill, with database data transfer included and a hard spend limit you set. Compared with Neon + Vercel and Supabase on list prices, October 2026.",
-    ogKicker: "Prisma Starter and Pro",
+      "Kumo Starter ($10 a month) and Pro ($49 a month) put your app and its Postgres database on one bill, with database data transfer included and a hard spend limit you set. Compared with Neon + Vercel and Supabase on list prices, October 2026.",
+    ogKicker: "Kumo Starter and Pro",
     ogAccent: "red",
   },
-  kicker: "Prisma Starter and Pro",
+  kicker: "Kumo Starter and Pro",
   accent: "compute",
   ctaLabel: "Choose your plan",
   hero: {
-    headline: "See how Prisma compares at scale",
+    headline: "See how Kumo compares at scale",
     headlineEmphasis: "compares at scale",
     subheadline:
-      "At around 50K monthly active users, Prisma Pro can cost less than half as much as a typical Neon + Vercel setup, while keeping your app and your Postgres database on one platform with one bill.",
+      "At around 50K monthly active users, Kumo Pro can cost less than half as much as a typical Neon + Vercel setup, while keeping your app and your Postgres database on one platform with one bill.",
     microline:
       "Starter is $10 a month, Pro is $49. Sign up free, pick a plan in the Console, cancel any time.",
   },
@@ -558,17 +558,17 @@ export const providersLanding: LandingContent = {
     {
       question: "Where do the 50K MAU figures come from?",
       answer:
-        "They are Prisma's published scenario on prisma.io/pricing: an app of about 50K monthly active users, priced on each provider's list prices. It is an estimate for one shape of app. Your usage will differ, so the table of list prices above is what to check your own numbers against.",
+        "They are Kumo's published scenario on prisma.io/pricing: an app of about 50K monthly active users, priced on each provider's list prices. It is an estimate for one shape of app. Your usage will differ, so the table of list prices above is what to check your own numbers against.",
     },
     {
-      question: "Can I keep Vercel or Neon and still use Prisma?",
+      question: "Can I keep Vercel or Neon and still use Kumo?",
       answer:
-        "Yes. Prisma Postgres is standard Postgres, so an app hosted anywhere connects with the connection string, and Prisma ORM works with any Postgres. Prisma Compute is optional hosting next to the database. Moving in or out is pg_dump and pg_restore.",
+        "Yes. Kumo Postgres is standard Postgres, so an app hosted anywhere connects with the connection string, and Kumo ORM works with any Postgres. Kumo Compute is optional hosting next to the database. Moving in or out is pg_dump and pg_restore.",
     },
     {
       question: "What do spend limits cover?",
       answer:
-        "On Prisma, every paid plan includes a hard spend limit you set: it counts usage charges across the app and the database, and queries to the workspace's databases stop when it is reached. None is set until you enter an amount in the Console. Neon sends spending notifications at 80% and 100% of a threshold. Vercel has a spend budget with an optional pause. Supabase's Spend Cap is on by default on Pro and excludes database compute.",
+        "On Kumo, every paid plan includes a hard spend limit you set: it counts usage charges across the app and the database, and queries to the workspace's databases stop when it is reached. None is set until you enter an amount in the Console. Neon sends spending notifications at 80% and 100% of a threshold. Vercel has a spend budget with an optional pause. Supabase's Spend Cap is on by default on Pro and excludes database compute.",
     },
   ],
   cta: {

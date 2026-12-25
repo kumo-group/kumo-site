@@ -11,8 +11,8 @@ import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   ...createPageMetadata({
-    title: "Unsubscribe from the Prisma newsletter",
-    description: "Manage your Prisma newsletter subscription.",
+    title: "Unsubscribe from the Kumo newsletter",
+    description: "Manage your Kumo newsletter subscription.",
     path: "/newsletter/unsubscribe",
     ogKicker: "Newsletter",
   }),
@@ -35,7 +35,7 @@ export default async function UnsubscribePage({ searchParams }: UnsubscribePageP
   return (
     <main className="flex min-h-[70vh] items-center bg-background px-4 py-32 sm:px-8">
       <section className="mx-auto flex w-full max-w-xl flex-col items-start gap-5">
-        <RoleKicker color="bg-prism-yellow-300">Prisma newsletter</RoleKicker>
+        <RoleKicker color="bg-prism-yellow-300">Kumo newsletter</RoleKicker>
         <h1 className="text-balance text-3xl leading-[1.1] sm:text-4xl">
           {isSuccess
             ? "You are unsubscribed"
@@ -46,18 +46,18 @@ export default async function UnsubscribePage({ searchParams }: UnsubscribePageP
 
         {isSuccess ? (
           <p className="text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
-            You will no longer receive the Prisma newsletter. Transactional account and service
+            You will no longer receive the Kumo newsletter. Transactional account and service
             emails are unaffected.
           </p>
         ) : isInvalid ? (
           <p className="text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
-            The unsubscribe link is missing or invalid. You can try the link from your latest Prisma
+            The unsubscribe link is missing or invalid. You can try the link from your latest Kumo
             newsletter again.
           </p>
         ) : (
           <>
             <p className="text-pretty text-[0.9375rem] leading-relaxed text-muted-foreground">
-              This stops Prisma newsletter emails only. You will still receive important account and
+              This stops Kumo newsletter emails only. You will still receive important account and
               service messages.
             </p>
             {isError ? (
@@ -75,7 +75,7 @@ export default async function UnsubscribePage({ searchParams }: UnsubscribePageP
           href="/"
           className="text-sm font-semibold text-prism-cyan-700 dark:text-prism-cyan-400 transition-colors hover:text-prism-cyan-600 dark:hover:text-prism-cyan-300"
         >
-          Return to Prisma
+          Return to Kumo
         </Link>
       </section>
     </main>

@@ -81,11 +81,11 @@ const SOURCES = [
     ],
   },
   {
-    product: "Prisma Postgres, Prisma ORM, and Prisma Compute",
+    product: "Kumo Postgres, Kumo ORM, and Kumo Compute",
     links: [
-      { label: "Prisma Postgres", href: "/docs/postgres" },
-      { label: "Prisma ORM docs", href: "/docs/orm" },
-      { label: "Prisma Compute", href: "/docs/compute" },
+      { label: "Kumo Postgres", href: "/docs/postgres" },
+      { label: "Kumo ORM docs", href: "/docs/orm" },
+      { label: "Kumo Compute", href: "/docs/compute" },
       { label: "Compute limitations", href: "/docs/compute/limitations" },
       { label: "Compute branching", href: "/docs/compute/branching" },
       {
@@ -97,7 +97,7 @@ const SOURCES = [
         href: "/docs/prisma-orm/add-to-existing-project/postgresql",
       },
       { label: "Apache License 2.0", href: "https://github.com/prisma/prisma/blob/main/LICENSE" },
-      { label: "Prisma Postgres pricing", href: "/pricing" },
+      { label: "Kumo Postgres pricing", href: "/pricing" },
     ],
   },
 ] as const;
@@ -124,17 +124,17 @@ function buildPlanetScalePage(minutes: number) {
       <p className="mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-foreground">
         Pick{" "}
         <Link href="/docs/postgres" className={INLINE}>
-          Prisma Postgres
+          Kumo Postgres
         </Link>{" "}
         when you want managed PostgreSQL that works with any Postgres client (pg, Drizzle, Kysely or{" "}
         <Link href="/docs/orm" className={INLINE}>
-          Prisma ORM
+          Kumo ORM
         </Link>
         ), and{" "}
         <Link href="/docs/compute" className={INLINE}>
-          Prisma Compute
+          Kumo Compute
         </Link>{" "}
-        hosting the TypeScript app as HTTP services in the same Prisma project. Pick{" "}
+        hosting the TypeScript app as HTTP services in the same Kumo project. Pick{" "}
         <a href="https://planetscale.com/pricing" className={INLINE}>
           PlanetScale
         </a>{" "}
@@ -146,17 +146,17 @@ function buildPlanetScalePage(minutes: number) {
       {comparisonDisclosure({
         competitor: "PlanetScale",
         checked: CHECKED,
-        prismaProduct: "Prisma Postgres",
+        prismaProduct: "Kumo Postgres",
       })}
     </div>,
     <div key="body" className={BODY}>
       <section className={SECTION}>
         <AnchorHeading level={2} id="choose">
-          When should I choose PlanetScale or Prisma Postgres?
+          When should I choose PlanetScale or Kumo Postgres?
         </AnchorHeading>
         {comparisonChooseTable({
           competitor: "PlanetScale",
-          prisma: "Prisma Postgres",
+          prisma: "Kumo Postgres",
           competitorItems: CHOOSE_PLANETSCALE,
           prismaItems: CHOOSE_PRISMA,
         })}
@@ -164,18 +164,18 @@ function buildPlanetScalePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="feature-table">
-          How do PlanetScale and Prisma Postgres compare?
+          How do PlanetScale and Kumo Postgres compare?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          PlanetScale and Prisma Postgres are both managed PostgreSQL. PlanetScale sells
-          database-first cluster SKUs, including Metal and Neki. Prisma Postgres works with any
-          Postgres client, Prisma ORM included, and adds Prisma Compute. Columns are in alphabetical
+          PlanetScale and Kumo Postgres are both managed PostgreSQL. PlanetScale sells
+          database-first cluster SKUs, including Metal and Neki. Kumo Postgres works with any
+          Postgres client, Kumo ORM included, and adds Kumo Compute. Columns are in alphabetical
           order.
         </p>
         <CompareTable
           labelledBy="feature-table"
           corner="Feature"
-          columns={["PlanetScale", "Prisma Postgres"]}
+          columns={["PlanetScale", "Kumo Postgres"]}
           minWidth="40rem"
           rows={COMPARE_ROWS.map((row) => ({
             label: row.feature,
@@ -206,17 +206,17 @@ function buildPlanetScalePage(minutes: number) {
             </ul>
           </div>
           <div className="flex flex-col gap-4">
-            <h3 className={CHOOSE_LABEL}>Prisma Postgres</h3>
+            <h3 className={CHOOSE_LABEL}>Kumo Postgres</h3>
             <p>
-              Prisma Postgres fits a team that wants PostgreSQL next to the TypeScript app.{" "}
+              Kumo Postgres fits a team that wants PostgreSQL next to the TypeScript app.{" "}
               <Link href="/docs/orm" className={INLINE}>
-                Prisma ORM
+                Kumo ORM
               </Link>{" "}
               is optional.{" "}
               <Link href="/docs/compute" className={INLINE}>
-                Prisma Compute
+                Kumo Compute
               </Link>{" "}
-              is separate app hosting in the same Prisma project.
+              is separate app hosting in the same Kumo project.
             </p>
             <ul className={LIST}>
               {PRISMA_FITS.map((item) => (
@@ -229,7 +229,7 @@ function buildPlanetScalePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="apart">
-          {"What does Prisma Postgres do that PlanetScale doesn't?"}
+          {"What does Kumo Postgres do that PlanetScale doesn't?"}
         </AnchorHeading>
         <div className="grid gap-8 sm:grid-cols-2">
           {APART.map((item) => (
@@ -249,14 +249,14 @@ function buildPlanetScalePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="pricing">
-          How much do PlanetScale and Prisma Postgres cost?
+          How much do PlanetScale and Kumo Postgres cost?
         </AnchorHeading>
         <ComparisonPricingTable
           labelledBy="pricing"
           corner="Cost"
           columns={[
             { label: "PlanetScale", id: "pricing-planetscale" },
-            { label: "Prisma Postgres", id: "pricing-prisma" },
+            { label: "Kumo Postgres", id: "pricing-prisma" },
           ]}
           rows={PRICING.map((row) => ({
             label: row.label,
@@ -264,7 +264,7 @@ function buildPlanetScalePage(minutes: number) {
           }))}
           note={
             <>
-              Prisma Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
+              Kumo Postgres has a Free plan: $0 a month for 200,000 operations, 2 GB of storage,
               and 50 databases. No credit card required. The{" "}
               <Link href="/pricing" className={QUIET_LINK}>
                 pricing page
@@ -286,7 +286,7 @@ function buildPlanetScalePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="wrong-choice">
-          When is Prisma Postgres the wrong choice?
+          When is Kumo Postgres the wrong choice?
         </AnchorHeading>
         <ul className={LIST}>
           {WRONG_CHOICE.map((item) => (
@@ -297,11 +297,11 @@ function buildPlanetScalePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate">
-          How do I switch from PlanetScale to Prisma Postgres?
+          How do I switch from PlanetScale to Kumo Postgres?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create an empty Prisma Postgres database. Prisma ORM is optional. The{" "}
+            Create an empty Kumo Postgres database. Kumo ORM is optional. The{" "}
             <Link href="/docs/postgres/import-from-existing-database" className={INLINE}>
               import from an existing database
             </Link>{" "}
@@ -309,11 +309,11 @@ function buildPlanetScalePage(minutes: number) {
           </li>
           <li>
             Dump PlanetScale Postgres with a direct (non-PgBouncer) connection string, then restore
-            into Prisma Postgres. The dump copies PostgreSQL schemas and data. It does not reproduce
+            into Kumo Postgres. The dump copies PostgreSQL schemas and data. It does not reproduce
             PlanetScale branch history, Metal SKUs, or a Neki shard topology.
           </li>
           <li>
-            Point the app at the Prisma Postgres connection string. Host the HTTP app on Prisma
+            Point the app at the Kumo Postgres connection string. Host the HTTP app on Kumo
             Compute, or keep the host you already use.
           </li>
         </ol>
@@ -321,11 +321,11 @@ function buildPlanetScalePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="migrate-back">
-          How do I switch from Prisma Postgres to PlanetScale?
+          How do I switch from Kumo Postgres to PlanetScale?
         </AnchorHeading>
         <ol className={STEPS}>
           <li>
-            Create a PlanetScale Postgres cluster and dump Prisma Postgres with <code>pg_dump</code>{" "}
+            Create a PlanetScale Postgres cluster and dump Kumo Postgres with <code>pg_dump</code>{" "}
             over the direct connection, then restore into PlanetScale. Both sides are PostgreSQL.
           </li>
           <li>
@@ -333,7 +333,7 @@ function buildPlanetScalePage(minutes: number) {
             PlanetScale has no first-party ORM.
           </li>
           <li>
-            Keep application hosting on a separate provider. Prisma Postgres stays in place until
+            Keep application hosting on a separate provider. Kumo Postgres stays in place until
             you stop using it.
           </li>
         </ol>
@@ -341,10 +341,10 @@ function buildPlanetScalePage(minutes: number) {
 
       <section className={SECTION}>
         <AnchorHeading level={2} id="proof">
-          What do teams say about Prisma Postgres?
+          What do teams say about Kumo Postgres?
         </AnchorHeading>
         <p className="max-w-[68ch]">
-          Two teams on what Prisma ORM and Prisma Postgres do for them.
+          Two teams on what Kumo ORM and Kumo Postgres do for them.
         </p>
         {comparisonProofCards(
           PROOF.map((item) => ({

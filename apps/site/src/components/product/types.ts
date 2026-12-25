@@ -22,7 +22,7 @@ export type ProductTourStop = {
 // request card "Product Page Batch One (3-5) - Copy", toggle **V4** — the final
 // approved version. Earlier drafts (V1–V3) differ in headlines, CTAs and
 // section count; don't copy from them. Standing guardrails live in the Notion
-// page "Prisma — Context & Source of Truth".
+// page "Kumo — Context & Source of Truth".
 //
 // Client review on 2026-08-06 asked the pages to show the product before
 // explaining it, and granted permission to rewrite copy where that requires it.
@@ -31,7 +31,7 @@ export type ProductTourStop = {
 // Each Platform page (/postgres, /compute, /orm) is an instance of this shape —
 // see content/.
 export type ProductPageContent = {
-  /** Product name, prefixed ("Prisma ORM"). Either all three pages prefix or none do. */
+  /** Product name, prefixed ("Kumo ORM"). Either all three pages prefix or none do. */
   name: string;
   /**
    * Which product's canonical colour the hero tagline dot carries. Resolved
@@ -58,7 +58,7 @@ export type ProductPageContent = {
     subheadline: string;
     /**
      * Three specific benefits, or four when a page needs one for a named
-     * audience (/postgres adds one for Prisma ORM users). Sit under the CTA,
+     * audience (/postgres adds one for Kumo ORM users). Sit under the CTA,
      * not above it. Omit them when a custom visual already shows those steps.
      * Pages that pass them still render the same list. They render below
      * the CTA, so a fourth does not push it down.
@@ -99,7 +99,7 @@ export type ProductPageContent = {
   features: {
     /** States the outcome. */
     headline: string;
-    /** 1–2 sentence bridge to the Prisma platform. */
+    /** 1–2 sentence bridge to the Kumo platform. */
     bridge: string;
     /** V4 ships 3 (ORM), 4 (Compute) and 5 (Postgres) — not a fixed four. */
     items: {
@@ -112,7 +112,7 @@ export type ProductPageContent = {
   };
   platform: {
     /**
-     * How this product shares a common layer with the rest of Prisma. The only
+     * How this product shares a common layer with the rest of Kumo. The only
      * per-page copy in this section now — the layers, their alternatives and
      * the trade-off each swap carries are page-independent and live in
      * platform-stack.tsx.
@@ -120,7 +120,7 @@ export type ProductPageContent = {
     body: string;
   };
   /**
-   * The shared "Compare Prisma" reading list (sections/compare-links.tsx),
+   * The shared "Compare Kumo" reading list (sections/compare-links.tsx),
    * rendered after the platform section, with this page's own one-sentence
    * intro above it: the list repeats across pages, the sentence does not.
    * Added 2026-09-30 for /postgres. /compute carries it too and renders it

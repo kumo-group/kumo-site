@@ -9,10 +9,10 @@ export async function GET() {
   const baseUrl = getBaseUrl();
   const llmsTxtUrl = `${baseUrl}${withDocsBasePath("/llms.txt")}`;
 
-  const description = `# Prisma Documentation - Full Content Feed
+  const description = `# Kumo Documentation - Full Content Feed
 
-This file contains the current Prisma documentation in machine-readable format.
-Legacy Prisma ORM v6 content is not included here; fetch any v6 page directly by
+This file contains the current Kumo documentation in machine-readable format.
+Legacy Kumo ORM v6 content is not included here; fetch any v6 page directly by
 appending \`.md\` to its URL (for example, ${baseUrl}${withDocsBasePath("/orm/v6/...")}.md).
 For the documentation index, see ${llmsTxtUrl}.
 

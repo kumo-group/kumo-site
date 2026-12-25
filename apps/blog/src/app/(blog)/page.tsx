@@ -35,7 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
       canonical: withBlogBasePath("/"),
     },
     openGraph: {
-      siteName: "Prisma",
+      siteName: "Kumo",
       type: "website",
       title: BLOG_HOME_TITLE,
       description: BLOG_HOME_DESCRIPTION,

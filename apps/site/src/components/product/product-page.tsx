@@ -23,7 +23,7 @@ export function ProductPage({ content, faqId }: { content: ProductPageContent; f
       <ProductProblem problem={content.problem} />
       <ProductFeatures features={content.features} />
       <ProductPlatform platform={content.platform} />
-      {/* Optional, content-driven: the "Compare Prisma" list and the FAQ sit
+      {/* Optional, content-driven: the "Compare Kumo" list and the FAQ sit
           between the platform section and the testimonials, and the Markdown
           rendition (lib/markdown/product.ts) mirrors that order. */}
       {content.compare ? <CompareLinks intro={content.compare.intro} /> : null}

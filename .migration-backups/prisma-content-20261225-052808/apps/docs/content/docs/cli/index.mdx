@@ -1,22 +1,22 @@
 ---
 title: Overview
-description: Prisma CLI reference
+description: Kumo CLI reference
 url: /cli
-metaTitle: Prisma CLI reference
-metaDescription: 'Learn the Prisma ORM CLI commands for contracts, databases, migrations, and refs in the unified Prisma CLI.'
+metaTitle: Kumo CLI reference
+metaDescription: 'Learn the Kumo ORM CLI commands for contracts, databases, migrations, and refs in the unified Kumo CLI.'
 ---
 
-Prisma ORM ships with a unified Prisma CLI. One binary contains the ORM commands and the platform commands for [Prisma Composer](/composer), [Prisma Compute](/compute), Prisma Postgres, and object-store buckets.
+Kumo ORM ships with a unified Kumo CLI. One binary contains the ORM commands and the platform commands for [Kumo Composer](/composer), [Kumo Compute](/compute), Kumo Postgres, and object-store buckets.
 
-:::note[Prisma ORM 7 users]
+:::note[Kumo ORM 7 users]
 
-Prisma ORM 8 is the current version. The version of the `prisma` command-line tool starts with the same two numbers as the Prisma ORM release it includes, such as `8.0`: see the [versioning and support policy](/versioning-and-support#prisma-cli). Prisma ORM 7 is still supported; its docs live at [/orm/v7](/orm/v7) and its setup paths at [/v7/getting-started](/v7/getting-started).
+Kumo ORM 8 is the current version. The version of the `prisma` command-line tool starts with the same two numbers as the Kumo ORM release it includes, such as `8.0`: see the [versioning and support policy](/versioning-and-support#prisma-cli). Kumo ORM 7 is still supported; its docs live at [/orm/v7](/orm/v7) and its setup paths at [/v7/getting-started](/v7/getting-started).
 
-For how long Prisma ORM 7 is supported, and how to stay on it, see [Release status](/orm/release-status). For the Prisma ORM 8 name of every Prisma ORM 7 API, see [Coming from Prisma ORM 7](/orm/coming-from-prisma-orm-7).
+For how long Kumo ORM 7 is supported, and how to stay on it, see [Release status](/orm/release-status). For the Kumo ORM 8 name of every Kumo ORM 7 API, see [Coming from Kumo ORM 7](/orm/coming-from-prisma-orm-7).
 
 :::
 
-The Prisma ORM CLI ships in the `prisma` package. Run it without installing:
+The Kumo ORM CLI ships in the `prisma` package. Run it without installing:
 
 ```npm
 npx prisma --help
@@ -29,7 +29,7 @@ For a full app scaffold, follow [Create a new app with PostgreSQL](/prisma-orm/q
 
 ## Platform commands
 
-The platform commands manage the services, databases, and buckets your app runs on. With [`deploy`](/cli/deploy) you deploy an app to [Prisma Compute](/compute), as one service or as a [Prisma Composer](/composer) app, and with [`dev`](/cli/dev) you run a Composer app locally; with [`service`](/cli/service) and [`git`](/cli/git) you manage services, their versions, logs, and domains, and the repository connection. With [`postgres`](/cli/postgres) you spin up and manage [Prisma Postgres](/postgres) databases. With [`bucket`](/cli/bucket) you create blob-storage buckets and their access keys. [`auth`](/cli/auth), [`project`](/cli/project), and [`branch`](/cli/branch) handle the account, project, and branch plumbing around them. Each command group has its own page in this section. Deployments are created by `deploy`, by a git push once you [connect the repository](/compute/deploy-on-push) with Prisma Builds or a deploy workflow, or from the [Console](https://pris.ly/pdp), and each deploy produces a service **version**.
+The platform commands manage the services, databases, and buckets your app runs on. With [`deploy`](/cli/deploy) you deploy an app to [Kumo Compute](/compute), as one service or as a [Kumo Composer](/composer) app, and with [`dev`](/cli/dev) you run a Composer app locally; with [`service`](/cli/service) and [`git`](/cli/git) you manage services, their versions, logs, and domains, and the repository connection. With [`postgres`](/cli/postgres) you spin up and manage [Kumo Postgres](/postgres) databases. With [`bucket`](/cli/bucket) you create blob-storage buckets and their access keys. [`auth`](/cli/auth), [`project`](/cli/project), and [`branch`](/cli/branch) handle the account, project, and branch plumbing around them. Each command group has its own page in this section. Deployments are created by `deploy`, by a git push once you [connect the repository](/compute/deploy-on-push) with Kumo Builds or a deploy workflow, or from the [Console](https://pris.ly/pdp), and each deploy produces a service **version**.
 
 ## Common workflows
 
@@ -37,7 +37,7 @@ Platform users deploy apps, create databases, and provision buckets with the [pl
 
 ### Deploy an app
 
-Sign in, then deploy. In a repository without a [Prisma Composer](/composer) configuration, `deploy` runs the repository's own install, build and start scripts and deploys it as one service that listens on the port in `PORT`. `deploy` creates the project on its first run, and a new project needs a region, set as `PRISMA_REGION`; see [`deploy`](/cli/deploy).
+Sign in, then deploy. In a repository without a [Kumo Composer](/composer) configuration, `deploy` runs the repository's own install, build and start scripts and deploys it as one service that listens on the port in `PORT`. `deploy` creates the project on its first run, and a new project needs a region, set as `PRISMA_REGION`; see [`deploy`](/cli/deploy).
 
 ```npm
 npx prisma auth login
@@ -49,7 +49,7 @@ PRISMA_REGION=us-east-1 npx prisma deploy
 
 A Composer app deploys every service, database and bucket its module declares; run its build command before `deploy`.
 
-To deploy on every push, connect the repository with Prisma Builds, in the [Console](https://pris.ly/pdp) or with [`git connect`](/cli/git): Prisma then builds and deploys each push, with no workflow file. A repository connected with the GitHub Actions builder deploys through its own workflow instead. See [Deploy on push](/compute/deploy-on-push).
+To deploy on every push, connect the repository with Kumo Builds, in the [Console](https://pris.ly/pdp) or with [`git connect`](/cli/git): Kumo then builds and deploys each push, with no workflow file. A repository connected with the GitHub Actions builder deploys through its own workflow instead. See [Deploy on push](/compute/deploy-on-push).
 
 Follow a deploy with [`service logs`](/cli/service) and manage the result with the [`service` commands](/cli/service).
 
@@ -83,7 +83,7 @@ The [ref](/cli/migration-ref) named `db` is a file in your repository, `migratio
 
 ### Adopt an existing database
 
-Use this when the database already has tables and you want Prisma ORM to describe them instead of creating them. Run it in a project that `orm init` set up. `contract infer` reads the tables and writes them to `src/prisma/contract.prisma`, replacing the starter contract that `contract emit` reads. If you have edited that file, `contract infer` asks you to confirm before it replaces it; in a script, pass `--confirm src/prisma/contract.prisma`. In general, it writes `contract.prisma` in the folder where `contract emit` writes its files. If your contract is a `contract.ts` file, `contract emit` keeps reading that file until you set `contract` in `prisma.config.ts` to the new `contract.prisma`.
+Use this when the database already has tables and you want Kumo ORM to describe them instead of creating them. Run it in a project that `orm init` set up. `contract infer` reads the tables and writes them to `src/prisma/contract.prisma`, replacing the starter contract that `contract emit` reads. If you have edited that file, `contract infer` asks you to confirm before it replaces it; in a script, pass `--confirm src/prisma/contract.prisma`. In general, it writes `contract.prisma` in the folder where `contract emit` writes its files. If your contract is a `contract.ts` file, `contract emit` keeps reading that file until you set `contract` in `prisma.config.ts` to the new `contract.prisma`.
 
 ```npm
 npx prisma contract infer --db "$DATABASE_URL"
@@ -118,7 +118,7 @@ If you keep a ref for each environment, such as `prod`, run `npx prisma db migra
 
 ## Agent skills
 
-Prisma packages ship [agent skills](/ai/tools/skills): instructions that teach AI coding agents the installed version's commands and APIs. [`init`](/cli/init) prepares a repository once, and [`skills sync`](/cli/skills) keeps the installed copies matching your package versions. Install after `init`, so the `prisma` dev dependency it adds is in `node_modules`:
+Kumo packages ship [agent skills](/ai/tools/skills): instructions that teach AI coding agents the installed version's commands and APIs. [`init`](/cli/init) prepares a repository once, and [`skills sync`](/cli/skills) keeps the installed copies matching your package versions. Install after `init`, so the `prisma` dev dependency it adds is in `node_modules`:
 
 ```npm
 npx prisma@latest init
@@ -128,7 +128,7 @@ npx prisma skills sync
 
 ## Other commands
 
-A few commands have no page of their own yet. `contract format` formats your `contract.prisma` in place, with the indentation and line endings that [`formatter`](/cli/configuration#schema-formatting) sets. It also formats a Prisma ORM 7 `schema.prisma` that your config reads with `prisma7Schema(...)`. `lsp` starts the Prisma ORM language server, which your editor runs for you, as [Editor support](/orm/contract-authoring/editor-support) describes.
+A few commands have no page of their own yet. `contract format` formats your `contract.prisma` in place, with the indentation and line endings that [`formatter`](/cli/configuration#schema-formatting) sets. It also formats a Kumo ORM 7 `schema.prisma` that your config reads with `prisma7Schema(...)`. `lsp` starts the Kumo ORM language server, which your editor runs for you, as [Editor support](/orm/contract-authoring/editor-support) describes.
 
 The `migration` group also has commands that only read and change nothing. Run any of them with `--help` for what each option does:
 

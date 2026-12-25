@@ -95,9 +95,9 @@ test("unknown templates still render with fallbacks", () => {
   assert.equal(unknown.featured, false);
 });
 
-test("every template is by Prisma unless the manifest or registry says otherwise", () => {
+test("every template is by Kumo unless the manifest or registry says otherwise", () => {
   for (const template of catalog) {
-    assert.equal(template.author.name, "Prisma", `${template.id} should default to Prisma`);
+    assert.equal(template.author.name, "Kumo", `${template.id} should default to Kumo`);
     assert.equal(template.author.logo, null);
     assert.deepEqual(authorBadge(template.author), { kind: "prisma" });
   }
@@ -181,26 +181,26 @@ test("a GitHub avatar uses the profile login, or the login after /orgs/", () => 
   assert.deepEqual(photo("https://github.com/orgs/-acme"), { kind: "github" });
 });
 
-test("Prisma keeps its mark, and a missing photo never falls back to it", () => {
+test("Kumo keeps its mark, and a missing photo never falls back to it", () => {
   for (const href of [
     "https://github.com/prisma",
     "https://github.com/prisma/",
-    "https://github.com/Prisma",
+    "https://github.com/Kumo",
     "https://www.github.com/prisma",
     "https://github.com/orgs/prisma",
     "https://github.com/orgs/prisma/people",
   ]) {
-    assert.deepEqual(authorBadge({ name: "Prisma", href, logo: null }), { kind: "prisma" });
+    assert.deepEqual(authorBadge({ name: "Kumo", href, logo: null }), { kind: "prisma" });
   }
 
   assert.deepEqual(
     authorBadge({
-      name: "Prisma",
+      name: "Kumo",
       href: "https://github.com/prisma",
       logo: "https://example.com/x.svg",
     }),
     { kind: "prisma" },
-    "an explicit logo does not replace the Prisma mark",
+    "an explicit logo does not replace the Kumo mark",
   );
   assert.deepEqual(authorBadge({ name: "Acme", href: "https://acme.example", logo: null }), {
     kind: "github",
@@ -432,9 +432,9 @@ test("an uncurated template still gets a complete page from the manifest", () =>
     NOW,
   );
   const page = templatePage(novel);
-  assert.equal(page.title, "Remix Notes on Prisma Compute: Remix Run app template");
-  assert.match(page.description, /^A notes app\. Deploy it to Prisma Compute in one click/);
-  assert.equal(page.ogTitle, "Remix Notes on Prisma Compute");
+  assert.equal(page.title, "Remix Notes on Kumo Compute: Remix Run app template");
+  assert.match(page.description, /^A notes app\. Deploy it to Kumo Compute in one click/);
+  assert.equal(page.ogTitle, "Remix Notes on Kumo Compute");
   assert.equal(page.tagline, "A notes app.");
   assert.deepEqual(page.highlights, []);
   assert.equal(page.demoUrl, null);

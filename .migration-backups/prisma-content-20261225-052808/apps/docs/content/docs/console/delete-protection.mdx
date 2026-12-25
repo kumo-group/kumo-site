@@ -1,12 +1,12 @@
 ---
 title: Delete Protection
 description: Block deletes of a project's main apps, databases, buckets, and branches in Console, the REST API, the CLI, and MCP tools.
-metaTitle: Delete Protection | Prisma Console
-metaDescription: Turn on Availability and Data delete protection for a Prisma project. See which deletes each setting blocks, which branches are protected, and how to delete a protected resource.
+metaTitle: Delete Protection | Kumo Console
+metaDescription: Turn on Availability and Data delete protection for a Kumo project. See which deletes each setting blocks, which branches are protected, and how to delete a protected resource.
 url: /console/delete-protection
 ---
 
-Delete Protection makes Prisma refuse to delete the resources a project depends on. You turn it on and off in the [Prisma Console](https://console.prisma.io). It guards against a mistyped command, a wrong click, or a script or AI assistant that deletes the wrong thing.
+Delete Protection makes Kumo refuse to delete the resources a project depends on. You turn it on and off in the [Kumo Console](https://console.prisma.io). It guards against a mistyped command, a wrong click, or a script or AI assistant that deletes the wrong thing.
 
 For example, with Availability on, `npx prisma service delete web` fails for the `web` app on your production branch, even for an Admin. (The CLI calls an app a service.) Deleting an app on a [preview branch](/compute/branching) still works, unless you pinned that branch.
 
@@ -28,7 +28,7 @@ Delete Protection is a setting on each project, and it is off until you turn it 
 | The project | | Blocked |
 | The workspace that contains the project | | Blocked |
 
-Availability alone does not stop someone from deleting the whole project, which deletes its apps too. To protect a production project, turn on both settings. Deleting a branch by hand does not delete its apps or databases: with or without Delete Protection, Prisma refuses to delete a branch that still has any.
+Availability alone does not stop someone from deleting the whole project, which deletes its apps too. To protect a production project, turn on both settings. Deleting a branch by hand does not delete its apps or databases: with or without Delete Protection, Kumo refuses to delete a branch that still has any.
 
 One project with Data on is enough to block deleting its whole workspace.
 
@@ -42,7 +42,7 @@ Delete Protection covers these [branches](/compute/branching) and the resources 
 
 Other preview branches and their resources can be deleted as usual, so previews are still removed when you delete their Git branch. Older apps, databases, and buckets that belong to no branch are protected too.
 
-To protect a preview branch, such as a long-lived `staging` branch, pin it. Admins and Developers can do this: open the project's **Git** page in Console, open the menu at the end of the branch's row, and choose **Pin**. Pinning always stops Prisma from removing the branch automatically, for example when its Git branch is deleted. It stops people from deleting the branch only while Data is on, and from deleting its apps only while Availability is on.
+To protect a preview branch, such as a long-lived `staging` branch, pin it. Admins and Developers can do this: open the project's **Git** page in Console, open the menu at the end of the branch's row, and choose **Pin**. Pinning always stops Kumo from removing the branch automatically, for example when its Git branch is deleted. It stops people from deleting the branch only while Data is on, and from deleting its apps only while Availability is on.
 
 Choosing **Unpin** in the same menu removes the branch's protection, even while Delete Protection is on, unless the branch is also the production or default branch.
 
@@ -56,7 +56,7 @@ To turn Delete Protection on or off, you need the Admin role, or the Developer r
 
 To confirm that Data is on, check **Delete Project** on the same page: the button is disabled, and Console shows why. For Availability, open the page of an app on your production branch and open the menu in its header: **Delete app** is disabled, with the reason under it.
 
-You can change these settings only in Console. The REST API, the CLI, and [MCP tools](/ai/mcp-tools) (which let AI assistants work with Prisma) cannot turn them on or off.
+You can change these settings only in Console. The REST API, the CLI, and [MCP tools](/ai/mcp-tools) (which let AI assistants work with Kumo) cannot turn them on or off.
 
 Admins can see who changed a setting under **Workspace Settings** > **Audit Log**. Each change has its own entry, whose path ends in the setting and its new state, such as `/delete-protection/data/off`.
 
@@ -68,7 +68,7 @@ Protection applies to everyone, including Admins and service tokens:
 - **The REST API** answers `409 Conflict`, and the resource stays as it was.
 - **CLI** delete commands fail.
 - **MCP tools** that delete databases, buckets, apps, or deployments return the reason to the AI assistant.
-- **[Prisma Composer](/composer/deploying)** cannot delete protected resources either. This applies to a deploy that removes a resource from your app, and to the `destroy` operation.
+- **[Kumo Composer](/composer/deploying)** cannot delete protected resources either. This applies to a deploy that removes a resource from your app, and to the `destroy` operation.
 
 For a resource on a protected branch, the REST API returns this body:
 

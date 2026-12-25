@@ -360,7 +360,7 @@ const REQUIREMENTS: React.ReactNode[] = [
     Add the keyword <code className={CODE_CHIP}>prisma-orm-extension</code> to its package.json, so
     people can also find it by searching npm.
   </>,
-  "Build it for Prisma ORM 8. The directory lists Prisma ORM 8 extensions only.",
+  "Build it for Kumo ORM 8. The directory lists Kumo ORM 8 extensions only.",
   "Show in its README the code a project adds to use it. That setup example goes on its page.",
 ];
 
@@ -382,7 +382,7 @@ function Requirements({ className }: { className?: string }) {
 }
 
 const KIND_CHOICES: { value: ExtensionKind; label: string; hint: string }[] = [
-  { value: "database", label: "Database support", hint: "Lets Prisma ORM use a database" },
+  { value: "database", label: "Database support", hint: "Lets Kumo ORM use a database" },
   {
     value: "column-types",
     label: "Column types",
@@ -398,7 +398,7 @@ const NEXT_STEPS = [
   },
   {
     title: "Review",
-    body: "A Prisma maintainer checks the listing, usually within 10 working days, and adds the setup example from your README if the pull request doesn't have one yet.",
+    body: "A Kumo maintainer checks the listing, usually within 10 working days, and adds the setup example from your README if the pull request doesn't have one yet.",
   },
   {
     title: "Listed",
@@ -859,7 +859,7 @@ export function SubmitExtensionForm() {
               {/* A plain img: a static SVG at its own size, nothing to optimise. */}
               <img
                 src={BADGE_PATH}
-                alt="Prisma extension"
+                alt="Kumo extension"
                 width={138}
                 height={20}
                 className="mt-4"
@@ -1057,7 +1057,7 @@ export function SubmitExtensionForm() {
                     Maturity level
                   </legend>
                   <p className="-mt-1 mb-1 text-sm text-muted-foreground">
-                    How far people can rely on it. You choose it, and Prisma doesn&apos;t check it.
+                    How far people can rely on it. You choose it, and Kumo doesn&apos;t check it.
                     Your version numbers stay your own. To change the level later, open a pull
                     request that edits your entry in{" "}
                     <a href={COMMUNITY_JSON} className={TEXT_LINK} rel="noopener noreferrer">

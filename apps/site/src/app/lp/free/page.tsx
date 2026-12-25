@@ -15,7 +15,7 @@ export default function FreeLandingPage() {
     <LandingPage content={freeLanding} heroVisual={<FreePlanCard />}>
       <PriceCompare
         headline="And when you grow, it stays cheap"
-        body="Paid plans start at $10 a month and meter the work your app does. On the two meters that dominate a hosting bill, Prisma Compute charges half of Vercel Pro's CPU rate and about 40% less for memory, and there is no seat fee."
+        body="Paid plans start at $10 a month and meter the work your app does. On the two meters that dominate a hosting bill, Kumo Compute charges half of Vercel Pro's CPU rate and about 40% less for memory, and there is no seat fee."
       />
     </LandingPage>
   );

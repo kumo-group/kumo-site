@@ -69,7 +69,7 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
 
   const page = templatePage(template);
   const pageUrl = new URL(template.pagePath, getBaseUrl()).toString();
-  const isPrisma = authorBadge(template.author).kind === "prisma";
+  const isKumo = authorBadge(template.author).kind === "prisma";
 
   const structuredData = createSoftwareApplicationStructuredData({
     path: template.pagePath,
@@ -77,7 +77,7 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
     description: page.description,
     downloadUrl: template.sourceUrl,
     image: template.preview ?? undefined,
-    author: isPrisma ? undefined : { name: template.author.name, url: template.author.href },
+    author: isKumo ? undefined : { name: template.author.name, url: template.author.href },
   });
 
   return (
@@ -132,13 +132,13 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
               </ol>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
                 <PrismButtonOutline href={template.deployUrl} ctaLocation="app-page-deploy-steps">
-                  Deploy on Prisma
+                  Deploy on Kumo
                 </PrismButtonOutline>
                 <a
                   href="/docs/compute"
                   className="group/docs inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-prism-cyan-700 dark:hover:text-prism-cyan-400"
                 >
-                  How Prisma Compute works
+                  How Kumo Compute works
                   <ArrowRight
                     className="size-4 transition-transform duration-300 group-hover/docs:translate-x-1 motion-reduce:transition-none"
                     aria-hidden
@@ -158,12 +158,12 @@ export default async function AppPage({ params }: { params: Promise<Params> }) {
       </section>
 
       <CtaBurst
-        headline="Built something on the Prisma Stack?"
+        headline="Built something on the Kumo Stack?"
         headlineMaxWidth="max-w-[20ch]"
         body="Community templates get a page like this one, with your name on it. Add a folder under compute/ in prisma-examples, name yourself in the manifest, and open a pull request."
         checks={[
           { label: "Open source, under your GitHub name", color: "text-prism-cyan-500" },
-          { label: "One-click deploy from the Prisma Console", color: "text-prism-yellow-400" },
+          { label: "One-click deploy from the Kumo Console", color: "text-prism-yellow-400" },
           { label: "Listed on prisma.io/apps", color: "text-prism-red-500" },
         ]}
         primaryCta={{ label: "Read the contributing guide", href: CONTRIBUTE.guideUrl }}
@@ -186,12 +186,12 @@ const HIGHLIGHT_DOTS = [
 // and the connected branch deploys on every push afterwards.
 const DEPLOY_STEPS = [
   {
-    title: "Click Deploy on Prisma",
-    body: "The Prisma Console copies the repository to your GitHub account and connects it to a new project.",
+    title: "Click Deploy on Kumo",
+    body: "The Kumo Console copies the repository to your GitHub account and connects it to a new project.",
   },
   {
     title: "Get a database with it",
-    body: "The first deploy provisions Prisma Postgres, applies the migrations and runs the app on Bun.",
+    body: "The first deploy provisions Kumo Postgres, applies the migrations and runs the app on Bun.",
   },
   {
     title: "Push to ship",
@@ -247,7 +247,7 @@ function Hero({
               </Link>
 
               <div className="flex flex-wrap items-center gap-3">
-                <RoleKicker color="bg-prism-red-500">Prisma Compute app</RoleKicker>
+                <RoleKicker color="bg-prism-red-500">Kumo Compute app</RoleKicker>
                 {template.featured && <Marker color="bg-prism-yellow-400">Featured</Marker>}
                 {template.isNew && <Marker color="bg-prism-red-500">New</Marker>}
               </div>
@@ -274,7 +274,7 @@ function Hero({
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <PrismButton href={template.deployUrl} ctaLocation="app-page-hero" size="lg">
-                  Deploy on Prisma
+                  Deploy on Kumo
                 </PrismButton>
                 <PrismButtonOutline
                   href={template.sourceUrl}
@@ -454,7 +454,7 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
 }
 
 function StackList({ stack }: { stack: StackMeta[] }) {
-  if (stack.length === 0) return <span>TypeScript on Prisma Compute</span>;
+  if (stack.length === 0) return <span>TypeScript on Kumo Compute</span>;
   return (
     <ul className="flex flex-wrap gap-1.5">
       {stack.map((item) => (

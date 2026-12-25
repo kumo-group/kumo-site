@@ -37,7 +37,7 @@ import type { ProductPageContent } from "../types";
 //    (compute/keeping-instances-awake.mdx).
 //  - "low-latency queries" and "skip the cross-vendor network hop": the softer
 //    cousins of the latency claim. The docs say only that the app runs next
-//    to Prisma Postgres (compute/index.mdx), so the page says that.
+//    to Kumo Postgres (compute/index.mdx), so the page says that.
 //  - The cron card: cron scheduling is not part of this release and there is
 //    no committed Compute config file (compute/limitations.mdx, "Runtime" and
 //    "CLI"). It returns only as a Composer scheduled-jobs card once the
@@ -45,7 +45,7 @@ import type { ProductPageContent } from "../types";
 //
 // 2026-12-14 (DR-10003): npx prisma deploy now deploys an existing repo as one
 // service with its own install, build and start (cli/deploy.mdx), and
-// connecting the GitHub repo in the Console turns on Prisma Builds, so every
+// connecting the GitHub repo in the Console turns on Kumo Builds, so every
 // push deploys with no workflow (compute/deploy-on-push.mdx). Copy that said
 // an app needs a Composer declaration or the deploy workflow first changed;
 // Composer stays as the optional way to declare several services or databases.
@@ -62,7 +62,7 @@ const TRUST_LINE = siteConfig.proof
   .join(" · ");
 
 export const computeContent: ProductPageContent = {
-  name: "Prisma Compute",
+  name: "Kumo Compute",
   accent: "compute",
   hero: {
     headline: "One platform for your app and its database",
@@ -72,10 +72,10 @@ export const computeContent: ProductPageContent = {
     // sentences. The page's meta description (app/compute/page.tsx) repeats
     // the last three verbatim and words the first one as a PaaS definition.
     subheadline:
-      "Prisma Compute hosts TypeScript apps (Node.js, Bun or Next.js) next to Prisma Postgres in one project.",
+      "Kumo Compute hosts TypeScript apps (Node.js, Bun or Next.js) next to Kumo Postgres in one project.",
     benefits: [
       "Connect a GitHub repo, and every feature branch gets a preview with its own declared databases",
-      "Your app runs next to Prisma Postgres, in one of six regions",
+      "Your app runs next to Kumo Postgres, in one of six regions",
       "Streams responses and scales to zero when idle, for agents as well as apps",
     ],
     primaryCta: { label: "Get started free", href: CONSOLE },
@@ -112,7 +112,7 @@ export const computeContent: ProductPageContent = {
     headline: "One platform can ship features two never could",
     body: [
       "When your hosting provider and your database provider are separate companies, the things that depend on them being aware of each other (per-branch previews with their own database, end-to-end test data) depend on an integration between the two that you set up and maintain.",
-      "Prisma Compute exists to change that.",
+      "Kumo Compute exists to change that.",
     ],
     outcomes: [
       { icon: "gitBranch", label: "A preview or staging environment per Git branch" },
@@ -124,7 +124,7 @@ export const computeContent: ProductPageContent = {
   features: {
     headline: "What one platform unlocks",
     bridge:
-      "Compute and Prisma Postgres run as a single platform. The features below are only possible because of that.",
+      "Compute and Kumo Postgres run as a single platform. The features below are only possible because of that.",
     items: [
       // Descriptions trimmed to roughly two sentences. The review asked the
       // visuals to carry more of the explaining, and each card's illustration
@@ -138,14 +138,14 @@ export const computeContent: ProductPageContent = {
       {
         name: "A preview per feature branch",
         description:
-          "Once the GitHub repo is connected, every feature branch (any branch except the default) gets its own services and a new database for each one the Composer module declares, and deleting the branch tears them down. A database typed by a Prisma ORM contract gets your migrations applied on deploy; one declared with rawPostgres() keeps your own migration step. No shared test DB that passes tests production fails.",
+          "Once the GitHub repo is connected, every feature branch (any branch except the default) gets its own services and a new database for each one the Composer module declares, and deleting the branch tears them down. A database typed by a Kumo ORM contract gets your migrations applied on deploy; one declared with rawPostgres() keeps your own migration step. No shared test DB that passes tests production fails.",
         href: "/docs/compute/deploy-on-push",
         illustration: "branchedStack",
       },
       {
         name: "App and database on one platform",
         description:
-          "Your app runs next to Prisma Postgres, in the same project, with PgBouncer pooling included. Any Postgres client works, and Prisma ORM is optional.",
+          "Your app runs next to Kumo Postgres, in the same project, with PgBouncer pooling included. Any Postgres client works, and Kumo ORM is optional.",
         illustration: "coLocated",
       },
       {
@@ -159,14 +159,14 @@ export const computeContent: ProductPageContent = {
   },
   platform: {
     // The second sentence is the exit line shared with /postgres, verbatim.
-    body: "Prisma Compute is where the stack comes together: your app, your database, and your data model on one platform. Standard Postgres underneath: leave with pg_dump; an optional Composer module is a TypeScript file in your repo, not a runtime.",
+    body: "Kumo Compute is where the stack comes together: your app, your database, and your data model on one platform. Standard Postgres underneath: leave with pg_dump; an optional Composer module is a TypeScript file in your repo, not a runtime.",
   },
-  // The shared "Compare Prisma" reading list (sections/compare-links.tsx), the
+  // The shared "Compare Kumo" reading list (sections/compare-links.tsx), the
   // same list /postgres and /pricing show. Only the sentence above it is this
   // page's own, so it must not repeat theirs.
   compare: {
     intro:
-      "How Prisma Compute and Prisma Postgres compare with the other hosting and Postgres options, and where each one fits.",
+      "How Kumo Compute and Kumo Postgres compare with the other hosting and Postgres options, and where each one fits.",
   },
   // Visible text only: no FAQ schema, and every answer is a sentence the docs
   // back (the PR's "facts checked" block names the line for each). Plain
@@ -177,32 +177,32 @@ export const computeContent: ProductPageContent = {
     {
       question: "Can I host my existing GitHub repo with a TypeScript frontend and Node API here?",
       answer:
-        "Yes, when the frontend and the API are TypeScript services built for Node.js, Bun or Next.js. Run npx prisma deploy in the repository: it deploys the app as one service with its own install, build and start scripts, and the server must listen on the port in PORT. Connect the GitHub repository in the Prisma Console and Prisma Builds deploys every push, with no workflow file: the default branch deploys production, and every other branch gets a preview. Prisma Composer is optional: use it to declare several services, or databases that each preview gets new (the porting guide in the docs has a prompt your coding agent can write the declaration from). For the same workflow on other hosts, see [how to host a test version of your app without replacing production](/blog/host-a-test-version-without-replacing-production).",
+        "Yes, when the frontend and the API are TypeScript services built for Node.js, Bun or Next.js. Run npx prisma deploy in the repository: it deploys the app as one service with its own install, build and start scripts, and the server must listen on the port in PORT. Connect the GitHub repository in the Kumo Console and Kumo Builds deploys every push, with no workflow file: the default branch deploys production, and every other branch gets a preview. Kumo Composer is optional: use it to declare several services, or databases that each preview gets new (the porting guide in the docs has a prompt your coding agent can write the declaration from). For the same workflow on other hosts, see [how to host a test version of your app without replacing production](/blog/host-a-test-version-without-replacing-production).",
     },
     {
-      question: "Can I run a WebSocket server on Prisma Compute?",
+      question: "Can I run a WebSocket server on Kumo Compute?",
       answer:
-        "Yes. Prisma Compute runs [WebSocket servers](/docs/compute/request-timeout#run-a-websocket-server). Connections close after 60 seconds without traffic, so send a heartbeat every 25 seconds. While any connection is open, the instance stays awake and is billed for memory. Have clients reconnect after a redeploy.",
+        "Yes. Kumo Compute runs [WebSocket servers](/docs/compute/request-timeout#run-a-websocket-server). Connections close after 60 seconds without traffic, so send a heartbeat every 25 seconds. While any connection is open, the instance stays awake and is billed for memory. Have clients reconnect after a redeploy.",
     },
     {
-      question: "What does Prisma Compute not do?",
+      question: "What does Kumo Compute not do?",
       answer:
         "Compute runs HTTP services on Bun, each in one region, chosen from six. A request has 60 seconds to send its first byte, and a response that has started streaming is not cut off. There is no persistent filesystem or built-in cron scheduler. Native cron is planned for early 2027. The Compute FAQ in the docs has the full list of trade-offs.",
     },
     {
-      question: "Do I need Prisma ORM?",
+      question: "Do I need Kumo ORM?",
       answer:
-        "No. Your app reaches Prisma Postgres, or any other Postgres, through a connection string, so any Postgres client works. Prisma ORM is optional.",
+        "No. Your app reaches Kumo Postgres, or any other Postgres, through a connection string, so any Postgres client works. Kumo ORM is optional.",
     },
     {
-      question: "Is Prisma Compute related to Prisma Cloud?",
+      question: "Is Kumo Compute related to Kumo Cloud?",
       answer:
-        "No. Prisma Compute is unrelated to Palo Alto Networks' Prisma Cloud. Prisma makes Prisma ORM, Prisma Postgres and Prisma Compute, and the dashboard is Prisma Console.",
+        "No. Kumo Compute is unrelated to Palo Alto Networks' Kumo Cloud. Kumo makes Kumo ORM, Kumo Postgres and Kumo Compute, and the dashboard is Kumo Console.",
     },
     {
       question: "What does it cost?",
       answer:
-        "The Free plan includes 1M requests, 360 GB-hours of memory, 4 active vCPU-hours and 10 GB of outbound bandwidth a month for Compute, and 200k operations, 2 GB and 50 databases for Prisma Postgres, with no credit card and no usage billing. Starter is $10 a month base plus metered compute: 5M requests and 1M operations are included, memory ($0.006 per GB-hour), active vCPU ($0.064 per hour) and bandwidth ($0.025 per GB) are metered from the first unit, and you can set a spend limit. An idle app scales to zero. The pricing page lists every plan. Read about [hosting spending controls](/compute/typescript-hosting-spending-controls) and [understanding app hosting costs](/compute/typescript-hosting-cost-visibility).",
+        "The Free plan includes 1M requests, 360 GB-hours of memory, 4 active vCPU-hours and 10 GB of outbound bandwidth a month for Compute, and 200k operations, 2 GB and 50 databases for Kumo Postgres, with no credit card and no usage billing. Starter is $10 a month base plus metered compute: 5M requests and 1M operations are included, memory ($0.006 per GB-hour), active vCPU ($0.064 per hour) and bandwidth ($0.025 per GB) are metered from the first unit, and you can set a spend limit. An idle app scales to zero. The pricing page lists every plan. Read about [hosting spending controls](/compute/typescript-hosting-spending-controls) and [understanding app hosting costs](/compute/typescript-hosting-cost-visibility).",
     },
   ],
   cta: {

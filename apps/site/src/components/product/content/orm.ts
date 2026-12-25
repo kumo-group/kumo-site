@@ -22,7 +22,7 @@ const GITHUB = "https://github.com/prisma/orm";
 const DOCS = "/docs";
 
 export const ormContent: ProductPageContent = {
-  name: "Prisma ORM",
+  name: "Kumo ORM",
   accent: "orm",
   hero: {
     // Rewritten from V4's "Give your agent database access it can't get wrong"
@@ -30,7 +30,7 @@ export const ormContent: ProductPageContent = {
     headline: "One schema. Every query type-safe.",
     headlineEmphasis: "type-safe",
     subheadline:
-      "Define your data model once, and Prisma ORM generates a typed client where every query, migration and type is checked against it.",
+      "Define your data model once, and Kumo ORM generates a typed client where every query, migration and type is checked against it.",
     benefits: [
       "Autocomplete over your own models, and mistakes caught before they ship",
       "Migrations that refuse to run when they would destroy data",
@@ -42,7 +42,7 @@ export const ormContent: ProductPageContent = {
     // first screen, not just in the tour's last tab.
     microline: "Works with Postgres, MySQL, SQLite, MongoDB and more.",
     related: {
-      label: "Compare Prisma ORM with Kysely",
+      label: "Compare Kumo ORM with Kysely",
       href: "/compare/kysely",
     },
     tour: [
@@ -61,7 +61,7 @@ export const ormContent: ProductPageContent = {
       {
         label: "Migrations",
         caption:
-          "Prisma refuses a migration that would destroy data, and tells you what it would have dropped.",
+          "Kumo refuses a migration that would destroy data, and tells you what it would have dropped.",
         illustration: "migrationBlocked",
       },
       {
@@ -79,7 +79,7 @@ export const ormContent: ProductPageContent = {
     headline: "Without a typed schema, your data layer is guesswork",
     body: [
       "When your data model lives across loosely-typed files and hand-written SQL, mismatches surface at runtime instead of in your editor, and nothing can check a change against the schema before it runs. That is true when you write the change, and it is far more dangerous when an agent does.",
-      "Prisma ORM exists to change that.",
+      "Kumo ORM exists to change that.",
     ],
     outcomes: [
       { icon: "code", label: "One schema your whole stack reads" },
@@ -91,7 +91,7 @@ export const ormContent: ProductPageContent = {
   features: {
     headline: "A schema your whole stack reads",
     bridge:
-      "Your data model is written once and read everywhere: by you, by your agent, and by every other Prisma product.",
+      "Your data model is written once and read everywhere: by you, by your agent, and by every other Kumo product.",
     items: [
       {
         name: "Declarative schema",
@@ -118,7 +118,7 @@ export const ormContent: ProductPageContent = {
   },
   cta: {
     headline: "Start with the ORM. Keep everything else within reach.",
-    body: "Prisma ORM is part of a TypeScript stack built to work together end-to-end. Adopt the ORM today and the rest of the platform clicks in when you're ready, with no schema rework.",
+    body: "Kumo ORM is part of a TypeScript stack built to work together end-to-end. Adopt the ORM today and the rest of the platform clicks in when you're ready, with no schema rework.",
     benefits: [
       "Free and open source, your schema is yours forever",
       "Add a database and hosting when you're ready, with no rework",
@@ -135,8 +135,8 @@ export const ormContent: ProductPageContent = {
 export const ormMigrations = {
   headline: "Migrations your agent can run without breaking production",
   paragraphs: [
-    "Migrations are where agentic development gets dangerous — it's the moment an agent can alter or delete data irrecoverably. Prisma makes them safe to delegate.",
-    "Change your models and Prisma generates the migration in TypeScript you can read and edit, not SQL you have to decipher. Every step is verified before and after it runs, and the result must match your schema to be applied.",
+    "Migrations are where agentic development gets dangerous — it's the moment an agent can alter or delete data irrecoverably. Kumo makes them safe to delegate.",
+    "Change your models and Kumo generates the migration in TypeScript you can read and edit, not SQL you have to decipher. Every step is verified before and after it runs, and the result must match your schema to be applied.",
     'Because life is rarely a straight line, migrations are tracked as a graph, like git: roll back, branch, and named refs point at multiple environments. Your agent drives the whole lifecycle through a predictable CLI — plan, apply, inspect — without ever hand-writing SQL, and never "drop the database and start over."',
   ],
 };
@@ -144,7 +144,7 @@ export const ormMigrations = {
 export const ormFeedback = {
   headline: "Fast feedback makes your agent faster, and more reliable",
   bridge:
-    "Prisma ORM is built to give your agent feedback at every step so it can iterate to success without human intervention. The more feedback it gets from its environment, and the sooner it gets it, the fewer attempts it takes to reach correct, verified code.",
+    "Kumo ORM is built to give your agent feedback at every step so it can iterate to success without human intervention. The more feedback it gets from its environment, and the sooner it gets it, the fewer attempts it takes to reach correct, verified code.",
   // Icons are ours, not the copy's — the four sources are mirrored in the
   // sidebar of the section's illustration, so the glyphs match there.
   blocks: [
@@ -152,7 +152,7 @@ export const ormFeedback = {
       icon: "bot",
       name: "Expert from the first prompt",
       description:
-        "Setting up a project installs the Prisma skills for your coding agent, so it knows the right patterns before it writes a line.",
+        "Setting up a project installs the Kumo skills for your coding agent, so it knows the right patterns before it writes a line.",
     },
     {
       icon: "checkCircle",

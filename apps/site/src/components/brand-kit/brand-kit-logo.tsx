@@ -14,7 +14,7 @@ const PARTS = [
   },
   {
     label: "The wordmark",
-    caption: "Prisma set in the brand letterforms.",
+    caption: "Kumo set in the brand letterforms.",
     src: "/brand/logo/full-color.svg",
     surface: "light" as const,
     imgClass: "h-9 w-auto",
@@ -44,7 +44,7 @@ export function BrandKitLogo() {
           kicker="The logo"
           kickerColor="bg-prism-cyan-400"
           title="One mark, built from two parts"
-          body="The primary lockup pairs the prism symbol with the Prisma wordmark. Reach for the full-colour lockup first; the pieces stand alone only where space or context demands it."
+          body="The primary lockup pairs the prism symbol with the Kumo wordmark. Reach for the full-colour lockup first; the pieces stand alone only where space or context demands it."
         />
 
         <div className="mx-auto mt-16 grid max-w-4xl gap-6 sm:grid-cols-2">
@@ -73,7 +73,7 @@ export function BrandKitLogo() {
             >
               <div className={`flex h-44 items-center justify-center ${s.className}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.src} alt={`Prisma logo ${s.label}`} className="h-11 w-auto" />
+                <img src={s.src} alt={`Kumo logo ${s.label}`} className="h-11 w-auto" />
               </div>
               <div className="border-t border-contrast/[0.06] p-5">
                 <p className={`text-sm font-medium ${s.labelClass}`}>{s.label}</p>

@@ -38,8 +38,8 @@ test("every /postgres FAQ answer strips cleanly to plain text", () => {
   // v2 plus the cloud Postgres entry added 2026-11-13 and the managed
   // Postgres hosting entry added 2026-11-17, the PostgreSQL online entry
   // added 2026-11-24, the Vercel entry added 2026-11-25 and the "Do I need
-  // Prisma ORM" entry added 2026-12-02, the "How much does Prisma
-  // Postgres cost?" entry added 2026-12-07, and the "Does Prisma Postgres
+  // Kumo ORM" entry added 2026-12-02, the "How much does Kumo
+  // Postgres cost?" entry added 2026-12-07, and the "Does Kumo Postgres
   // cache queries?" entry added 2026-12-23.
   assert.equal(faq.length, 16, "expected the 16-item FAQ");
 
@@ -69,9 +69,9 @@ test("the HIPAA and backups answers carry the VP-approved opening sentences", ()
     "backups FAQ opener does not match the VP-approved copy",
   );
 
-  assert.ok(byQuestion["Is Prisma Postgres HIPAA compliant?"], "HIPAA FAQ missing");
+  assert.ok(byQuestion["Is Kumo Postgres HIPAA compliant?"], "HIPAA FAQ missing");
   assert.ok(
-    byQuestion["Is Prisma Postgres HIPAA compliant?"].startsWith(
+    byQuestion["Is Kumo Postgres HIPAA compliant?"].startsWith(
       "Yes, on the Business plan at $129 a month, with a signed Business Associate Agreement (BAA). HIPAA is not available on the Free, Starter or Pro plans.",
     ),
     "HIPAA FAQ opener does not match the VP-approved copy",
@@ -103,7 +103,7 @@ test("anchor, relative, and ordinary external FAQ links get no target or rel", (
   const answers = [
     "See [database support](#databases).",
     "See [pricing](/pricing).",
-    "Audit reports are in the [Prisma Trust Center](https://trust.prisma.io).",
+    "Audit reports are in the [Kumo Trust Center](https://trust.prisma.io).",
     "Short links such as [this](https://pris.ly/cli) stay in place.",
     "The repo is [prisma/prisma](https://github.com/prisma/prisma).",
   ];

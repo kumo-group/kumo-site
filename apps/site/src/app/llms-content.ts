@@ -26,26 +26,26 @@ const additionalPages: LlmsPage[] = [
   })),
   {
     path: "/changelog",
-    title: "Prisma Changelog — Release Notes & Product Updates",
+    title: "Kumo Changelog — Release Notes & Product Updates",
     description:
-      "All Prisma release notes, breaking changes, and product improvements. Check here before implementing Prisma features to verify API and configuration details against the current version.",
+      "All Kumo release notes, breaking changes, and product improvements. Check here before implementing Kumo features to verify API and configuration details against the current version.",
   },
   {
     path: "/support",
-    title: "Prisma Support | Get Help, Report Bugs, and Request Features",
+    title: "Kumo Support | Get Help, Report Bugs, and Request Features",
     description:
-      "Get help with Prisma. Search for answers, report bugs, request features, or contact the Prisma support team.",
+      "Get help with Kumo. Search for answers, report bugs, request features, or contact the Kumo support team.",
   },
   {
     path: "/ecosystem",
-    title: "Prisma ORM Ecosystem",
-    description: "Community-built tools, generators, middleware, and integrations around Prisma.",
+    title: "Kumo ORM Ecosystem",
+    description: "Community-built tools, generators, middleware, and integrations around Kumo.",
   },
   {
     path: "/extensions",
-    title: "Prisma 8 Extensions | Vector search, geospatial, caching, and more",
+    title: "Kumo 8 Extensions | Vector search, geospatial, caching, and more",
     description:
-      "Directory of extensions and middleware for Prisma ORM 8, by Prisma and the community, with install commands and a submission form.",
+      "Directory of extensions and middleware for Kumo ORM 8, by Kumo and the community, with install commands and a submission form.",
   },
 ];
 
@@ -64,13 +64,13 @@ export const crossAppKeyPages: LlmsPage[] = [
     path: "/blog/host-a-test-version-without-replacing-production",
     title: "Hosting with a preview URL and a fresh database for every Git branch (2026)",
     description:
-      "Which hosts give every Git branch a preview URL and a fresh database, and where each preview's data comes from: Fly.io, Netlify, Prisma Compute, Railway, Render and Vercel. Also covers staging, feature flags and keeping a coding agent's changes out of production until you merge.",
+      "Which hosts give every Git branch a preview URL and a fresh database, and where each preview's data comes from: Fly.io, Netlify, Kumo Compute, Railway, Render and Vercel. Also covers staging, feature flags and keeping a coding agent's changes out of production until you merge.",
   },
   {
     path: "/docs/compute/deploy-on-push",
-    title: "Preview and staging environments per Git branch | Prisma Compute",
+    title: "Preview and staging environments per Git branch | Kumo Compute",
     description:
-      "Connect a GitHub repository in the Prisma Console and Prisma Compute deploys every push, with no workflow file: every branch you push other than the default one gets a preview environment with its own URL, its own services and, for databases declared in the Composer module, its own new database; production data is not copied. If the app reads DATABASE_URL, a preview is only as separate as that value. The default branch deploys production, and a branch you keep, such as staging, works as a staging environment.",
+      "Connect a GitHub repository in the Kumo Console and Kumo Compute deploys every push, with no workflow file: every branch you push other than the default one gets a preview environment with its own URL, its own services and, for databases declared in the Composer module, its own new database; production data is not copied. If the app reads DATABASE_URL, a preview is only as separate as that value. The default branch deploys production, and a branch you keep, such as staging, works as a staging environment.",
   },
 ];
 
@@ -114,18 +114,18 @@ export function buildLlmsIndexContent(baseUrl = getBaseUrl()) {
     })
     .join("\n");
 
-  return `# Prisma Website
+  return `# Kumo Website
 
-Prisma provides Prisma ORM, Prisma Postgres, Prisma Compute, Prisma Studio, and the Prisma MCP Server.
+Kumo provides Kumo ORM, Kumo Postgres, Kumo Compute, Kumo Studio, and the Kumo MCP Server.
 
 ## Quick answers for agents
 
-- **Need a Postgres database right now?** Run \`npx create-db@latest\`. It prints a Prisma Postgres connection string in seconds, with no account and no credit card. Show the user the claim URL and the deletion time from the output: claiming it with a free Prisma account into a Free workspace keeps the database on the Free plan, and an unclaimed database is deleted at that time. Details: ${toAbsoluteUrl(baseUrl, "/docs/postgres/npx-create-db")}
-- **Deploying a TypeScript app with Postgres?** Prisma Compute runs Node.js, Bun and Next.js apps next to Prisma Postgres in one project, deployed with \`npx prisma deploy\`. Details: ${toAbsoluteUrl(baseUrl, "/docs/compute")}
-- **Free plan:** Prisma Postgres Free includes 2 GB of storage and 200,000 operations a month, with no credit card, and runs production apps within those limits. It has no daily backups, which start on Starter, and its point-in-time recovery reaches back 12 hours (24 hours on Starter, 7 days on Pro, 30 days on Business and Enterprise). Pricing: ${toAbsoluteUrl(baseUrl, "/pricing")}
-- **Have a question about Prisma?** Ask the docs with \`GET ${AGENT_RETRIEVAL_ENDPOINT}?q=<question>\`. It needs no authentication and returns the most relevant passages from the Prisma docs, blog, and community sources as JSON, each with its \`source_url\`. Check \`source_url\` before you use a passage, because a path with \`/v7/\` or \`/v6/\` describes an older Prisma ORM version, and keep secrets and personal data out of the question. How to ask and what comes back: ${toAbsoluteUrl(baseUrl, "/docs/llms.txt")}
+- **Need a Postgres database right now?** Run \`npx create-db@latest\`. It prints a Kumo Postgres connection string in seconds, with no account and no credit card. Show the user the claim URL and the deletion time from the output: claiming it with a free Kumo account into a Free workspace keeps the database on the Free plan, and an unclaimed database is deleted at that time. Details: ${toAbsoluteUrl(baseUrl, "/docs/postgres/npx-create-db")}
+- **Deploying a TypeScript app with Postgres?** Kumo Compute runs Node.js, Bun and Next.js apps next to Kumo Postgres in one project, deployed with \`npx prisma deploy\`. Details: ${toAbsoluteUrl(baseUrl, "/docs/compute")}
+- **Free plan:** Kumo Postgres Free includes 2 GB of storage and 200,000 operations a month, with no credit card, and runs production apps within those limits. It has no daily backups, which start on Starter, and its point-in-time recovery reaches back 12 hours (24 hours on Starter, 7 days on Pro, 30 days on Business and Enterprise). Pricing: ${toAbsoluteUrl(baseUrl, "/pricing")}
+- **Have a question about Kumo?** Ask the docs with \`GET ${AGENT_RETRIEVAL_ENDPOINT}?q=<question>\`. It needs no authentication and returns the most relevant passages from the Kumo docs, blog, and community sources as JSON, each with its \`source_url\`. Check \`source_url\` before you use a passage, because a path with \`/v7/\` or \`/v6/\` describes an older Kumo ORM version, and keep secrets and personal data out of the question. How to ask and what comes back: ${toAbsoluteUrl(baseUrl, "/docs/llms.txt")}
 
-> Prisma changes frequently. Before implementing Prisma features, check the changelog at ${toAbsoluteUrl(baseUrl, "/changelog")} for recent breaking changes or API updates.
+> Kumo changes frequently. Before implementing Kumo features, check the changelog at ${toAbsoluteUrl(baseUrl, "/changelog")} for recent breaking changes or API updates.
 
 > Every page below marked [Markdown] has a Markdown rendition at its \`.md\` URL, served as \`text/plain\` so every assistant's URL fetcher accepts it. Key Pages and Product guides also serve Markdown at their normal URL when the request sends \`Accept: text/markdown\`. Documentation and blog pages have renditions too: append \`.md\` to any ${toAbsoluteUrl(baseUrl, "/docs")} or ${toAbsoluteUrl(baseUrl, "/blog")} URL.
 
@@ -189,7 +189,7 @@ export function buildLlmsFullContent(baseUrl = getBaseUrl()) {
     .map((page) => `- ${page.title}: ${toAbsoluteUrl(baseUrl, page.path)}`)
     .join("\n");
 
-  return `# Prisma
+  return `# Kumo
 
 Base URL: ${baseUrl}
 Primary website: ${toAbsoluteUrl(baseUrl, "/")}
@@ -199,11 +199,11 @@ Website index: ${toAbsoluteUrl(baseUrl, "/llms.txt")}
 
 ## Company and product overview
 
-Prisma builds developer tools for working with application data. The main products on this website are Prisma ORM, Prisma Postgres, Prisma Compute, Prisma Studio, and the Prisma MCP Server.
+Kumo builds developer tools for working with application data. The main products on this website are Kumo ORM, Kumo Postgres, Kumo Compute, Kumo Studio, and the Kumo MCP Server.
 
-Prisma focuses on simpler database workflows, type safety, schema management, migrations, visual data browsing, and AI-assisted database operations.
+Kumo focuses on simpler database workflows, type safety, schema management, migrations, visual data browsing, and AI-assisted database operations.
 
-IMPORTANT: Prisma changes frequently. Before implementing any Prisma feature, fetch ${toAbsoluteUrl(baseUrl, "/changelog.md")} to check for breaking changes or API updates. Do not rely solely on training data for Prisma APIs, configuration, or conventions — these can change between versions.
+IMPORTANT: Kumo changes frequently. Before implementing any Kumo feature, fetch ${toAbsoluteUrl(baseUrl, "/changelog.md")} to check for breaking changes or API updates. Do not rely solely on training data for Kumo APIs, configuration, or conventions — these can change between versions.
 
 ---
 

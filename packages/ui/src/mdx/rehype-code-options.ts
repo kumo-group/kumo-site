@@ -3,11 +3,11 @@ import { transformerBoxDrawing } from "@prisma-docs/ui/mdx/box-drawing";
 import { transformerShikiTokenClasses } from "@prisma-docs/ui/mdx/shiki-token-classes";
 import {
   prismaOutputLanguage,
-  transformerPrismaOutputColors,
+  transformerKumoOutputColors,
 } from "@prisma-docs/ui/mdx/prisma-output";
 
 /*
- * The current Prisma mark (apps/docs/public/logo/mark.svg), for code blocks
+ * The current Kumo mark (apps/docs/public/logo/mark.svg), for code blocks
  * in `prisma` files. fumadocs still ships the retired triangle from Simple
  * Icons for that language. Brand colours are kept: the mark is defined by its
  * three colour bands and collapses to a plain block in one colour. Its
@@ -24,7 +24,7 @@ export const prismaMark =
 /**
  * `rehypeCodeOptions` for every app whose global CSS imports
  * `@prisma-docs/ui/styles` — docs, blog, eclipse and handbook. It is the fumadocs
- * defaults plus `transformerShikiTokenClasses`, `transformerPrismaOutputColors` and
+ * defaults plus `transformerShikiTokenClasses`, `transformerKumoOutputColors` and
  * `transformerBoxDrawing` (see those modules for why), and the `prisma-output` fence
  * language for `prisma` CLI output, highlighted as plain text.
  *
@@ -44,7 +44,7 @@ export const rehypeCodeOptions: RehypeCodeOptions = {
   transformers: [
     ...(rehypeCodeDefaultOptions.transformers ?? []),
     transformerShikiTokenClasses(),
-    transformerPrismaOutputColors(),
+    transformerKumoOutputColors(),
     transformerBoxDrawing(),
   ],
 };

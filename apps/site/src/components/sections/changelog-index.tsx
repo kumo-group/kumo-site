@@ -488,7 +488,7 @@ function MonthHeading({ label, note }: { label: string; note?: string }) {
 }
 
 // An older release in the earlier index: month and products above, the
-// title below. An ORM release title loses its "Prisma ORM vX.Y.Z:" prefix,
+// title below. An ORM release title loses its "Kumo ORM vX.Y.Z:" prefix,
 // and the version joins the ORM label instead. A release not tagged ORM has
 // no such label, so it keeps its full title and the version with it.
 function IndexItem({ entry, isNew }: { entry: ChangelogEntry; isNew: boolean }) {

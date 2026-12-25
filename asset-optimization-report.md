@@ -553,8 +553,8 @@ Generated from the original asset snapshot captured before optimization and the 
 | `apps/blog/public/how-do-graphql-remote-schemas-work-7118237c89d7/imgs/graphql-playground` | deleted | 434,662 | 0 | 434,662 |
 | `apps/blog/public/how-greatfrontend-supercharged-development-with-prisma-orm/imgs/hero-ca1f358db8d06f5017b9d07ffb9d2dee6dac1197-844x474.svg` | modified | 24,214 | 13,329 | 10,885 |
 | `apps/blog/public/how-masterboard-simplified-ci-cd-testing-with-prisma-postgres/imgs/hero-1f23e9b31ddcd853665664a9c2039b7c413a587e-844x474.svg` | modified | 14,073 | 7,997 | 6,076 |
-| `apps/blog/public/how-migrating-from-Sequelize-to-Prisma-allowed-Invisible-to-scale-i4pz2mwu6q/imgs/139663827-019df6d2-acdf-4383-a064-4521b67c5bda.jpeg` | modified | 35,449 | 34,528 | 921 |
-| `apps/blog/public/how-migrating-from-Sequelize-to-Prisma-allowed-Invisible-to-scale-i4pz2mwu6q/imgs/139663846-9739c8a3-7522-457b-aae9-50d48239eb2c.jpeg` | modified | 26,547 | 25,209 | 1,338 |
+| `apps/blog/public/how-migrating-from-Sequelize-to-Kumo-allowed-Invisible-to-scale-i4pz2mwu6q/imgs/139663827-019df6d2-acdf-4383-a064-4521b67c5bda.jpeg` | modified | 35,449 | 34,528 | 921 |
+| `apps/blog/public/how-migrating-from-Sequelize-to-Kumo-allowed-Invisible-to-scale-i4pz2mwu6q/imgs/139663846-9739c8a3-7522-457b-aae9-50d48239eb2c.jpeg` | modified | 26,547 | 25,209 | 1,338 |
 | `apps/blog/public/how-prisma-and-serverless-fit-together-iaSfcPQVi0/imgs/connection-pool.svg` | modified | 28,944 | 28,925 | 19 |
 | `apps/blog/public/how-prisma-and-serverless-fit-together-iaSfcPQVi0/imgs/hero-39edebe28834872f6ce4c951529f02ea55725adc-844x474.svg` | modified | 156,944 | 92,430 | 64,514 |
 | `apps/blog/public/how-prisma-build-with-agentic-ai/imgs/meta.png` | modified | 1,867,504 | 331,493 | 1,536,011 |

@@ -48,7 +48,7 @@ import { PricingBill } from "./pricing-bill";
 // longer true, and Free is included because it is the natural starting
 // point (it goes ineligible above its caps rather than being hidden).
 //
-// Prisma Compute (2026-11-21, pricing-page audit P0): the calculator priced
+// Kumo Compute (2026-11-21, pricing-page audit P0): the calculator priced
 // Postgres only, so every total understated the bill for anyone running an
 // app. Visitors rarely know their GB-hours or vCPU-hours, so Compute is asked
 // as an app type plus requests per month; each type carries per-request

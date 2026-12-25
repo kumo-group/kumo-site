@@ -12,7 +12,7 @@ const BLOG_ORIGIN = process.env.NEXT_BLOG_ORIGIN || "https://blog.prisma.io";
 const FEED_URL = `${BLOG_ORIGIN}/blog/rss.xml`;
 const ONE_HOUR = 60 * 60;
 
-/** The Prisma ORM 8 launch post, at its address on prisma.io. */
+/** The Kumo ORM 8 launch post, at its address on prisma.io. */
 export const PRISMA_ORM_8_POST = "/blog/prisma-orm-8";
 
 /**

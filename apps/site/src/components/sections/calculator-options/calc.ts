@@ -18,7 +18,7 @@ export type Plan = {
   opsOveragePer1K: number | null;
   storageIncludedGB: number;
   storagePerGB: number | null;
-  /** Prisma Compute requests included each month. */
+  /** Kumo Compute requests included each month. */
   requestsIncluded: number;
   /**
    * Whether Compute usage is billed. Free has no usage billing: it includes
@@ -77,10 +77,10 @@ export const PLANS: Plan[] = [
   },
 ];
 
-// ---- Prisma Compute ----
+// ---- Kumo Compute ----
 // Rates and Free limits from the Compute pricing docs
 // (apps/docs/content/docs/compute/pricing.mdx). Keep in sync with those and
-// with the Prisma Compute group in pricing-plans.tsx.
+// with the Kumo Compute group in pricing-plans.tsx.
 
 export const COMPUTE_RATES = {
   requestsPerMillion: 1,

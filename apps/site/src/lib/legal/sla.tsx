@@ -13,7 +13,7 @@ export const slaSections: SlaSection[] = [
     content: (
       <>
         <p>
-          Prisma commits to maintaining a Monthly Uptime Percentage of at least 99.95% for each
+          Kumo commits to maintaining a Monthly Uptime Percentage of at least 99.95% for each
           Covered Service. This commitment applies only to subscribers on the Pro, Business, and
           Enterprise plans.
         </p>
@@ -31,7 +31,7 @@ export const slaSections: SlaSection[] = [
         <p>Key definitions used throughout this agreement:</p>
         <ul>
           <li>
-            <b>Covered Services:</b> The commercially available Prisma Services that have reached
+            <b>Covered Services:</b> The commercially available Kumo Services that have reached
             general availability. Beta Services, as defined in the Terms of Service, are not Covered
             Services.
           </li>
@@ -87,14 +87,14 @@ export const slaSections: SlaSection[] = [
     content: (
       <>
         <p>
-          The SLA does not cover unavailability caused by factors outside Prisma&apos;s reasonable
+          The SLA does not cover unavailability caused by factors outside Kumo&apos;s reasonable
           control, including but not limited to:
         </p>
         <ul>
           <li>Uncontrollable external factors</li>
           <li>User negligence or misconfiguration</li>
           <li>Third-party service failures</li>
-          <li>Actions taken in accordance with Prisma&apos;s policies</li>
+          <li>Actions taken in accordance with Kumo&apos;s policies</li>
           <li>Pre-GA (General Availability) features</li>
         </ul>
         <p>

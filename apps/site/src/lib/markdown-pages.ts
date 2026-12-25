@@ -74,9 +74,9 @@ export const markdownPages: Record<AgentMarkdownPath, MarkdownPage> = {
   },
   "/orm": {
     path: "/orm",
-    title: "Prisma ORM | Type-Safe ORM for TypeScript and Node.js",
+    title: "Kumo ORM | Type-Safe ORM for TypeScript and Node.js",
     description:
-      "Prisma ORM is a type-safe ORM for TypeScript and Node.js. Model your data, run migrations, and query your database, with access your agent can't get wrong.",
+      "Kumo ORM is a type-safe ORM for TypeScript and Node.js. Model your data, run migrations, and query your database, with access your agent can't get wrong.",
     h1: productH1(ormContent),
     subheadline: productSubheadline(ormContent),
     // /orm composes the template's sections itself and adds two of its own
@@ -101,19 +101,19 @@ export const markdownPages: Record<AgentMarkdownPath, MarkdownPage> = {
   },
   "/postgres": {
     path: "/postgres",
-    title: "Prisma Postgres | Serverless PostgreSQL database for TypeScript apps",
+    title: "Kumo Postgres | Serverless PostgreSQL database for TypeScript apps",
     description:
-      "Managed PostgreSQL hosting from Prisma: a cloud PostgreSQL database with instant setup, connection pooling, automated backups, and usage-based pricing.",
+      "Managed PostgreSQL hosting from Kumo: a cloud PostgreSQL database with instant setup, connection pooling, automated backups, and usage-based pricing.",
     h1: productH1(postgresContent),
     subheadline: productSubheadline(postgresContent),
     renderBody: () => renderProductMarkdown({ content: postgresContent }),
   },
   "/compute": {
     path: "/compute",
-    title: "Prisma Compute | Host TypeScript apps (Node.js, Bun or Next.js) next to Postgres",
+    title: "Kumo Compute | Host TypeScript apps (Node.js, Bun or Next.js) next to Postgres",
     // The meta description, verbatim from app/compute/page.tsx.
     description:
-      "Prisma Compute is a platform-as-a-service (PaaS) for TypeScript apps (Node.js, Bun or Next.js) that runs them next to Prisma Postgres. Generally available since August 2026. Free plan, no credit card. Any Postgres client works; Prisma ORM is optional.",
+      "Kumo Compute is a platform-as-a-service (PaaS) for TypeScript apps (Node.js, Bun or Next.js) that runs them next to Kumo Postgres. Generally available since August 2026. Free plan, no credit card. Any Postgres client works; Kumo ORM is optional.",
     h1: productH1(computeContent),
     subheadline: productSubheadline(computeContent),
     // /compute is the template minus the testimonials section, plus the
@@ -122,25 +122,25 @@ export const markdownPages: Record<AgentMarkdownPath, MarkdownPage> = {
   },
   "/pricing": {
     path: "/pricing",
-    title: "Prisma Pricing | Usage-Based Plans for Postgres and Compute",
+    title: "Kumo Pricing | Usage-Based Plans for Postgres and Compute",
     description:
-      "Usage-based pricing for your whole stack — Prisma Compute app hosting and Prisma Postgres databases. Pay for the work your app does, not seats or deploys. Free tier with no time limit, hard spend limits on every paid plan.",
+      "Usage-based pricing for your whole stack — Kumo Compute app hosting and Kumo Postgres databases. Pay for the work your app does, not seats or deploys. Free tier with no time limit, hard spend limits on every paid plan.",
     h1: PRICING_H1,
     subheadline: PRICING_SUBHEADLINE,
     renderBody: renderPricingMarkdown,
   },
   "/studio": {
     path: "/studio",
-    title: "Prisma Studio | Free Postgres GUI to View and Edit Data",
+    title: "Kumo Studio | Free Postgres GUI to View and Edit Data",
     description:
-      "Prisma Studio is a PostgreSQL GUI that opens in your browser. Browse and edit rows, run SQL, map your schema and find slow queries, locally or in Prisma Console.",
+      "Kumo Studio is a PostgreSQL GUI that opens in your browser. Browse and edit rows, run SQL, map your schema and find slow queries, locally or in Kumo Console.",
     h1: STUDIO_H1,
     subheadline: STUDIO_SUBHEADLINE,
     renderBody: renderStudioMarkdown,
   },
   "/stack": {
     path: "/stack",
-    title: "The Prisma Stack | ORM, Postgres, and Compute for TypeScript",
+    title: "The Kumo Stack | ORM, Postgres, and Compute for TypeScript",
     description:
       "ORM, Postgres, and Compute, one platform for your app and its database, with one shared context across your stack.",
     h1: STACK_H1,
@@ -149,9 +149,9 @@ export const markdownPages: Record<AgentMarkdownPath, MarkdownPage> = {
   },
   "/enterprise": {
     path: "/enterprise",
-    title: "Prisma Enterprise | ORM Support and Database Workflows for Teams",
+    title: "Kumo Enterprise | ORM Support and Database Workflows for Teams",
     description:
-      "Enterprise-level support, security, and guidance for teams running Prisma in production.",
+      "Enterprise-level support, security, and guidance for teams running Kumo in production.",
     h1: ENTERPRISE_H1,
     subheadline: ENTERPRISE_SUBHEADLINE,
     renderBody: renderEnterpriseMarkdown,
@@ -203,7 +203,7 @@ export function renderMarkdownDocument(page: MarkdownPage, baseUrl = getBaseUrl(
 
   return `# ${page.h1} (${page.path})
 
-> ${titleLead} For the complete Prisma website index, see [llms.txt](${llmsTxtUrl}). A Markdown version of any listed page is available at its \`.md\` URL — this one is \`${markdownPath}\`.
+> ${titleLead} For the complete Kumo website index, see [llms.txt](${llmsTxtUrl}). A Markdown version of any listed page is available at its \`.md\` URL — this one is \`${markdownPath}\`.
 
 ${freshness ? `${freshness}\n\n` : ""}${page.description}
 

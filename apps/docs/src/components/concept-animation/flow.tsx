@@ -22,7 +22,7 @@ const MONO = "var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menl
 /**
  * Box styling per role. Boxes are quiet and neutral: a faint ink lift on the
  * card with a hairline edge, ink labels and muted sub-lines. A role's colour is
- * a sprinkle of the Prisma prism palette, not a fill: a thin stripe on the
+ * a sprinkle of the Kumo prism palette, not a fill: a thin stripe on the
  * box's left edge. Cyan, yellow and red keep roles apart where a diagram has
  * several (production, variables, scopes).
  */

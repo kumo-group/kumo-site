@@ -4,7 +4,7 @@ import { termsEffectiveDate, termsSections } from "@/lib/legal/terms";
 
 export const metadata = createPageMetadata({
   title: "Terms of Service",
-  description: "Read the Prisma Terms of Service.",
+  description: "Read the Kumo Terms of Service.",
   path: "/legal/terms",
   ogKicker: "Legal",
 });
