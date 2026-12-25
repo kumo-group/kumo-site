@@ -1,9 +1,0 @@
-{
-  "title": "API Reference",
-  "pages": [
-    "index",
-    "application",
-    "module",
-    "middleware"
-  ]
-}
