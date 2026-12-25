@@ -1,14 +1,1049 @@
-UPDATED composer/build.ts
-UPDATED composer/website.ts
-UPDATED composer/gateway/config.ts
-UPDATED composer/gateway/service.ts
-UPDATED module.ts
-UPDATED composer/integrations.ts
-UPDATED composer/request-origin.ts
-UPDATED composer/static-assets.ts
-UPDATED composer/retained-assets.ts
-UPDATED composer/gateway/server.ts
-DELETED composer/eclipse.ts
-PRESERVED turbo.json
-PRESERVED pnpm-workspace.yaml
-PRESERVED packages/eclipse (@prisma/eclipse)
+KUMO SITE IMAGE ASSET INVENTORY
+========================================================================================
+Repository: /Users/cyclone/github/kumo-group/web
+Total images: 927
+
+[apps/blog/public/authors] (59 files)
+  apps/blog/public/authors/aidan-mcalister.png
+  apps/blog/public/authors/alberto-perdomo.png
+  apps/blog/public/authors/alex-emerich.png
+  apps/blog/public/authors/alex-ruheni.png
+  apps/blog/public/authors/alexey-orlenko.png
+  apps/blog/public/authors/aman-varshney.png
+  apps/blog/public/authors/andrew-carlson.png
+  apps/blog/public/authors/ankur-datta.png
+  apps/blog/public/authors/arthur-gamby.png
+  apps/blog/public/authors/charly-poly.png
+  apps/blog/public/authors/dan-draper.png
+  apps/blog/public/authors/daniel-norman.png
+  apps/blog/public/authors/dave-feldman.png
+  apps/blog/public/authors/default.svg
+  apps/blog/public/authors/dennis-walsh.png
+  apps/blog/public/authors/etel-sverdlov.png
+  apps/blog/public/authors/gemma-anible.png
+  apps/blog/public/authors/gregory-boch.png
+  apps/blog/public/authors/herve-labas.png
+  apps/blog/public/authors/james-ritchie.png
+  apps/blog/public/authors/jan-piotrowski.png
+  apps/blog/public/authors/jason-procka.png
+  apps/blog/public/authors/jillian-winter.png
+  apps/blog/public/authors/johannes-schickling.png
+  apps/blog/public/authors/jon-harrell.png
+  apps/blog/public/authors/josh-mcleod.png
+  apps/blog/public/authors/justin-ellingwood.png
+  apps/blog/public/authors/kiril-urbonas.png
+  apps/blog/public/authors/kristof-siket.png
+  apps/blog/public/authors/luan-van-der-westhuizen.png
+  apps/blog/public/authors/luiz-martins.png
+  apps/blog/public/authors/mahmoud-abdelwahab.png
+  apps/blog/public/authors/marc-hess.png
+  apps/blog/public/authors/martin-janse-van-rensburg.png
+  apps/blog/public/authors/matthias-oertel.png
+  apps/blog/public/authors/michelle-greer.png
+  apps/blog/public/authors/mike-hartington.png
+  apps/blog/public/authors/nikolas-burk.png
+  apps/blog/public/authors/nitin-gupta.png
+  apps/blog/public/authors/nurul-sundarani.png
+  apps/blog/public/authors/petra-donka.png
+  apps/blog/public/authors/ryan-chenkie.png
+  apps/blog/public/authors/sabin-adams.png
+  apps/blog/public/authors/sam-bhatti.png
+  apps/blog/public/authors/sampo-lahtinen.png
+  apps/blog/public/authors/serhii-tatarintsev.png
+  apps/blog/public/authors/shane-neubauer.png
+  apps/blog/public/authors/sonia-lomo.png
+  apps/blog/public/authors/soren-bramer-schmidt.png
+  apps/blog/public/authors/spiros-martzoukos.png
+  apps/blog/public/authors/stephen-king.png
+  apps/blog/public/authors/tasin-ishmam.png
+  apps/blog/public/authors/tim-griesser.png
+  apps/blog/public/authors/tim-suchanek.png
+  apps/blog/public/authors/tyler-benfield.png
+  apps/blog/public/authors/tyler-hogarth.png
+  apps/blog/public/authors/uri-goldshtein.png
+  apps/blog/public/authors/vladi-stevanovic.png
+  apps/blog/public/authors/will-madden.png
+
+[apps/blog/public/authors/small] (58 files)
+  apps/blog/public/authors/small/aidan-mcalister.webp
+  apps/blog/public/authors/small/alberto-perdomo.webp
+  apps/blog/public/authors/small/alex-emerich.webp
+  apps/blog/public/authors/small/alex-ruheni.webp
+  apps/blog/public/authors/small/alexey-orlenko.webp
+  apps/blog/public/authors/small/aman-varshney.webp
+  apps/blog/public/authors/small/andrew-carlson.webp
+  apps/blog/public/authors/small/ankur-datta.webp
+  apps/blog/public/authors/small/arthur-gamby.webp
+  apps/blog/public/authors/small/charly-poly.webp
+  apps/blog/public/authors/small/dan-draper.webp
+  apps/blog/public/authors/small/daniel-norman.webp
+  apps/blog/public/authors/small/dave-feldman.webp
+  apps/blog/public/authors/small/dennis-walsh.webp
+  apps/blog/public/authors/small/etel-sverdlov.webp
+  apps/blog/public/authors/small/gemma-anible.webp
+  apps/blog/public/authors/small/gregory-boch.webp
+  apps/blog/public/authors/small/herve-labas.webp
+  apps/blog/public/authors/small/james-ritchie.webp
+  apps/blog/public/authors/small/jan-piotrowski.webp
+  apps/blog/public/authors/small/jason-procka.webp
+  apps/blog/public/authors/small/jillian-winter.webp
+  apps/blog/public/authors/small/johannes-schickling.webp
+  apps/blog/public/authors/small/jon-harrell.webp
+  apps/blog/public/authors/small/josh-mcleod.webp
+  apps/blog/public/authors/small/justin-ellingwood.webp
+  apps/blog/public/authors/small/kiril-urbonas.webp
+  apps/blog/public/authors/small/kristof-siket.webp
+  apps/blog/public/authors/small/luan-van-der-westhuizen.webp
+  apps/blog/public/authors/small/luiz-martins.webp
+  apps/blog/public/authors/small/mahmoud-abdelwahab.webp
+  apps/blog/public/authors/small/marc-hess.webp
+  apps/blog/public/authors/small/martin-janse-van-rensburg.webp
+  apps/blog/public/authors/small/matthias-oertel.webp
+  apps/blog/public/authors/small/michelle-greer.webp
+  apps/blog/public/authors/small/mike-hartington.webp
+  apps/blog/public/authors/small/nikolas-burk.webp
+  apps/blog/public/authors/small/nitin-gupta.webp
+  apps/blog/public/authors/small/nurul-sundarani.webp
+  apps/blog/public/authors/small/petra-donka.webp
+  apps/blog/public/authors/small/ryan-chenkie.webp
+  apps/blog/public/authors/small/sabin-adams.webp
+  apps/blog/public/authors/small/sam-bhatti.webp
+  apps/blog/public/authors/small/sampo-lahtinen.webp
+  apps/blog/public/authors/small/serhii-tatarintsev.webp
+  apps/blog/public/authors/small/shane-neubauer.webp
+  apps/blog/public/authors/small/sonia-lomo.webp
+  apps/blog/public/authors/small/soren-bramer-schmidt.webp
+  apps/blog/public/authors/small/spiros-martzoukos.webp
+  apps/blog/public/authors/small/stephen-king.webp
+  apps/blog/public/authors/small/tasin-ishmam.webp
+  apps/blog/public/authors/small/tim-griesser.webp
+  apps/blog/public/authors/small/tim-suchanek.webp
+  apps/blog/public/authors/small/tyler-benfield.webp
+  apps/blog/public/authors/small/tyler-hogarth.webp
+  apps/blog/public/authors/small/uri-goldshtein.webp
+  apps/blog/public/authors/small/vladi-stevanovic.webp
+  apps/blog/public/authors/small/will-madden.webp
+
+[apps/blog/public/logo] (2 files)
+  apps/blog/public/logo/prisma-footer-black.svg
+  apps/blog/public/logo/prisma-footer-color.svg
+
+[apps/site/public] (1 files)
+  apps/site/public/og.png
+
+[apps/site/public/apps/previews] (6 files)
+  apps/site/public/apps/previews/hono.png
+  apps/site/public/apps/previews/nextjs.png
+  apps/site/public/apps/previews/personal-site.png
+  apps/site/public/apps/previews/room-booking-prisma-template.png
+  apps/site/public/apps/previews/scalable-indexing-platform-template.png
+  apps/site/public/apps/previews/tanstack-start.png
+
+[apps/site/public/authors] (3 files)
+  apps/site/public/authors/gregory-boch.png
+  apps/site/public/authors/martin-janse-van-rensburg.png
+  apps/site/public/authors/soren-bramer-schmidt.png
+
+[apps/site/public/badges] (9 files)
+  apps/site/public/badges/gdpr.svg
+  apps/site/public/badges/gdpr_light.svg
+  apps/site/public/badges/hipaa.svg
+  apps/site/public/badges/hipaa_light.svg
+  apps/site/public/badges/iso27.svg
+  apps/site/public/badges/iso27_light.svg
+  apps/site/public/badges/prisma-extension.svg
+  apps/site/public/badges/soc2.svg
+  apps/site/public/badges/soc2_light.svg
+
+[apps/site/public/brand] (25 files)
+  apps/site/public/brand/agent-loop.jpg
+  apps/site/public/brand/cards-3d.png
+  apps/site/public/brand/cpu-3d.png
+  apps/site/public/brand/database-3d.png
+  apps/site/public/brand/feature-compute.jpg
+  apps/site/public/brand/feature-orm.jpg
+  apps/site/public/brand/feature-postgres.jpg
+  apps/site/public/brand/hero-database.jpg
+  apps/site/public/brand/pattern.svg
+  apps/site/public/brand/prismo-engineering-teams.webp
+  apps/site/public/brand/prismo-saas-teams.webp
+  apps/site/public/brand/prismo-solo-founders.webp
+  apps/site/public/brand/prismo-startups.webp
+  apps/site/public/brand/robot-look.webp
+  apps/site/public/brand/robot.png
+  apps/site/public/brand/testimonial-1.jpg
+  apps/site/public/brand/testimonial-2.jpg
+  apps/site/public/brand/testimonial-3.jpg
+  apps/site/public/brand/testimonial-4.jpg
+  apps/site/public/brand/testimonial-light-1.jpg
+  apps/site/public/brand/testimonial-light-2.jpg
+  apps/site/public/brand/testimonial-light-3.jpg
+  apps/site/public/brand/testimonial-light-4.jpg
+  apps/site/public/brand/testimonial-light-5.jpg
+  apps/site/public/brand/texture.jpg
+
+[apps/site/public/changelog] (60 files)
+  apps/site/public/changelog/2026-08-28-console-compute-usage.png
+  apps/site/public/changelog/2026-08-28-console-new-project.png
+  apps/site/public/changelog/2026-08-28-deploy-button-generator.png
+  apps/site/public/changelog/2026-08-28-prisma-apps-directory.png
+  apps/site/public/changelog/2026-08-28-prisma-arcade.png
+  apps/site/public/changelog/2026-10-02-console-agents.png
+  apps/site/public/changelog/2026-10-02-extensions-directory.png
+  apps/site/public/changelog/image-000a48b9be0569e18d23dd3c38c25fb2af113b9e-3840x1632-png-Screenshot-2025-10-31-at-3.56.59-PM.png
+  apps/site/public/changelog/image-02452d28050185410c782423320d0f1319ab49e1-2804x952-png-Code-export-6-.png
+  apps/site/public/changelog/image-099c6f875c0d426fbbf032b406a94eb0fa1d8288-844x474-png-image.png
+  apps/site/public/changelog/image-0e65ac228e56ab655cadd7cefc48e651489de118-2876x1672-png-Code-export-4-.png
+  apps/site/public/changelog/image-1b4d23d5d2d93055fe604b9767ae70064dd6b041-2470x1030-png-image.png
+  apps/site/public/changelog/image-1c0bd6e424915af7872c687c800eeebaacf23e5c-1266x711-png-blog-pulse-GA-11.png
+  apps/site/public/changelog/image-1c1347e1e24b43ebe2bc1134b8a6fe4ce1bc20b6-3304x1216-png-image-16-.png
+  apps/site/public/changelog/image-1ca84fbcd21cf4ba2965d4581c6b2e4ccbeba496-1688x948-png-slolin.png
+  apps/site/public/changelog/image-310a6222b5ee7ac29147f87e2859629acfaee43e-2270x1208-png-image.png
+  apps/site/public/changelog/image-3591d625e8bce0c71d29d8cd0f026e5f8daf3f79-844x474-webp-TypedSQL-announcement-844x474.webp
+  apps/site/public/changelog/image-371165fb1d2fee0df920c530104ed0fc34030dbf-3680x2382-png-image.png
+  apps/site/public/changelog/image-4447786d03b362ef21329948b4c9d48d90ddbe9f-1200x630-png-blogpost-splitschema-4.png
+  apps/site/public/changelog/image-4844dfbf758490d60359d55f99e0df65cdbd1dfa-2482x470-png-image.png
+  apps/site/public/changelog/image-4bd1c328-2429-4fb1-948d-d8d841900f22-gif-ai-generated-filters.gif
+  apps/site/public/changelog/image-5bc2e336f20f34d93aa36c8afddda5c82f40343d-2976x1592-png-Code-export-3-.png
+  apps/site/public/changelog/image-5fc540292aa61c9d17742aa50eee4a6bf9aef81d-1040x522-png-Code-export-1-.png
+  apps/site/public/changelog/image-6643cd3fa55e6b2554f2256149a7ea9e62df3258-844x474-svg-blogpost-accelerate_autoscale-7.svg
+  apps/site/public/changelog/image-66fc05379af15d65fd3dd6d792c9a575db648895-844x474-png-blog-d1Launch-1.png
+  apps/site/public/changelog/image-6796d74a842eae9429254e7ed11b483985ba4e50-1266x711-png-blog-prismapostgres-3.png
+  apps/site/public/changelog/image-691b7a6e-c677-480c-addc-db42fc2aa9a5-gif-cmd-k-command-palette.gif
+  apps/site/public/changelog/image-6cffc085cf7d479b2f7e0b5b2655f9d3cf433d5b-3248x2050-png-local-ppg-annotated.png
+  apps/site/public/changelog/image-6d76b801c5663654db08e0045d8a034526434668-1800x948-png-meta-delivery-guarantees.png
+  apps/site/public/changelog/image-6e96adf6edf9a2019424eba3ab11054927abc353-1668x1080-gif-reset-db.gif
+  apps/site/public/changelog/image-6f5fffc8528e9d079196ecbeca717908e0faba73-1212x720-gif-Warp.gif
+  apps/site/public/changelog/image-87ec0230728297f7b8e5535831beaa66f17b734a-2200x1236-jpg-GQv4JpCX0AEymn-.jpg
+  apps/site/public/changelog/image-9a5f27696242c051a689abed3d4b7099a8145301-1200x674-png-hero-firewall-teal-1.5x.png
+  apps/site/public/changelog/image-9a99ba8aa9c6b70479608f1693544eb1159acf22-1404x1080-gif-create-db.gif
+  apps/site/public/changelog/image-9f3cf91f-23d3-49f1-9cd7-661752186432-gif-run-raw-sql-queries.gif
+  apps/site/public/changelog/image-a1d1eef46c8bd17faf4c3174f087c2a479f98649-1328x570-png-nested-create.png
+  apps/site/public/changelog/image-a2d1af619fb547bcc995ef12e208107bffafc97f-844x474-svg-blogpost-optimize-8.svg
+  apps/site/public/changelog/image-a3438ae7d08cb86d8ac9db19dc2ad2ac4edf2c4c-3070x1866-png-new_ui.png
+  apps/site/public/changelog/image-a6312279b8aab81d7fcf21ad3308dd3a18710c7f-2724x1566-png-perf-graphs.png
+  apps/site/public/changelog/image-a6a82eb9c6a5a6ab82a0d8073bf07032aa5d2fc9-2028x2082-png-pricing-calculator.png
+  apps/site/public/changelog/image-aa243ddc8303046f9a564cf2dd74d7dacb76f007-2048x977-png-image.png
+  apps/site/public/changelog/image-ac099c83eef7bbbc99e6c61cafcac07bb7bfab64-2470x1030-png-direct-tcp.png
+  apps/site/public/changelog/image-ac94c9e2d1e3410fcbc4416fdea233ab8b817734-3248x2050-png-push-to-cloud-annotated.png
+  apps/site/public/changelog/image-b1b89114767325fb79cf520f24b52a12ddc75422-3680x2382-png-image.png
+  apps/site/public/changelog/image-b70ab6e5ad8096fba76c389f13b991a606de7f31-1200x630-png-og-changelog.png
+  apps/site/public/changelog/image-ba20f670-3770-4dcf-869f-673519bd847c-gif-more-intuitive-filtering.gif
+  apps/site/public/changelog/image-bbb1e7f6b0f7bef3d318fac96652548cad0ef0b5-844x474-svg-blog-prisma-react-native.svg
+  apps/site/public/changelog/image-bd1a52263c6e36773fe0c4b003a81298d7f175f4-800x450-gif-create-db.gif
+  apps/site/public/changelog/image-cc9a77a2a38930dd4e9697a2a6342746d8d2932f-600x338-gif-Tweet-video.gif
+  apps/site/public/changelog/image-d08557fd614a1bcf64b7c3f55bd81d799443f426-2040x1618-png-image-2-.png
+  apps/site/public/changelog/image-d2c35b8243dd6f86ff9a353d5bb64ad79510920f-2836x981-png-Studio-component-LIGHT-4x.png
+  apps/site/public/changelog/image-d524983761b9b4504198b546eaea9162ea0b4b97-1040x540-png-omit-code-example.png
+  apps/site/public/changelog/image-d5c2d5f06095314aeceda56c7bd867e5859e468f-844x474-svg-blog-orm-edge-preview.svg
+  apps/site/public/changelog/image-d662ff0fc23bcf0134f8ffea26db749bd670c6d1-844x474-png-changelog-optimize.png
+  apps/site/public/changelog/image-dbf4a5b41bff50451203b70220e81e27e1c722c1-1672x1872-png-Screenshot-2025-11-19-at-6.53.34-AM.png
+  apps/site/public/changelog/image-e3d2aa3d-ae03-47f0-a5d6-3530675864f7-gif-multi-cell-selection-and-search.gif
+  apps/site/public/changelog/image-f7a4f862f7f12d96c98eafef1b6bf0f2d0cac943-3740x1964-png-updated-1-.png
+  apps/site/public/changelog/image-f94c7ac0283481bbc8177d30bb3bc92464f1ca33-844x474-png-image.png
+  apps/site/public/changelog/image-fbd0fac24c691f6ebca2c4a85e19fc95196ae070-2080x848-png-image.png
+  apps/site/public/changelog/studio-migrations-timeline.png
+
+[apps/site/public/customers/stories] (13 files)
+  apps/site/public/customers/stories/amplication.png
+  apps/site/public/customers/stories/bucket.png
+  apps/site/public/customers/stories/elsevierstory.svg
+  apps/site/public/customers/stories/formbricks.svg
+  apps/site/public/customers/stories/grover.png
+  apps/site/public/customers/stories/invisible.png
+  apps/site/public/customers/stories/iopool.png
+  apps/site/public/customers/stories/panther.png
+  apps/site/public/customers/stories/pearly.png
+  apps/site/public/customers/stories/poppy.png
+  apps/site/public/customers/stories/rapha.png
+  apps/site/public/customers/stories/solin.svg
+  apps/site/public/customers/stories/tryg.png
+
+[apps/site/public/enterprise/databases] (8 files)
+  apps/site/public/enterprise/databases/cockroachdb.svg
+  apps/site/public/enterprise/databases/mariadb.svg
+  apps/site/public/enterprise/databases/mongodbsimple.svg
+  apps/site/public/enterprise/databases/mysqlsimple.svg
+  apps/site/public/enterprise/databases/planetscale.svg
+  apps/site/public/enterprise/databases/postgres.svg
+  apps/site/public/enterprise/databases/sqlite.svg
+  apps/site/public/enterprise/databases/sqlserver.svg
+
+[apps/site/public/free-postgresql-database] (6 files)
+  apps/site/public/free-postgresql-database/feedback-board-on-dark.svg
+  apps/site/public/free-postgresql-database/feedback-board.svg
+  apps/site/public/free-postgresql-database/personal-blog-on-dark.svg
+  apps/site/public/free-postgresql-database/personal-blog.svg
+  apps/site/public/free-postgresql-database/team-chat-on-dark.svg
+  apps/site/public/free-postgresql-database/team-chat.svg
+
+[apps/site/public/icons] (2 files)
+  apps/site/public/icons/made_with_prisma.svg
+  apps/site/public/icons/made_with_prisma_light.svg
+
+[apps/site/public/illustrations] (1 files)
+  apps/site/public/illustrations/hero-grid.svg
+
+[apps/site/public/illustrations/about] (7 files)
+  apps/site/public/illustrations/about/about_0.svg
+  apps/site/public/illustrations/about/about_0_light.svg
+  apps/site/public/illustrations/about/about_1.svg
+  apps/site/public/illustrations/about/about_1_light.svg
+  apps/site/public/illustrations/about/hero_bg.svg
+  apps/site/public/illustrations/about/hero_bg_light.svg
+  apps/site/public/illustrations/about/prisma.svg
+
+[apps/site/public/illustrations/careers] (4 files)
+  apps/site/public/illustrations/careers/hero_lines.svg
+  apps/site/public/illustrations/careers/hero_lines_light.svg
+  apps/site/public/illustrations/careers/hero_lines_mobile.svg
+  apps/site/public/illustrations/careers/hero_lines_mobile_light.svg
+
+[apps/site/public/illustrations/client] (4 files)
+  apps/site/public/illustrations/client/client_0.svg
+  apps/site/public/illustrations/client/client_0_light.svg
+  apps/site/public/illustrations/client/client_1.svg
+  apps/site/public/illustrations/client/client_1_light.svg
+
+[apps/site/public/illustrations/enterprise] (8 files)
+  apps/site/public/illustrations/enterprise/bgf-light.svg
+  apps/site/public/illustrations/enterprise/bgf.svg
+  apps/site/public/illustrations/enterprise/enterprise_0.svg
+  apps/site/public/illustrations/enterprise/enterprise_0_light.svg
+  apps/site/public/illustrations/enterprise/enterprise_1.svg
+  apps/site/public/illustrations/enterprise/enterprise_1_light.svg
+  apps/site/public/illustrations/enterprise/enterprise_2.svg
+  apps/site/public/illustrations/enterprise/enterprise_2_light.svg
+
+[apps/site/public/illustrations/enterprise/Illustrations/Diagrams/Code] (1 files)
+  apps/site/public/illustrations/enterprise/Illustrations/Diagrams/Code/Type3.svg
+
+[apps/site/public/illustrations/homepage] (26 files)
+  apps/site/public/illustrations/homepage/collaborative.svg
+  apps/site/public/illustrations/homepage/collaborative_light.svg
+  apps/site/public/illustrations/homepage/compute-illustration-cropped-light.svg
+  apps/site/public/illustrations/homepage/compute-illustration-cropped.svg
+  apps/site/public/illustrations/homepage/data.svg
+  apps/site/public/illustrations/homepage/data_light.svg
+  apps/site/public/illustrations/homepage/footer_grid.svg
+  apps/site/public/illustrations/homepage/group.svg
+  apps/site/public/illustrations/homepage/ide.svg
+  apps/site/public/illustrations/homepage/ide_light.svg
+  apps/site/public/illustrations/homepage/managed-postgres.svg
+  apps/site/public/illustrations/homepage/managed-postgres_light.svg
+  apps/site/public/illustrations/homepage/mcp.svg
+  apps/site/public/illustrations/homepage/mcp_light.svg
+  apps/site/public/illustrations/homepage/model-illustration-light.svg
+  apps/site/public/illustrations/homepage/model-illustration.svg
+  apps/site/public/illustrations/homepage/real_ppg.svg
+  apps/site/public/illustrations/homepage/real_ppg_light.svg
+  apps/site/public/illustrations/homepage/real_ppg_mobile.svg
+  apps/site/public/illustrations/homepage/real_ppg_mobile_light.svg
+  apps/site/public/illustrations/homepage/run-illustration-light.svg
+  apps/site/public/illustrations/homepage/run-illustration.svg
+  apps/site/public/illustrations/homepage/store-illustration-light.svg
+  apps/site/public/illustrations/homepage/store-illustration.svg
+  apps/site/public/illustrations/homepage/typesafe.svg
+  apps/site/public/illustrations/homepage/typesafe_light.svg
+
+[apps/site/public/illustrations/orm] (13 files)
+  apps/site/public/illustrations/orm/collaborative.svg
+  apps/site/public/illustrations/orm/collaborative_light.svg
+  apps/site/public/illustrations/orm/data.svg
+  apps/site/public/illustrations/orm/data_light.svg
+  apps/site/public/illustrations/orm/ide.svg
+  apps/site/public/illustrations/orm/ide_light.svg
+  apps/site/public/illustrations/orm/orm_1.svg
+  apps/site/public/illustrations/orm/orm_1_light.svg
+  apps/site/public/illustrations/orm/orm_2.svg
+  apps/site/public/illustrations/orm/orm_2_light.svg
+  apps/site/public/illustrations/orm/thumbnail.png
+  apps/site/public/illustrations/orm/typesafe.svg
+  apps/site/public/illustrations/orm/typesafe_light.svg
+
+[apps/site/public/illustrations/partners] (6 files)
+  apps/site/public/illustrations/partners/partners_0.svg
+  apps/site/public/illustrations/partners/partners_0_light.svg
+  apps/site/public/illustrations/partners/partners_1.svg
+  apps/site/public/illustrations/partners/partners_1_light.svg
+  apps/site/public/illustrations/partners/partners_2.svg
+  apps/site/public/illustrations/partners/partners_2_light.svg
+
+[apps/site/public/illustrations/postgres] (42 files)
+  apps/site/public/illustrations/postgres/postgres_1.svg
+  apps/site/public/illustrations/postgres/postgres_1_light.svg
+  apps/site/public/illustrations/postgres/postgres_1_mobile.svg
+  apps/site/public/illustrations/postgres/postgres_1_mobile_light.svg
+  apps/site/public/illustrations/postgres/postgres_1_tablet.svg
+  apps/site/public/illustrations/postgres/postgres_1_tablet_light.svg
+  apps/site/public/illustrations/postgres/postgres_2.svg
+  apps/site/public/illustrations/postgres/postgres_2_light.svg
+  apps/site/public/illustrations/postgres/postgres_2_mobile.svg
+  apps/site/public/illustrations/postgres/postgres_2_mobile_light.svg
+  apps/site/public/illustrations/postgres/postgres_2_tablet.svg
+  apps/site/public/illustrations/postgres/postgres_2_tablet_light.svg
+  apps/site/public/illustrations/postgres/postgres_3.svg
+  apps/site/public/illustrations/postgres/postgres_3_light.svg
+  apps/site/public/illustrations/postgres/postgres_3_mobile.svg
+  apps/site/public/illustrations/postgres/postgres_3_mobile_light.svg
+  apps/site/public/illustrations/postgres/postgres_3_tablet.svg
+  apps/site/public/illustrations/postgres/postgres_3_tablet_light.svg
+  apps/site/public/illustrations/postgres/postgres_4.svg
+  apps/site/public/illustrations/postgres/postgres_4_light.svg
+  apps/site/public/illustrations/postgres/postgres_4_mobile.svg
+  apps/site/public/illustrations/postgres/postgres_4_mobile_light.svg
+  apps/site/public/illustrations/postgres/postgres_4_tablet.svg
+  apps/site/public/illustrations/postgres/postgres_4_tablet_light.svg
+  apps/site/public/illustrations/postgres/postgres_5.svg
+  apps/site/public/illustrations/postgres/postgres_5_light.svg
+  apps/site/public/illustrations/postgres/postgres_5_mobile.svg
+  apps/site/public/illustrations/postgres/postgres_5_mobile_light.svg
+  apps/site/public/illustrations/postgres/postgres_5_tablet.svg
+  apps/site/public/illustrations/postgres/postgres_5_tablet_light.svg
+  apps/site/public/illustrations/postgres/postgres_6.svg
+  apps/site/public/illustrations/postgres/postgres_6_light.svg
+  apps/site/public/illustrations/postgres/postgres_6_mobile.svg
+  apps/site/public/illustrations/postgres/postgres_6_mobile_light.svg
+  apps/site/public/illustrations/postgres/postgres_6_tablet.svg
+  apps/site/public/illustrations/postgres/postgres_6_tablet_light.svg
+  apps/site/public/illustrations/postgres/postgres_7.svg
+  apps/site/public/illustrations/postgres/postgres_7_light.svg
+  apps/site/public/illustrations/postgres/postgres_8.svg
+  apps/site/public/illustrations/postgres/postgres_8_light.svg
+  apps/site/public/illustrations/postgres/postgres_9.svg
+  apps/site/public/illustrations/postgres/postgres_9_light.svg
+
+[apps/site/public/illustrations/query-insights] (12 files)
+  apps/site/public/illustrations/query-insights/features_1-on-dark.svg
+  apps/site/public/illustrations/query-insights/features_1_light.svg
+  apps/site/public/illustrations/query-insights/features_1_mobile-on-dark.svg
+  apps/site/public/illustrations/query-insights/features_1_mobile_light.svg
+  apps/site/public/illustrations/query-insights/features_2-on-dark.svg
+  apps/site/public/illustrations/query-insights/features_2_light.svg
+  apps/site/public/illustrations/query-insights/features_2_mobile-on-dark.svg
+  apps/site/public/illustrations/query-insights/features_2_mobile_light.svg
+  apps/site/public/illustrations/query-insights/features_3-on-dark.svg
+  apps/site/public/illustrations/query-insights/features_3_light.svg
+  apps/site/public/illustrations/query-insights/features_3_mobile-on-dark.svg
+  apps/site/public/illustrations/query-insights/features_3_mobile_light.svg
+
+[apps/site/public/illustrations/studio] (2 files)
+  apps/site/public/illustrations/studio/embed.png
+  apps/site/public/illustrations/studio/hero.png
+
+[apps/site/public/illustrations/studio/tour] (6 files)
+  apps/site/public/illustrations/studio/tour/filter.png
+  apps/site/public/illustrations/studio/tour/migrations.png
+  apps/site/public/illustrations/studio/tour/queries.png
+  apps/site/public/illustrations/studio/tour/relations.png
+  apps/site/public/illustrations/studio/tour/sql.png
+  apps/site/public/illustrations/studio/tour/visualizer.png
+
+[apps/site/public/illustrations/typedsql] (6 files)
+  apps/site/public/illustrations/typedsql/end-to-end-type-safety.svg
+  apps/site/public/illustrations/typedsql/end-to-end-type-safety_light.svg
+  apps/site/public/illustrations/typedsql/full-controll-sql.svg
+  apps/site/public/illustrations/typedsql/full-controll-sql_light.svg
+  apps/site/public/illustrations/typedsql/great-dx.svg
+  apps/site/public/illustrations/typedsql/great-dx_light.svg
+
+[apps/site/public/images] (1 files)
+  apps/site/public/images/logo.svg
+
+[apps/site/public/images/prisma-with/community] (2 files)
+  apps/site/public/images/prisma-with/community/blitzjs.svg
+  apps/site/public/images/prisma-with/community/t3-stack.webp
+
+[apps/site/public/images/prisma-with/resources] (2 files)
+  apps/site/public/images/prisma-with/resources/nextjs-auth-example.png
+  apps/site/public/images/prisma-with/resources/nextjs-guide.png
+
+[apps/site/public/listings] (6 files)
+  apps/site/public/listings/compute.png
+  apps/site/public/listings/console-usage.png
+  apps/site/public/listings/console-workspace.png
+  apps/site/public/listings/homepage.png
+  apps/site/public/listings/orm.png
+  apps/site/public/listings/postgres.png
+
+[apps/site/public/logo] (3 files)
+  apps/site/public/logo/prisma-footer-black.svg
+  apps/site/public/logo/prisma-footer-color.svg
+  apps/site/public/logo/prisma-footer.svg
+
+[apps/site/public/logos] (33 files)
+  apps/site/public/logos/astro.svg
+  apps/site/public/logos/bun.svg
+  apps/site/public/logos/clerk.jpeg
+  apps/site/public/logos/cloudflare-d1.svg
+  apps/site/public/logos/cloudflare-icon-only.svg
+  apps/site/public/logos/datadog.svg
+  apps/site/public/logos/dbeaver-mark-color.png
+  apps/site/public/logos/dbeaver.png
+  apps/site/public/logos/deno-deploy.svg
+  apps/site/public/logos/docker-blue.svg
+  apps/site/public/logos/github.svg
+  apps/site/public/logos/hono.svg
+  apps/site/public/logos/nextjs-icon.svg
+  apps/site/public/logos/nextjs.svg
+  apps/site/public/logos/nuxt.svg
+  apps/site/public/logos/pgadmin-color.png
+  apps/site/public/logos/pgadmin.svg
+  apps/site/public/logos/postgresgui-color.png
+  apps/site/public/logos/postgresgui.png
+  apps/site/public/logos/prisma-logo-mark.svg
+  apps/site/public/logos/prisma-mark.svg
+  apps/site/public/logos/railway.svg
+  apps/site/public/logos/rr7-on-dark.svg
+  apps/site/public/logos/rr7.svg
+  apps/site/public/logos/shopify.svg
+  apps/site/public/logos/solid-start.svg
+  apps/site/public/logos/svelte.svg
+  apps/site/public/logos/tableplus-color.png
+  apps/site/public/logos/tableplus.png
+  apps/site/public/logos/tanstack.svg
+  apps/site/public/logos/turborepo-icon-only.svg
+  apps/site/public/logos/vercel-icon.svg
+  apps/site/public/logos/vercel.svg
+
+[apps/site/public/logos/customers] (14 files)
+  apps/site/public/logos/customers/bucket-mark.png
+  apps/site/public/logos/customers/bucket.png
+  apps/site/public/logos/customers/cal.png
+  apps/site/public/logos/customers/fluidwave.png
+  apps/site/public/logos/customers/gamma.png
+  apps/site/public/logos/customers/grover.png
+  apps/site/public/logos/customers/instatus.png
+  apps/site/public/logos/customers/invisible.png
+  apps/site/public/logos/customers/memberstack.svg
+  apps/site/public/logos/customers/pearly.png
+  apps/site/public/logos/customers/poppy.png
+  apps/site/public/logos/customers/solin.png
+  apps/site/public/logos/customers/stellate.svg
+  apps/site/public/logos/customers/trunk.svg
+
+[apps/site/public/photos/careers] (14 files)
+  apps/site/public/photos/careers/masonry_1.webp
+  apps/site/public/photos/careers/masonry_10.webp
+  apps/site/public/photos/careers/masonry_11.webp
+  apps/site/public/photos/careers/masonry_12.webp
+  apps/site/public/photos/careers/masonry_13.webp
+  apps/site/public/photos/careers/masonry_14.webp
+  apps/site/public/photos/careers/masonry_2.webp
+  apps/site/public/photos/careers/masonry_3.webp
+  apps/site/public/photos/careers/masonry_4.webp
+  apps/site/public/photos/careers/masonry_5.webp
+  apps/site/public/photos/careers/masonry_6.webp
+  apps/site/public/photos/careers/masonry_7.webp
+  apps/site/public/photos/careers/masonry_8.webp
+  apps/site/public/photos/careers/masonry_9.webp
+
+[apps/site/public/photos/people] (45 files)
+  apps/site/public/photos/people/adam-gross.jpg
+  apps/site/public/photos/people/adam-wiggins.jpg
+  apps/site/public/photos/people/andy-chung.png
+  apps/site/public/photos/people/arnau.avif
+  apps/site/public/photos/people/augusto-marietti.jpeg
+  apps/site/public/photos/people/aydrian-howard.jpeg
+  apps/site/public/photos/people/chris-lis.jpg
+  apps/site/public/photos/people/christian-bach.png
+  apps/site/public/photos/people/cody-bontecou.jpg
+  apps/site/public/photos/people/daniel-cranney.jpeg
+  apps/site/public/photos/people/dries-augustyns.jpg
+  apps/site/public/photos/people/elie-steinbock.png
+  apps/site/public/photos/people/guillermo-rauch.jpeg
+  apps/site/public/photos/people/harshal-patil.png
+  apps/site/public/photos/people/harshdeep-singh-hura.jpg
+  apps/site/public/photos/people/ian-hunter.jpeg
+  apps/site/public/photos/people/jake-colling.jpeg
+  apps/site/public/photos/people/james.png
+  apps/site/public/photos/people/jeremy-yap.png
+  apps/site/public/photos/people/jim-hendriks.webp
+  apps/site/public/photos/people/jonathan-wilke.jpeg
+  apps/site/public/photos/people/joonatan.jpeg
+  apps/site/public/photos/people/kevin-jernigan.jpeg
+  apps/site/public/photos/people/kurt-kemple.jpeg
+  apps/site/public/photos/people/martin-adams.jpeg
+  apps/site/public/photos/people/matti-nannt.jpeg
+  apps/site/public/photos/people/nevo-david.jpg
+  apps/site/public/photos/people/nick-schrock.jpg
+  apps/site/public/photos/people/nicolas-dessaigne.jpg
+  apps/site/public/photos/people/nicolas-torres.png
+  apps/site/public/photos/people/niko-guerra.png
+  apps/site/public/photos/people/philip-moehring.png
+  apps/site/public/photos/people/ricardo-almeida.jpeg
+  apps/site/public/photos/people/robin-vasan.jpg
+  apps/site/public/photos/people/sam-goodwin.avif
+  apps/site/public/photos/people/sam-lambert.jpeg
+  apps/site/public/photos/people/sam-lambert.webp
+  apps/site/public/photos/people/shuhrat-saipov.jpg
+  apps/site/public/photos/people/solin.jpg
+  apps/site/public/photos/people/spencer-kimball.jpeg
+  apps/site/public/photos/people/steven-tey.jpeg
+  apps/site/public/photos/people/tom-preston-warner.webp
+  apps/site/public/photos/people/tom.png
+  apps/site/public/photos/people/yuval-hazaz.jpeg
+  apps/site/public/photos/people/zai-chi.jpg
+
+[apps/site/public/photos/showcase/stories] (13 files)
+  apps/site/public/photos/showcase/stories/amplication.png
+  apps/site/public/photos/showcase/stories/bucket.png
+  apps/site/public/photos/showcase/stories/elsevierstory.svg
+  apps/site/public/photos/showcase/stories/formbricks.svg
+  apps/site/public/photos/showcase/stories/grover.png
+  apps/site/public/photos/showcase/stories/invisible.png
+  apps/site/public/photos/showcase/stories/iopool.png
+  apps/site/public/photos/showcase/stories/panther.png
+  apps/site/public/photos/showcase/stories/pearly.png
+  apps/site/public/photos/showcase/stories/poppy.png
+  apps/site/public/photos/showcase/stories/rapha.png
+  apps/site/public/photos/showcase/stories/solin.svg
+  apps/site/public/photos/showcase/stories/tryg.png
+
+[apps/site/public/postgres/hipaa/certs] (4 files)
+  apps/site/public/postgres/hipaa/certs/gdpr.png
+  apps/site/public/postgres/hipaa/certs/hipaa-compliant.png
+  apps/site/public/postgres/hipaa/certs/iso-27001.png
+  apps/site/public/postgres/hipaa/certs/soc2-type-ii.png
+
+[apps/site/public/postgres/hipaa/logos] (2 files)
+  apps/site/public/postgres/hipaa/logos/render-wordmark.svg
+  apps/site/public/postgres/hipaa/logos/supabase-wordmark.svg
+
+[apps/site/public/product] (1 files)
+  apps/site/public/product/console-get-started.png
+
+[apps/site/public/programs] (3 files)
+  apps/site/public/programs/partners_0_light.svg
+  apps/site/public/programs/partners_1_light.svg
+  apps/site/public/programs/partners_2_light.svg
+
+[packages/ui/src/assets/brand] (12 files)
+  packages/ui/src/assets/brand/agent-loop.webp
+  packages/ui/src/assets/brand/cards-3d.webp
+  packages/ui/src/assets/brand/cloud.svg
+  packages/ui/src/assets/brand/cpu-3d.webp
+  packages/ui/src/assets/brand/database-3d-cyan-top.webp
+  packages/ui/src/assets/brand/database-3d.webp
+  packages/ui/src/assets/brand/feature-compute.webp
+  packages/ui/src/assets/brand/feature-orm.webp
+  packages/ui/src/assets/brand/feature-postgres.webp
+  packages/ui/src/assets/brand/robot.webp
+  packages/ui/src/assets/brand/texture.avif
+  packages/ui/src/assets/brand/texture.jpg
+
+[packages/ui/src/assets/brand/favicon] (2 files)
+  packages/ui/src/assets/brand/favicon/favicon.ico
+  packages/ui/src/assets/brand/favicon/favicon.png
+
+[packages/ui/src/assets/brand/logo] (14 files)
+  packages/ui/src/assets/brand/logo/black.png
+  packages/ui/src/assets/brand/logo/black.svg
+  packages/ui/src/assets/brand/logo/full-color-white.png
+  packages/ui/src/assets/brand/logo/full-color-white.svg
+  packages/ui/src/assets/brand/logo/full-color.png
+  packages/ui/src/assets/brand/logo/full-color.svg
+  packages/ui/src/assets/brand/logo/mark.png
+  packages/ui/src/assets/brand/logo/mark.svg
+  packages/ui/src/assets/brand/logo/white.png
+  packages/ui/src/assets/brand/logo/white.svg
+  packages/ui/src/assets/brand/logo/word-black.png
+  packages/ui/src/assets/brand/logo/word-black.svg
+  packages/ui/src/assets/brand/logo/word-white.png
+  packages/ui/src/assets/brand/logo/word-white.svg
+
+[packages/ui/src/assets/company/investors] (6 files)
+  packages/ui/src/assets/company/investors/altimeter.svg
+  packages/ui/src/assets/company/investors/amplify.svg
+  packages/ui/src/assets/company/investors/fathom.svg
+  packages/ui/src/assets/company/investors/ivp.svg
+  packages/ui/src/assets/company/investors/kleiner-perkins.svg
+  packages/ui/src/assets/company/investors/system-one.svg
+
+[packages/ui/src/assets/company/people] (15 files)
+  packages/ui/src/assets/company/people/adam-gross.jpg
+  packages/ui/src/assets/company/people/adam-wiggins.jpg
+  packages/ui/src/assets/company/people/andy-chung.png
+  packages/ui/src/assets/company/people/augusto-marietti.jpeg
+  packages/ui/src/assets/company/people/christian-bach.png
+  packages/ui/src/assets/company/people/guillermo-rauch.jpeg
+  packages/ui/src/assets/company/people/james.png
+  packages/ui/src/assets/company/people/jeremy-yap.png
+  packages/ui/src/assets/company/people/nick-schrock.jpg
+  packages/ui/src/assets/company/people/nicolas-dessaigne.jpg
+  packages/ui/src/assets/company/people/philip-moehring.png
+  packages/ui/src/assets/company/people/robin-vasan.jpg
+  packages/ui/src/assets/company/people/sam-lambert.webp
+  packages/ui/src/assets/company/people/spencer-kimball.jpeg
+  packages/ui/src/assets/company/people/tom-preston-warner.webp
+
+[packages/ui/src/assets/company/team] (14 files)
+  packages/ui/src/assets/company/team/masonry_1.webp
+  packages/ui/src/assets/company/team/masonry_10.webp
+  packages/ui/src/assets/company/team/masonry_11.webp
+  packages/ui/src/assets/company/team/masonry_12.webp
+  packages/ui/src/assets/company/team/masonry_13.webp
+  packages/ui/src/assets/company/team/masonry_14.webp
+  packages/ui/src/assets/company/team/masonry_2.webp
+  packages/ui/src/assets/company/team/masonry_3.webp
+  packages/ui/src/assets/company/team/masonry_4.webp
+  packages/ui/src/assets/company/team/masonry_5.webp
+  packages/ui/src/assets/company/team/masonry_6.webp
+  packages/ui/src/assets/company/team/masonry_7.webp
+  packages/ui/src/assets/company/team/masonry_8.webp
+  packages/ui/src/assets/company/team/masonry_9.webp
+
+[packages/ui/src/assets/logos/companies] (169 files)
+  packages/ui/src/assets/logos/companies/accenture.svg
+  packages/ui/src/assets/logos/companies/agvolution.svg
+  packages/ui/src/assets/logos/companies/agvolution_light.svg
+  packages/ui/src/assets/logos/companies/amplify.svg
+  packages/ui/src/assets/logos/companies/antstack.svg
+  packages/ui/src/assets/logos/companies/antstack_light.svg
+  packages/ui/src/assets/logos/companies/apideck.svg
+  packages/ui/src/assets/logos/companies/apollo.svg
+  packages/ui/src/assets/logos/companies/avenue.svg
+  packages/ui/src/assets/logos/companies/avenue_light.svg
+  packages/ui/src/assets/logos/companies/aws-white.svg
+  packages/ui/src/assets/logos/companies/aws.svg
+  packages/ui/src/assets/logos/companies/aws_light.svg
+  packages/ui/src/assets/logos/companies/azure.svg
+  packages/ui/src/assets/logos/companies/cal.svg
+  packages/ui/src/assets/logos/companies/cal_light.svg
+  packages/ui/src/assets/logos/companies/cargon.svg
+  packages/ui/src/assets/logos/companies/cargon_light.svg
+  packages/ui/src/assets/logos/companies/caribou.png
+  packages/ui/src/assets/logos/companies/clickhouse.svg
+  packages/ui/src/assets/logos/companies/cloudfare-white.svg
+  packages/ui/src/assets/logos/companies/cloudflare.svg
+  packages/ui/src/assets/logos/companies/cockroachdb-white.svg
+  packages/ui/src/assets/logos/companies/cockroachdb.svg
+  packages/ui/src/assets/logos/companies/coinrotator.png
+  packages/ui/src/assets/logos/companies/cursor.svg
+  packages/ui/src/assets/logos/companies/debrie-advisory-white.svg
+  packages/ui/src/assets/logos/companies/deno-darkmode.svg
+  packages/ui/src/assets/logos/companies/digitalspeed.svg
+  packages/ui/src/assets/logos/companies/digitalspeed_light.svg
+  packages/ui/src/assets/logos/companies/documenso.svg
+  packages/ui/src/assets/logos/companies/dooboolab.png
+  packages/ui/src/assets/logos/companies/dotworld.png
+  packages/ui/src/assets/logos/companies/dotworld_light.webp
+  packages/ui/src/assets/logos/companies/dub.svg
+  packages/ui/src/assets/logos/companies/ecstatic.svg
+  packages/ui/src/assets/logos/companies/elsevier.svg
+  packages/ui/src/assets/logos/companies/escape.png
+  packages/ui/src/assets/logos/companies/escape.svg
+  packages/ui/src/assets/logos/companies/escape_light.svg
+  packages/ui/src/assets/logos/companies/everfund.svg
+  packages/ui/src/assets/logos/companies/everify-light.svg
+  packages/ui/src/assets/logos/companies/everify.svg
+  packages/ui/src/assets/logos/companies/expand-light.svg
+  packages/ui/src/assets/logos/companies/expand.png
+  packages/ui/src/assets/logos/companies/expand.svg
+  packages/ui/src/assets/logos/companies/fathom.png
+  packages/ui/src/assets/logos/companies/feather.svg
+  packages/ui/src/assets/logos/companies/feather_light.svg
+  packages/ui/src/assets/logos/companies/fig.svg
+  packages/ui/src/assets/logos/companies/flux.svg
+  packages/ui/src/assets/logos/companies/flux_light.svg
+  packages/ui/src/assets/logos/companies/flycode.svg
+  packages/ui/src/assets/logos/companies/flycode_light.svg
+  packages/ui/src/assets/logos/companies/formbricks.svg
+  packages/ui/src/assets/logos/companies/fridayfinance.svg
+  packages/ui/src/assets/logos/companies/gamma.svg
+  packages/ui/src/assets/logos/companies/gamma_light.svg
+  packages/ui/src/assets/logos/companies/garages-near-me.svg
+  packages/ui/src/assets/logos/companies/garages-near-me_light.svg
+  packages/ui/src/assets/logos/companies/gatsby.svg
+  packages/ui/src/assets/logos/companies/github-light.svg
+  packages/ui/src/assets/logos/companies/github.svg
+  packages/ui/src/assets/logos/companies/goodsouls.svg
+  packages/ui/src/assets/logos/companies/googlecloud.svg
+  packages/ui/src/assets/logos/companies/grover.svg
+  packages/ui/src/assets/logos/companies/ihi.svg
+  packages/ui/src/assets/logos/companies/ihi_light.svg
+  packages/ui/src/assets/logos/companies/inboxzero.svg
+  packages/ui/src/assets/logos/companies/insta.svg
+  packages/ui/src/assets/logos/companies/instatus.svg
+  packages/ui/src/assets/logos/companies/instatus_light.png
+  packages/ui/src/assets/logos/companies/invisible-light.svg
+  packages/ui/src/assets/logos/companies/invisible.svg
+  packages/ui/src/assets/logos/companies/jelly.png
+  packages/ui/src/assets/logos/companies/jelly.svg
+  packages/ui/src/assets/logos/companies/jelly_light.webp
+  packages/ui/src/assets/logos/companies/kapa.svg
+  packages/ui/src/assets/logos/companies/kleinerperkins.png
+  packages/ui/src/assets/logos/companies/krisenchat.svg
+  packages/ui/src/assets/logos/companies/krisenchat_light.svg
+  packages/ui/src/assets/logos/companies/lovable.svg
+  packages/ui/src/assets/logos/companies/lush.svg
+  packages/ui/src/assets/logos/companies/memberstack.svg
+  packages/ui/src/assets/logos/companies/memberstack_light.svg
+  packages/ui/src/assets/logos/companies/mongodb-white.svg
+  packages/ui/src/assets/logos/companies/motionbox-light.svg
+  packages/ui/src/assets/logos/companies/motionbox.svg
+  packages/ui/src/assets/logos/companies/nachonacho.svg
+  packages/ui/src/assets/logos/companies/nachonacho_light.svg
+  packages/ui/src/assets/logos/companies/neon.svg
+  packages/ui/src/assets/logos/companies/nestjs.svg
+  packages/ui/src/assets/logos/companies/netlify-logo-on-dark.svg
+  packages/ui/src/assets/logos/companies/netlify-logo.svg
+  packages/ui/src/assets/logos/companies/netlify-white.svg
+  packages/ui/src/assets/logos/companies/netlify.svg
+  packages/ui/src/assets/logos/companies/nextjs.svg
+  packages/ui/src/assets/logos/companies/nuna.png
+  packages/ui/src/assets/logos/companies/nuna.svg
+  packages/ui/src/assets/logos/companies/nuna_light.png
+  packages/ui/src/assets/logos/companies/okta.svg
+  packages/ui/src/assets/logos/companies/openai-light.svg
+  packages/ui/src/assets/logos/companies/OpenAi.svg
+  packages/ui/src/assets/logos/companies/outrider.svg
+  packages/ui/src/assets/logos/companies/oxio-light.svg
+  packages/ui/src/assets/logos/companies/oxio.svg
+  packages/ui/src/assets/logos/companies/oxio_light.svg
+  packages/ui/src/assets/logos/companies/pabio.svg
+  packages/ui/src/assets/logos/companies/panther.svg
+  packages/ui/src/assets/logos/companies/papermark.svg
+  packages/ui/src/assets/logos/companies/planetscale-light.svg
+  packages/ui/src/assets/logos/companies/planetscale-white.svg
+  packages/ui/src/assets/logos/companies/planetscale.svg
+  packages/ui/src/assets/logos/companies/pmt.svg
+  packages/ui/src/assets/logos/companies/poppy.svg
+  packages/ui/src/assets/logos/companies/postgres.svg
+  packages/ui/src/assets/logos/companies/prevalentware.webp
+  packages/ui/src/assets/logos/companies/prevalentware_light.png
+  packages/ui/src/assets/logos/companies/primcloud.png
+  packages/ui/src/assets/logos/companies/prosperity.png
+  packages/ui/src/assets/logos/companies/prosperity.svg
+  packages/ui/src/assets/logos/companies/prosperity_light.svg
+  packages/ui/src/assets/logos/companies/questmate.png
+  packages/ui/src/assets/logos/companies/railway-light.svg
+  packages/ui/src/assets/logos/companies/railway.svg
+  packages/ui/src/assets/logos/companies/rapha.svg
+  packages/ui/src/assets/logos/companies/react.svg
+  packages/ui/src/assets/logos/companies/reddit.svg
+  packages/ui/src/assets/logos/companies/remix-light.svg
+  packages/ui/src/assets/logos/companies/remix.svg
+  packages/ui/src/assets/logos/companies/replit.svg
+  packages/ui/src/assets/logos/companies/revere.png
+  packages/ui/src/assets/logos/companies/revere.svg
+  packages/ui/src/assets/logos/companies/revere_light.svg
+  packages/ui/src/assets/logos/companies/sequin.svg
+  packages/ui/src/assets/logos/companies/simpler.png
+  packages/ui/src/assets/logos/companies/southpole.svg
+  packages/ui/src/assets/logos/companies/southpole_light.svg
+  packages/ui/src/assets/logos/companies/sqlite.svg
+  packages/ui/src/assets/logos/companies/sqlserver.svg
+  packages/ui/src/assets/logos/companies/stellate.svg
+  packages/ui/src/assets/logos/companies/stellate_light.svg
+  packages/ui/src/assets/logos/companies/stonegiantstudio.svg
+  packages/ui/src/assets/logos/companies/sunhat.svg
+  packages/ui/src/assets/logos/companies/supabase.svg
+  packages/ui/src/assets/logos/companies/superblog.png
+  packages/ui/src/assets/logos/companies/superblog_light.png
+  packages/ui/src/assets/logos/companies/systemone.png
+  packages/ui/src/assets/logos/companies/tabya-light.svg
+  packages/ui/src/assets/logos/companies/tabya.png
+  packages/ui/src/assets/logos/companies/tabya.svg
+  packages/ui/src/assets/logos/companies/tanstack.svg
+  packages/ui/src/assets/logos/companies/timenavi.svg
+  packages/ui/src/assets/logos/companies/travis.svg
+  packages/ui/src/assets/logos/companies/trunk-light.svg
+  packages/ui/src/assets/logos/companies/trunk.png
+  packages/ui/src/assets/logos/companies/trunk.svg
+  packages/ui/src/assets/logos/companies/tryg.svg
+  packages/ui/src/assets/logos/companies/turso.svg
+  packages/ui/src/assets/logos/companies/twiga.svg
+  packages/ui/src/assets/logos/companies/vercel-white.svg
+  packages/ui/src/assets/logos/companies/vercel.svg
+  packages/ui/src/assets/logos/companies/wasp.svg
+  packages/ui/src/assets/logos/companies/wefindflats.png
+  packages/ui/src/assets/logos/companies/wefindflats.svg
+  packages/ui/src/assets/logos/companies/wingfield.png
+  packages/ui/src/assets/logos/companies/wingfield.svg
+  packages/ui/src/assets/logos/companies/wingfield_light.svg
+  packages/ui/src/assets/logos/companies/woofmeets.svg
+
+[packages/ui/src/assets/logos/companies/about] (6 files)
+  packages/ui/src/assets/logos/companies/about/altimeter.svg
+  packages/ui/src/assets/logos/companies/about/amplify.svg
+  packages/ui/src/assets/logos/companies/about/fathom.svg
+  packages/ui/src/assets/logos/companies/about/ivp.svg
+  packages/ui/src/assets/logos/companies/about/kleiner-perkins.svg
+  packages/ui/src/assets/logos/companies/about/system-one.svg
+
+[packages/ui/src/assets/logos/confs] (4 files)
+  packages/ui/src/assets/logos/confs/internationaljs-conf.jpeg
+  packages/ui/src/assets/logos/confs/jamstack-conf.jpeg
+  packages/ui/src/assets/logos/confs/nextjs-conf.jpeg
+  packages/ui/src/assets/logos/confs/react-day.jpeg
+
+[packages/ui/src/assets/logos/mcp] (10 files)
+  packages/ui/src/assets/logos/mcp/arktype.svg
+  packages/ui/src/assets/logos/mcp/chatgpt.svg
+  packages/ui/src/assets/logos/mcp/claude-code.svg
+  packages/ui/src/assets/logos/mcp/cursor.svg
+  packages/ui/src/assets/logos/mcp/gemini.svg
+  packages/ui/src/assets/logos/mcp/postgis.svg
+  packages/ui/src/assets/logos/mcp/vscode.svg
+  packages/ui/src/assets/logos/mcp/warp.svg
+  packages/ui/src/assets/logos/mcp/windsurf.svg
+  packages/ui/src/assets/logos/mcp/zod.svg
+
+[packages/ui/src/assets/logos/providers] (9 files)
+  packages/ui/src/assets/logos/providers/aws.svg
+  packages/ui/src/assets/logos/providers/digitalocean.svg
+  packages/ui/src/assets/logos/providers/motherduck.png
+  packages/ui/src/assets/logos/providers/nile.png
+  packages/ui/src/assets/logos/providers/render.svg
+  packages/ui/src/assets/logos/providers/scope-on-dark.svg
+  packages/ui/src/assets/logos/providers/scope.svg
+  packages/ui/src/assets/logos/providers/tidb.png
+  packages/ui/src/assets/logos/providers/upstash.png
+
+[packages/ui/src/assets/logos/technologies] (110 files)
+  packages/ui/src/assets/logos/technologies/angular.svg
+  packages/ui/src/assets/logos/technologies/apollo.svg
+  packages/ui/src/assets/logos/technologies/appsync.svg
+  packages/ui/src/assets/logos/technologies/astro-dark.svg
+  packages/ui/src/assets/logos/technologies/astro.svg
+  packages/ui/src/assets/logos/technologies/aurora.svg
+  packages/ui/src/assets/logos/technologies/authjs.png
+  packages/ui/src/assets/logos/technologies/aws.svg
+  packages/ui/src/assets/logos/technologies/azure.svg
+  packages/ui/src/assets/logos/technologies/betterauth.png
+  packages/ui/src/assets/logos/technologies/bun.svg
+  packages/ui/src/assets/logos/technologies/chakraui.svg
+  packages/ui/src/assets/logos/technologies/clerk.jpeg
+  packages/ui/src/assets/logos/technologies/cloudflare-d1.svg
+  packages/ui/src/assets/logos/technologies/cloudflare-icon-only.svg
+  packages/ui/src/assets/logos/technologies/cloudflare.svg
+  packages/ui/src/assets/logos/technologies/cockroach-full.svg
+  packages/ui/src/assets/logos/technologies/cockroach.svg
+  packages/ui/src/assets/logos/technologies/cognito.svg
+  packages/ui/src/assets/logos/technologies/crunchbase.svg
+  packages/ui/src/assets/logos/technologies/dart.svg
+  packages/ui/src/assets/logos/technologies/datadog.svg
+  packages/ui/src/assets/logos/technologies/datadog_light.svg
+  packages/ui/src/assets/logos/technologies/deno-deploy.svg
+  packages/ui/src/assets/logos/technologies/digital-ocean.svg
+  packages/ui/src/assets/logos/technologies/docker-blue.svg
+  packages/ui/src/assets/logos/technologies/docker.svg
+  packages/ui/src/assets/logos/technologies/drizzle.svg
+  packages/ui/src/assets/logos/technologies/drizzle_light.svg
+  packages/ui/src/assets/logos/technologies/elderjs.svg
+  packages/ui/src/assets/logos/technologies/elixir.svg
+  packages/ui/src/assets/logos/technologies/expo.svg
+  packages/ui/src/assets/logos/technologies/express.svg
+  packages/ui/src/assets/logos/technologies/fastify.svg
+  packages/ui/src/assets/logos/technologies/gcp.svg
+  packages/ui/src/assets/logos/technologies/genericdb.svg
+  packages/ui/src/assets/logos/technologies/github-dark.svg
+  packages/ui/src/assets/logos/technologies/go.svg
+  packages/ui/src/assets/logos/technologies/graphql.svg
+  packages/ui/src/assets/logos/technologies/hapi.svg
+  packages/ui/src/assets/logos/technologies/haskell.svg
+  packages/ui/src/assets/logos/technologies/helm.svg
+  packages/ui/src/assets/logos/technologies/heroku.svg
+  packages/ui/src/assets/logos/technologies/hono.svg
+  packages/ui/src/assets/logos/technologies/jamstack.svg
+  packages/ui/src/assets/logos/technologies/js.svg
+  packages/ui/src/assets/logos/technologies/kafka.svg
+  packages/ui/src/assets/logos/technologies/kubernetes.svg
+  packages/ui/src/assets/logos/technologies/kysely.svg
+  packages/ui/src/assets/logos/technologies/mariadb.png
+  packages/ui/src/assets/logos/technologies/mariadb.svg
+  packages/ui/src/assets/logos/technologies/mariadbdark.svg
+  packages/ui/src/assets/logos/technologies/mongo-gray.svg
+  packages/ui/src/assets/logos/technologies/mongo.svg
+  packages/ui/src/assets/logos/technologies/mongodb copy.svg
+  packages/ui/src/assets/logos/technologies/mongodb.svg
+  packages/ui/src/assets/logos/technologies/mongodbsimple.svg
+  packages/ui/src/assets/logos/technologies/mssql.svg
+  packages/ui/src/assets/logos/technologies/mysql copy.svg
+  packages/ui/src/assets/logos/technologies/mysql-gray.svg
+  packages/ui/src/assets/logos/technologies/mysql.svg
+  packages/ui/src/assets/logos/technologies/mysqlsimple.svg
+  packages/ui/src/assets/logos/technologies/nest.svg
+  packages/ui/src/assets/logos/technologies/nestjs.svg
+  packages/ui/src/assets/logos/technologies/netlify.svg
+  packages/ui/src/assets/logos/technologies/next.svg
+  packages/ui/src/assets/logos/technologies/nextjs-light.svg
+  packages/ui/src/assets/logos/technologies/nextjs-new.svg
+  packages/ui/src/assets/logos/technologies/nextjs.svg
+  packages/ui/src/assets/logos/technologies/nexus.svg
+  packages/ui/src/assets/logos/technologies/node.svg
+  packages/ui/src/assets/logos/technologies/nuxt.svg
+  packages/ui/src/assets/logos/technologies/open-api.svg
+  packages/ui/src/assets/logos/technologies/planetscale.svg
+  packages/ui/src/assets/logos/technologies/pnpm.svg
+  packages/ui/src/assets/logos/technologies/postgres.svg
+  packages/ui/src/assets/logos/technologies/postgresql.svg
+  packages/ui/src/assets/logos/technologies/prisma-postgres.svg
+  packages/ui/src/assets/logos/technologies/prisma-white.svg
+  packages/ui/src/assets/logos/technologies/prisma.svg
+  packages/ui/src/assets/logos/technologies/prisma_light.svg
+  packages/ui/src/assets/logos/technologies/python.svg
+  packages/ui/src/assets/logos/technologies/railway-dark.svg
+  packages/ui/src/assets/logos/technologies/react-query.svg
+  packages/ui/src/assets/logos/technologies/react.svg
+  packages/ui/src/assets/logos/technologies/redis.svg
+  packages/ui/src/assets/logos/technologies/redwoodjs.svg
+  packages/ui/src/assets/logos/technologies/relay.svg
+  packages/ui/src/assets/logos/technologies/remix.svg
+  packages/ui/src/assets/logos/technologies/rr7.svg
+  packages/ui/src/assets/logos/technologies/rust.svg
+  packages/ui/src/assets/logos/technologies/shopify.svg
+  packages/ui/src/assets/logos/technologies/solid-start.svg
+  packages/ui/src/assets/logos/technologies/sqlite.svg
+  packages/ui/src/assets/logos/technologies/sqlserver.svg
+  packages/ui/src/assets/logos/technologies/svelte.svg
+  packages/ui/src/assets/logos/technologies/swagger.svg
+  packages/ui/src/assets/logos/technologies/tailwind.svg
+  packages/ui/src/assets/logos/technologies/tanstack.svg
+  packages/ui/src/assets/logos/technologies/trpc.svg
+  packages/ui/src/assets/logos/technologies/ts-framed.svg
+  packages/ui/src/assets/logos/technologies/ts.svg
+  packages/ui/src/assets/logos/technologies/turborepo-icon-only.svg
+  packages/ui/src/assets/logos/technologies/turborepo.svg
+  packages/ui/src/assets/logos/technologies/typegraphql.svg
+  packages/ui/src/assets/logos/technologies/typeorm.svg
+  packages/ui/src/assets/logos/technologies/vercel-icon-dark.svg
+  packages/ui/src/assets/logos/technologies/vercel.svg
+  packages/ui/src/assets/logos/technologies/vscode.svg
+  packages/ui/src/assets/logos/technologies/vue.svg
+
+[packages/ui/src/assets/logos/technologies/client] (5 files)
+  packages/ui/src/assets/logos/technologies/client/mongodb.svg
+  packages/ui/src/assets/logos/technologies/client/msserver.svg
+  packages/ui/src/assets/logos/technologies/client/mysql.svg
+  packages/ui/src/assets/logos/technologies/client/postgres.svg
+  packages/ui/src/assets/logos/technologies/client/sqlite.svg
+
+[packages/ui/src/assets/logos/technologies/home-page] (9 files)
+  packages/ui/src/assets/logos/technologies/home-page/apollo.svg
+  packages/ui/src/assets/logos/technologies/home-page/express.svg
+  packages/ui/src/assets/logos/technologies/home-page/github.svg
+  packages/ui/src/assets/logos/technologies/home-page/graphql.svg
+  packages/ui/src/assets/logos/technologies/home-page/hapi.svg
+  packages/ui/src/assets/logos/technologies/home-page/nest.svg
+  packages/ui/src/assets/logos/technologies/home-page/nextjs.svg
+  packages/ui/src/assets/logos/technologies/home-page/subtract.svg
+  packages/ui/src/assets/logos/technologies/home-page/union.svg
+
+[packages/ui/src/assets/mascot] (9 files)
+  packages/ui/src/assets/mascot/annoyed.png
+  packages/ui/src/assets/mascot/happy.png
+  packages/ui/src/assets/mascot/laughing-tears.png
+  packages/ui/src/assets/mascot/laughing.png
+  packages/ui/src/assets/mascot/relieved.png
+  packages/ui/src/assets/mascot/sad.png
+  packages/ui/src/assets/mascot/salute.png
+  packages/ui/src/assets/mascot/surprised.png
+  packages/ui/src/assets/mascot/thinking.png
+
+========================================================================================
+SUMMARY
+========================================================================================
+Total images: 927
+Total directories: 56

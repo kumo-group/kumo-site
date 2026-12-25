@@ -2,9 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentProps } from "react";
-import logoLight from "../../public/logo/full-color.svg";
-import logoDark from "../../public/logo/full-color-white.svg";
-import logoMark from "../../public/logo/mark.svg";
+import logoLight from "@prisma-docs/ui/assets/brand/logo/full-color.svg";
+import logoDark from "@prisma-docs/ui/assets/brand/logo/full-color-white.svg";
+import logoMark from "@prisma-docs/ui/assets/brand/logo/mark.svg";
 
 // Same lockup treatment as apps/docs: the wordmark is solid ink in the light
 // file and solid paper in the dark one; the prism mark keeps its own

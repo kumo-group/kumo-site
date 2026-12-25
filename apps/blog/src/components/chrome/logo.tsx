@@ -1,7 +1,7 @@
 import { cn } from "@prisma-docs/ui/lib/cn";
 import { toSiteUrl } from "@/lib/site-url";
-import light from "../../../public/logo/full-color.svg";
-import dark from "../../../public/logo/full-color-white.svg";
+import light from "@prisma-docs/ui/assets/brand/logo/full-color.svg";
+import dark from "@prisma-docs/ui/assets/brand/logo/full-color-white.svg";
 
 // The full-colour lockup (prism mark + wordmark) from the redesign. Two files
 // rather than one recoloured file: the wordmark is solid black in the light

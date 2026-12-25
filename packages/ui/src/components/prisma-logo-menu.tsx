@@ -9,10 +9,10 @@ import { trackCTA, type SiteSection } from "@prisma-docs/ui/lib/analytics";
 // Copies of the brand kit's files (apps/site/public/brand-kit), bundled here
 // so the menu works in every zone, preview deployment, and local dev server
 // without depending on the site app serving /brand-kit.
-import lockupPng from "../assets/brand/full-color.png";
-import lockupSvg from "../assets/brand/full-color.svg";
-import symbolPng from "../assets/brand/logo-mark.png";
-import symbolSvg from "../assets/brand/logo-mark.svg";
+import lockupPng from "../assets/brand/logo/full-color.png";
+import lockupSvg from "../assets/brand/logo/full-color.svg";
+import symbolPng from "../assets/brand/logo/mark.png";
+import symbolSvg from "../assets/brand/logo/mark.svg";
 
 // Colours are literal rather than theme tokens: the site, docs, and blog map
 // the same token names to different values, and this menu has to look the
