@@ -9,7 +9,7 @@ import { prepareRetainedAssets } from "./retained-assets.ts";
 import path from "node:path";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const names = ["site", "docs", "blog", "handbook", "eclipse"];
+const names = ["site", "docs", "blog", "handbook"];
 const env = { ...process.env, COMPOSER_BUILD: "1" };
 function run(command: string, args: string[]) {
   const result = spawnSync(command, args, { cwd: root, env, stdio: "inherit" });
@@ -18,7 +18,7 @@ function run(command: string, args: string[]) {
 }
 
 // Builders run on the developer/CI machine, not inside the 1 GB runtime.
-// Serialize the five Next builds and their workers to bound build memory too.
+// Serialize the four Next builds and their workers to bound build memory too.
 run("pnpm", ["--filter", "@prisma/proxy", "build"]);
 run("pnpm", [
   "turbo",

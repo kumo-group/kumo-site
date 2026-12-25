@@ -1,6 +1,6 @@
 import { envSecret } from "@prisma/composer-prisma-cloud";
 
-type Website = "site" | "docs" | "blog" | "handbook" | "eclipse";
+type Website = "site" | "docs" | "blog" | "handbook";
 const integrations: Record<string, { sites: Website[]; secrets: string[] }> = {
   mixedbread: {
     sites: ["site", "docs", "blog"],

@@ -5,7 +5,7 @@ import type { ProxyOptions } from "@prisma/proxy";
 const keyHeader = "x-web-proxy-key";
 const hostHeader = "x-web-proxy-host";
 const protoHeader = "x-web-proxy-proto";
-const websites = new Set(["site", "docs", "blog", "handbook", "eclipse"]);
+const websites = new Set(["site", "docs", "blog", "handbook"]);
 
 export function proxyRequestHeaders(key: string): NonNullable<ProxyOptions["upstreamHeaders"]> {
   if (!key) throw new Error("The internal web proxy key must not be empty");

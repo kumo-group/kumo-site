@@ -46,7 +46,6 @@ export const websiteInputs = {
   },
   blog: { ...common, ...integrationCredentials("blog") },
   handbook: common,
-  eclipse: common,
 };
 
 export function website(name: string, module: string, appDir: string) {

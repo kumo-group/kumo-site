@@ -6,7 +6,7 @@ export function gatewaySites(
   nextjs: VercelOptions["nextjs"] = new URL("site/routes-manifest.json", files),
 ): SiteDefinition[] {
   // The other apps have no vercel.json; their routing stays in Next.js.
-  return ["site", "docs", "blog", "handbook", "eclipse"].map((name) => ({
+  return ["site", "docs", "blog", "handbook"].map((name) => ({
     name,
     mount: name === "site" ? "/" : `/${name}`,
     paths: name === "site" ? [] : [`/${name}.md`, `/${name}.mdx`],

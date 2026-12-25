@@ -11,7 +11,6 @@ export default compute({
     docs: rawHttp(),
     blog: rawHttp(),
     handbook: rawHttp(),
-    eclipse: rawHttp(),
   },
   input: type({
     proxyKey: secretString(),

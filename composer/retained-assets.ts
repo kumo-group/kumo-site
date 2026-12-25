@@ -14,7 +14,7 @@ import {
   type StaticAssets,
 } from "./static-assets.ts";
 
-const sites = ["site", "docs", "blog", "handbook", "eclipse"];
+const sites = ["site", "docs", "blog", "handbook"];
 export type ReadPublicAsset = (input: string | URL, init?: RequestInit) => Promise<Response>;
 const types: Record<string, string> = {
   js: "application/javascript; charset=utf-8",
@@ -38,7 +38,7 @@ const types: Record<string, string> = {
 
 function validAsset(path: string, value: StaticAsset) {
   return (
-    /^\/(?:site|docs|blog|handbook|eclipse)-static\/_next\/static\/.+/.test(path) &&
+    /^\/(?:site|docs|blog|handbook)-static\/_next\/static\/.+/.test(path) &&
     staticAssetKey(path) === path &&
     /^[a-f0-9]{64}$/.test(value.sha256) &&
     Number.isSafeInteger(value.bytes) &&
@@ -51,7 +51,7 @@ function validAsset(path: string, value: StaticAsset) {
   );
 }
 
-/** Retain only public Next files. Hash names deduplicate fonts shared by the five apps. */
+/** Retain only public Next files. Hash names deduplicate fonts shared by the four apps. */
 export async function prepareRetainedAssets({
   root,
   gateway,

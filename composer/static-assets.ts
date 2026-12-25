@@ -23,7 +23,7 @@ export function staticAssetKey(pathname: string): string {
   let path = pathname;
   if (path.startsWith("/_next/static/")) path = `/site-static${path}`;
   path = path.replace(
-    /^\/(docs|blog|handbook|eclipse)\/_next\/static\//,
+    /^\/(docs|blog|handbook)\/_next\/static\//,
     "/$1-static/_next/static/",
   );
   try {

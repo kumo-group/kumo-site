@@ -35,7 +35,7 @@ for (const [path, file] of Object.entries(retained.assets)) {
   inventory.set(
     path
       .replace(/^\/site-static\/_next\//, "/_next/")
-      .replace(/^\/(docs|blog|handbook|eclipse)-static\/_next\//, "/$1/_next/"),
+      .replace(/^\/(docs|blog|handbook)-static\/_next\//, "/$1/_next/"),
     file,
   );
 }
