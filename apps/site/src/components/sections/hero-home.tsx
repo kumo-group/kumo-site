@@ -19,9 +19,9 @@ const HALO =
   "conic-gradient(var(--color-prism-yellow-300), var(--color-prism-red-500) 32%, var(--color-prism-cyan-400) 64%, var(--color-prism-yellow-300))";
 
 const CHECKS = [
-  { label: "One platform, one stack, one bill", color: "text-prism-cyan-500" },
-  { label: "A CLI and API your agent drives natively", color: "text-prism-yellow-400" },
-  { label: "The ORM is free, always", color: "text-prism-red-500" },
+  { label: "特性1", color: "text-prism-cyan-500" },
+  { label: "特性2", color: "text-prism-yellow-400" },
+  { label: "特性3", color: "text-prism-red-500" },
 ];
 
 // Homepage hero: a wrapped prismatic panel — light enters as the brand's
@@ -61,12 +61,10 @@ export async function HeroHome() {
         <div className="relative px-4 sm:px-8">
           <div className="mx-auto flex max-w-4xl animate-hero-rise flex-col items-start pt-28 text-left motion-reduce:animate-none md:items-center md:pt-36 md:text-center">
             <h1 className="isolate max-w-[20ch] text-balance text-[clamp(2.5rem,4.5vw,3.875rem)] leading-[1.06]">
-                AI技术驱动钢铁行业商业 1, from <GlassGlide>prompt to production</GlassGlide>
+                AI信息技术驱动钢铁行业商业, <GlassGlide>迈入万亿赛道</GlassGlide>
             </h1>
             <p className="mt-6 max-w-[64ch] text-pretty text-lg leading-relaxed text-muted-foreground">
-              Give your coding agent a type-safe ORM, managed Postgres, and app hosting that work
-              together natively. One shared context across your stack is all your agent needs to
-              build, deploy, and iterate without coordinating between vendors.
+              为你的钢铁兄弟，铺平道路。
             </p>
             <ul className="mt-8 flex flex-wrap items-center justify-start gap-x-7 gap-y-3 md:justify-center">
               {CHECKS.map(({ label, color }) => (

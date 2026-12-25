@@ -50,7 +50,7 @@ const PLANS = [
 const ROWS = [
   { key: "compute", label: "Prisma Compute", dot: "bg-prism-red-500" },
   { key: "postgres", label: "Prisma Postgres", dot: "bg-prism-yellow-400" },
-  { key: "platform", label: "Platform", dot: "bg-prism-cyan-400" },
+  { key: "platform", label: "平台", dot: "bg-prism-cyan-400" },
 ] as const;
 
 export function LandingPlans({

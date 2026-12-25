@@ -78,7 +78,7 @@ export function Header() {
           <NavigationMenu viewport={false}>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className={NAV_TRIGGER}>Platform</NavigationMenuTrigger>
+                <NavigationMenuTrigger className={NAV_TRIGGER}>平台</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[19rem] gap-0.5">
                     {siteConfig.platform.map(({ label, href, description }) => {

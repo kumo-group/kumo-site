@@ -330,7 +330,7 @@ export const GROUPS: Group[] = [
     ],
   },
   {
-    label: "Platform",
+    label: "平台",
     icon: Shield,
     color: "text-prism-red-500",
     rows: [

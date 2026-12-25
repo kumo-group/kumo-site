@@ -57,8 +57,8 @@ export type SiteNavItem =
 /** Everything after the Platform menu, in order: links, and the Resources menu. */
 export const SITE_NAV: readonly SiteNavItem[] = [
   { label: "Pricing", href: "/pricing" },
-  { label: "Resources", items: SITE_RESOURCES },
+  { label: "资源", items: SITE_RESOURCES },
   { label: "Customers", href: "/customers" },
-  { label: "Docs", href: "/docs" },
-  { label: "Blog", href: "/blog" },
+  { label: "文档", href: "/docs" },
+  { label: "博客", href: "/blog" },
 ];

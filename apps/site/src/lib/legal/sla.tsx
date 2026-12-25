@@ -111,7 +111,7 @@ export const slaSections: SlaSection[] = [
     content: (
       <>
         <p>
-          To submit an SLA credit request, open a support ticket via the Prisma Platform Console
+          To submit an SLA credit request, open a support ticket via the Kumo Platform Console
           with the category &quot;Billing&quot; and the title &quot;SLA Credit Request.&quot;
         </p>
         <p>Your request must include:</p>

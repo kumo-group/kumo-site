@@ -165,7 +165,7 @@ export const PLAN_SECTIONS = {
     rule: "Extra usage costs less on higher plans.",
   },
   platform: {
-    title: "Platform",
+    title: "平台",
     rule: "Spend limits on every paid plan. Business adds HIPAA, SOC 2 and ISO 27001.",
   },
 };

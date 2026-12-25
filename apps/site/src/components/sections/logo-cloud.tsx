@@ -72,7 +72,7 @@ export function LogoList({ className, label }: { className?: string; label?: str
 
 export function LogoCloud() {
   return (
-    <section aria-label="Companies that use Prisma" className="px-4 py-16 sm:px-8 lg:py-20">
+    <section aria-label="Companies that use Kumo" className="px-4 py-16 sm:px-8 lg:py-20">
       <Reveal className="mx-auto max-w-site">
         <LogoList />
       </Reveal>
