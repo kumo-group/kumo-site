@@ -1,10 +1,10 @@
 {
-  "name": "@prisma/eclipse",
+  "name": "@kumo-group/eclipse",
   "version": "0.0.7",
   "private": false,
   "repository": {
     "type": "git",
-    "url": "https://github.com/prisma/web",
+    "url": "https://github.com/kumo-group/kumo-site",
     "directory": "packages/eclipse"
   },
   "files": [
