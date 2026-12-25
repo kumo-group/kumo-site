@@ -13,7 +13,7 @@ export function PrismaLockup({
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo/full-color.svg"
+        src="/brand/logo/full-color.svg"
         fetchPriority={priority ? "high" : undefined}
         alt="Prisma"
         width={264}
@@ -22,10 +22,10 @@ export function PrismaLockup({
       />
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/logo/full-color-on-dark.svg"
+        src="/brand/logo/full-color.svg"
         // Lazy, so a page in light does not download it.
         loading="lazy"
-        alt="Prisma"
+        alt="Kumo"
         width={264}
         height={67}
         className={cn(className, "hidden dark:block")}

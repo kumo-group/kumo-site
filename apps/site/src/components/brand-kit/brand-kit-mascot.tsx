@@ -10,7 +10,7 @@ import {
   MASCOT_RULES,
 } from "@/components/brand-kit/content";
 
-const LEAD = "/brand-kit/mascot/happy.png";
+const LEAD = "@prisma-docs/ui/assets/mascot/happy.png";
 
 // The mascot section. He already lives on the site as the agent at the centre
 // of the homepage orbit (see brand/agent-robot.tsx) — here he's handed over as

@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
  * <ScopeScoreChart /> for its source line.
  */
 export const PROVIDER_LOGOS = {
-  "prisma-postgres": "/logos/prisma-logo-mark.svg",
+  "prisma-postgres": "/brand/logo/kumo-logo-mark.svg",
   motherduck: "/logos/providers/motherduck.png",
   neon: "/icons/companies/neon.svg",
   "tidb-cloud": "/logos/providers/tidb.png",

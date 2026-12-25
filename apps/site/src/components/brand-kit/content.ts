@@ -97,7 +97,7 @@ export const FORMAT_LABELS: Record<LogoFormat, string> = {
 
 export function assetHref(v: LogoVariant, format: LogoFormat): string {
   const suffix = format === "transparent" ? "-transparent.png" : `.${format}`;
-  return `/brand-kit/${v.dir}/${v.file}${suffix}`;
+  return `/brand/logo/${v.file}${suffix}`;
 }
 
 // --- Colour -----------------------------------------------------------------

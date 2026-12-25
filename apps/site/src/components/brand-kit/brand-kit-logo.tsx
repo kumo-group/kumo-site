@@ -8,14 +8,14 @@ const PARTS = [
   {
     label: "The symbol",
     caption: "The prism. Use alone for avatars, favicons, and square crops.",
-    src: "/brand-kit/logo-mark/logo-mark.svg",
+    src: "/brand/logo/logo-mark.svg",
     surface: "light" as const,
     imgClass: "h-20 w-auto",
   },
   {
     label: "The wordmark",
     caption: "Prisma set in the brand letterforms.",
-    src: "/brand-kit/logotype/logotype.svg",
+    src: "/brand/logo/full-color.svg",
     surface: "light" as const,
     imgClass: "h-9 w-auto",
   },
@@ -24,13 +24,13 @@ const PARTS = [
 const SURFACES = [
   {
     label: "On light",
-    src: "/brand-kit/full-color/full-color.svg",
+    src: "/brand/logo/full-color.svg",
     className: ON_WHITE,
     labelClass: "text-muted-foreground",
   },
   {
     label: "On dark",
-    src: "/brand-kit/white/white.svg",
+    src: "/brand/logo/white.svg",
     className: ON_INK,
     labelClass: "text-muted-foreground",
   },

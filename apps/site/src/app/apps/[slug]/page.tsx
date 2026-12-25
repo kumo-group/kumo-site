@@ -11,7 +11,7 @@ import { CtaBurst } from "@/components/sections/cta-burst";
 import { createPageMetadata } from "@/lib/page-metadata";
 import { createSoftwareApplicationStructuredData } from "@/lib/structured-data";
 import { getBaseUrl } from "@/lib/url";
-import { PrismaMark } from "../_components/prisma-mark";
+import { KumoMark } from "../_components/kumo-mark";
 import { ShareRow } from "../_components/share-row";
 import { FrameworkLogo, TemplatePreview } from "../_components/template-preview";
 import {
@@ -337,7 +337,7 @@ function AuthorLine({ template }: { template: GalleryTemplate }) {
         className="inline-flex items-center gap-1.5 font-semibold text-foreground transition-colors hover:text-prism-cyan-700 dark:hover:text-prism-cyan-400"
       >
         {badge.kind === "prisma" ? (
-          <PrismaMark className="size-4" />
+          <KumoMark className="size-4" />
         ) : badge.kind === "photo" ? (
           <img
             src={badge.src}
@@ -472,7 +472,7 @@ function StackList({ stack }: { stack: StackMeta[] }) {
                 className="size-3.5 object-contain"
               />
             ) : (
-              <PrismaMark className="size-3.5" />
+              <KumoMark className="size-3.5" />
             )}
             {item.label}
           </a>

@@ -108,7 +108,7 @@ function buildStructuredData() {
       "@id": `${base}/#organization`,
       name: "Prisma",
       url: base,
-      logo: `${base}/logo/full-color.svg`,
+      logo: `@prisma-docs/ui/assets/brand/logo/full-color.svg`,
       sameAs: ["https://github.com/prisma", "https://x.com/prisma"],
     },
   ];

@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { ON_WHITE } from "@/components/brand-kit/content";
 import { SectionHeader } from "@/components/brand-kit/section-header";
 
-const LOCKUP = "/brand-kit/full-color/full-color.svg";
+const LOCKUP = "/logo/full-color.svg";
 
 // Each don't ships with a visual of the exact mistake, applied to the real
 // lockup with CSS so the wrong version is unmistakable.

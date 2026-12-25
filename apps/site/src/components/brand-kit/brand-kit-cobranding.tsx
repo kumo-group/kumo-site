@@ -3,8 +3,8 @@ import { Reveal } from "@/components/motion/reveal";
 import { SectionHeader } from "@/components/brand-kit/section-header";
 import { COBRAND_NOTES, ON_INK } from "@/components/brand-kit/content";
 
-const MARK = "/brand-kit/logo-mark/logo-mark.svg";
-const LOCKUP = "/brand-kit/full-color/full-color.svg";
+const MARK = "/brand/logo/logo-mark.svg";
+const LOCKUP = "/brand/logo/full-color.svg";
 
 export function BrandKitCobranding() {
   return (

@@ -183,7 +183,7 @@ const RISE = { initial: { opacity: 0, y: 12 }, animate: { opacity: 1, y: 0 } };
 const SLOT_EXIT = { opacity: 0, y: 12 };
 const SLOT_TWEEN = { duration: 0.26, ease: [0.22, 1, 0.36, 1] } as const;
 
-function PrismaMark({ className }: { className?: string }) {
+function KumoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 263 264" className={className} aria-hidden>
       <path
@@ -359,7 +359,7 @@ export function PlatformStack() {
               />
             )}
             <span className="relative flex items-center gap-2">
-              {isGolden ? <PrismaMark className="size-3.5" /> : null}
+              {isGolden ? <KumoMark className="size-3.5" /> : null}
               {isGolden ? "Golden path" : "Custom stack"}
             </span>
           </span>
@@ -417,7 +417,7 @@ export function PlatformStack() {
                       lit ? layer.lit.text : "text-foreground",
                     )}
                   >
-                    {current.prisma ? <PrismaMark className="size-4" /> : null}
+                    {current.prisma ? <KumoMark className="size-4" /> : null}
                     {current.name}
                   </motion.span>
                 </AnimatePresence>
@@ -515,7 +515,7 @@ export function PlatformStack() {
                           canDrag ? "cursor-grab active:cursor-grabbing" : "cursor-pointer",
                         )}
                       >
-                        {option.prisma ? <PrismaMark className="size-3.5" /> : null}
+                        {option.prisma ? <KumoMark className="size-3.5" /> : null}
                         {option.name}
                         {/* faintly present at rest so the row reads as a
                             control, not a list item; it firms up on hover */}

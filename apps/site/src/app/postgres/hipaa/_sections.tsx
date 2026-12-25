@@ -828,7 +828,7 @@ function ResponsibilityCard({
 // /public/postgres/hipaa/logos/; the PR body carries the source URLs.
 // Supabase SVG: 581x113. Render SVG: 2909x1200. Prisma SVG: 264x67.
 const VENDOR_LOGOS = {
-  prisma: { src: "/logo/full-color.svg", alt: "Prisma", aspect: 264 / 67 },
+  prisma: { src: "/brand/logo/full-color.svg", alt: "Kumo", aspect: 264 / 67 },
   supabase: {
     src: "/postgres/hipaa/logos/supabase-wordmark.svg",
     alt: "Supabase",

@@ -158,7 +158,7 @@ export default function BrandPage() {
               </CardHeader>
               {/* fixed-colour: the logo on white */}
               <CardContent className="flex items-center justify-center h-32 bg-white rounded-lg border">
-                <Image src="/logo/full-color.svg" alt="Prisma logo" width={158} height={40} />
+                <Image src="/logo/full-color.svg" alt="Kumo logo" width={158} height={40} />
               </CardContent>
             </Card>
             <Card>
@@ -167,7 +167,7 @@ export default function BrandPage() {
               </CardHeader>
               {/* fixed-colour: the logo on a dark ground */}
               <CardContent className="flex items-center justify-center h-32 bg-zinc-900 rounded-lg dark:ring-1 dark:ring-contrast/[0.08]">
-                <Image src="/logo/full-color-white.svg" alt="Prisma logo" width={158} height={40} />
+                <Image src="/logo/full-color-white.svg" alt="Kumo logo" width={158} height={40} />
               </CardContent>
             </Card>
           </div>

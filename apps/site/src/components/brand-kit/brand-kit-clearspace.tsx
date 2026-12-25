@@ -37,7 +37,7 @@ export function BrandKitClearspace() {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     key={pos}
-                    src="/brand-kit/logo-mark/logo-mark.svg"
+                    src="/brand/logo/mark.svg"
                     alt=""
                     aria-hidden
                     className={`pointer-events-none absolute size-12 p-2 opacity-25 ${pos}`}
@@ -45,7 +45,7 @@ export function BrandKitClearspace() {
                 ))}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/brand-kit/full-color/full-color.svg"
+                  src="/brand/logo/full-color.svg"
                   alt="Prisma lockup with clear space"
                   className="h-10 w-auto"
                 />

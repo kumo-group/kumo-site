@@ -61,7 +61,7 @@ export async function HeroHome() {
         <div className="relative px-4 sm:px-8">
           <div className="mx-auto flex max-w-4xl animate-hero-rise flex-col items-start pt-28 text-left motion-reduce:animate-none md:items-center md:pt-36 md:text-center">
             <h1 className="isolate max-w-[20ch] text-balance text-[clamp(2.5rem,4.5vw,3.875rem)] leading-[1.06]">
-              Your TypeScript app, from <GlassGlide>prompt to production</GlassGlide>
+                AI技术驱动钢铁行业商业 1, from <GlassGlide>prompt to production</GlassGlide>
             </h1>
             <p className="mt-6 max-w-[64ch] text-pretty text-lg leading-relaxed text-muted-foreground">
               Give your coding agent a type-safe ORM, managed Postgres, and app hosting that work

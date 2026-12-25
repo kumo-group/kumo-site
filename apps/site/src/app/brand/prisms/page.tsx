@@ -60,7 +60,7 @@ function HeroShell({ motif }: { motif?: React.ReactNode }) {
       <div className="relative px-4 sm:px-8">
         <div className="mx-auto flex max-w-4xl flex-col items-center pt-32 text-center max-md:pt-28">
           <h1 className="max-w-[20ch] text-balance text-[clamp(2.5rem,4.5vw,3.875rem)] leading-[1.06]">
-            Your TypeScript app, from prompt to production
+            AI技术驱动钢铁行业商业 3，kumo
           </h1>
           <p className="mt-6 max-w-[64ch] text-pretty text-lg leading-relaxed text-muted-foreground">
             Give your coding agent a type-safe ORM, managed Postgres, and app hosting that work

@@ -8,7 +8,7 @@ import {
   type GalleryTemplate,
   type StackMeta,
 } from "../_lib/catalog";
-import { PrismaMark } from "./prisma-mark";
+import { KumoMark } from "./kumo-mark";
 import { TemplatePreview } from "./template-preview";
 
 // One template. The preview leads, then the use case, name and description,
@@ -124,7 +124,7 @@ function AuthorMark({ author }: { author: AuthorMeta }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   if (badge.kind === "prisma") {
-    return <PrismaMark className="size-3.5 shrink-0" />;
+    return <KumoMark className="size-3.5 shrink-0" />;
   }
 
   if (badge.kind === "github" || failedSrc === badge.src) {
@@ -185,7 +185,7 @@ function StackChips({ stack }: { stack: StackMeta[] }) {
                 className="size-3.5 shrink-0 object-contain"
               />
             ) : (
-              <PrismaMark className="size-3.5 shrink-0" />
+              <KumoMark className="size-3.5 shrink-0" />
             )}
             {item.label}
           </a>

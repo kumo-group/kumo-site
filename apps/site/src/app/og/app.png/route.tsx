@@ -65,7 +65,7 @@ async function loadPublicImage(publicPath: string | null): Promise<string | null
 // cannot be fetched in time the card prints their initial instead.
 async function loadAvatar(template: GalleryTemplate): Promise<string | null> {
   const badge = authorBadge(template.author);
-  if (badge.kind === "prisma") return loadPublicImage("/brand-kit/logo-mark/logo-mark.svg");
+  if (badge.kind === "prisma") return loadPublicImage("/brand/logo/mark.svg");
   if (badge.kind !== "photo") return null;
   try {
     const url = new URL(badge.src);

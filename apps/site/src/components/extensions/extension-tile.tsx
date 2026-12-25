@@ -24,7 +24,7 @@ const DARK_MARK =
   "dark:invert dark:group-hover/card:invert-0 dark:group-focus-within/card:invert-0 dark:group-hover/featured:invert-0 dark:group-focus-within/featured:invert-0 dark:group-hover/card:brightness-150 dark:group-focus-within/card:brightness-150 dark:group-hover/featured:brightness-150 dark:group-focus-within/featured:brightness-150";
 
 /** Prisma's current logomark, from the brand kit, as the apps directory uses it. */
-const PRISMA_MARK = "/brand-kit/logo-mark/logo-mark.svg";
+const PRISMA_MARK = "/brand/logo/mark.svg";
 
 /**
  * Where an entry's tile image comes from, in order: the logo of what it is
