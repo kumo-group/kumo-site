@@ -29,7 +29,6 @@ export const RESOURCE_GLYPHS: Record<string, NavGlyph> = {
   "/changelog": History,
   "/docs/guides": Clapperboard,
   "https://github.com/prisma/prisma-examples": LayoutGrid,
-  "/ecosystem": Globe,
   "/customers": Users,
   "https://www.prisma.io/dataguide": FileDigit,
 };

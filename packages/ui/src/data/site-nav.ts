@@ -40,7 +40,6 @@ export const SITE_RESOURCES = [
     href: "https://www.prisma.io/dataguide",
     external: true,
   },
-  { label: "Ecosystem", href: "/ecosystem" },
   {
     label: "Examples",
     href: "https://github.com/prisma/prisma-examples",

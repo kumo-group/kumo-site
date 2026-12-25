@@ -84,11 +84,6 @@ const footerItems = [
       },
       {
         _type: "footerLinkType",
-        title: "Ecosystem",
-        url: "/ecosystem",
-      },
-      {
-        _type: "footerLinkType",
         title: "Customer stories",
         url: "/customers",
       },
